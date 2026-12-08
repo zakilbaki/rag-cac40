@@ -1,0 +1,31 @@
+# Secrets
+.env
+
+# PDF sources (hors de Git, voir data/sources.md)
+data/pdfs/
+
+# Donnees derivees
+data/extracted/
+data/chunks.jsonl
+data/contexts.jsonl
+data/*.jsonl
+
+# Index et caches de modeles
+.index/
+models/
+.cache/
+*.faiss
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# OS / editeurs
+.DS_Store
+*.log
+.idea/
+.vscode/
