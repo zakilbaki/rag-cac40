@@ -1,0 +1,79 @@
+# rag-cac40
+
+Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2025), qui compare quatre méthodes de recherche : BM25, vecteurs, fusion RRF et [Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval).
+
+## Avancement
+
+| Étape | État |
+|---|---|
+| 0 · Extraction et découpage | fait |
+| 1 · Elasticsearch (BM25 + vecteurs) | à faire |
+| 2 · Contextual Retrieval | à faire |
+| 3 · Recherche et tests | à faire |
+| 4 · Évaluation sur 40 questions | à faire |
+| 5 · Agent LangGraph, API, MCP, Streamlit | à faire |
+| 6 · README final | à faire |
+
+## Les cinq rapports
+
+Documents d'enregistrement universel 2025, en français, pris sur les sites officiels. Les PDF ne sont pas dans Git : il faut les retélécharger pour reproduire le projet. Détail dans [`data/sources.md`](data/sources.md).
+
+| Société | Secteur | Fichier attendu | Pages | Source officielle |
+|---|---|---|---|---|
+| Schneider Electric | Équipements électriques | `data/pdfs/schneider_2025.pdf` | 640 | [se.com](https://www.se.com/fr/fr/download/document/2025-DEU/) |
+| TotalEnergies | Énergie | `data/pdfs/totalenergies_2025.pdf` | 666 | [totalenergies.com](https://totalenergies.com/system/files/documents/totalenergies_document-enregistrement-universel-2025_2026_fr.pdf) |
+| LVMH | Luxe | `data/pdfs/lvmh_2025.pdf` | 492 | [lvmh.com](https://www.lvmh.com/fr/actionnaires) |
+| BNP Paribas | Banque | `data/pdfs/bnpparibas_2025.pdf` | 936 | [invest.bnpparibas](https://invest.bnpparibas/document/document-d-enregistrement-universel-et-rapport-financier-annuel-2025-pdf) |
+| Safran | Aéronautique | `data/pdfs/safran_2025.pdf` | 540 | [safran-group.com](https://www.safran-group.com/fr/download/media/450818) |
+
+Airbus faisait partie de la sélection d'origine, mais ne publie plus de document d'enregistrement universel depuis l'exercice 2023. Safran l'a remplacé, dans le même secteur.
+
+## Mise en route
+
+```bash
+python3.12 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env    # puis renseigner ANTHROPIC_API_KEY
+```
+
+Placer les cinq PDF dans `data/pdfs/`, puis :
+
+```bash
+python -m src.extract    # texte, tableaux -> data/extracted/
+python -m src.chunk      # chunks ~400 tokens -> data/chunks.jsonl
+```
+
+Installer le contrôle avant commit (secrets, fichiers de plus de 5 Mo) :
+
+```bash
+ln -sf ../../scripts/precheck.sh .git/hooks/pre-commit
+```
+
+## Choix de l'étape 0
+
+- **Extraction** : PyMuPDF, page par page. Les tableaux passent par `page.find_tables(strategy="lines_strict")` et sont rendus en Markdown ; les blocs de texte couverts à plus de 50 % par un tableau sont écartés, pour éviter de compter deux fois le même contenu.
+- **Numéro de page** : la page physique du PDF, à partir de 1, et non le numéro imprimé sur la page. L'évaluation de l'étape 4 utilise la même référence.
+- **Chunks de 400 tokens, 60 de recouvrement**, comptés avec le tokenizer de `intfloat/multilingual-e5-small`. L'[article d'Anthropic](https://www.anthropic.com/research/contextual-retrieval) utilisait des chunks de 800 tokens, mais la fenêtre d'e5-small s'arrête à 512 tokens et tronque au-delà sans prévenir : il faut laisser la place aux 50 à 100 tokens de contexte ajoutés à l'étape 2.
+- **Découpage par unités entières** (paragraphes et tableaux), jamais au milieu d'un paragraphe. Le recouvrement recule d'autant d'unités qu'il en faut pour couvrir 60 tokens.
+- **OCR** : désactivé par défaut (option `--ocr`), limité aux images qui couvrent au moins 30 % de la page.
+
+### Résultat de l'extraction
+
+```
+Schneider Electric    640 pages   401 tableaux   2 717 chunks
+TotalEnergies         666 pages   605 tableaux   3 314 chunks
+LVMH                  492 pages   464 tableaux   2 099 chunks
+BNP Paribas           936 pages   594 tableaux   3 859 chunks
+Safran                540 pages   356 tableaux   2 047 chunks
+                    3 274 pages 2 420 tableaux  14 036 chunks
+```
+
+Longueur médiane d'un chunk : 390 tokens, maximum 401, aucun au-delà de 512.
+
+### Ce que l'OCR a donné
+
+Essai sur le rapport Safran (`python -m src.extract --only safran --ocr`, Tesseract 5.5.5, langue `fra`, 3 min pour 540 pages) : **7 pages déclenchent l'OCR, pour 1 439 caractères en tout**, alors que PyMuPDF avait déjà extrait 4 160 caractères sur ces mêmes pages. Il s'agit de couvertures et d'infographies, et le texte reconnu est à la fois redondant et abîmé (« Safran en un clin d'oœil », « Fe Re », chiffres coupés en plein milieu). Sur des rapports annuels nés en PDF numérique, l'OCR n'apporte donc rien et ajoute du bruit : il reste désactivé pour le reste du projet.
+
+## Licence
+
+Code sous licence MIT. Les rapports annuels appartiennent à leurs éditeurs et ne sont pas redistribués ici.
