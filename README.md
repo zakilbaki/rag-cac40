@@ -7,7 +7,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | Étape | État |
 |---|---|
 | 0 · Extraction et découpage | fait |
-| 1 · Elasticsearch (BM25 + vecteurs) | à faire |
+| 1 · Elasticsearch (BM25 + vecteurs) | fait |
 | 2 · Contextual Retrieval | à faire |
 | 3 · Recherche et tests | à faire |
 | 4 · Évaluation sur 40 questions | à faire |
@@ -43,6 +43,15 @@ python -m src.extract    # texte, tableaux -> data/extracted/
 python -m src.chunk      # chunks ~400 tokens -> data/chunks.jsonl
 ```
 
+Lancer Elasticsearch, puis indexer :
+
+```bash
+docker compose up -d                 # Elasticsearch 8.19.6 sur localhost:9200
+python -m src.index --recreate       # BM25 + vecteurs e5 -> index cac40_raw
+```
+
+Sans Docker, `scripts/es_local.sh start` télécharge le tarball officiel Elastic dans `.es/` et lance le même nœud unique sur le port 9200 (`stop`, `status` pour le reste).
+
 Installer le contrôle avant commit (secrets, fichiers de plus de 5 Mo) :
 
 ```bash
@@ -73,6 +82,27 @@ Longueur médiane d'un chunk : 390 tokens, maximum 401, aucun au-delà de 512.
 ### Ce que l'OCR a donné
 
 Essai sur le rapport Safran (`python -m src.extract --only safran --ocr`, Tesseract 5.5.5, langue `fra`, 3 min pour 540 pages) : **7 pages déclenchent l'OCR, pour 1 439 caractères en tout**, alors que PyMuPDF avait déjà extrait 4 160 caractères sur ces mêmes pages. Il s'agit de couvertures et d'infographies, et le texte reconnu est à la fois redondant et abîmé (« Safran en un clin d'oœil », « Fe Re », chiffres coupés en plein milieu). Sur des rapports annuels nés en PDF numérique, l'OCR n'apporte donc rien et ajoute du bruit : il reste désactivé pour le reste du projet.
+
+## Choix de l'étape 1
+
+- **Un seul document par chunk** pour les deux méthodes : le champ `text` (analyseur `french` intégré d'Elasticsearch, donc racines, mots vides et élision) et le champ `vector` (`dense_vector`, 384 dims, similarité cosinus) vivent côte à côte. BM25 et la recherche vectorielle tapent le même index, et RRF n'a qu'à fusionner deux listes d'identifiants.
+- **Préfixes e5 respectés** : `passage: ` à l'indexation, `query: ` à la recherche. C'est dans la carte du modèle, et l'oublier coûte du rappel.
+- **Vecteurs normés**, donc le cosinus est un simple produit scalaire.
+- **Nœud unique, sécurité et ML coupés, 2 Go de heap.** Index local sur un poste de développement, sans donnée sensible. Même réglage dans `docker-compose.yml` et dans `scripts/es_local.sh`.
+- **Deux champs non indexés**, `chunk` et `context` : l'étape 2 indexe contexte + chunk dans `text`, mais les sources affichées à l'utilisateur doivent rester le chunk d'origine.
+- **Mapping unique** pour `cac40_raw` et `cac40_ctx`, pour que la comparaison de l'étape 4 ne porte que sur le contenu indexé.
+
+### Résultat de l'indexation
+
+```
+cac40_raw   14 036 documents   136 Mo   2,9 min
+```
+
+Sur un MacBook Air M-series, les vecteurs sont calculés sur CPU, par lots de 128, à environ 80 chunks/s. Le compte par société correspond exactement au découpage : BNP Paribas 3 859, TotalEnergies 3 314, Schneider Electric 2 717, LVMH 2 099, Safran 2 047.
+
+Versions testées : Elasticsearch 8.19.6, client `elasticsearch` 8.19.3, `sentence-transformers` 6.3.0, `torch` 2.15.0.
+
+Docker Desktop n'était pas installé sur la machine de développement, donc `docker-compose.yml` n'a pas été exécuté ; c'est `scripts/es_local.sh` qui a servi, avec les mêmes réglages de nœud.
 
 ## Licence
 

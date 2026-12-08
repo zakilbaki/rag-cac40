@@ -1,14 +1,23 @@
-"""Chemins et liste des rapports."""
+"""Chemins, reglages et liste des rapports."""
 
+import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(ROOT / ".env")
 PDF_DIR = ROOT / "data" / "pdfs"
 EXTRACT_DIR = ROOT / "data" / "extracted"
 CHUNKS_PATH = ROOT / "data" / "chunks.jsonl"
 RESULTS_DIR = ROOT / "results"
 
-EMBED_MODEL = "intfloat/multilingual-e5-small"
+ES_URL = os.getenv("ES_URL", "http://localhost:9200")
+ES_INDEX_RAW = os.getenv("ES_INDEX_RAW", "cac40_raw")
+ES_INDEX_CTX = os.getenv("ES_INDEX_CTX", "cac40_ctx")
+
+EMBED_MODEL = os.getenv("EMBED_MODEL", "intfloat/multilingual-e5-small")
+EMBED_DIM = 384
 
 # Taille de chunk : 400 tokens au lieu des 600 demandes, parce que
 # multilingual-e5-small tronque silencieusement au-dela de 512 tokens

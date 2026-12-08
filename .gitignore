@@ -29,3 +29,6 @@ __pycache__/
 *.log
 .idea/
 .vscode/
+
+# Elasticsearch local (tarball)
+.es/
