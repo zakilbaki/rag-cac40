@@ -8,11 +8,27 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 |---|---|
 | 0 · Extraction et découpage | fait |
 | 1 · Elasticsearch (BM25 + vecteurs) | fait |
-| 2 · Contextual Retrieval | à faire |
+| 2 · Contextual Retrieval (contextes écrits à la main dans ChatGPT) | fait |
 | 3 · Recherche et tests | à faire |
 | 4 · Évaluation sur 40 questions | à faire |
 | 5 · Agent LangGraph, API, MCP, Streamlit | à faire |
 | 6 · README final | à faire |
+
+## Étape 2 : contextes écrits à la main
+
+Pas de clé API pour cette étape. Les 5 rapports sont découpés en lots d'environ 105 chunks (`python -m src.chatgpt_export`). Chaque lot est collé dans une conversation ChatGPT, avec la table des matières du document (numéros de pages PDF), qui répond `chunk N : <contexte>`. Les réponses sont rangées dans `data/chatgpt/<entreprise>/reponses/` puis importées :
+
+```bash
+python -m src.chatgpt_import --company "TotalEnergies"
+```
+
+L'import écrit `data/contexts.jsonl` (13 589 contextes sur les 5 sociétés), vérifie que chaque nombre de 2 chiffres et plus existe dans le chunk, et refuse les lots incomplets.
+
+Indexation : `python -m src.index --input data/contexts.jsonl --index cac40_ctx --recreate`.
+
+### Comparaison BM25 (5 requêtes, top 5 pages)
+
+Détail dans [`results/results.md`](results/results.md). Sur ces requêtes, les deux index donnent des résultats proches, sans gain net pour `cac40_ctx`. Le test porte sur BM25 seul ; le rappel complet (vecteurs, RRF) sera mesuré à l'étape 4.
 
 ## Les cinq rapports
 

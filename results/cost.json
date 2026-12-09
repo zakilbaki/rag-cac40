@@ -1,0 +1,7 @@
+{
+  "etape": 2,
+  "contextes_generes": "saisie manuelle dans l'interface ChatGPT",
+  "cout_api_usd": 0,
+  "abonnement": "ChatGPT (forfait existant)",
+  "modeles": {"CONTEXT_MODEL": "non utilisé pour cette étape"}
+}
