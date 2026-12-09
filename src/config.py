@@ -10,7 +10,27 @@ load_dotenv(ROOT / ".env")
 PDF_DIR = ROOT / "data" / "pdfs"
 EXTRACT_DIR = ROOT / "data" / "extracted"
 CHUNKS_PATH = ROOT / "data" / "chunks.jsonl"
+CONTEXTS_PATH = ROOT / "data" / "contexts.jsonl"
 RESULTS_DIR = ROOT / "results"
+
+CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "claude-haiku-5-5")
+ANSWER_MODEL = os.getenv("ANSWER_MODEL", "claude-sonnet-5-5")
+
+# Tarifs Haiku 5.5, en dollars par million de tokens, pour un prompt
+# d'au plus 100 000 tokens. Au-dela, l'entree passe a 0,50 et la sortie a
+# 2,50 : c'est la raison principale de garder les sections courtes.
+PRICES = {
+    "input": 0.10,
+    "output": 0.50,
+    "cache_write": 0.125,  # 1,25 x l'entree, TTL 5 min
+    "cache_read": 0.01,  # 0,1 x l'entree
+}
+
+# Taille d'une section, en tokens e5. L'article d'Anthropic passait le
+# document entier ; ici la lecture de cache est facturee a chaque requete,
+# donc une section de 12 000 tokens (environ 30 pages) suffit a situer un
+# passage dans son chapitre pour un sixieme du prix d'une section de 80 000.
+SECTION_TOKENS = 12_000
 
 ES_URL = os.getenv("ES_URL", "http://localhost:9200")
 ES_INDEX_RAW = os.getenv("ES_INDEX_RAW", "cac40_raw")

@@ -32,3 +32,6 @@ __pycache__/
 
 # Elasticsearch local (tarball)
 .es/
+
+# Prompts et reponses ChatGPT (texte des rapports)
+data/chatgpt/
