@@ -32,10 +32,10 @@ def read_chunks(path: Path, limit: int | None = None):
             yield json.loads(line)
 
 
-def actions(batch: list[dict], vectors, index: str):
-    for rec, vec in zip(batch, vectors):
-        # A l'etape 2 le fichier portera un champ "context" : on indexe alors
-        # contexte + chunk, et on garde le chunk seul pour l'affichage.
+def actions(batch: list[dict], index: str):
+    for rec in batch:
+        # Avec un champ "context" (index ctx) on indexe contexte + chunk,
+        # et on garde le chunk seul pour l'affichage.
         context = rec.get("context", "")
         chunk = rec["text"]
         yield {
@@ -82,8 +82,9 @@ def run(input_path: Path, index: str, recreate: bool, limit: int | None) -> None
 
 
 def flush(es, batch: list[dict], index: str) -> int:
-    vectors = encode_passages([r["text"] for r in batch])
-    docs = list(actions(batch, vectors, index))
+    docs = list(actions(batch, index))
+    # Le vecteur porte le meme texte que BM25 : contexte + chunk quand il y a un contexte.
+    vectors = encode_passages([d["_source"]["text"] for d in docs])
     for doc, vec in zip(docs, vectors):
         doc["_source"]["vector"] = vec.tolist()
     ok, errors = bulk(es, docs, raise_on_error=False)

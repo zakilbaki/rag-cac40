@@ -1,14 +1,26 @@
-# Résultats étape 2 : cac40_raw vs cac40_ctx
+# Résultats étape 4 : évaluation du retrieval
 
-Index : `cac40_raw` (14 036 chunks bruts) et `cac40_ctx` (14 036 chunks, contexte écrit à la main + chunk).
-Mesure : BM25 (match sur `text`), top 5 pages, filtré par société. Score entre parenthèses.
+178 questions avec pages de référence (80 écrites par Claude, 98 par l'utilisateur).
+Les questions sans réponse dans les rapports sont exclues ici (elles servent à l'étape 5).
+Pas de filtre par société. Un chunk compte s'il vient de la bonne société et touche une page de référence.
+Recall@k = part des questions avec au moins un chunk pertinent dans le top k. MRR sur le top 20.
 
-| Société | Requête | cac40_raw | cac40_ctx |
-|---|---|---|---|
-| TotalEnergies | production d'hydrocarbures 2025 pétrole gaz | p647, p76, p472, p246, p582 | p647, p246, p74, p53, p612 |
-| BNP Paribas | produit net bancaire résultat net part du groupe | p187, p189, p306, p172, p168 | p154, p187, p168, p172, p306 |
-| Safran | chiffre d'affaires moteurs aéronautique | p11, p212, p270, p13, p31 | p5, p11, p31, p13, p212 |
-| LVMH | chiffre d'affaires maroquinerie Mode et Maroquinerie | p52, p50, p50, p101, p102 | p98, p52, p50, p101, p15 |
-| Schneider Electric | chiffre d'affaires Energy Management marge | p18, p18, p24, p462, p504 | p18, p20, p18, p462, p552 |
+| Config | Recall@10 | Recall@20 | MRR | Latence médiane (ms) |
+|---|---|---|---|---|
+| bm25 · raw | 0.831 | 0.888 | 0.593 | 4 |
+| dense · raw | 0.657 | 0.730 | 0.429 | 26 |
+| rrf · raw | 0.826 | 0.893 | 0.586 | 43 |
+| bm25 · ctx | 0.860 | 0.927 | 0.589 | 4 |
+| dense · ctx | 0.624 | 0.753 | 0.438 | 28 |
+| rrf · ctx | 0.826 | 0.921 | 0.560 | 39 |
 
-Lecture : pas de gain net de `cac40_ctx` en BM25 sur ces 5 requêtes. Résultats mélangés (gain sur Safran et BNP en tête, perte sur TotalEnergies et LVMH). Échantillon trop petit pour conclure ; l'étape 4 (40 questions, rappel par page) tranchera.
+## Par jeu de questions
+
+| Config | Recall@10 Claude (80 q) | Recall@10 utilisateur (98 q) |
+|---|---|---|
+| bm25 · raw | 0.912 | 0.765 |
+| dense · raw | 0.750 | 0.582 |
+| rrf · raw | 0.912 | 0.755 |
+| bm25 · ctx | 0.938 | 0.796 |
+| dense · ctx | 0.675 | 0.582 |
+| rrf · ctx | 0.912 | 0.755 |

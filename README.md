@@ -10,7 +10,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 1 · Elasticsearch (BM25 + vecteurs) | fait |
 | 2 · Contextual Retrieval (contextes écrits à la main dans ChatGPT) | fait |
 | 3 · Recherche (BM25, vecteurs, RRF, reranking) et tests | fait |
-| 4 · Évaluation sur 40 questions | à faire |
+| 4 · Évaluation du retrieval (178 questions) | fait |
 | 5 · Agent LangGraph, API, MCP, Streamlit | à faire |
 | 6 · README final | à faire |
 
@@ -26,9 +26,7 @@ L'import écrit `data/contexts.jsonl` (14 036 contextes, un par chunk, sur les 5
 
 Indexation : `python -m src.index --input data/contexts.jsonl --index cac40_ctx --recreate`.
 
-### Comparaison BM25 (5 requêtes, top 5 pages)
-
-Détail dans [`results/results.md`](results/results.md). Sur ces requêtes, les deux index donnent des résultats proches, sans gain net pour `cac40_ctx`. Le test porte sur BM25 seul ; le rappel complet (vecteurs, RRF) sera mesuré à l'étape 4.
+Le contexte entre à la fois dans BM25 et dans le vecteur e5 (`contexte + chunk`).
 
 ## Étape 3 : recherche
 
@@ -47,6 +45,33 @@ python -m src.search "..." --rerank
 ```
 
 Tests unitaires (Elasticsearch, e5 et le reranker sont simulés) : `pytest -q tests`. Le workflow GitHub Actions `.github/workflows/tests.yml` les lance à chaque push.
+
+## Étape 4 : évaluation du retrieval
+
+200 questions, 20 par rapport et par auteur : `eval/questions_claude.jsonl` (écrites par Claude, pages trouvées par l'extrait exact) et `eval/questions_user.jsonl` (écrites avec ChatGPT, pages imprimées converties en pages PDF puis vérifiées par mot-clé). 22 questions n'ont pas de réponse dans les rapports ; elles servent à l'étape 5. Restent 178 questions.
+
+```bash
+python -m eval.run
+```
+
+Pas de filtre par société. Recall@k = part des questions dont au moins une page de référence (bonne société) est dans le top k. MRR sur le top 20.
+
+| Config | Recall@10 | Recall@20 | MRR | Latence médiane (ms) |
+|---|---|---|---|---|
+| bm25 · raw | 0.831 | 0.888 | 0.593 | 4 |
+| dense · raw | 0.657 | 0.730 | 0.429 | 26 |
+| rrf · raw | 0.826 | 0.893 | 0.586 | 43 |
+| bm25 · ctx | **0.860** | **0.927** | 0.589 | 4 |
+| dense · ctx | 0.624 | 0.753 | 0.438 | 28 |
+| rrf · ctx | 0.826 | 0.921 | 0.560 | 39 |
+
+Lecture :
+
+- Le contexte aide surtout BM25 : les échecs au top 20 passent de 11,2 % à 7,3 % (-35 %).
+- e5-small seul est loin derrière BM25 sur ces rapports, et le contexte ne l'aide qu'au top 20 (0,730 → 0,753), pas au top 10. Aucun texte ne dépasse 512 tokens : ce n'est pas une troncature.
+- RRF n'apporte rien ici : la branche dense, plus faible, dilue BM25.
+
+Détail par jeu de questions dans [`results/results.md`](results/results.md).
 
 ## Les cinq rapports
 
