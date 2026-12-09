@@ -11,7 +11,7 @@ pytesseract>=0.3.10
 elasticsearch>=8.14,<9
 sentence-transformers>=3.0,<6
 
-# Etape 2 : contextualisation
+# Etape 5 : reponses (ANSWER_MODEL)
 anthropic>=0.49
 
 # Etape 3 : tests

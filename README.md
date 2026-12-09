@@ -9,7 +9,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 0 · Extraction et découpage | fait |
 | 1 · Elasticsearch (BM25 + vecteurs) | fait |
 | 2 · Contextual Retrieval (contextes écrits à la main dans ChatGPT) | fait |
-| 3 · Recherche et tests | à faire |
+| 3 · Recherche (BM25, vecteurs, RRF, reranking) et tests | fait |
 | 4 · Évaluation sur 40 questions | à faire |
 | 5 · Agent LangGraph, API, MCP, Streamlit | à faire |
 | 6 · README final | à faire |
@@ -22,13 +22,31 @@ Pas de clé API pour cette étape. Les 5 rapports sont découpés en lots d'envi
 python -m src.chatgpt_import --company "TotalEnergies"
 ```
 
-L'import écrit `data/contexts.jsonl` (13 589 contextes sur les 5 sociétés), vérifie que chaque nombre de 2 chiffres et plus existe dans le chunk, et refuse les lots incomplets.
+L'import écrit `data/contexts.jsonl` (14 036 contextes, un par chunk, sur les 5 sociétés), vérifie que chaque nombre de 2 chiffres et plus existe dans le chunk, et refuse les lots incomplets.
 
 Indexation : `python -m src.index --input data/contexts.jsonl --index cac40_ctx --recreate`.
 
 ### Comparaison BM25 (5 requêtes, top 5 pages)
 
 Détail dans [`results/results.md`](results/results.md). Sur ces requêtes, les deux index donnent des résultats proches, sans gain net pour `cac40_ctx`. Le test porte sur BM25 seul ; le rappel complet (vecteurs, RRF) sera mesuré à l'étape 4.
+
+## Étape 3 : recherche
+
+`src/search.py` expose trois fonctions, chacune sur l'index brut (`index="raw"`) ou contextualisé (`index="ctx"`), avec un filtre optionnel par société :
+
+- `bm25(query)` : requête `match` sur le texte, analyseur français ;
+- `dense(query)` : kNN sur les vecteurs e5 (préfixe `query: `) ;
+- `rrf(query, k=60)` : fusion des 50 premiers de BM25 et de dense, score = somme de 1 / (k + rang), calculée en Python.
+
+Reranking optionnel avec `BAAI/bge-reranker-base` : top 50 vers top 10 (environ 20 s au premier appel, le temps de charger le modèle).
+
+```bash
+python -m src.search "Quel est le chiffre d'affaires de Safran en 2025 ?" --company Safran
+python -m src.search "..." --mode bm25 --index raw
+python -m src.search "..." --rerank
+```
+
+Tests unitaires (Elasticsearch, e5 et le reranker sont simulés) : `pytest -q tests`. Le workflow GitHub Actions `.github/workflows/tests.yml` les lance à chaque push.
 
 ## Les cinq rapports
 
