@@ -1,0 +1,93 @@
+{
+  "model": "intfloat/multilingual-e5-base",
+  "short": "e5-base",
+  "load_s": 10.420660500065424,
+  "modules": [
+    "Transformer",
+    "Pooling",
+    "Normalize"
+  ],
+  "pooling": {
+    "embedding_dimension": 768,
+    "pooling_mode": "mean",
+    "include_prompt": true
+  },
+  "normalize": true,
+  "device": "mps:0",
+  "dim": 768,
+  "n_docs": 4146,
+  "n_questions": 72,
+  "batch_size": 64,
+  "prefixes": [
+    "query: ",
+    "passage: "
+  ],
+  "versions": {
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0",
+    "transformers": "5.27.0",
+    "numpy": "2.5.5",
+    "python": "3.12.12"
+  },
+  "snapshot": {
+    "revision": "d128750597153bb5987e10b1c3493a34e5a4502a",
+    "disk_mb": 1134.53438,
+    "files": [
+      "1_Pooling/config.json",
+      "README.md",
+      "config.json",
+      "model.safetensors",
+      "modules.json",
+      "sentence_bert_config.json",
+      "sentencepiece.bpe.model",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "truncation": {
+    "max_seq_length": 512,
+    "queries": {
+      "max": 58,
+      "over": 0
+    },
+    "raw": {
+      "max": 405,
+      "over": 0,
+      "mean": 359.24433188615535
+    },
+    "ctx": {
+      "max": 483,
+      "over": 0,
+      "mean": 411.5865894838399
+    }
+  },
+  "variants": {
+    "raw": {
+      "n_docs": 4146,
+      "encode_s": 185.12688450003043,
+      "docs_per_s": 22.395450618623244,
+      "cached": false,
+      "norm_min_max": [
+        0.9999998807907104,
+        1.0000001192092896
+      ],
+      "npy_mb": 12.73664,
+      "float32_mb": 12.736512
+    },
+    "ctx": {
+      "n_docs": 4146,
+      "encode_s": 240.40088633389678,
+      "docs_per_s": 17.246192654387936,
+      "cached": false,
+      "norm_min_max": [
+        0.9999998807907104,
+        1.0000001192092896
+      ],
+      "npy_mb": 12.73664,
+      "float32_mb": 12.736512
+    }
+  },
+  "peak_rss_mb": 1687.535616,
+  "mps_driver_mb": 4372.250624
+}

@@ -1,0 +1,93 @@
+{
+  "model": "intfloat/multilingual-e5-large",
+  "short": "e5-large",
+  "load_s": 16.28352466702927,
+  "modules": [
+    "Transformer",
+    "Pooling",
+    "Normalize"
+  ],
+  "pooling": {
+    "embedding_dimension": 1024,
+    "pooling_mode": "mean",
+    "include_prompt": true
+  },
+  "normalize": true,
+  "device": "mps:0",
+  "dim": 1024,
+  "n_docs": 4146,
+  "n_questions": 72,
+  "batch_size": 64,
+  "prefixes": [
+    "query: ",
+    "passage: "
+  ],
+  "versions": {
+    "sentence_transformers": "6.3.0",
+    "torch": "2.15.0",
+    "transformers": "5.27.0",
+    "numpy": "2.5.5",
+    "python": "3.12.12"
+  },
+  "snapshot": {
+    "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+    "disk_mb": 2261.925136,
+    "files": [
+      "1_Pooling/config.json",
+      "README.md",
+      "config.json",
+      "model.safetensors",
+      "modules.json",
+      "sentence_bert_config.json",
+      "sentencepiece.bpe.model",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ]
+  },
+  "truncation": {
+    "max_seq_length": 512,
+    "queries": {
+      "max": 58,
+      "over": 0
+    },
+    "raw": {
+      "max": 405,
+      "over": 0,
+      "mean": 359.24433188615535
+    },
+    "ctx": {
+      "max": 483,
+      "over": 0,
+      "mean": 411.5865894838399
+    }
+  },
+  "variants": {
+    "raw": {
+      "n_docs": 4146,
+      "encode_s": 689.2343505000463,
+      "docs_per_s": 6.015370529620348,
+      "cached": false,
+      "norm_min_max": [
+        0.9999999403953552,
+        1.0000001192092896
+      ],
+      "npy_mb": 16.982144,
+      "float32_mb": 16.982016
+    },
+    "ctx": {
+      "n_docs": 4146,
+      "encode_s": 966.556958500063,
+      "docs_per_s": 4.289452332363225,
+      "cached": false,
+      "norm_min_max": [
+        0.9999999403953552,
+        1.0000001192092896
+      ],
+      "npy_mb": 16.982144,
+      "float32_mb": 16.982016
+    }
+  },
+  "peak_rss_mb": 1985.82272,
+  "mps_driver_mb": 6451.576832
+}

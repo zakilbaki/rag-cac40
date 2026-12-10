@@ -73,6 +73,8 @@ Lecture :
 
 Détail par jeu de questions dans [`results/results.md`](results/results.md).
 
+Benchmark des embeddings (e5-small, base, large ; recherche exacte, sous-corpus LVMH + Safran) : [`results/bench_embed.md`](results/bench_embed.md). BM25 reste devant tous les modèles E5 ; un modèle plus gros ne suffit pas.
+
 ## Les cinq rapports
 
 Documents d'enregistrement universel 2025, en français, pris sur les sites officiels. Les PDF ne sont pas dans Git : il faut les retélécharger pour reproduire le projet. Détail dans [`data/sources.md`](data/sources.md).
