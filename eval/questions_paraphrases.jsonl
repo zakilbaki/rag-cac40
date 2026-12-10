@@ -1,0 +1,534 @@
+{"id": "saf-01", "type": "syn", "question": "Quelle proportion des bénéfices Safran continue-t-il de reverser à ses actionnaires ?"}
+{"id": "saf-01", "type": "syntax", "question": "Le taux de distribution du dividende maintenu par Safran est de combien ?"}
+{"id": "saf-01", "type": "concept", "question": "Quelle fraction de ses gains annuels Safran s'engage-t-il à rendre chaque année à ses actionnaires ?"}
+{"id": "saf-02", "type": "syn", "question": "Combien Safran prévoit-il de consacrer au rachat de ses propres titres entre 2025 et 2028 ?"}
+{"id": "saf-02", "type": "syntax", "question": "Sur 2025-2028, le programme de rachat d'actions de Safran porte sur quel montant ?"}
+{"id": "saf-02", "type": "concept", "question": "Quelle somme Safran compte-t-il dépenser de 2025 à 2028 pour reprendre ses titres en bourse ?"}
+{"id": "saf-03", "type": "syn", "question": "Quelle a été la hausse, en dollars, des revenus de l'après-vente des moteurs d'avions commerciaux de Safran en 2025 ?"}
+{"id": "saf-03", "type": "syntax", "question": "En dollars, le chiffre d'affaires des services pour moteurs civils de Safran a progressé de combien en 2025 ?"}
+{"id": "saf-03", "type": "concept", "question": "En 2025, de combien ont augmenté, mesurées en dollars, les ventes de Safran liées à l'entretien et aux pièces des moteurs d'avions de ligne ?"}
+{"id": "saf-04", "type": "syn", "question": "Combien de propulseurs destinés à l'A400M Airbus Defence & Space a-t-il commandés ?"}
+{"id": "saf-04", "type": "syntax", "question": "Airbus Defence & Space a en commande combien de moteurs pour l'A400M ?"}
+{"id": "saf-04", "type": "concept", "question": "Combien d'unités motrices pour l'avion de transport militaire A400M restent à livrer à Airbus Defence & Space ?"}
+{"id": "saf-05", "type": "syn", "question": "Quel est le taux de rentabilité opérationnelle de Safran en 2025 ?"}
+{"id": "saf-05", "type": "syntax", "question": "En 2025, la marge opérationnelle de Safran s'élève à combien ?"}
+{"id": "saf-05", "type": "concept", "question": "Quelle part de ses ventes Safran a-t-il conservée en bénéfice d'exploitation en 2025 ?"}
+{"id": "saf-06", "type": "syn", "question": "Quel est le bénéfice net consolidé attribuable aux actionnaires de Safran pour 2025 ?"}
+{"id": "saf-06", "type": "syntax", "question": "Pour 2025, à combien s'élève le résultat net consolidé part du Groupe de Safran ?"}
+{"id": "saf-06", "type": "concept", "question": "Combien Safran a-t-il gagné au final en 2025, pour la part revenant à ses propres actionnaires ?"}
+{"id": "saf-07", "type": "syn", "question": "Quel montant d'impôt sur les bénéfices Safran a-t-il supporté en 2025 ?"}
+{"id": "saf-07", "type": "syntax", "question": "En 2025, la charge d'impôt de Safran représente quel montant ?"}
+{"id": "saf-07", "type": "concept", "question": "Combien Safran a-t-il dû payer au fisc sur ses profits en 2025 ?"}
+{"id": "saf-08", "type": "syn", "question": "À combien s'élève pour Safran la surtaxe exceptionnelle française sur l'impôt sur les sociétés ?"}
+{"id": "saf-08", "type": "syntax", "question": "La contribution exceptionnelle française à l'impôt sur les sociétés représente quel montant pour Safran ?"}
+{"id": "saf-08", "type": "concept", "question": "Combien coûte à Safran le prélèvement fiscal supplémentaire temporaire instauré en France sur les bénéfices des grandes entreprises ?"}
+{"id": "saf-09", "type": "syn", "question": "Quelle proportion de femmes siège à l'instance de direction exécutive de Safran depuis 2023 ?"}
+{"id": "saf-09", "type": "syntax", "question": "Depuis 2023, la part de femmes au comité exécutif de Safran est de combien ?"}
+{"id": "saf-09", "type": "concept", "question": "Depuis 2023, combien de femmes, en proportion, figurent parmi les principaux dirigeants de Safran ?"}
+{"id": "saf-10", "type": "syn", "question": "Combien de personnes Safran a-t-il embauchées à l'échelle mondiale en 2025 ?"}
+{"id": "saf-10", "type": "syntax", "question": "En 2025, le nombre de salariés recrutés par Safran dans le monde est de combien ?"}
+{"id": "saf-10", "type": "concept", "question": "Combien de nouveaux employés ont rejoint Safran sur l'ensemble de la planète en 2025 ?"}
+{"id": "saf-11", "type": "syn", "question": "Quelle proportion des ventes de Safran provient des États-Unis en 2025 ?"}
+{"id": "saf-11", "type": "syntax", "question": "En 2025, la part du chiffre d'affaires de Safran réalisée aux États-Unis est de combien ?"}
+{"id": "saf-11", "type": "concept", "question": "Quel poids le marché américain représente-t-il dans les revenus de Safran en 2025 ?"}
+{"id": "saf-12", "type": "syn", "question": "Quel est le volume de commandes en attente pour les moteurs LEAP de CFM International à fin 2025 ?"}
+{"id": "saf-12", "type": "syntax", "question": "Fin 2025, le carnet de commandes de moteurs LEAP de CFM International s'établit à combien ?"}
+{"id": "saf-12", "type": "concept", "question": "Combien de moteurs LEAP CFM International doit-il encore livrer d'après les commandes fermes à la fin de 2025 ?"}
+{"id": "saf-13", "type": "syn", "question": "À quel prix Safran a-t-il acquis Preligens ?"}
+{"id": "saf-13", "type": "syntax", "question": "L'acquisition de Preligens a coûté combien à Safran ?"}
+{"id": "saf-13", "type": "concept", "question": "Combien Safran a-t-il payé pour racheter la société Preligens ?"}
+{"id": "saf-14", "type": "syn", "question": "Quelle garantie globale de passif Eramet a-t-elle consentie à Safran lors de la vente d'Aubert et Duval ?"}
+{"id": "saf-14", "type": "syntax", "question": "Lors de la cession d'Aubert et Duval, quelle garantie générale de passif a été accordée à Safran par Eramet ?"}
+{"id": "saf-14", "type": "concept", "question": "Quand Eramet a vendu Aubert et Duval à Safran, quel engagement a-t-il pris pour couvrir les dettes ou risques cachés ?"}
+{"id": "saf-15", "type": "syn", "question": "À combien s'élève le programme NeuCP de Safran ?"}
+{"id": "saf-15", "type": "syntax", "question": "Le programme NeuCP de Safran représente quel montant ?"}
+{"id": "saf-15", "type": "concept", "question": "Quelle somme Safran consacre-t-il à son plan NeuCP ?"}
+{"id": "saf-16", "type": "syn", "question": "Sur quel volume d'achats gérés s'appuient les indicateurs achats de Safran ?"}
+{"id": "saf-16", "type": "syntax", "question": "Les indicateurs achats de Safran reposent sur quel montant d'achats pilotés ?"}
+{"id": "saf-16", "type": "concept", "question": "Quelle somme de dépenses auprès des fournisseurs, suivies par la fonction achats, sert de base aux indicateurs achats de Safran ?"}
+{"id": "lvmh-01", "type": "syn", "question": "À combien s'élève le chiffre d'affaires de LVMH en 2025 ?"}
+{"id": "lvmh-01", "type": "syntax", "question": "En 2025, les ventes de LVMH atteignent quel montant ?"}
+{"id": "lvmh-01", "type": "concept", "question": "Combien LVMH a-t-il encaissé grâce à ses ventes en 2025 ?"}
+{"id": "lvmh-02", "type": "syn", "question": "Combien de salariés LVMH emploie-t-il à l'échelle mondiale à fin 2025 ?"}
+{"id": "lvmh-02", "type": "syntax", "question": "Fin 2025, le nombre de collaborateurs de LVMH dans le monde est de combien ?"}
+{"id": "lvmh-02", "type": "concept", "question": "Combien de personnes travaillent pour LVMH sur l'ensemble de la planète à la fin de 2025 ?"}
+{"id": "lvmh-03", "type": "syn", "question": "Combien de points de vente LVMH possède-t-il dans le monde à fin 2025 ?"}
+{"id": "lvmh-03", "type": "syntax", "question": "Fin 2025, le nombre de boutiques de LVMH dans le monde est de combien ?"}
+{"id": "lvmh-03", "type": "concept", "question": "Combien de magasins LVMH exploite-t-il sur l'ensemble de la planète à la fin de 2025 ?"}
+{"id": "lvmh-04", "type": "syn", "question": "Combien de marques le groupe LVMH réunit-il ?"}
+{"id": "lvmh-04", "type": "syntax", "question": "Le groupe LVMH compte combien de Maisons ?"}
+{"id": "lvmh-04", "type": "concept", "question": "Combien d'entreprises de luxe différentes font partie du groupe LVMH ?"}
+{"id": "lvmh-05", "type": "syn", "question": "Quelle a été la baisse en volume des livraisons de Hennessy en 2025 ?"}
+{"id": "lvmh-05", "type": "syntax", "question": "En 2025, les expéditions de Hennessy ont baissé en volume de combien ?"}
+{"id": "lvmh-05", "type": "concept", "question": "De combien a reculé en 2025 le nombre de bouteilles de Hennessy envoyées aux distributeurs ?"}
+{"id": "lvmh-06", "type": "syn", "question": "Quelle proportion des achats de cuir de Louis Vuitton représente son principal fournisseur ?"}
+{"id": "lvmh-06", "type": "syntax", "question": "Le premier fournisseur pèse quelle part des approvisionnements en cuir de Louis Vuitton ?"}
+{"id": "lvmh-06", "type": "concept", "question": "Quelle dépendance Louis Vuitton a-t-il envers son plus gros vendeur de peaux pour ses sacs ?"}
+{"id": "lvmh-07", "type": "syn", "question": "Quel pourcentage des dépenses d'investissement éligibles à la taxonomie est aligné chez LVMH en 2025 ?"}
+{"id": "lvmh-07", "type": "syntax", "question": "En 2025, le taux d'alignement des CapEx éligibles à la taxonomie atteint par LVMH est de combien ?"}
+{"id": "lvmh-07", "type": "concept", "question": "Quelle part des investissements de LVMH en 2025 répond aux critères européens d'activité durable parmi ceux qui pouvaient y prétendre ?"}
+{"id": "lvmh-08", "type": "syn", "question": "Quelle est l'estimation des recettes issues des réparations et des services de recharge chez LVMH en 2025 ?"}
+{"id": "lvmh-08", "type": "syntax", "question": "En 2025, les revenus des réparations et services de recharge de LVMH sont estimés à combien ?"}
+{"id": "lvmh-08", "type": "concept", "question": "Combien LVMH gagne-t-il en 2025 en remettant en état ou en remplissant à nouveau les produits de ses clients ?"}
+{"id": "lvmh-09", "type": "syn", "question": "Combien de salariés le LVMH Heart Fund a-t-il soutenus depuis 2021 ?"}
+{"id": "lvmh-09", "type": "syntax", "question": "Depuis 2021, le nombre de collaborateurs accompagnés par le LVMH Heart Fund est de combien ?"}
+{"id": "lvmh-09", "type": "concept", "question": "Combien d'employés en difficulté ont reçu de l'aide du LVMH Heart Fund depuis 2021 ?"}
+{"id": "lvmh-10", "type": "syn", "question": "À combien s'élèvent les facilités de crédit confirmées et non utilisées de LVMH ?"}
+{"id": "lvmh-10", "type": "syntax", "question": "Les lignes de crédit confirmées non tirées de LVMH représentent quel montant ?"}
+{"id": "lvmh-10", "type": "concept", "question": "Quelle somme les banques se sont-elles engagées à prêter à LVMH sans qu'il l'ait encore empruntée ?"}
+{"id": "lvmh-11", "type": "syn", "question": "Quel est le montant total des fonds propres de LVMH à fin 2025 ?"}
+{"id": "lvmh-11", "type": "syntax", "question": "Fin 2025, le total des capitaux propres de LVMH s'élève à combien ?"}
+{"id": "lvmh-11", "type": "concept", "question": "Fin 2025, quelle est la valeur appartenant aux actionnaires dans le bilan de LVMH ?"}
+{"id": "lvmh-12", "type": "syn", "question": "Quel dividende global par action LVMH soumet-il au vote pour 2025 ?"}
+{"id": "lvmh-12", "type": "syntax", "question": "Au titre de 2025, le dividende total par action proposé par LVMH est de combien ?"}
+{"id": "lvmh-12", "type": "concept", "question": "Combien LVMH compte-t-il verser au total pour chaque action détenue au titre de l'année 2025 ?"}
+{"id": "lvmh-13", "type": "syn", "question": "Quel montant d'obligations LVMH a-t-il placé en mai 2025 ?"}
+{"id": "lvmh-13", "type": "syntax", "question": "En mai 2025, LVMH a émis des emprunts obligataires pour quel montant ?"}
+{"id": "lvmh-13", "type": "concept", "question": "Combien LVMH a-t-il levé auprès des investisseurs en vendant des titres de dette en mai 2025 ?"}
+{"id": "lvmh-14", "type": "syn", "question": "Quel est le montant brut total des rémunérations des dirigeants mandataires et des membres du Comité exécutif de LVMH en 2025 ?"}
+{"id": "lvmh-14", "type": "syntax", "question": "En 2025, la rémunération brute globale des mandataires sociaux et du Comité exécutif de LVMH s'élève à combien ?"}
+{"id": "lvmh-14", "type": "concept", "question": "Combien LVMH a-t-il payé au total, avant impôts, à ses administrateurs et à ses principaux dirigeants en 2025 ?"}
+{"id": "lvmh-15", "type": "syn", "question": "Quel poids le coût des polices d'assurance de LVMH représente-t-il par rapport à ses ventes ?"}
+{"id": "lvmh-15", "type": "syntax", "question": "Par rapport au chiffre d'affaires, le coût des programmes d'assurance de LVMH représente combien ?"}
+{"id": "lvmh-15", "type": "concept", "question": "Quelle fraction de ses revenus LVMH dépense-t-il pour se protéger contre les sinistres ?"}
+{"id": "lvmh-16", "type": "syn", "question": "Quelle est la superficie totale des points de vente du Bon Marché ?"}
+{"id": "lvmh-16", "type": "syntax", "question": "Les magasins du Bon Marché couvrent quelle surface totale ?"}
+{"id": "lvmh-16", "type": "concept", "question": "Combien de mètres carrés occupent au total les espaces de vente du Bon Marché ?"}
+{"id": "sch-01", "type": "syn", "question": "À combien s'élèvent les ventes totales de Schneider Electric en 2025 ?"}
+{"id": "sch-01", "type": "syntax", "question": "En 2025, le chiffre d'affaires total de Schneider Electric atteint quel montant ?"}
+{"id": "sch-01", "type": "concept", "question": "Combien Schneider Electric a-t-il facturé au total à ses clients en 2025 ?"}
+{"id": "sch-02", "type": "syn", "question": "Quelle a été la hausse de l'ARR, les revenus récurrents sur une année, d'AVEVA au 31 décembre 2025 ?"}
+{"id": "sch-02", "type": "syntax", "question": "Au 31 décembre 2025, les revenus récurrents annualisés (ARR) d'AVEVA ont progressé de combien ?"}
+{"id": "sch-02", "type": "concept", "question": "Fin 2025, de combien ont augmenté les recettes d'abonnement d'AVEVA ramenées sur douze mois ?"}
+{"id": "sch-03", "type": "syn", "question": "Quelle proportion de véhicules électriques compte le parc automobile de Schneider Electric ?"}
+{"id": "sch-03", "type": "syntax", "question": "La flotte de véhicules de Schneider Electric a atteint quel taux d'électrification ?"}
+{"id": "sch-03", "type": "concept", "question": "Quelle part des voitures de société de Schneider Electric roule à l'électricité ?"}
+{"id": "sch-04", "type": "syn", "question": "Quel est le degré d'implication des salariés de Schneider Electric en 2025 ?"}
+{"id": "sch-04", "type": "syntax", "question": "En 2025, l'engagement des collaborateurs de Schneider Electric se situe à quel niveau ?"}
+{"id": "sch-04", "type": "concept", "question": "En 2025, à quel point les employés de Schneider Electric se sentent-ils motivés et attachés à leur entreprise ?"}
+{"id": "sch-05", "type": "syn", "question": "Quelle proportion du personnel de Schneider Electric se sent à l'aise pour dénoncer des conduites contraires à l'éthique ?"}
+{"id": "sch-05", "type": "syntax", "question": "Les employés de Schneider Electric qui se sentent en confiance pour signaler des comportements non éthiques représentent quelle part ?"}
+{"id": "sch-05", "type": "concept", "question": "Combien de salariés de Schneider Electric, en pourcentage, oseraient alerter sur une faute morale ou une fraude observée ?"}
+{"id": "sch-06", "type": "syn", "question": "Quelle pondération ont les critères SSI dans la part collective de l'intéressement chez Schneider Electric ?"}
+{"id": "sch-06", "type": "syntax", "question": "Dans la part collective de l'intéressement de Schneider Electric, les critères SSI pèsent combien ?"}
+{"id": "sch-06", "type": "concept", "question": "Quelle place les objectifs de développement durable SSI occupent-ils dans la prime collective versée aux salariés de Schneider Electric ?"}
+{"id": "sch-07", "type": "syn", "question": "Quelle quantité d'énergie consommée par Schneider Electric provient de secteurs à fort impact sur le climat ?"}
+{"id": "sch-07", "type": "syntax", "question": "La consommation d'énergie de Schneider Electric issue de secteurs à fort impact climatique est de combien ?"}
+{"id": "sch-07", "type": "concept", "question": "Combien d'énergie Schneider Electric utilise-t-il qui vient d'industries très émettrices de gaz à effet de serre ?"}
+{"id": "sch-08", "type": "syn", "question": "Quel taux d'adhésion au WESOP Schneider Electric ciblait-il pour 2025 ?"}
+{"id": "sch-08", "type": "syntax", "question": "Pour 2025, Schneider Electric visait quel taux de souscription au WESOP ?"}
+{"id": "sch-08", "type": "concept", "question": "Quelle part des salariés Schneider Electric espérait-il voir acheter des actions via son plan d'actionnariat salarié WESOP en 2025 ?"}
+{"id": "sch-09", "type": "syn", "question": "Quelle proportion des salariés de Schneider Electric s'est servie de Coursera en 2025 ?"}
+{"id": "sch-09", "type": "syntax", "question": "En 2025, la part des collaborateurs de Schneider Electric ayant utilisé Coursera est de combien ?"}
+{"id": "sch-09", "type": "concept", "question": "Combien d'employés de Schneider Electric, en pourcentage, ont suivi des cours en ligne sur Coursera en 2025 ?"}
+{"id": "sch-10", "type": "syn", "question": "À quelle date Olivier Blum a-t-il été désigné Directeur général de Schneider Electric ?"}
+{"id": "sch-10", "type": "syntax", "question": "La nomination d'Olivier Blum comme Directeur général de Schneider Electric date de quand ?"}
+{"id": "sch-10", "type": "concept", "question": "Depuis quand Olivier Blum dirige-t-il Schneider Electric en tant que patron exécutif ?"}
+{"id": "sch-11", "type": "syn", "question": "Quel nombre minimal d'actions Schneider Electric chaque administrateur est-il tenu de posséder ?"}
+{"id": "sch-11", "type": "syntax", "question": "Au minimum, un administrateur doit détenir combien d'actions Schneider Electric ?"}
+{"id": "sch-11", "type": "concept", "question": "Combien de titres Schneider Electric un membre du conseil doit-il au moins garder en portefeuille ?"}
+{"id": "sch-12", "type": "syn", "question": "Quelle provision Schneider Electric a-t-il constituée pour le litige avec l'Autorité de la concurrence ?"}
+{"id": "sch-12", "type": "syntax", "question": "Pour la procédure avec l'Autorité de la concurrence, Schneider Electric a enregistré une provision de quel montant ?"}
+{"id": "sch-12", "type": "concept", "question": "Combien Schneider Electric a-t-il mis de côté pour une éventuelle amende du régulateur français de la concurrence ?"}
+{"id": "sch-13", "type": "syn", "question": "Quel est le flux de trésorerie généré par l'exploitation de Schneider Electric en 2025 ?"}
+{"id": "sch-13", "type": "syntax", "question": "En 2025, la trésorerie provenant des activités d'exploitation de Schneider Electric s'élève à combien ?"}
+{"id": "sch-13", "type": "concept", "question": "Combien d'argent l'activité courante de Schneider Electric a-t-elle fait rentrer en caisse en 2025 ?"}
+{"id": "sch-14", "type": "syn", "question": "Quel montant de dividende Schneider Electric SE a-t-il perçu de Schneider Electric Industries SAS ?"}
+{"id": "sch-14", "type": "syntax", "question": "De Schneider Electric Industries SAS, Schneider Electric SE a reçu un dividende de combien ?"}
+{"id": "sch-14", "type": "concept", "question": "Combien la société mère Schneider Electric SE a-t-elle touché de sa filiale Schneider Electric Industries SAS au titre de la distribution des bénéfices ?"}
+{"id": "sch-15", "type": "syn", "question": "Combien de titres propres Schneider Electric possède-t-il au 31 décembre 2025 ?"}
+{"id": "sch-15", "type": "syntax", "question": "Au 31 décembre 2025, le nombre d'actions auto-détenues par Schneider Electric est de combien ?"}
+{"id": "sch-15", "type": "concept", "question": "Fin 2025, combien de ses propres actions Schneider Electric garde-t-il en portefeuille ?"}
+{"id": "sch-16", "type": "syn", "question": "Quel est le prix plafond d'acquisition fixé par le programme de rachat d'actions de Schneider Electric ?"}
+{"id": "sch-16", "type": "syntax", "question": "Le programme de rachat d'actions de Schneider Electric prévoit un prix maximum d'achat de combien ?"}
+{"id": "sch-16", "type": "concept", "question": "Au-dessus de quel prix par titre Schneider Electric ne peut-il pas racheter ses propres actions ?"}
+{"id": "tte-01", "type": "syn", "question": "Quel est le seuil de rentabilité cash organique avant dividende de TotalEnergies en 2025 ?"}
+{"id": "tte-01", "type": "syntax", "question": "En 2025, le point mort cash organique avant dividende de TotalEnergies s'établit à combien ?"}
+{"id": "tte-01", "type": "concept", "question": "À partir de quel prix du baril TotalEnergies couvre-t-il ses besoins de trésorerie hors dividende en 2025 ?"}
+{"id": "tte-02", "type": "syn", "question": "Quels sont les coûts d'extraction des sociétés consolidées de TotalEnergies en 2025 ?"}
+{"id": "tte-02", "type": "syntax", "question": "En 2025, les coûts de production des filiales consolidées de TotalEnergies sont de combien ?"}
+{"id": "tte-02", "type": "concept", "question": "Combien coûte à TotalEnergies, dans ses sociétés intégrées, la sortie de chaque baril du sous-sol en 2025 ?"}
+{"id": "tte-03", "type": "syn", "question": "Quelle proportion des réserves prouvées de TotalEnergies correspond au gaz naturel et aux produits connexes ?"}
+{"id": "tte-03", "type": "syntax", "question": "Le gaz naturel et les produits associés représentent quelle part des réserves prouvées de TotalEnergies ?"}
+{"id": "tte-03", "type": "concept", "question": "Parmi les ressources que TotalEnergies est quasi sûr de pouvoir extraire, quelle part est du gaz plutôt que du pétrole ?"}
+{"id": "tte-04", "type": "syn", "question": "Quelle proportion de la production de TotalEnergies est à l'arrêt au Qatar, en Irak et en mer aux Émirats ?"}
+{"id": "tte-04", "type": "syntax", "question": "Au Qatar, en Irak et offshore aux Émirats, quelle part de la production de TotalEnergies est arrêtée ?"}
+{"id": "tte-04", "type": "concept", "question": "Quelle part de ce que TotalEnergies extrait est suspendue au Qatar, en Irak et sur les plateformes maritimes des Émirats ?"}
+{"id": "tte-05", "type": "syn", "question": "Quelle cible d'incidents Tier 1 et Tier 2 TotalEnergies s'est-il donnée pour 2025 ?"}
+{"id": "tte-05", "type": "syntax", "question": "Pour 2025, TotalEnergies s'est fixé quel objectif d'événements Tier 1 et Tier 2 ?"}
+{"id": "tte-05", "type": "concept", "question": "Combien de pertes de confinement graves, de niveau Tier 1 et Tier 2, TotalEnergies vise-t-il au maximum en 2025 ?"}
+{"id": "tte-06", "type": "syn", "question": "Quel est l'encours de crédits carbone NBS financés par TotalEnergies à fin 2025 ?"}
+{"id": "tte-06", "type": "syntax", "question": "Fin 2025, le stock de crédits carbone NBS financés par TotalEnergies est de combien ?"}
+{"id": "tte-06", "type": "concept", "question": "Fin 2025, combien de crédits de compensation issus de projets fondés sur la nature TotalEnergies a-t-il financés et conservés ?"}
+{"id": "tte-07", "type": "syn", "question": "Quel est le reliquat du dividende de TotalEnergies pour l'exercice 2025 ?"}
+{"id": "tte-07", "type": "syntax", "question": "Au titre de 2025, le solde du dividende de TotalEnergies est de combien ?"}
+{"id": "tte-07", "type": "concept", "question": "Quelle somme par action reste à verser aux actionnaires de TotalEnergies pour finir de payer le dividende 2025 ?"}
+{"id": "tte-08", "type": "syn", "question": "Quel montant total TotalEnergies a-t-il consacré au rachat de ses titres ?"}
+{"id": "tte-08", "type": "syntax", "question": "Le rachat de ses actions par TotalEnergies représente quel montant global ?"}
+{"id": "tte-08", "type": "concept", "question": "Combien TotalEnergies a-t-il dépensé en tout pour reprendre ses propres actions en bourse ?"}
+{"id": "tte-09", "type": "syn", "question": "Combien de titres les salariés ont-ils acquis lors de l'augmentation de capital de TotalEnergies ?"}
+{"id": "tte-09", "type": "syntax", "question": "Lors de l'augmentation de capital de TotalEnergies, le nombre d'actions souscrites par les salariés est de combien ?"}
+{"id": "tte-09", "type": "concept", "question": "Combien de nouvelles actions les employés de TotalEnergies ont-ils achetées dans l'opération qui leur était réservée ?"}
+{"id": "tte-10", "type": "syn", "question": "Quel taux d'actualisation TotalEnergies applique-t-il aux provisions pour remise en état des sites en 2025 ?"}
+{"id": "tte-10", "type": "syntax", "question": "Pour les provisions pour restitution des sites en 2025, TotalEnergies retient quel taux d'actualisation ?"}
+{"id": "tte-10", "type": "concept", "question": "En 2025, quel taux TotalEnergies utilise-t-il pour ramener à aujourd'hui le coût futur du démantèlement de ses installations ?"}
+{"id": "tte-11", "type": "syn", "question": "À combien s'élèvent les cautions de TotalEnergies SE pour le financement de Yamal LNG ?"}
+{"id": "tte-11", "type": "syntax", "question": "Pour le financement de Yamal LNG, les garanties de TotalEnergies SE représentent quel montant ?"}
+{"id": "tte-11", "type": "concept", "question": "Quelle somme TotalEnergies SE s'est-elle engagée à couvrir si les prêts du projet de gaz liquéfié Yamal LNG n'étaient pas remboursés ?"}
+{"id": "tte-12", "type": "syn", "question": "À combien s'élèvent les cautions de TotalEnergies SE pour le financement du projet Amiral ?"}
+{"id": "tte-12", "type": "syntax", "question": "Pour le financement du projet Amiral, les garanties de TotalEnergies SE représentent quel montant ?"}
+{"id": "tte-12", "type": "concept", "question": "Quelle somme TotalEnergies SE s'est-elle engagée à couvrir si les prêts du projet Amiral n'étaient pas remboursés ?"}
+{"id": "tte-13", "type": "syn", "question": "Quel est le montant net des créances vendues par TotalEnergies au 31 décembre 2025 ?"}
+{"id": "tte-13", "type": "syntax", "question": "Au 31 décembre 2025, les créances cédées par TotalEnergies ont une valeur nette de combien ?"}
+{"id": "tte-13", "type": "concept", "question": "Fin 2025, quelle valeur de factures clients TotalEnergies a-t-il transférée à des tiers pour être payé plus tôt ?"}
+{"id": "tte-14", "type": "syn", "question": "Quel est le montant des engagements de retraite provisionnés par TotalEnergies SE au 31 décembre 2025 ?"}
+{"id": "tte-14", "type": "syntax", "question": "Au 31 décembre 2025, les provisions pour retraites de TotalEnergies SE s'élèvent à combien ?"}
+{"id": "tte-14", "type": "concept", "question": "Fin 2025, combien TotalEnergies SE a-t-elle mis de côté pour payer les pensions futures de ses salariés ?"}
+{"id": "tte-15", "type": "syn", "question": "Depuis quelle date TotalEnergies dispose-t-elle d'un Comité HSE ?"}
+{"id": "tte-15", "type": "syntax", "question": "Le Comité HSE de TotalEnergies existe depuis quand ?"}
+{"id": "tte-15", "type": "concept", "question": "Depuis quand le conseil de TotalEnergies a-t-il un comité dédié à la sécurité, à la santé et à l'environnement ?"}
+{"id": "tte-16", "type": "syn", "question": "Quelle proportion de femmes figure dans le G70 de TotalEnergies ?"}
+{"id": "tte-16", "type": "syntax", "question": "Dans le G70 de TotalEnergies, la part de femmes est de combien ?"}
+{"id": "tte-16", "type": "concept", "question": "Combien de femmes, en proportion, font partie du cercle des 70 plus hauts dirigeants de TotalEnergies ?"}
+{"id": "bnp-01", "type": "syn", "question": "À combien s'élèvent les actifs gérés par BNP Paribas Leasing Solutions à fin 2025 ?"}
+{"id": "bnp-01", "type": "syntax", "question": "Fin 2025, les encours sous gestion de BNP Paribas Leasing Solutions représentent quel montant ?"}
+{"id": "bnp-01", "type": "concept", "question": "Fin 2025, quelle valeur d'équipements loués et financés BNP Paribas Leasing Solutions administre-t-il ?"}
+{"id": "bnp-02", "type": "syn", "question": "À partir de quel niveau d'actifs placés un client est-il suivi par Wealth Management chez BNP Paribas ?"}
+{"id": "bnp-02", "type": "syntax", "question": "Chez BNP Paribas, un client relève de Wealth Management à partir de quel montant d'actifs investis ?"}
+{"id": "bnp-02", "type": "concept", "question": "Combien faut-il avoir placé chez BNP Paribas pour être traité comme un client fortuné par sa banque privée ?"}
+{"id": "bnp-03", "type": "syn", "question": "Quelle somme l'activité d'assurance de BNP Paribas compte-t-elle consacrer à des placements environnementaux d'ici fin 2029 ?"}
+{"id": "bnp-03", "type": "syntax", "question": "D'ici fin 2029, l'assureur de BNP Paribas veut allouer quel montant à des investissements environnementaux ?"}
+{"id": "bnp-03", "type": "concept", "question": "Combien la filiale assurance de BNP Paribas prévoit-elle de placer dans des projets bons pour la planète d'ici la fin de 2029 ?"}
+{"id": "bnp-04", "type": "syn", "question": "Quelle proportion des actifs des fonds ouverts européens de BNP Paribas relève de l'Article 8 ou 9 SFDR ?"}
+{"id": "bnp-04", "type": "syntax", "question": "Les encours des fonds ouverts européens de BNP Paribas classés Article 8 ou 9 SFDR représentent quelle part ?"}
+{"id": "bnp-04", "type": "concept", "question": "Quelle part de l'argent placé dans les fonds européens de BNP Paribas va à des fonds présentés comme durables selon la réglementation européenne ?"}
+{"id": "bnp-05", "type": "syn", "question": "Quel est l'excédent brut d'exploitation du groupe BNP Paribas en 2025 ?"}
+{"id": "bnp-05", "type": "syntax", "question": "En 2025, le résultat brut d'exploitation du groupe BNP Paribas s'élève à combien ?"}
+{"id": "bnp-05", "type": "concept", "question": "Combien BNP Paribas a-t-il gagné en 2025 une fois ses frais de fonctionnement payés, avant le coût du risque ?"}
+{"id": "bnp-06", "type": "syn", "question": "Quel est le ratio entre frais de gestion et revenus de BNP Paribas en 2025 ?"}
+{"id": "bnp-06", "type": "syntax", "question": "En 2025, le coefficient d'exploitation de BNP Paribas est de combien ?"}
+{"id": "bnp-06", "type": "concept", "question": "En 2025, quelle part de ses revenus BNP Paribas a-t-il dépensée pour fonctionner ?"}
+{"id": "bnp-07", "type": "syn", "question": "Quel est le revenu net de l'activité d'assurance de BNP Paribas en 2025 ?"}
+{"id": "bnp-07", "type": "syntax", "question": "En 2025, le produit net des activités d'assurance de BNP Paribas s'élève à combien ?"}
+{"id": "bnp-07", "type": "concept", "question": "Combien l'assurance a-t-elle rapporté à BNP Paribas en 2025 ?"}
+{"id": "bnp-08", "type": "syn", "question": "Quel est le revenu net d'intérêts de BNP Paribas en 2025 ?"}
+{"id": "bnp-08", "type": "syntax", "question": "En 2025, la marge d'intérêts de BNP Paribas atteint combien ?"}
+{"id": "bnp-08", "type": "concept", "question": "Combien BNP Paribas a-t-il gagné en 2025 sur l'écart entre ce que lui rapportent ses prêts et ce que lui coûtent ses ressources ?"}
+{"id": "bnp-09", "type": "syn", "question": "Combien de titres BNP Paribas SA a-t-elle rachetés durant le deuxième trimestre 2025 ?"}
+{"id": "bnp-09", "type": "syntax", "question": "Au deuxième trimestre 2025, le nombre d'actions rachetées par BNP Paribas SA est de combien ?"}
+{"id": "bnp-09", "type": "concept", "question": "Entre avril et juin 2025, combien de ses propres actions BNP Paribas SA a-t-elle reprises sur le marché ?"}
+{"id": "bnp-10", "type": "syn", "question": "Quel est le niveau du ratio MREL subordonné de BNP Paribas ?"}
+{"id": "bnp-10", "type": "syntax", "question": "Le ratio MREL subordonné de BNP Paribas s'établit à combien ?"}
+{"id": "bnp-10", "type": "concept", "question": "Quel est le coussin de dette absorbant les pertes en cas de résolution, hors dette senior, dont dispose BNP Paribas ?"}
+{"id": "bnp-11", "type": "syn", "question": "Quelle est la valeur moyenne de la VaR stressée (1 jour, 99 %) de BNP Paribas en 2025 ?"}
+{"id": "bnp-11", "type": "syntax", "question": "En 2025, la SVaR (1 jour, 99 %) de BNP Paribas s'élève en moyenne à combien ?"}
+{"id": "bnp-11", "type": "concept", "question": "En 2025, quelle perte quotidienne extrême BNP Paribas pourrait-il subir en moyenne sur ses activités de marché dans un scénario de crise, à 99 % de confiance ?"}
+{"id": "bnp-12", "type": "syn", "question": "Sur les 10 cibles définies en 2022 à horizon 2025, combien BNP Paribas en a-t-il réalisées ?"}
+{"id": "bnp-12", "type": "syntax", "question": "Les 10 objectifs fixés en 2022 pour 2025 : combien ont été atteints par BNP Paribas ?"}
+{"id": "bnp-12", "type": "concept", "question": "Parmi les dix engagements pris en 2022 pour l'année 2025, combien BNP Paribas a-t-il tenus ?"}
+{"id": "bnp-13", "type": "syn", "question": "Quel score BNP Paribas a-t-il atteint sur son objectif de véhicules électrifiés ?"}
+{"id": "bnp-13", "type": "syntax", "question": "Sur sa cible de véhicules électrifiés, BNP Paribas a obtenu quel résultat ?"}
+{"id": "bnp-13", "type": "concept", "question": "Où en est BNP Paribas par rapport à son but concernant les voitures électriques ou hybrides ?"}
+{"id": "bnp-14", "type": "syn", "question": "Combien de salariés ont été formés par la Sustainability Academy en 2025 ?"}
+{"id": "bnp-14", "type": "syntax", "question": "En 2025, le nombre de collaborateurs ayant suivi une formation de la Sustainability Academy est de combien ?"}
+{"id": "bnp-14", "type": "concept", "question": "Combien d'employés ont suivi en 2025 les cours sur le développement durable de la Sustainability Academy ?"}
+{"id": "bnp-15", "type": "syn", "question": "Quelle proportion du personnel est couverte par la campagne de Reporting Social de BNP Paribas ?"}
+{"id": "bnp-15", "type": "syntax", "question": "La campagne de Reporting Social de BNP Paribas couvre quelle part des effectifs ?"}
+{"id": "bnp-15", "type": "concept", "question": "Quelle part des salariés de BNP Paribas est prise en compte dans la collecte annuelle des données sociales ?"}
+{"id": "bnp-16", "type": "syn", "question": "Quel est l'encours de parts émises liées à des créances titrisées pour compte propre de BNP Paribas ?"}
+{"id": "bnp-16", "type": "syntax", "question": "Le stock de parts émises relatives à des créances titrisées pour compte propre de BNP Paribas est de combien ?"}
+{"id": "bnp-16", "type": "concept", "question": "Quelle quantité de titres BNP Paribas a-t-il créés à partir de ses propres prêts regroupés et conservés pour lui-même ?"}
+{"id": "u-tte-01", "type": "syn", "question": "Quel est le bénéfice net retraité revenant à TotalEnergies en 2025 ?"}
+{"id": "u-tte-01", "type": "syntax", "question": "En 2025, le résultat net ajusté part TotalEnergies s'élève à combien ?"}
+{"id": "u-tte-01", "type": "concept", "question": "Combien TotalEnergies a-t-elle gagné en 2025 pour ses actionnaires, une fois les éléments exceptionnels mis de côté ?"}
+{"id": "u-tte-02", "type": "syn", "question": "À combien se monte le dividende unitaire proposé pour l'exercice 2025 ?"}
+{"id": "u-tte-02", "type": "syntax", "question": "Au titre de l'exercice 2025, le dividende par action proposé est de combien ?"}
+{"id": "u-tte-02", "type": "concept", "question": "Combien les actionnaires recevraient-ils pour chaque titre détenu au titre de l'année 2025 ?"}
+{"id": "u-tte-03", "type": "syn", "question": "Quelle est la puissance brute installée de production d'électricité renouvelable de TotalEnergies fin 2025 ?"}
+{"id": "u-tte-03", "type": "syntax", "question": "Fin 2025, les capacités brutes installées de génération électrique renouvelable de TotalEnergies atteignent combien ?"}
+{"id": "u-tte-03", "type": "concept", "question": "Fin 2025, combien de gigawatts d'éoliennes, de panneaux solaires et autres sources vertes TotalEnergies a-t-elle en service ?"}
+{"id": "u-tte-04", "type": "syn", "question": "Quelles sommes TotalEnergies a-t-elle allouées à l'innovation et aux travaux de R&D en 2025 ?"}
+{"id": "u-tte-04", "type": "syntax", "question": "En 2025, le budget consacré par TotalEnergies à la recherche et développement est de combien ?"}
+{"id": "u-tte-04", "type": "concept", "question": "Combien TotalEnergies a-t-elle dépensé en 2025 pour inventer et mettre au point de nouvelles technologies ?"}
+{"id": "u-tte-05", "type": "syn", "question": "Quels sont les deux axes de la stratégie de transition énergétique de TotalEnergies ?"}
+{"id": "u-tte-05", "type": "syntax", "question": "La stratégie de transition énergétique de TotalEnergies repose sur quels deux piliers ?"}
+{"id": "u-tte-05", "type": "concept", "question": "Sur quelles deux grandes orientations TotalEnergies fonde-t-elle son passage vers un modèle énergétique moins carboné ?"}
+{"id": "u-tte-06", "type": "syn", "question": "Quelle a été l'évolution des ventes consolidées de TotalEnergies de 2023 à 2025 ?"}
+{"id": "u-tte-06", "type": "syntax", "question": "Entre 2023 et 2025, le chiffre d'affaires consolidé de TotalEnergies a évolué comment ?"}
+{"id": "u-tte-06", "type": "concept", "question": "Comment les revenus totaux de l'ensemble du groupe TotalEnergies ont-ils changé sur les années 2023, 2024 et 2025 ?"}
+{"id": "u-tte-07", "type": "syn", "question": "Quelle branche d'activité affiche le résultat opérationnel net retraité le plus important en 2025, et à combien s'élève-t-il ?"}
+{"id": "u-tte-07", "type": "syntax", "question": "En 2025, le résultat opérationnel net ajusté le plus élevé est celui de quel secteur d'activité, et quel est son montant ?"}
+{"id": "u-tte-07", "type": "concept", "question": "Quel métier de TotalEnergies a dégagé le plus gros bénéfice d'exploitation hors éléments exceptionnels en 2025, et combien ?"}
+{"id": "u-tte-08", "type": "syn", "question": "À combien s'élèvent les emprunts à court terme et à long terme au 31 décembre 2025 ?"}
+{"id": "u-tte-08", "type": "syntax", "question": "Au 31 décembre 2025, les dettes financières courantes et non courantes représentent quels montants ?"}
+{"id": "u-tte-08", "type": "concept", "question": "Fin 2025, combien la société doit-elle aux prêteurs, à rembourser dans l'année d'une part et plus tard d'autre part ?"}
+{"id": "u-tte-09", "type": "syn", "question": "Quels sont les mouvements de trésorerie consolidés liés à l'exploitation, aux investissements et au financement en 2025 ?"}
+{"id": "u-tte-09", "type": "syntax", "question": "En 2025, les flux de trésorerie consolidés d'exploitation, d'investissement et de financement s'élèvent à combien ?"}
+{"id": "u-tte-09", "type": "concept", "question": "En 2025, combien d'argent est entré ou sorti des caisses du groupe au titre de l'activité courante, des investissements et des opérations avec prêteurs et actionnaires ?"}
+{"id": "u-tte-10", "type": "syn", "question": "Quelle a été l'évolution du résultat opérationnel net retraité de la branche Integrated Power de 2024 à 2025 ?"}
+{"id": "u-tte-10", "type": "syntax", "question": "Entre 2024 et 2025, le résultat opérationnel net ajusté du secteur Integrated Power a évolué comment ?"}
+{"id": "u-tte-10", "type": "concept", "question": "Comment le bénéfice d'exploitation hors éléments exceptionnels de l'activité électricité Integrated Power a-t-il changé entre 2024 et 2025 ?"}
+{"id": "u-tte-11", "type": "syn", "question": "Pour quelles raisons TotalEnergies favorise-t-elle les projets d'hydrocarbures peu coûteux et peu émetteurs ?"}
+{"id": "u-tte-11", "type": "syntax", "question": "Les projets pétroliers et gaziers à faible coût et à faibles émissions sont privilégiés par TotalEnergies pour quelles raisons ?"}
+{"id": "u-tte-11", "type": "concept", "question": "Pourquoi TotalEnergies choisit-elle en priorité des gisements de pétrole et de gaz bon marché à exploiter et qui rejettent peu de CO2 ?"}
+{"id": "u-tte-12", "type": "syn", "question": "Selon quels critères TotalEnergies apprécie-t-elle la gravité de ses facteurs de risque ?"}
+{"id": "u-tte-12", "type": "syntax", "question": "L'importance de ses facteurs de risque est évaluée par TotalEnergies selon quels critères ?"}
+{"id": "u-tte-12", "type": "concept", "question": "Comment TotalEnergies décide-t-elle quels dangers qui pèsent sur elle sont les plus sérieux ?"}
+{"id": "u-tte-13", "type": "syn", "question": "Dans quels cas TotalEnergies recourt-elle à des approximations pour calculer ses indicateurs de durabilité selon les normes ESRS ?"}
+{"id": "u-tte-13", "type": "syntax", "question": "Les estimations utilisées par TotalEnergies pour établir ses indicateurs de durabilité conformément aux normes ESRS interviennent dans quelles circonstances ?"}
+{"id": "u-tte-13", "type": "concept", "question": "Quand TotalEnergies doit-elle deviner ou extrapoler des chiffres pour remplir son rapport extra-financier selon les règles européennes ESRS ?"}
+{"id": "u-tte-14", "type": "syn", "question": "Comment les évaluations des réserves prouvées de pétrole et de gaz sont-elles contrôlées et approuvées au sein de la Compagnie ?"}
+{"id": "u-tte-14", "type": "syntax", "question": "Au sein de la Compagnie, la vérification et la validation des estimations de réserves prouvées d'hydrocarbures se font comment ?"}
+{"id": "u-tte-14", "type": "concept", "question": "Qui s'assure, dans l'entreprise, que les quantités de pétrole et de gaz annoncées comme récupérables sont fiables, et de quelle manière ?"}
+{"id": "u-tte-15", "type": "syn", "question": "Quelles sont les exigences de déclaration relatives aux versements faits aux États dans le cadre des activités d'extraction ?"}
+{"id": "u-tte-15", "type": "syntax", "question": "Concernant les paiements effectués au profit des gouvernements dans le cadre des activités extractives, quelles obligations de publication s'appliquent ?"}
+{"id": "u-tte-15", "type": "concept", "question": "Que doit rendre public l'entreprise sur l'argent qu'elle verse aux autorités des pays où elle extrait du pétrole, du gaz ou des minerais ?"}
+{"id": "u-tte-16", "type": "syn", "question": "Quel écart existe-t-il entre le bénéfice net part TotalEnergies des comptes consolidés et le bénéfice net de TotalEnergies SE dans les comptes individuels en 2025 ? Indiquez les unités et les périmètres comptables."}
+{"id": "u-tte-16", "type": "syntax", "question": "En 2025, le résultat net part TotalEnergies des comptes consolidés et le résultat net de TotalEnergies SE des comptes sociaux diffèrent en quoi ? Précisez unités et périmètres comptables."}
+{"id": "u-tte-16", "type": "concept", "question": "En 2025, pourquoi le bénéfice de l'ensemble du groupe TotalEnergies n'est-il pas le même que celui de la seule société mère TotalEnergies SE, et dans quelles monnaies et quel périmètre chacun est-il exprimé ?"}
+{"id": "u-tte-17", "type": "syn", "question": "Quelle part de l'électricité nette produite par TotalEnergies vient de sources renouvelables en 2025, et comment ce volume total se compare-t-il à la cible fixée pour 2030 ?"}
+{"id": "u-tte-17", "type": "syntax", "question": "En 2025, la production nette d'électricité de TotalEnergies provient de sources renouvelables dans quelle proportion, et où se situe cette production totale par rapport à l'objectif 2030 ?"}
+{"id": "u-tte-17", "type": "concept", "question": "En 2025, combien de l'électricité fabriquée par TotalEnergies est verte, et l'entreprise est-elle loin du volume qu'elle vise pour 2030 ?"}
+{"id": "u-tte-18", "type": "syn", "question": "Comment TotalEnergies définit-elle son taux de redistribution aux actionnaires et quelles sommes a-t-elle affectées aux dividendes et aux rachats de titres destinés à être annulés en 2025 ?"}
+{"id": "u-tte-18", "type": "syntax", "question": "Le taux de retour à l'actionnaire est défini comment par TotalEnergies, et en 2025 quels montants ont été consacrés aux dividendes et aux rachats d'actions en vue de leur annulation ?"}
+{"id": "u-tte-18", "type": "concept", "question": "Comment TotalEnergies mesure-t-elle la part de sa trésorerie rendue à ses actionnaires, et combien leur a-t-elle rendu en 2025 en dividendes et en reprises d'actions détruites ensuite ?"}
+{"id": "u-tte-19", "type": "syn", "question": "Quelle a été l'évolution de la part de femmes au Conseil d'administration entre l'exercice 2025 et mars 2026, et quel changement de méthode influe sur cette comparaison ?"}
+{"id": "u-tte-19", "type": "syntax", "question": "Entre l'exercice 2025 et mars 2026, la proportion de femmes au Conseil d'administration a évolué comment, et quel changement méthodologique affecte la comparaison ?"}
+{"id": "u-tte-19", "type": "concept", "question": "La présence féminine parmi les administrateurs a-t-elle changé entre l'exercice 2025 et mars 2026, et pourquoi la façon de compter rend-elle la comparaison délicate ?"}
+{"id": "u-tte-20", "type": "syn", "question": "Comment TotalEnergies rend-elle compatible sa hausse prévue de production de pétrole et de gaz avec sa stratégie de baisse des émissions de gaz à effet de serre et d'essor de l'électricité d'ici 2030 ?"}
+{"id": "u-tte-20", "type": "syntax", "question": "La croissance de la production d'hydrocarbures visée par TotalEnergies est conciliée comment avec sa stratégie de réduction des émissions de gaz à effet de serre et de développement de l'électricité à l'horizon 2030 ?"}
+{"id": "u-tte-20", "type": "concept", "question": "Comment TotalEnergies peut-elle à la fois extraire davantage de pétrole et de gaz et réduire sa pollution climatique tout en misant sur l'électricité d'ici 2030 ?"}
+{"id": "u-sch-01", "type": "syn", "question": "Quelles sont les ventes de Schneider Electric en 2025 et quelle est leur progression à périmètre et change constants par rapport à 2024 ?"}
+{"id": "u-sch-01", "type": "syntax", "question": "En 2025, le chiffre d'affaires de Schneider Electric atteint combien, et sa croissance organique par rapport à 2024 est de combien ?"}
+{"id": "u-sch-01", "type": "concept", "question": "Combien Schneider Electric a-t-il facturé en 2025, et de combien ses ventes ont-elles augmenté par rapport à 2024 hors acquisitions et effets de change ?"}
+{"id": "u-sch-02", "type": "syn", "question": "Quels sont les trois axes stratégiques et les deux socles de la stratégie de Schneider Electric ?"}
+{"id": "u-sch-02", "type": "syntax", "question": "La stratégie de Schneider Electric repose sur quels trois piliers stratégiques et quelles deux fondations ?"}
+{"id": "u-sch-02", "type": "concept", "question": "Sur quelles trois grandes priorités et quelles deux bases communes Schneider Electric construit-il son plan d'action ?"}
+{"id": "u-sch-03", "type": "syn", "question": "Quelle note Schneider Electric a-t-il atteinte à la fin de son programme Schneider Sustainability Impact 2021-2025 ?"}
+{"id": "u-sch-03", "type": "syntax", "question": "À la clôture du programme Schneider Sustainability Impact 2021-2025, Schneider Electric a obtenu quel score ?"}
+{"id": "u-sch-03", "type": "concept", "question": "Quel résultat final Schneider Electric a-t-il obtenu à l'issue de son plan de développement durable Schneider Sustainability Impact 2021-2025 ?"}
+{"id": "u-sch-04", "type": "syn", "question": "Quel rachat a permis à Schneider Electric d'étoffer son offre de refroidissement liquide pour les centres de données ?"}
+{"id": "u-sch-04", "type": "syntax", "question": "Le portefeuille de solutions de refroidissement liquide pour les centres de données de Schneider Electric a été renforcé grâce à quelle acquisition ?"}
+{"id": "u-sch-04", "type": "concept", "question": "Quelle entreprise Schneider Electric a-t-il achetée pour mieux refroidir par circulation de liquide les serveurs des data centers ?"}
+{"id": "u-sch-05", "type": "syn", "question": "Quelles sont les cibles financières définies par Schneider Electric pour l'exercice 2026 ?"}
+{"id": "u-sch-05", "type": "syntax", "question": "Pour l'exercice 2026, Schneider Electric a fixé quels objectifs financiers ?"}
+{"id": "u-sch-05", "type": "concept", "question": "Quels résultats chiffrés Schneider Electric s'engage-t-il à atteindre en 2026 ?"}
+{"id": "u-sch-06", "type": "syn", "question": "Comment Schneider Electric compte-t-il valoriser les informations issues de ses appareils et de ses activités pour bâtir des capacités prédictives reposant sur l'intelligence artificielle ?"}
+{"id": "u-sch-06", "type": "syntax", "question": "Les données de ses équipements et de ses opérations, Schneider Electric entend les exploiter comment pour développer des capacités prédictives fondées sur l'intelligence artificielle ?"}
+{"id": "u-sch-06", "type": "concept", "question": "Comment Schneider Electric veut-il se servir de tout ce que mesurent ses machines installées pour anticiper les pannes et les besoins grâce à l'IA ?"}
+{"id": "u-sch-07", "type": "syn", "question": "Comment le Groupe ajuste-t-il sa structure au morcellement géopolitique et aux attentes particulières des marchés locaux ?"}
+{"id": "u-sch-07", "type": "syntax", "question": "La fragmentation géopolitique et les besoins spécifiques des marchés locaux conduisent le Groupe à adapter son organisation de quelle manière ?"}
+{"id": "u-sch-07", "type": "concept", "question": "Comment l'entreprise se réorganise-t-elle face à un monde divisé en blocs rivaux et à des clients aux attentes différentes selon les pays ?"}
+{"id": "u-sch-08", "type": "syn", "question": "Quels dispositifs Schneider Electric emploie-t-il pour prévoir les effets des phénomènes climatiques extrêmes sur ses sites industriels ?"}
+{"id": "u-sch-08", "type": "syntax", "question": "Pour anticiper les conséquences des événements météorologiques extrêmes sur ses activités industrielles, Schneider Electric utilise quels mécanismes ?"}
+{"id": "u-sch-08", "type": "concept", "question": "Comment Schneider Electric se prépare-t-il aux tempêtes, inondations ou canicules qui pourraient frapper ses usines ?"}
+{"id": "u-sch-09", "type": "syn", "question": "Comment les résultats environnementaux pèsent-ils sur la rétribution à court et à long terme du Directeur général ?"}
+{"id": "u-sch-09", "type": "syntax", "question": "La rémunération à court et à long terme du Directeur général est influencée comment par les performances environnementales ?"}
+{"id": "u-sch-09", "type": "concept", "question": "En quoi la paie variable et les actions attribuées au patron dépendent-elles des progrès écologiques de l'entreprise ?"}
+{"id": "u-sch-10", "type": "syn", "question": "Quelles dispositions le Groupe prend-il pour assurer le respect par ses activités des règles internationales sur les exportations ?"}
+{"id": "u-sch-10", "type": "syntax", "question": "Pour garantir la conformité de ses activités aux réglementations internationales sur les exportations, quelles mesures le Groupe met-il en œuvre ?"}
+{"id": "u-sch-10", "type": "concept", "question": "Comment l'entreprise s'assure-t-elle de ne pas vendre à l'étranger des produits ou à des clients interdits par les sanctions et contrôles commerciaux ?"}
+{"id": "u-sch-11", "type": "syn", "question": "Quelle a été la hausse des coûts de restructuration entre 2024 et 2025, en montant et en pourcentage ?"}
+{"id": "u-sch-11", "type": "syntax", "question": "Entre 2024 et 2025, les charges de restructuration ont augmenté de combien en valeur absolue et en pourcentage ?"}
+{"id": "u-sch-11", "type": "concept", "question": "Combien de plus le Groupe a-t-il dépensé en 2025 qu'en 2024 pour réorganiser ses activités, en euros et en pourcentage ?"}
+{"id": "u-sch-12", "type": "syn", "question": "Quelle a été l'évolution de l'écart d'acquisition et de la trésorerie disponible du Groupe entre le 31 décembre 2024 et le 31 décembre 2025 ?"}
+{"id": "u-sch-12", "type": "syntax", "question": "Entre le 31 décembre 2024 et le 31 décembre 2025, le goodwill et les disponibilités de trésorerie du Groupe ont évolué comment ?"}
+{"id": "u-sch-12", "type": "concept", "question": "Comment ont changé entre fin 2024 et fin 2025 la valeur payée en plus pour les sociétés rachetées et l'argent dont dispose le Groupe ?"}
+{"id": "u-sch-13", "type": "syn", "question": "Quel est le changement du besoin en fonds de roulement en 2025 et quels en sont les différents éléments ?"}
+{"id": "u-sch-13", "type": "syntax", "question": "En 2025, le besoin en fonds de roulement varie de combien, et quelles en sont les composantes ?"}
+{"id": "u-sch-13", "type": "concept", "question": "En 2025, comment a bougé l'argent immobilisé dans les stocks, les créances clients et les dettes fournisseurs, poste par poste ?"}
+{"id": "u-sch-14", "type": "syn", "question": "Quelle part du capital et des droits de vote de Schneider Electric les employés possèdent-ils au 31 décembre 2025 ?"}
+{"id": "u-sch-14", "type": "syntax", "question": "Au 31 décembre 2025, les salariés détiennent quelle proportion du capital et des droits de vote de Schneider Electric ?"}
+{"id": "u-sch-14", "type": "concept", "question": "Fin 2025, quelle part de Schneider Electric appartient à son propre personnel, en actions et en voix aux assemblées ?"}
+{"id": "u-sch-15", "type": "syn", "question": "Comment se répartissent les autres produits et charges financiers en 2025, et quel élément constitue la dépense la plus lourde ?"}
+{"id": "u-sch-15", "type": "syntax", "question": "En 2025, les autres produits et charges financiers se décomposent comment, et quelle est la charge la plus importante ?"}
+{"id": "u-sch-15", "type": "concept", "question": "En 2025, de quoi sont faits les gains et coûts financiers autres que les intérêts de la dette, et lequel coûte le plus ?"}
+{"id": "u-sch-16", "type": "syn", "question": "Parmi les quatre marchés finaux de Schneider Electric, lequel offre les plus fortes perspectives de croissance d'ici 2030, et quels investissements technologiques permettent au Groupe de s'y positionner ?"}
+{"id": "u-sch-16", "type": "syntax", "question": "Lequel des quatre marchés finaux de Schneider Electric présente les meilleures perspectives de croissance à horizon 2030, et grâce à quels investissements technologiques le Groupe s'y positionne-t-il ?"}
+{"id": "u-sch-16", "type": "concept", "question": "Quel type de clients de Schneider Electric devrait croître le plus vite d'ici 2030, et quelles technologies le Groupe développe-t-il pour les servir ?"}
+{"id": "u-sch-17", "type": "syn", "question": "Quelles cibles environnementales du programme Schneider Sustainability Impact 2021-2025 ont été dépassées, et lesquelles ont été manquées pour les revenus à impact positif, les émissions évitées chez les clients et les émissions des fournisseurs ?"}
+{"id": "u-sch-17", "type": "syntax", "question": "Concernant les revenus à impact positif, les émissions évitées chez les clients et les émissions des fournisseurs, quels objectifs environnementaux du programme Schneider Sustainability Impact 2021-2025 ont été dépassés et lesquels n'ont pas été atteints ?"}
+{"id": "u-sch-17", "type": "concept", "question": "Dans le plan durable Schneider Sustainability Impact 2021-2025, quels buts écologiques ont été battus et lesquels ratés pour les ventes bénéfiques à l'environnement, le CO2 économisé par les clients et la pollution des fournisseurs ?"}
+{"id": "u-sch-18", "type": "syn", "question": "Comment expliquer la différence entre l'EBITA ajusté et le résultat d'exploitation consolidé de Schneider Electric en 2025 ? Préciser les différents retraitements comptables."}
+{"id": "u-sch-18", "type": "syntax", "question": "En 2025, l'écart entre l'EBITA ajusté et le résultat d'exploitation consolidé de Schneider Electric s'explique comment ? Détailler les ajustements comptables."}
+{"id": "u-sch-18", "type": "concept", "question": "En 2025, pourquoi le bénéfice d'exploitation retraité mis en avant par Schneider Electric n'est-il pas égal à celui des comptes officiels, et quels éléments font la différence ?"}
+{"id": "u-sch-19", "type": "syn", "question": "Comment Schneider Electric compte-t-il créer de la valeur pour ses actionnaires d'ici 2030, en associant sa politique de distribution, ses rachats de titres et ses cibles de performance financière ?"}
+{"id": "u-sch-19", "type": "syntax", "question": "La création de valeur pour les actionnaires à horizon 2030 est prévue comment par Schneider Electric, en combinant politique de dividendes, rachats d'actions et objectifs de performance financière ?"}
+{"id": "u-sch-19", "type": "concept", "question": "Comment Schneider Electric prévoit-il d'enrichir ses actionnaires d'ici 2030, entre argent reversé, reprise de ses propres actions et croissance de ses résultats ?"}
+{"id": "u-sch-20", "type": "syn", "question": "Quel écart existe-t-il entre les résultats financiers de Schneider Electric dans les comptes individuels et ceux des comptes consolidés en 2025, en particulier pour le résultat d'exploitation et le résultat financier ?"}
+{"id": "u-sch-20", "type": "syntax", "question": "En 2025, les résultats financiers de Schneider Electric dans les comptes sociaux et dans les comptes consolidés diffèrent en quoi, notamment pour le résultat d'exploitation et le résultat financier ?"}
+{"id": "u-sch-20", "type": "concept", "question": "En 2025, pourquoi les bénéfices de la seule société mère Schneider Electric ne ressemblent-ils pas à ceux de l'ensemble du groupe, surtout pour l'exploitation et la partie financière ?"}
+{"id": "u-saf-01", "type": "syn", "question": "Quelles sont les ventes ajustées de Safran en 2025 et quelle est leur hausse par rapport à 2024 ?"}
+{"id": "u-saf-01", "type": "syntax", "question": "En 2025, le chiffre d'affaires ajusté de Safran atteint combien, et sa progression par rapport à 2024 est de combien ?"}
+{"id": "u-saf-01", "type": "concept", "question": "Combien Safran a-t-il vendu en 2025 selon sa mesure retraitée de l'activité, et de combien est-ce plus qu'en 2024 ?"}
+{"id": "u-saf-02", "type": "syn", "question": "Combien de moteurs LEAP Safran a-t-il remis à ses clients en 2025 ?"}
+{"id": "u-saf-02", "type": "syntax", "question": "En 2025, le nombre de moteurs LEAP livrés par Safran est de combien ?"}
+{"id": "u-saf-02", "type": "concept", "question": "Combien de moteurs LEAP sont sortis des chaînes de Safran et ont été fournis aux avionneurs en 2025 ?"}
+{"id": "u-saf-03", "type": "syn", "question": "À combien s'élève l'effort total de recherche et développement de Safran en 2025 ?"}
+{"id": "u-saf-03", "type": "syntax", "question": "En 2025, les dépenses de recherche et développement de Safran atteignent quel montant total ?"}
+{"id": "u-saf-03", "type": "concept", "question": "Combien Safran a-t-il dépensé en tout en 2025 pour concevoir ses futurs produits et technologies ?"}
+{"id": "u-saf-04", "type": "syn", "question": "Quels métiers de Collins Aerospace Safran a-t-il rachetés en 2025 ?"}
+{"id": "u-saf-04", "type": "syntax", "question": "En 2025, Safran a acquis quelles activités de Collins Aerospace ?"}
+{"id": "u-saf-04", "type": "concept", "question": "Quelles parties de l'entreprise Collins Aerospace sont passées sous le contrôle de Safran en 2025 ?"}
+{"id": "u-saf-05", "type": "syn", "question": "À combien s'élève le dividende unitaire proposé pour l'exercice 2025 et quand doit-il être versé ?"}
+{"id": "u-saf-05", "type": "syntax", "question": "Au titre de l'exercice 2025, le dividende par action proposé est de combien, et sa date de mise en paiement est prévue quand ?"}
+{"id": "u-saf-05", "type": "concept", "question": "Combien recevront les actionnaires par titre pour l'année 2025, et à quelle date l'argent leur sera-t-il versé ?"}
+{"id": "u-saf-06", "type": "syn", "question": "Quelles sont les ventes et les résultats opérationnels courants ajustés des trois branches de Safran en 2024 et en 2025 ?"}
+{"id": "u-saf-06", "type": "syntax", "question": "Pour les trois divisions de Safran, en 2024 et en 2025, les chiffres d'affaires et les résultats opérationnels courants ajustés s'élèvent à combien ?"}
+{"id": "u-saf-06", "type": "concept", "question": "Pour chacun des trois grands métiers de Safran, combien a-t-il vendu et gagné en exploitation courante retraitée en 2024 puis en 2025 ?"}
+{"id": "u-saf-07", "type": "syn", "question": "Quelle branche a connu la plus forte hausse en montant de son flux de trésorerie disponible entre 2024 et 2025 ?"}
+{"id": "u-saf-07", "type": "syntax", "question": "Entre 2024 et 2025, la plus forte augmentation en valeur absolue du cash-flow libre a été enregistrée par quelle division ?"}
+{"id": "u-saf-07", "type": "concept", "question": "Quel métier de Safran a le plus augmenté, en euros, l'argent restant après ses investissements entre 2024 et 2025 ?"}
+{"id": "u-saf-08", "type": "syn", "question": "Comment les frais de R&D financés en propre se répartissent-ils entre les différentes branches en 2025 ?"}
+{"id": "u-saf-08", "type": "syntax", "question": "En 2025, la répartition des dépenses de R&D autofinancées entre les divisions se fait comment ?"}
+{"id": "u-saf-08", "type": "concept", "question": "En 2025, combien chaque métier a-t-il dépensé de sa propre poche pour la recherche, sans aide des clients ou de l'État ?"}
+{"id": "u-saf-09", "type": "syn", "question": "Quelle proportion du capital et des droits de vote exerçables de Safran l'État et les employés possèdent-ils respectivement au 31 décembre 2025 ?"}
+{"id": "u-saf-09", "type": "syntax", "question": "Au 31 décembre 2025, l'État et les salariés détiennent respectivement quelle part du capital et des droits de vote exerçables de Safran ?"}
+{"id": "u-saf-09", "type": "concept", "question": "Fin 2025, quelle part de Safran appartient à l'État français d'un côté et à son personnel de l'autre, en actions et en voix utilisables ?"}
+{"id": "u-saf-10", "type": "syn", "question": "Quelle a été l'évolution des émissions indirectes brutes du scope 3 entre 2018, 2024 et 2025 ?"}
+{"id": "u-saf-10", "type": "syntax", "question": "Entre 2018, 2024 et 2025, les émissions indirectes brutes du scope 3 ont évolué comment ?"}
+{"id": "u-saf-10", "type": "concept", "question": "Comment la pollution climatique liée aux fournisseurs et à l'usage des produits vendus a-t-elle changé entre 2018, 2024 et 2025 ?"}
+{"id": "u-saf-11", "type": "syn", "question": "Pour quelle raison les ventes consolidées de Safran en 2025 ne sont-elles pas égales à ses ventes ajustées ?"}
+{"id": "u-saf-11", "type": "syntax", "question": "En 2025, le chiffre d'affaires consolidé de Safran diffère de son chiffre d'affaires ajusté pour quelle raison ?"}
+{"id": "u-saf-11", "type": "concept", "question": "En 2025, pourquoi Safran publie-t-il deux montants de ventes différents, l'un comptable et l'autre retraité ?"}
+{"id": "u-saf-12", "type": "syn", "question": "Quels éléments justifient la différence entre le résultat opérationnel courant ajusté et le résultat opérationnel ajusté en 2025 ?"}
+{"id": "u-saf-12", "type": "syntax", "question": "En 2025, l'écart entre le résultat opérationnel courant ajusté et le résultat opérationnel ajusté s'explique par quels éléments ?"}
+{"id": "u-saf-12", "type": "concept", "question": "En 2025, qu'est-ce qui sépare le bénéfice d'exploitation récurrent retraité du bénéfice d'exploitation retraité total, une fois les éléments non récurrents pris en compte ?"}
+{"id": "u-saf-13", "type": "syn", "question": "Pourquoi les activités rachetées à Collins Aerospace sont-elles écartées du périmètre de l'État de durabilité 2025 ?"}
+{"id": "u-saf-13", "type": "syntax", "question": "Du périmètre de l'État de durabilité 2025, les activités acquises auprès de Collins Aerospace sont exclues pour quelle raison ?"}
+{"id": "u-saf-13", "type": "concept", "question": "Pourquoi le rapport extra-financier 2025 ne couvre-t-il pas les sociétés reprises à Collins Aerospace ?"}
+{"id": "u-saf-14", "type": "syn", "question": "Sur quelles règles s'appuie la politique de protection contre le risque de change de Safran ?"}
+{"id": "u-saf-14", "type": "syntax", "question": "La politique de couverture du risque de change de Safran repose sur quels principes ?"}
+{"id": "u-saf-14", "type": "concept", "question": "Comment Safran se protège-t-il contre les variations du dollar par rapport à l'euro, et selon quelles règles ?"}
+{"id": "u-saf-15", "type": "syn", "question": "Pour quels motifs la biodiversité n'a-t-elle pas été jugée comme un enjeu matériel au sens de la CSRD ?"}
+{"id": "u-saf-15", "type": "syntax", "question": "Au sens de la CSRD, la biodiversité n'a pas été considérée comme un enjeu matériel pour quelles raisons ?"}
+{"id": "u-saf-15", "type": "concept", "question": "Pourquoi la protection de la faune et de la flore n'a-t-elle pas été retenue comme un sujet important dans le rapport de durabilité imposé par la directive européenne ?"}
+{"id": "u-saf-16", "type": "syn", "question": "Comparez les projets d'ateliers d'entretien des moteurs LEAP à Casablanca et à Hyderabad en termes de surface, de capacité par an et de calendrier de mise en service."}
+{"id": "u-saf-16", "type": "syntax", "question": "Les projets de centres de maintenance des moteurs LEAP à Casablanca et à Hyderabad se comparent comment en superficie, capacité annuelle et calendrier opérationnel ?"}
+{"id": "u-saf-16", "type": "concept", "question": "Entre Casablanca et Hyderabad, quel futur site de révision des moteurs LEAP est le plus grand, peut traiter le plus de moteurs par an et ouvrira le plus tôt ?"}
+{"id": "u-saf-17", "type": "syn", "question": "Quelles raisons ont amené Safran à relever ses ambitions financières pour 2028 et quelles sont les nouvelles cibles de résultat opérationnel courant et de cash-flow libre cumulé ?"}
+{"id": "u-saf-17", "type": "syntax", "question": "Les ambitions financières de Safran pour 2028 ont été revues à la hausse sous l'effet de quels facteurs, et quels sont les nouveaux objectifs de résultat opérationnel courant et de cash-flow libre cumulé ?"}
+{"id": "u-saf-17", "type": "concept", "question": "Pourquoi Safran est-il devenu plus optimiste pour 2028, et combien prévoit-il désormais de gagner en exploitation et de dégager en trésorerie cumulée ?"}
+{"id": "u-saf-18", "type": "syn", "question": "Comment les activités d'après-vente participent-elles au modèle économique de Safran et quel est leur poids relatif dans chacune des trois divisions ?"}
+{"id": "u-saf-18", "type": "syntax", "question": "La contribution des activités de services au modèle économique de Safran, et leur importance relative dans chacune des trois divisions, se présentent comment ?"}
+{"id": "u-saf-18", "type": "concept", "question": "Quel rôle jouent l'entretien et les pièces de rechange dans la manière dont Safran gagne de l'argent, et quelle part pèsent-ils dans chacun de ses trois grands métiers ?"}
+{"id": "u-saf-19", "type": "syn", "question": "Quels sont les principaux dangers pouvant peser sur les prévisions financières de Safran pour 2026 et quelles hypothèses ont servi à les bâtir ?"}
+{"id": "u-saf-19", "type": "syntax", "question": "Les perspectives financières de Safran pour 2026 peuvent être affectées par quels principaux risques, et sur quelles hypothèses ont-elles été établies ?"}
+{"id": "u-saf-19", "type": "concept", "question": "Qu'est-ce qui pourrait empêcher Safran d'atteindre ce qu'il annonce pour 2026, et sur quels scénarios s'appuie-t-il pour ces annonces ?"}
+{"id": "u-saf-20", "type": "syn", "question": "Comment expliquer que les émissions totales liées à l'usage des produits vendus aient progressé entre 2024 et 2025 alors que leur intensité carbone a baissé sur la même période ?"}
+{"id": "u-saf-20", "type": "syntax", "question": "Entre 2024 et 2025, les émissions absolues liées à l'utilisation des produits vendus ont augmenté alors que leur intensité carbone a diminué : comment l'expliquer ?"}
+{"id": "u-saf-20", "type": "concept", "question": "Pourquoi le CO2 total rejeté par les moteurs vendus a-t-il augmenté entre 2024 et 2025, alors que chaque moteur pollue moins par unité d'activité ?"}
+{"id": "u-bnp-01", "type": "syn", "question": "Quel est le revenu bancaire net du groupe BNP Paribas en 2025 ?"}
+{"id": "u-bnp-01", "type": "syntax", "question": "En 2025, le produit net bancaire du groupe BNP Paribas s'élève à combien ?"}
+{"id": "u-bnp-01", "type": "concept", "question": "Combien la banque BNP Paribas a-t-elle gagné en 2025 avec ses activités, avant de payer ses frais ?"}
+{"id": "u-bnp-02", "type": "syn", "question": "Quelles sont les trois divisions opérationnelles de BNP Paribas ?"}
+{"id": "u-bnp-02", "type": "syntax", "question": "BNP Paribas est organisé en quels trois pôles opérationnels ?"}
+{"id": "u-bnp-02", "type": "concept", "question": "En quelles trois grandes familles de métiers BNP Paribas répartit-il ses activités ?"}
+{"id": "u-bnp-03", "type": "syn", "question": "Quel est le niveau du ratio de levier du Groupe au 31 décembre 2025 ?"}
+{"id": "u-bnp-03", "type": "syntax", "question": "Au 31 décembre 2025, le ratio de levier du Groupe s'établit à combien ?"}
+{"id": "u-bnp-03", "type": "concept", "question": "Fin 2025, quel est le rapport entre les fonds propres de la banque et l'ensemble de ses expositions, sans pondération par le risque ?"}
+{"id": "u-bnp-04", "type": "syn", "question": "Qui a la charge de l'organisation et des procédures de contrôle interne du Groupe ?"}
+{"id": "u-bnp-04", "type": "syntax", "question": "L'organisation et les procédures de contrôle interne du Groupe relèvent de la responsabilité de qui ?"}
+{"id": "u-bnp-04", "type": "concept", "question": "Quelle personne doit s'assurer que la banque dispose de bons dispositifs pour vérifier et maîtriser ses propres opérations ?"}
+{"id": "u-bnp-05", "type": "syn", "question": "Comment les filiales d'assurance sont-elles prises en compte dans le périmètre réglementaire, par rapport au périmètre de consolidation comptable ?"}
+{"id": "u-bnp-05", "type": "syntax", "question": "Dans le périmètre prudentiel, par opposition au périmètre de consolidation comptable, les entités d'assurance sont traitées comment ?"}
+{"id": "u-bnp-05", "type": "concept", "question": "Pourquoi les sociétés d'assurance du groupe ne sont-elles pas comptées de la même façon pour le calcul des exigences du superviseur bancaire que dans les comptes publiés ?"}
+{"id": "u-bnp-06", "type": "syn", "question": "Comment sont traités les financements de marché dont la maturité d'origine est de moins d'un mois ?"}
+{"id": "u-bnp-06", "type": "syntax", "question": "Les financements wholesale dont la durée initiale est inférieure à un mois font l'objet de quel traitement ?"}
+{"id": "u-bnp-06", "type": "concept", "question": "Que fait la banque de l'argent qu'elle emprunte auprès des investisseurs pour moins d'un mois ?"}
+{"id": "u-bnp-07", "type": "syn", "question": "Quels thèmes importants l'analyse de double matérialité de BNP Paribas a-t-elle fait ressortir ?"}
+{"id": "u-bnp-07", "type": "syntax", "question": "L'analyse de double matérialité de BNP Paribas a identifié quels sujets matériels ?"}
+{"id": "u-bnp-07", "type": "concept", "question": "Quels enjeux de durabilité BNP Paribas a-t-il retenus comme majeurs, à la fois pour leur impact sur la société et pour leur effet sur ses finances ?"}
+{"id": "u-bnp-08", "type": "syn", "question": "Pourquoi les variations dues à l'évaluation à la valeur de marché de certains actifs de l'Assurance sont-elles reportées dans les Autres activités ?"}
+{"id": "u-bnp-08", "type": "syntax", "question": "La volatilité générée par la comptabilisation à la juste valeur de certains actifs de l'Assurance est transférée dans les Autres activités pour quelle raison ?"}
+{"id": "u-bnp-08", "type": "concept", "question": "Pourquoi les hauts et les bas liés aux prix de marché de certains placements de l'assureur sont-ils sortis des résultats de l'Assurance et logés ailleurs ?"}
+{"id": "u-bnp-09", "type": "syn", "question": "Dans le pilotage du risque de liquidité, quels sont les rôles respectifs des fonctions RISK et Finance & Strategy ?"}
+{"id": "u-bnp-09", "type": "syntax", "question": "Quelles sont les responsabilités respectives des fonctions RISK et Finance & Strategy dans la gestion du risque de liquidité ?"}
+{"id": "u-bnp-09", "type": "concept", "question": "Pour éviter que la banque manque d'argent disponible, qui fait quoi entre l'équipe RISK et l'équipe Finance & Strategy ?"}
+{"id": "u-bnp-10", "type": "syn", "question": "Quel est le bénéfice avant impôt de Global Banking en 2025 et comment a-t-il varié par rapport à 2024 ?"}
+{"id": "u-bnp-10", "type": "syntax", "question": "En 2025, le résultat avant impôt de Global Banking s'élève à combien, et son évolution par rapport à 2024 est de combien ?"}
+{"id": "u-bnp-10", "type": "concept", "question": "Combien le métier de banque de financement des grandes entreprises Global Banking a-t-il gagné avant impôts en 2025, et est-ce plus ou moins qu'en 2024 ?"}
+{"id": "u-bnp-11", "type": "syn", "question": "Quel est l'encours des financements de marché à moyen et long terme en dollars américains au 31 décembre 2025 ?"}
+{"id": "u-bnp-11", "type": "syntax", "question": "Au 31 décembre 2025, les financements wholesale à moyen et long termes libellés en dollars américains représentent quel montant ?"}
+{"id": "u-bnp-11", "type": "concept", "question": "Fin 2025, combien la banque a-t-elle emprunté en dollars auprès des investisseurs pour plus d'un an ?"}
+{"id": "u-bnp-12", "type": "syn", "question": "Quel est le total des factures fournisseurs de BNP Paribas SA arrivées à échéance et non réglées à la clôture de l'exercice 2025, et quelle proportion des achats représentent-elles ?"}
+{"id": "u-bnp-12", "type": "syntax", "question": "À la clôture de l'exercice 2025, les factures fournisseurs de BNP Paribas SA dont le terme est échu représentent quel montant total, et quel pourcentage des achats ?"}
+{"id": "u-bnp-12", "type": "concept", "question": "Fin 2025, combien BNP Paribas SA doit-elle encore à des fournisseurs alors que la date de paiement est passée, et quelle part de ses achats cela représente-t-il ?"}
+{"id": "u-bnp-13", "type": "syn", "question": "Depuis quelle date les sociétés d'AXA Investment Managers sont-elles intégrées dans les comptes, dans quelle structure les métiers de gestion d'actifs ont-ils ensuite été réunis et quel effet de périmètre surtout dû à cette acquisition a touché le ratio CET1 ?"}
+{"id": "u-bnp-13", "type": "syntax", "question": "Les entités d'AXA Investment Managers sont consolidées à partir de quelle date, les activités de gestion d'actifs ont ensuite été regroupées sous quelle structure, et l'effet de périmètre principalement lié à cette acquisition sur le ratio CET1 est de combien ?"}
+{"id": "u-bnp-13", "type": "concept", "question": "Quand AXA Investment Managers a-t-il commencé à compter dans les comptes du groupe, sous quel toit la gestion de fonds a-t-elle été rassemblée ensuite, et de combien ce rachat a-t-il réduit la solidité financière mesurée par le CET1 ?"}
+{"id": "u-bnp-14", "type": "syn", "question": "Quel écart sépare le rendement des capitaux propres tangibles obtenu en 2025 de la cible fixée pour 2026 ?"}
+{"id": "u-bnp-14", "type": "syntax", "question": "Entre la rentabilité des fonds propres tangibles réalisée en 2025 et l'objectif fixé pour 2026, la différence est de combien ?"}
+{"id": "u-bnp-14", "type": "concept", "question": "De combien la banque est-elle encore loin en 2025 de ce qu'elle vise pour 2026 en matière de bénéfice rapporté à ses fonds propres hors actifs immatériels ?"}
+{"id": "u-bnp-15", "type": "syn", "question": "De combien l'encours global des financements de marché à moyen et long terme a-t-il progressé entre fin 2024 et fin 2025, et quel montant de nouvelles ressources de marché à moyen et long terme a été obtenu en 2025 ?"}
+{"id": "u-bnp-15", "type": "syntax", "question": "Entre fin 2024 et fin 2025, l'encours total des financements wholesale à moyen et long termes a augmenté de combien, et en 2025 combien de nouvelles ressources wholesale à moyen et long termes ont été levées sur les marchés ?"}
+{"id": "u-bnp-15", "type": "concept", "question": "Combien de plus la banque devait-elle aux investisseurs pour plus d'un an fin 2025 qu'un an plus tôt, et combien a-t-elle emprunté de nouveau sur les marchés en 2025 ?"}
+{"id": "u-bnp-16", "type": "syn", "question": "Quel organe approuve le plan de vigilance de BNP Paribas et quel organe approuve le rapport sur le contrôle interne ?"}
+{"id": "u-bnp-16", "type": "syntax", "question": "Le plan de vigilance de BNP Paribas et le rapport sur le contrôle interne sont validés par quelles instances ?"}
+{"id": "u-bnp-16", "type": "concept", "question": "Qui donne son feu vert, chez BNP Paribas, au plan de prévention des atteintes aux droits humains et à l'environnement, et qui approuve le rapport sur la maîtrise des opérations ?"}
+{"id": "u-bnp-17", "type": "syn", "question": "Quels sont respectivement le bénéfice net consolidé total, le bénéfice net part du Groupe et le bénéfice net des comptes individuels de BNP Paribas SA en 2025 ?"}
+{"id": "u-bnp-17", "type": "syntax", "question": "En 2025, le résultat net consolidé total, le résultat net part du Groupe et le résultat net des comptes sociaux de BNP Paribas SA s'élèvent respectivement à combien ?"}
+{"id": "u-bnp-17", "type": "concept", "question": "En 2025, combien BNP Paribas a-t-il gagné pour l'ensemble du groupe, pour ses seuls actionnaires, et pour la seule société mère BNP Paribas SA ?"}
+{"id": "u-bnp-18", "type": "syn", "question": "Quelle a été l'évolution du ratio CET1 entre décembre 2024 et décembre 2025, puis entre septembre 2025 et décembre 2025 ?"}
+{"id": "u-bnp-18", "type": "syntax", "question": "Entre décembre 2024 et décembre 2025, puis entre septembre 2025 et décembre 2025, le ratio CET1 a évolué comment ?"}
+{"id": "u-bnp-18", "type": "concept", "question": "Comment le niveau des fonds propres de meilleure qualité rapportés aux risques a-t-il changé sur toute l'année 2025, puis au cours du dernier trimestre ?"}
+{"id": "u-lvmh-01", "type": "syn", "question": "Quelles sont les ventes de LVMH en 2025 et comment ont-elles varié par rapport à 2024 ?"}
+{"id": "u-lvmh-01", "type": "syntax", "question": "En 2025, le chiffre d'affaires de LVMH atteint combien, et son évolution par rapport à 2024 est de combien ?"}
+{"id": "u-lvmh-01", "type": "concept", "question": "Combien LVMH a-t-il vendu en 2025, et est-ce plus ou moins qu'en 2024 ?"}
+{"id": "u-lvmh-02", "type": "syn", "question": "Quel est le bénéfice net revenant au Groupe en 2025 ?"}
+{"id": "u-lvmh-02", "type": "syntax", "question": "En 2025, le résultat net part du Groupe s'élève à combien ?"}
+{"id": "u-lvmh-02", "type": "concept", "question": "Combien le Groupe a-t-il gagné au final en 2025 pour ses propres actionnaires ?"}
+{"id": "u-lvmh-03", "type": "syn", "question": "Quelle part Diageo possède-t-il dans Moët Hennessy ?"}
+{"id": "u-lvmh-03", "type": "syntax", "question": "Dans Moët Hennessy, Diageo détient quelle participation ?"}
+{"id": "u-lvmh-03", "type": "concept", "question": "Quelle fraction de la branche vins et spiritueux Moët Hennessy appartient à Diageo ?"}
+{"id": "u-lvmh-04", "type": "syn", "question": "Combien d'ateliers de production d'articles finis en cuir Louis Vuitton compte-t-il en 2025 et comment se répartissent-ils selon les pays ?"}
+{"id": "u-lvmh-04", "type": "syntax", "question": "En 2025, Louis Vuitton possède combien d'ateliers de fabrication de produits finis de maroquinerie, et quelle est leur répartition géographique ?"}
+{"id": "u-lvmh-04", "type": "concept", "question": "En 2025, dans combien de sites Louis Vuitton fabrique-t-il ses sacs et accessoires en cuir, et dans quels pays se trouvent-ils ?"}
+{"id": "u-lvmh-05", "type": "syn", "question": "Quels sont les trois comités créés au sein du Conseil d'administration de LVMH ?"}
+{"id": "u-lvmh-05", "type": "syntax", "question": "Au sein du Conseil d'administration de LVMH, quels sont les trois comités constitués ?"}
+{"id": "u-lvmh-05", "type": "concept", "question": "Quels sont les trois groupes de travail spécialisés formés par les administrateurs de LVMH ?"}
+{"id": "u-lvmh-06", "type": "syn", "question": "Quelle branche d'activité a connu la plus forte progression organique de ses ventes en 2025 ?"}
+{"id": "u-lvmh-06", "type": "syntax", "question": "En 2025, la plus forte croissance organique des ventes a été enregistrée par quel groupe d'activités ?"}
+{"id": "u-lvmh-06", "type": "concept", "question": "En 2025, quel métier du groupe a le plus augmenté ses ventes, hors rachats et effets de change ?"}
+{"id": "u-lvmh-07", "type": "syn", "question": "Quelle a été l'évolution de la rentabilité opérationnelle de la branche Vins et Spiritueux entre 2023 et 2025 ?"}
+{"id": "u-lvmh-07", "type": "syntax", "question": "Entre 2023 et 2025, la marge opérationnelle de l'activité Vins et Spiritueux a évolué comment ?"}
+{"id": "u-lvmh-07", "type": "concept", "question": "Comment la part des ventes de vins et spiritueux transformée en bénéfice d'exploitation a-t-elle changé de 2023 à 2025 ?"}
+{"id": "u-lvmh-08", "type": "syn", "question": "Quelle région du monde compte le plus de magasins LVMH au 31 décembre 2025 ?"}
+{"id": "u-lvmh-08", "type": "syntax", "question": "Au 31 décembre 2025, le plus grand nombre de boutiques LVMH se trouve dans quelle zone géographique ?"}
+{"id": "u-lvmh-08", "type": "concept", "question": "Fin 2025, dans quelle partie du monde LVMH a-t-il le plus de points de vente ?"}
+{"id": "u-lvmh-09", "type": "syn", "question": "Quelle a été l'évolution de la part de marché de Hennessy dans les envois de cognac entre 2023 et 2025 ?"}
+{"id": "u-lvmh-09", "type": "syntax", "question": "Entre 2023 et 2025, la part de marché de Hennessy dans les expéditions de cognac a évolué comment ?"}
+{"id": "u-lvmh-09", "type": "concept", "question": "Comment le poids de Hennessy parmi toutes les bouteilles de cognac vendues a-t-il changé de 2023 à 2025 ?"}
+{"id": "u-lvmh-10", "type": "syn", "question": "Quels sont les résultats atteints en 2025 pour la baisse des émissions de gaz à effet de serre des scopes 1 et 2 et du scope 3, et quelles sont les cibles correspondantes pour 2030 ?"}
+{"id": "u-lvmh-10", "type": "syntax", "question": "En 2025, concernant la réduction des émissions de GES des scopes 1 et 2 et du scope 3, quels résultats ont été obtenus, et quels objectifs correspondants sont fixés pour 2030 ?"}
+{"id": "u-lvmh-10", "type": "concept", "question": "En 2025, de combien le groupe a-t-il réduit sa pollution climatique directe, liée à l'énergie achetée et liée à sa chaîne de valeur, et que vise-t-il pour 2030 ?"}
+{"id": "u-lvmh-11", "type": "syn", "question": "Quel est l'écart de montant entre le bénéfice net consolidé et le bénéfice net part du Groupe en 2025 ?"}
+{"id": "u-lvmh-11", "type": "syntax", "question": "En 2025, entre le résultat net consolidé et le résultat net part du Groupe, la différence de montant est de combien ?"}
+{"id": "u-lvmh-11", "type": "concept", "question": "En 2025, quelle part du bénéfice total revient aux actionnaires minoritaires des filiales plutôt qu'au Groupe ?"}
+{"id": "u-lvmh-12", "type": "syn", "question": "Quels éléments justifient la différence entre la variation publiée et la variation organique des ventes de LVMH en 2025 ?"}
+{"id": "u-lvmh-12", "type": "syntax", "question": "En 2025, l'écart entre la variation publiée et la variation organique des ventes de LVMH s'explique par quels facteurs ?"}
+{"id": "u-lvmh-12", "type": "concept", "question": "En 2025, pourquoi la croissance affichée des ventes de LVMH n'est-elle pas la même que celle calculée hors effets de change et de périmètre ?"}
+{"id": "u-lvmh-13", "type": "syn", "question": "Quel est l'écart entre l'évolution des captages d'eau pour l'agriculture et celle pour les procédés en 2025, comparée à 2019 ?"}
+{"id": "u-lvmh-13", "type": "syntax", "question": "En 2025, par rapport à 2019, l'évolution des prélèvements d'eau pour les besoins agricoles et celle pour les besoins process diffèrent de combien ?"}
+{"id": "u-lvmh-13", "type": "concept", "question": "Depuis 2019, l'eau puisée pour les vignes et cultures a-t-elle baissé plus ou moins que celle utilisée dans les usines, en 2025 ?"}
+{"id": "u-lvmh-14", "type": "syn", "question": "Quels risques sont jugés critiques dans la cartographie des risques de LVMH et quelles dispositions sont prises pour maîtriser le risque de change ?"}
+{"id": "u-lvmh-14", "type": "syntax", "question": "Dans la cartographie des risques de LVMH, quels risques sont classés comme critiques, et pour gérer le risque de change, quelles mesures sont mises en place ?"}
+{"id": "u-lvmh-14", "type": "concept", "question": "Quels dangers LVMH considère-t-il comme les plus graves, et comment se protège-t-il contre les variations des monnaies étrangères ?"}
+{"id": "u-lvmh-15", "type": "syn", "question": "Quelles Maisons ont des actifs incorporels dont la valeur nette comptable est voisine de leur valeur recouvrable, et quelle serait la perte de valeur si le taux d'actualisation après impôt augmentait d'un point ?"}
+{"id": "u-lvmh-15", "type": "syntax", "question": "Des actifs incorporels dont la valeur comptable est proche de leur valeur recouvrable sont présentés par quelles Maisons, et en cas de hausse d'un point du taux d'actualisation après impôt, quelle serait la dépréciation ?"}
+{"id": "u-lvmh-15", "type": "concept", "question": "Pour quelles marques du groupe la valeur inscrite au bilan des marques et écarts d'acquisition est-elle presque égale à ce qu'elles valent vraiment, et combien faudrait-il déprécier si le taux utilisé pour actualiser les flux futurs montait d'un point ?"}
+{"id": "u-lvmh-16", "type": "syn", "question": "Comment expliquer la hausse du flux de trésorerie disponible d'exploitation en 2025 malgré le recul du résultat opérationnel courant ?"}
+{"id": "u-lvmh-16", "type": "syntax", "question": "En 2025, le cash flow disponible d'exploitation a augmenté malgré la diminution du résultat opérationnel courant : comment l'expliquer ?"}
+{"id": "u-lvmh-16", "type": "concept", "question": "Pourquoi le groupe a-t-il dégagé plus d'argent avec ses activités en 2025 alors que son bénéfice d'exploitation récurrent a baissé ?"}
+{"id": "u-lvmh-17", "type": "syn", "question": "Quelle branche a le plus pesé dans la baisse du résultat opérationnel courant de LVMH entre 2024 et 2025, en montant ?"}
+{"id": "u-lvmh-17", "type": "syntax", "question": "Entre 2024 et 2025, la diminution du résultat opérationnel courant de LVMH est due, en valeur absolue, surtout à quel groupe d'activités ?"}
+{"id": "u-lvmh-17", "type": "concept", "question": "Quel métier de LVMH a fait perdre le plus d'euros de bénéfice d'exploitation récurrent au groupe entre 2024 et 2025 ?"}
+{"id": "u-lvmh-18", "type": "syn", "question": "Quelles sont les ventes par employé des branches Mode et Maroquinerie et Distribution sélective en 2025, en prenant les effectifs au 31 décembre ?"}
+{"id": "u-lvmh-18", "type": "syntax", "question": "En 2025, en utilisant les effectifs au 31 décembre, le chiffre d'affaires par salarié des activités Mode et Maroquinerie et Distribution sélective est de combien ?"}
+{"id": "u-lvmh-18", "type": "concept", "question": "En 2025, combien chaque employé a-t-il rapporté en ventes dans la mode et les sacs d'une part et dans les chaînes de magasins d'autre part, sur la base du personnel en fin d'année ?"}
+{"id": "u-lvmh-19", "type": "syn", "question": "Comment l'endettement financier net de LVMH a-t-il varié entre 2024 et 2025, et de quels moyens le Groupe dispose-t-il pour faire face à son risque de liquidité ?"}
+{"id": "u-lvmh-19", "type": "syntax", "question": "Entre 2024 et 2025, la dette financière nette de LVMH a évolué comment, et pour couvrir son risque de liquidité, de quelles ressources le Groupe dispose-t-il ?"}
+{"id": "u-lvmh-19", "type": "concept", "question": "LVMH doit-il plus ou moins d'argent fin 2025 qu'un an avant, une fois sa trésorerie déduite, et sur quelles réserves peut-il compter pour ne jamais manquer de liquidités ?"}
+{"id": "u-lvmh-20", "type": "syn", "question": "Quelle a été l'évolution des ventes, de la rentabilité opérationnelle et des parts de marché de la branche Vins et Spiritueux entre 2023 et 2025, et quelles difficultés sont prévues pour 2026 ?"}
+{"id": "u-lvmh-20", "type": "syntax", "question": "Entre 2023 et 2025, les ventes, la marge opérationnelle et les parts de marché de l'activité Vins et Spiritueux ont évolué comment, et pour 2026 quelles difficultés sont anticipées ?"}
+{"id": "u-lvmh-20", "type": "concept", "question": "Comment se sont portés le champagne, le cognac et les autres alcools du groupe de 2023 à 2025, en ventes, en rentabilité et face aux concurrents, et quels obstacles attendent-ils en 2026 ?"}

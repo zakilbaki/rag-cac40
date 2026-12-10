@@ -77,6 +77,8 @@ Benchmark des embeddings (e5-small, base, large ; recherche exacte, sous-corpus 
 
 Ablation du contexte (BM25, 5 rapports, avec et sans filtre oracle par société) : [`results/ablation_ctx.md`](results/ablation_ctx.md). Le gain des contextes LLM (+2,8 points de Hit@10) ne vient ni du nom de la société ni du chapitre ; il vient de la description du contenu, surtout pour les tableaux. Le filtre par société vaut plus (+4,5 points, borne haute).
 
+Robustesse aux reformulations (178 questions × 3 reformulations, BM25 / e5-small / e5-base / BGE-M3 / RRF) : [`results/robustness.md`](results/robustness.md). BM25 perd 20 points de Hit@10 après reformulation (44 sur les reformulations conceptuelles), le dense 5 à 11. RRF BM25 + BGE-M3 est la plus robuste ; le contexte LLM ne change rien à la robustesse.
+
 ## Les cinq rapports
 
 Documents d'enregistrement universel 2025, en français, pris sur les sites officiels. Les PDF ne sont pas dans Git : il faut les retélécharger pour reproduire le projet. Détail dans [`data/sources.md`](data/sources.md).

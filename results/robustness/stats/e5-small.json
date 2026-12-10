@@ -1,0 +1,78 @@
+{
+ "model": "intfloat/multilingual-e5-small",
+ "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+ "files": [
+  "1_Pooling/config.json",
+  "README.md",
+  "config.json",
+  "model.safetensors",
+  "modules.json",
+  "sentence_bert_config.json",
+  "sentencepiece.bpe.model",
+  "special_tokens_map.json",
+  "tokenizer.json",
+  "tokenizer_config.json"
+ ],
+ "disk_mb": 493.292828,
+ "modules": [
+  "Transformer",
+  "Pooling",
+  "Normalize"
+ ],
+ "pooling": {
+  "embedding_dimension": 384,
+  "pooling_mode": "mean",
+  "include_prompt": true
+ },
+ "dim": 384,
+ "max_seq_length": 512,
+ "device": "mps:0",
+ "prefixes": [
+  "query: ",
+  "passage: "
+ ],
+ "variants": {
+  "raw": {
+   "params": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "variant": "raw",
+    "prefix": "passage: ",
+    "normalize": true,
+    "max_seq_length": 512,
+    "sentence_transformers": "6.3.0"
+   },
+   "key": "e409ae683947a65e",
+   "n_docs": 14036,
+   "encode_s": 252.5466345420573,
+   "docs_per_s": 55.57785406822575,
+   "batch_size": 32,
+   "peak_rss_mb": 2079.178752,
+   "mps_driver_mb": 1116.422144,
+   "max_tokens": 405,
+   "truncated": 0,
+   "file": "e5-small_raw_e409ae683947a65e.npy"
+  },
+  "ctx": {
+   "params": {
+    "model": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "variant": "ctx",
+    "prefix": "passage: ",
+    "normalize": true,
+    "max_seq_length": 512,
+    "sentence_transformers": "6.3.0"
+   },
+   "key": "3d0e17aa5527b17c",
+   "n_docs": 14036,
+   "encode_s": 333.94557550002355,
+   "docs_per_s": 42.0308009141418,
+   "batch_size": 32,
+   "peak_rss_mb": 2079.178752,
+   "mps_driver_mb": 2190.163968,
+   "max_tokens": 496,
+   "truncated": 0,
+   "file": "e5-small_ctx_3d0e17aa5527b17c.npy"
+  }
+ }
+}
