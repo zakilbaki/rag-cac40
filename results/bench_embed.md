@@ -22,21 +22,25 @@ python -m eval.bench_embed all
   - Hit@K : au moins une page pertinente dans le top K ;
   - Recall@K : part des pages pertinentes retrouvées ;
   - MRR@20 ;
-  - nDCG@K : gain binaire, un chunk gagne s'il apporte une page pertinente nouvelle.
+  - nDCG@K (variante dédupliquée par page) : le chunk de rang i a un gain de 1 s'il apporte au moins une page de référence pas encore couverte, sinon 0 ; DCG = somme gain / log2(i + 1) ; IDCG = somme sur i = 1 … min(nombre de pages de référence, K) de 1 / log2(i + 1) ;
+  - Extrait@10 : part des **32 questions qui ont un extrait exact** (toutes écrites par Claude ; les 40 de l'utilisateur sont hors dénominateur) dont un chunk de la bonne société, dans le top 10, contient l'extrait (texte normalisé).
+  - Définitions et tests : `eval/metrics.py`, `tests/test_metrics.py`.
 - **Bootstrap** : apparié, 10 000 tirages, graine 0.
+- **Cache des embeddings** : le nom du fichier contient une empreinte (modèle, révision, variante, textes, préfixe, normalisation, longueur max, version de sentence-transformers). Les embeddings du premier passage ont été réutilisés après un contrôle : 8 lignes réencodées par fichier, cosinus = 1,000.
+- **Latence BM25** : elle inclut l'analyse linguistique de la requête (appel `_analyze` local, environ 0,2 ms).
 
 ## Résultats principaux
 
 | Config | Hit@10 | Recall@10 | MRR@20 | nDCG@10 | Latence P50 (ms) | Poids (Mo) |
 |---|---|---|---|---|---|---|
-| **bm25 raw** | **0.889** | 0.728 | **0.628** | **0.578** | 0.6 | 0 |
-| bm25 ctx | **0.889** | **0.742** | 0.576 | 0.554 | 0.7 | 0 |
-| e5-small raw | 0.736 | 0.545 | 0.458 | 0.411 | 7.1 | 493 |
-| e5-small ctx | 0.694 | 0.538 | 0.437 | 0.385 | 7.1 | 493 |
-| e5-base raw | 0.764 | 0.611 | 0.553 | 0.504 | 11.8 | 1 135 |
-| e5-base ctx | 0.750 | 0.597 | 0.504 | 0.469 | 11.8 | 1 135 |
-| e5-large raw | 0.681 | 0.549 | 0.483 | 0.442 | 27.9 | 2 262 |
-| e5-large ctx | 0.778 | 0.603 | 0.518 | 0.467 | 27.9 | 2 262 |
+| **bm25 raw** | **0.889** | 0.728 | **0.628** | **0.578** | 0.5 | 0 |
+| bm25 ctx | **0.889** | **0.742** | 0.576 | 0.554 | 0.5 | 0 |
+| e5-small raw | 0.736 | 0.545 | 0.458 | 0.411 | 6.9 | 493 |
+| e5-small ctx | 0.694 | 0.538 | 0.437 | 0.385 | 6.9 | 493 |
+| e5-base raw | 0.764 | 0.611 | 0.553 | 0.504 | 11.0 | 1 135 |
+| e5-base ctx | 0.750 | 0.597 | 0.504 | 0.469 | 11.0 | 1 135 |
+| e5-large raw | 0.681 | 0.549 | 0.483 | 0.442 | 26.8 | 2 262 |
+| e5-large ctx | 0.778 | 0.603 | 0.518 | 0.467 | 26.8 | 2 262 |
 
 Comparaisons clés (Δ et IC 95 %) :
 
@@ -52,7 +56,7 @@ Comparaisons clés (Δ et IC 95 %) :
 
 ## Conclusions
 
-1. **BM25 reste devant.** Aucun modèle E5 n'égale BM25 en Hit@10 ou en Recall@10, et l'écart est significatif pour les six configurations denses. BM25 est aussi 12 à 45 fois plus rapide et ne demande aucun modèle.
+1. **BM25 reste devant.** Aucun modèle E5 n'égale BM25 en Hit@10 ou en Recall@10, et l'écart est significatif pour les six configurations denses. BM25 est aussi 14 à 54 fois plus rapide (analyse de la requête comprise) et ne demande aucun modèle.
 2. **L'hypothèse « e5-small est trop petit » n'est confirmée qu'en partie.**
    - e5-base fait mieux que e5-small sur le classement, avec un MRR à +0,095 et un nDCG@10 à +0,093, deux gains significatifs. En revanche, son gain en Hit@10 ne l'est pas.
    - e5-large ne fait pas mieux que e5-base, et même moins bien sans contexte.
@@ -62,17 +66,18 @@ Comparaisons clés (Δ et IC 95 %) :
    - Avec un critère plus strict, « l'extrait exact est dans le top 10 », les modèles denses tombent à 0,56–0,63, contre 0,91 pour BM25.
 4. **Les deux méthodes se complètent peu.**
    - Selon le modèle, dense ne trouve seul que 1 ou 2 questions que BM25 rate, alors que BM25 en trouve seul 10 à 16 que dense rate.
-   - En réunissant les deux listes, le Hit@10 passe de 0,889 à 0,903–0,917 au mieux.
-   - Ce faible gain possible explique pourquoi RRF ne bat pas BM25 à l'étape 4.
+   - **À budget égal (20 chunks)**, l'union « BM25 top 10 + dense top 10 » ne fait pas mieux que BM25 top 20 : ΔHit@20 entre −0,014 et 0,000, ΔRecall@20 entre −0,022 et +0,003, aucun écart significatif.
+   - *Correction* : la version précédente annonçait +1,4 à +2,8 points pour l'union. C'était une union de 20 chunks comparée au top 10 de BM25, donc pas à budget égal.
+   - Cela explique pourquoi RRF ne bat pas BM25 à l'étape 4.
 5. **Le contexte agit différemment selon la méthode.**
    - **BM25** : le Hit@10 ne change pas (aucune question gagnée ni perdue), mais le MRR baisse de 0,053, ce qui est significatif. Le premier bon chunk recule dans 21 questions et avance dans 3. Dans les exemples regardés, le contexte ajoute des termes génériques qui font remonter de mauvais chunks : un glossaire Safran qui contient « résultat net part du Groupe » passe premier pour une question LVMH, et une note sur les intérêts minoritaires passe devant les chiffres clés.
    - **Recherche dense** : le contexte aide seulement e5-large (+0,097 en Hit@10, significatif). Il est neutre ou légèrement négatif pour small et base.
-   - **Écart avec l'étape 4** : sur les 5 rapports, le contexte aidait BM25 (Recall@20 de 0,888 à 0,927). Explication probable, non testée ici : avec 5 sociétés et sans filtre, le contexte aide surtout à trouver la bonne société. Avec 2 sociétés, cet avantage pèse moins que le bruit qu'il ajoute.
+   - **Écart avec l'étape 4** : sur les 5 rapports, le contexte aidait BM25 (Recall@20 de 0,888 à 0,927). L'hypothèse « le contexte aide à trouver la bonne société » est **réfutée** par l'ablation ([`ablation_ctx.md`](ablation_ctx.md)) : le nom de la société seul n'apporte rien, et le contexte ne réduit pas les chunks de la mauvaise société. Le gain vient de quelques questions sur des tableaux, dont aucune n'est chez LVMH ou Safran sans filtre.
 
 ## Meilleur compromis
 
 - **Pour la pipeline : BM25**, avec ou sans contexte. C'est le plus efficace, le plus rapide et le plus léger.
-- **Si on garde une partie dense : e5-base raw.** C'est le meilleur dense en MRR et nDCG. Comparé à e5-large, il est 2,4 fois plus rapide par requête (11,8 contre 27,9 ms), son encodage est 3,7 fois plus rapide, et ses poids sont 2 fois plus légers.
+- **Si on garde une partie dense : e5-base raw.** C'est le meilleur dense en MRR et nDCG. Comparé à e5-large, il est 2,4 fois plus rapide par requête (11,0 contre 26,8 ms), son encodage est 3,7 fois plus rapide, et ses poids sont 2 fois plus légers.
   - e5-large ctx a un Hit@10 voisin, mais pour 4 fois plus de calcul.
   - Ne pas choisir sur ce seul sous-corpus.
 
@@ -90,4 +95,4 @@ Comparaisons clés (Δ et IC 95 %) :
 1. Garder BM25 comme recherche principale. Ne pas changer de modèle d'embedding dans la pipeline pour l'instant.
 2. Les trois E5 restant loin de BM25, proposer `BAAI/bge-m3` (environ 2,2 Go, sans le lancer maintenant). Il produit à la fois des vecteurs denses et des poids lexicaux, ce qui vise directement le point faible observé sur les chiffres et les termes exacts.
 3. Valider toute configuration retenue sur les 5 rapports, avec un jeu de questions indépendant. Ce jeu devrait avoir des pages annotées plus complètes (toutes les pages où le chiffre apparaît) et des questions non ancrées par extrait exact.
-4. Pour un hybride, tester un RRF pondéré qui favorise BM25, ou le dense seulement en rattrapage. Le gain maximal mesuré est d'environ +1,4 à +2,8 points de Hit@10.
+4. Un hybride BM25 + E5 n'est pas prioritaire : à budget égal, l'union n'apporte rien sur ce sous-corpus.

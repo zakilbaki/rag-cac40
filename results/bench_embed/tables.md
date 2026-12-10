@@ -1,17 +1,21 @@
 # Benchmark embeddings : LVMH + Safran (4146 chunks, 72 questions)
 
+Définitions des métriques (Hit, Recall, nDCG dédupliqué, Extrait) : `eval/metrics.py`.
+
 ## Qualité (top K en chunks, pages dédupliquées)
 
-| Config | Hit@1 | Hit@3 | Hit@5 | Hit@10 | Hit@20 | R@1 | R@3 | R@5 | R@10 | R@20 | MRR@20 | nDCG@5 | nDCG@10 | nDCG@20 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| bm25_raw | 0.514 | 0.667 | 0.750 | 0.889 | 0.931 | 0.352 | 0.492 | 0.570 | 0.728 | 0.794 | 0.628 | 0.527 | 0.578 | 0.598 |
-| bm25_ctx | 0.431 | 0.681 | 0.736 | 0.889 | 0.917 | 0.291 | 0.500 | 0.562 | 0.742 | 0.801 | 0.576 | 0.493 | 0.554 | 0.571 |
-| e5-small_raw | 0.333 | 0.514 | 0.611 | 0.736 | 0.792 | 0.223 | 0.353 | 0.434 | 0.545 | 0.622 | 0.458 | 0.374 | 0.411 | 0.434 |
-| e5-small_ctx | 0.319 | 0.500 | 0.528 | 0.694 | 0.792 | 0.192 | 0.323 | 0.364 | 0.538 | 0.664 | 0.437 | 0.327 | 0.385 | 0.422 |
-| e5-base_raw | 0.444 | 0.639 | 0.681 | 0.764 | 0.819 | 0.327 | 0.460 | 0.509 | 0.611 | 0.676 | 0.553 | 0.471 | 0.504 | 0.523 |
-| e5-base_ctx | 0.361 | 0.611 | 0.667 | 0.750 | 0.806 | 0.255 | 0.436 | 0.499 | 0.597 | 0.680 | 0.504 | 0.440 | 0.469 | 0.495 |
-| e5-large_raw | 0.361 | 0.597 | 0.639 | 0.681 | 0.750 | 0.242 | 0.454 | 0.478 | 0.549 | 0.630 | 0.483 | 0.416 | 0.442 | 0.466 |
-| e5-large_ctx | 0.389 | 0.611 | 0.681 | 0.778 | 0.833 | 0.258 | 0.411 | 0.512 | 0.603 | 0.676 | 0.518 | 0.440 | 0.467 | 0.489 |
+| Config | Hit@1 | Hit@3 | Hit@5 | Hit@10 | Hit@20 | R@1 | R@3 | R@5 | R@10 | R@20 | MRR@20 | nDCG@5 | nDCG@10 | nDCG@20 | Extrait@10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| bm25_raw | 0.514 | 0.667 | 0.750 | 0.889 | 0.931 | 0.352 | 0.492 | 0.570 | 0.728 | 0.794 | 0.628 | 0.527 | 0.578 | 0.598 | 0.906 |
+| bm25_ctx | 0.431 | 0.681 | 0.736 | 0.889 | 0.917 | 0.291 | 0.500 | 0.562 | 0.742 | 0.801 | 0.576 | 0.493 | 0.554 | 0.571 | 0.906 |
+| e5-small_raw | 0.333 | 0.514 | 0.611 | 0.736 | 0.792 | 0.223 | 0.353 | 0.434 | 0.545 | 0.622 | 0.458 | 0.374 | 0.411 | 0.434 | 0.594 |
+| e5-small_ctx | 0.319 | 0.500 | 0.528 | 0.694 | 0.792 | 0.192 | 0.323 | 0.364 | 0.538 | 0.664 | 0.437 | 0.327 | 0.385 | 0.422 | 0.562 |
+| e5-base_raw | 0.444 | 0.639 | 0.681 | 0.764 | 0.819 | 0.327 | 0.460 | 0.509 | 0.611 | 0.676 | 0.553 | 0.471 | 0.504 | 0.523 | 0.594 |
+| e5-base_ctx | 0.361 | 0.611 | 0.667 | 0.750 | 0.806 | 0.255 | 0.436 | 0.499 | 0.597 | 0.680 | 0.504 | 0.440 | 0.469 | 0.495 | 0.562 |
+| e5-large_raw | 0.361 | 0.597 | 0.639 | 0.681 | 0.750 | 0.242 | 0.454 | 0.478 | 0.549 | 0.630 | 0.483 | 0.416 | 0.442 | 0.466 | 0.562 |
+| e5-large_ctx | 0.389 | 0.611 | 0.681 | 0.778 | 0.833 | 0.258 | 0.411 | 0.512 | 0.603 | 0.676 | 0.518 | 0.440 | 0.467 | 0.489 | 0.625 |
+
+Extrait@10 : part des 32 questions avec extrait exact (questions Claude) dont un chunk de la bonne société du top 10 contient l'extrait.
 
 ## Par entreprise et par auteur (Hit@10 / Recall@10 / MRR@20)
 
@@ -58,16 +62,18 @@ Effectifs : LVMH 36, Safran 36, Claude 32, utilisateur 40.
 | e5-base_ctx - e5-base_raw | -0.014 [-0.083, +0.056] | -0.014 [-0.077, +0.044] | -0.049 [-0.095, -0.006] | -0.035 [-0.072, +0.000] |
 | e5-large_ctx - e5-large_raw | +0.097 [+0.014, +0.181] | +0.053 [-0.015, +0.127] | +0.034 [-0.031, +0.099] | +0.025 [-0.025, +0.072] |
 
-## Complémentarité BM25 / dense (Hit@10)
+## Complémentarité BM25 / dense à budget égal (20 chunks)
 
-| Dense | Dense seul | BM25 seul | Ratées par les deux | Hit@10 union | Recall top 10 + 10 |
-|---|---|---|---|---|---|
-| e5-small_raw | 1 | 12 | 7 | 0.903 | 0.774 |
-| e5-base_raw | 2 | 11 | 6 | 0.917 | 0.785 |
-| e5-large_raw | 1 | 16 | 7 | 0.903 | 0.778 |
-| e5-small_ctx | 1 | 15 | 7 | 0.903 | 0.775 |
-| e5-base_ctx | 1 | 11 | 7 | 0.903 | 0.791 |
-| e5-large_ctx | 2 | 10 | 6 | 0.917 | 0.792 |
+Union 10 + 10 : BM25 top 10 puis dense top 10 sans doublons, complétée en alternant BM25 et dense jusqu'à 20 chunks.
+
+| Dense | Dense seul @10 | BM25 seul @10 | Ratées par les deux @10 | Hit@20 BM25 / dense / union | R@20 BM25 / dense / union | ΔHit@20 union − BM25 [IC] | ΔR@20 union − BM25 [IC] |
+|---|---|---|---|---|---|---|---|
+| e5-small_raw | 1 | 12 | 7 | 0.931 / 0.792 / 0.917 | 0.794 / 0.622 / 0.781 | -0.014 [-0.069, +0.028] | -0.013 [-0.047, +0.019] |
+| e5-base_raw | 2 | 11 | 6 | 0.931 / 0.819 / 0.931 | 0.794 / 0.676 / 0.792 | +0.000 [-0.042, +0.042] | -0.002 [-0.038, +0.034] |
+| e5-large_raw | 1 | 16 | 7 | 0.931 / 0.750 / 0.917 | 0.794 / 0.630 / 0.790 | -0.014 [-0.069, +0.028] | -0.004 [-0.040, +0.031] |
+| e5-small_ctx | 1 | 15 | 7 | 0.917 / 0.792 / 0.903 | 0.801 / 0.664 / 0.778 | -0.014 [-0.069, +0.028] | -0.022 [-0.060, +0.012] |
+| e5-base_ctx | 1 | 11 | 7 | 0.917 / 0.806 / 0.903 | 0.801 / 0.680 / 0.804 | -0.014 [-0.069, +0.028] | +0.003 [-0.029, +0.034] |
+| e5-large_ctx | 2 | 10 | 6 | 0.917 / 0.833 / 0.917 | 0.801 / 0.676 / 0.803 | +0.000 [-0.042, +0.042] | +0.002 [-0.030, +0.032] |
 
 ## Désaccords (Hit@10) : questions gagnées / perdues
 
@@ -86,19 +92,23 @@ Effectifs : LVMH 36, Safran 36, Claude 32, utilisateur 40.
 
 ## Coûts
 
-| Config | Encodage requête P50 / P95 (ms) | Recherche P50 / P95 (ms) | Total P50 / P95 (ms) |
-|---|---|---|---|
-| bm25_raw | 0.0 / 0.0 | 0.60 / 0.88 | 0.6 / 0.9 |
-| bm25_ctx | 0.0 / 0.0 | 0.70 / 3.13 | 0.7 / 3.1 |
-| e5-small_raw | 7.0 / 13.0 | 0.04 / 0.05 | 7.1 / 13.1 |
-| e5-small_ctx | 7.0 / 13.0 | 0.04 / 0.05 | 7.1 / 13.1 |
-| e5-base_raw | 11.7 / 67.0 | 0.06 / 0.09 | 11.8 / 67.1 |
-| e5-base_ctx | 11.7 / 67.0 | 0.07 / 0.08 | 11.8 / 67.1 |
-| e5-large_raw | 27.7 / 56.7 | 0.18 / 0.20 | 27.9 / 56.9 |
-| e5-large_ctx | 27.7 / 56.7 | 0.16 / 0.19 | 27.9 / 56.9 |
+Pour BM25, « encodage requête » = analyse linguistique de la requête par l'analyseur français d'Elasticsearch (appel HTTP local `_analyze`).
 
-| Modèle | Dim | Encodage raw (s, chunks/s) | Encodage ctx (s, chunks/s) | RSS max (Mo) | MPS (Mo) | Poids sur disque (Mo) | Embeddings raw (Mo) | Tokens max doc raw / ctx | Tronqués raw / ctx / requêtes |
+| Config | Encodage / analyse requête P50 / P95 (ms) | Recherche P50 / P95 (ms) | Total P50 / P95 (ms) |
+|---|---|---|---|
+| bm25_raw | 0.5 / 1.1 | 0.22 / 0.28 | 0.7 / 1.3 |
+| bm25_ctx | 0.4 / 0.8 | 0.21 / 0.26 | 0.6 / 1.1 |
+| e5-small_raw | 6.9 / 11.9 | 0.04 / 0.05 | 6.9 / 12.0 |
+| e5-small_ctx | 6.9 / 11.9 | 0.04 / 0.05 | 6.9 / 12.0 |
+| e5-base_raw | 11.7 / 13.9 | 0.08 / 0.10 | 11.7 / 14.0 |
+| e5-base_ctx | 11.7 / 13.9 | 0.07 / 0.09 | 11.7 / 14.0 |
+| e5-large_raw | 29.6 / 33.2 | 0.18 / 0.20 | 29.8 / 33.4 |
+| e5-large_ctx | 29.6 / 33.2 | 0.17 / 0.19 | 29.8 / 33.4 |
+
+| Modèle | Dim | Encodage raw (s, chunks/s) | Encodage ctx (s, chunks/s) | RSS max encodage (Mo) | MPS encodage (Mo) | Poids sur disque (Mo) | Embeddings raw (Mo) | Tokens max doc raw / ctx | Tronqués raw / ctx / requêtes |
 |---|---|---|---|---|---|---|---|---|---|
 | e5-small | 384 | 47 s, 89/s | 57 s, 73/s | 1409 | 2190 | 493 | 6.4 | 405 / 483 | 0 / 0 / 0 |
 | e5-base | 768 | 185 s, 22/s | 240 s, 17/s | 1688 | 4372 | 1135 | 12.7 | 405 / 483 | 0 / 0 / 0 |
 | e5-large | 1024 | 689 s, 6/s | 967 s, 4/s | 1986 | 6452 | 2262 | 17.0 | 405 / 483 | 0 / 0 / 0 |
+
+RSS max encodage : pic mémoire du processus Python qui a encodé le corpus (un modèle par processus). MPS : mémoire allouée par le pilote GPU Apple au même moment.

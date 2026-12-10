@@ -1,7 +1,7 @@
 {
   "model": "intfloat/multilingual-e5-small",
   "short": "e5-small",
-  "load_s": 2.582333916099742,
+  "load_s": 2.639383625006303,
   "modules": [
     "Transformer",
     "Pooling",
@@ -67,7 +67,12 @@
       "n_docs": 4146,
       "encode_s": 46.54499195807148,
       "docs_per_s": 89.07510401408571,
-      "cached": false,
+      "batch_size": 64,
+      "peak_rss_mb": 1408.630784,
+      "mps_driver_mb": 2190.180352,
+      "memory_note": "mesure du processus qui a encode raw + ctx (commit eddf3e5)",
+      "cached": true,
+      "cache_key": "1f1b94469fab06eb",
       "norm_min_max": [
         0.9999998807907104,
         1.0000001192092896
@@ -79,7 +84,12 @@
       "n_docs": 4146,
       "encode_s": 57.02983429201413,
       "docs_per_s": 72.69879093056673,
-      "cached": false,
+      "batch_size": 64,
+      "peak_rss_mb": 1408.630784,
+      "mps_driver_mb": 2190.180352,
+      "memory_note": "mesure du processus qui a encode raw + ctx (commit eddf3e5)",
+      "cached": true,
+      "cache_key": "4d56722882511ecd",
       "norm_min_max": [
         0.9999998807907104,
         1.0000001192092896
@@ -88,6 +98,8 @@
       "float32_mb": 6.368256
     }
   },
-  "peak_rss_mb": 1408.630784,
-  "mps_driver_mb": 2190.180352
+  "peak_rss_mb": 1471.873024,
+  "mps_driver_mb": 1110.147072,
+  "encode_peak_rss_mb": 1408.630784,
+  "encode_mps_driver_mb": 2190.180352
 }

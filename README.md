@@ -75,6 +75,8 @@ Détail par jeu de questions dans [`results/results.md`](results/results.md).
 
 Benchmark des embeddings (e5-small, base, large ; recherche exacte, sous-corpus LVMH + Safran) : [`results/bench_embed.md`](results/bench_embed.md). BM25 reste devant tous les modèles E5 ; un modèle plus gros ne suffit pas.
 
+Ablation du contexte (BM25, 5 rapports, avec et sans filtre oracle par société) : [`results/ablation_ctx.md`](results/ablation_ctx.md). Le gain des contextes LLM (+2,8 points de Hit@10) ne vient ni du nom de la société ni du chapitre ; il vient de la description du contenu, surtout pour les tableaux. Le filtre par société vaut plus (+4,5 points, borne haute).
+
 ## Les cinq rapports
 
 Documents d'enregistrement universel 2025, en français, pris sur les sites officiels. Les PDF ne sont pas dans Git : il faut les retélécharger pour reproduire le projet. Détail dans [`data/sources.md`](data/sources.md).

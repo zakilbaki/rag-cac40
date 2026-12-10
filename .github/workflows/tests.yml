@@ -11,5 +11,5 @@ jobs:
         with:
           python-version: "3.12"
       # Tests unitaires seulement : pas d'Elasticsearch, pas de modele, pas d'API.
-      - run: pip install "elasticsearch>=8.14,<9" python-dotenv tqdm pytest
+      - run: pip install "elasticsearch>=8.14,<9" python-dotenv tqdm numpy pytest
       - run: pytest -q tests
