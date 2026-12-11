@@ -1,6 +1,6 @@
 # rag-cac40 : synthèse complète (pipeline, démarche, résultats)
 
-Document autonome destiné à une relecture critique externe. Il décrit le projet du début à l'état actuel (étapes 0 à 4 faites, plus trois études complémentaires), les choix, les résultats chiffrés, les erreurs corrigées et les limites connues. Dépôt : https://github.com/zakilbaki/rag-cac40 (dernier commit : `dd81469`).
+Document autonome destiné à une relecture critique externe. Il décrit le projet du début à l'état actuel (étapes 0 à 4 faites, plus quatre études complémentaires), les choix, les résultats chiffrés, les erreurs corrigées et les limites connues. Dépôt : https://github.com/zakilbaki/rag-cac40 (dernier commit : `5e767ab`).
 
 ---
 
@@ -225,7 +225,59 @@ Conclusions :
 
 ---
 
-## 9. Synthèse transversale
+## 9. Étude 4 : reranking cross-encoder (`eval/rerank.py`, `results/rerank_s40.md`, `results/rerank_rrf.md`)
+
+Question : un cross-encoder placé après la recherche améliore-t-il le classement, et lequel choisir ?
+
+Protocole commun :
+- **Candidats** : BM25, BGE-M3 et RRF (top 100), en raw et en ctx, calculés une fois (`.cache/rerank/cands.json`). Le top d (20 ou 50) est reclassé, puis on garde le top 20.
+- **Texte lu par le reranker** : le même que l'index (raw, ou contexte + chunk). Coupé à 512 tokens : environ 1 % des paires.
+- **Matériel** : sentence-transformers `CrossEncoder`, MPS, float16, lots de 32.
+- **Métriques** : celles de `eval/metrics.py`. IC par bootstrap groupé par question originale (10 000 tirages).
+- **Latence** : recherche + reranking, une requête à la fois, après un passage de chauffe. Sans chauffe, la première config mesurée paie la compilation MPS : c'est une erreur corrigée.
+
+### 9a. Échantillon : bge-reranker-base vs bge-reranker-v2-m3
+
+- **Échantillon** : 40 questions originales stratifiées (4 par société × auteur, graine 0) et leurs 120 reformulations, soit 160 requêtes.
+- **Grille** : 3 recherches × 2 textes × 2 rerankers × 2 profondeurs (20, 50).
+
+| Config (orig / reform.) | Hit@1 | Hit@10 | MRR@20 | Latence P50 |
+|---|---|---|---|---|
+| rrf_ctx sans reranking | 0.475 / 0.375 | 0.875 / 0.700 | 0.583 / 0.478 | 34 ms |
+| rrf_ctx + base@20 | 0.500 / 0.342 | 0.825 / 0.725 | 0.600 / 0.460 | 0.9 s |
+| rrf_ctx + v2-m3@50 | 0.500 / 0.417 | 0.900 / 0.783 | 0.632 / 0.534 | 10.9 s |
+| bm25_raw sans reranking | 0.300 / 0.233 | 0.775 / 0.567 | 0.479 / 0.353 | 1 ms |
+| bm25_raw + v2-m3@50 | 0.475 / 0.350 | 0.850 / 0.717 | 0.611 / 0.477 | 7.6 s |
+
+Constats :
+1. **v2-m3 bat base dans toutes les configs** : MRR de +0.01 à +0.16, jamais négatif.
+2. **base nuit souvent** : sur le dense et RRF, il fait baisser Hit@1 et MRR. Il est donc écarté.
+3. **v2-m3 aide surtout BM25 seul** : Hit@10 reform. +0.15, et les reformulations conceptuelles passent de 0.30 à 0.53. Il compense la faiblesse lexicale.
+
+### 9b. Jeu complet : v2-m3 sur RRF (178 questions + 534 reformulations)
+
+| Config (orig / reform.) | Hit@1 | Hit@10 | MRR@20 | nDCG@10 | Latence P50 / P95 |
+|---|---|---|---|---|---|
+| rrf_raw | 0.567 / 0.401 | 0.871 / 0.736 | 0.661 / 0.509 | 0.614 / 0.483 | 34 / 39 ms |
+| rrf_raw + v2-m3@20 | 0.607 / 0.485 | 0.893 / 0.779 | 0.703 / 0.583 | 0.670 / 0.560 | 3.0 / 3.2 s |
+| rrf_raw + v2-m3@50 | 0.612 / 0.493 | 0.888 / 0.794 | 0.711 / 0.598 | 0.678 / 0.574 | 7.7 / 9.3 s |
+| rrf_ctx | 0.511 / 0.390 | 0.882 / 0.736 | 0.630 / 0.505 | 0.607 / 0.480 | 34 / 39 ms |
+| rrf_ctx + v2-m3@20 | 0.607 / 0.496 | 0.888 / 0.760 | 0.706 / 0.590 | 0.665 / 0.553 | 4.2 / 4.9 s |
+| rrf_ctx + v2-m3@50 | 0.612 / 0.489 | 0.888 / 0.792 | 0.714 / 0.593 | 0.675 / 0.567 | 10.9 / 13.3 s |
+
+Constats :
+1. **Classement amélioré (IC excluant 0)** :
+   - reformulations : Hit@1 de +0.08 à +0.11, MRR de +0.07 à +0.09, nDCG@10 de +0.07 à +0.09 ;
+   - originales : nDCG@10 +0.06.
+2. **Hit@10 des originales inchangé** (de +0.006 à +0.022, non significatif). Sur les reformulations, Hit@10 gagne de +0.04 à +0.06, et les reformulations conceptuelles passent de 0.57 à 0.67.
+3. **Gains et pertes** : sur les reformulations, Hit@1 gagne environ 80 requêtes et en perd environ 30.
+4. **Top 50 vs top 20** : petit gain, seulement sur les reformulations, pour 2,5 fois plus de temps.
+5. **ctx = raw après reranking** : tous les écarts sont au plus de 0.02, avec des IC qui contiennent 0. Sans reranker, raw a même un meilleur Hit@1 sur les originales (0.567 contre 0.511).
+6. **Échantillon vs jeu complet** : même sens des effets. Gains un peu plus faibles, mais IC plus serrés.
+
+---
+
+## 10. Synthèse transversale
 
 | Constat | Preuve | Solidité |
 |---|---|---|
@@ -237,6 +289,10 @@ Conclusions :
 | Le contexte LLM n'aide pas le dense ni la robustesse | Études 1 et 3 | Moyenne |
 | Le filtre par société a le plus gros potentiel (+4,5 pts) | Étude 2 (oracle) | Borne haute, détection réelle non mesurée |
 | Le ground truth est incomplet pour les chiffres phares | Étude 2, 4 cas | Forte sur ces cas ; ampleur globale inconnue |
+| bge-reranker-v2-m3 améliore le classement de RRF (Hit@1, MRR, nDCG), surtout sur les reformulations | Étude 4, jeu complet | Moyenne à forte (IC excluant 0) ; Hit@10 des originales inchangé |
+| bge-reranker-base n'est pas utile | Étude 4, échantillon de 40 | Moyenne |
+| Après reranking v2-m3, le contexte LLM n'apporte plus rien | Étude 4 | Moyenne |
+| Le reranking coûte cher en local : 3 s (top 20) à 8 s (top 50) par requête | Étude 4, MPS | Spécifique à la machine |
 
 Pistes déjà identifiées (non encore faites) :
 - détection automatique de la société dans la question, puis filtre ;
@@ -244,12 +300,13 @@ Pistes déjà identifiées (non encore faites) :
 - compléter les pages de référence (version séparée, validation humaine) ;
 - jeu de test indépendant, questions non ancrées par extrait exact ;
 - BGE-M3 en mode sparse + dense (FlagEmbedding) ;
-- reranker (bge-reranker-base) pas encore évalué ;
+- choix final : RRF raw + v2-m3 top 20 ou top 50, ou RRF sans reranker (latence) ;
+- reranker plus léger ou GPU serveur pour réduire la latence ;
 - étape 5 : génération des réponses, refus sur les 22 questions sans réponse.
 
 ---
 
-## 10. Erreurs rencontrées et corrigées
+## 11. Erreurs rencontrées et corrigées
 
 1. Vecteurs de `cac40_ctx` identiques à `raw` (le contexte n'entrait pas dans l'embedding) → corrigé, test ajouté, réindexé.
 2. Affirmation erronée d'une troncature à 512 tokens → vérifiée fausse (max 483), retirée.
@@ -257,10 +314,12 @@ Pistes déjà identifiées (non encore faites) :
 4. Mesure mémoire faussée par la réutilisation du cache → mémoire d'encodage stockée dans les métadonnées du cache.
 5. Extraits de texte des rapports présents dans un `summary.json` → supprimés.
 6. Coupure réseau pendant le téléchargement de BGE-M3 → relancé, caches d'embeddings vérifiés (712 requêtes = 178 × 4 par modèle).
+7. Latence du reranking faussée : la première config mesurée payait la compilation MPS (raw plus lent que ctx avec base) → passage de chauffe complet avant la mesure, puis nouvelle mesure.
+8. Notes de tableau fausses en mode échantillon (« 178 requêtes », « 50 questions ») → calculées à partir des données.
 
 ---
 
-## 11. Limites globales et biais possibles
+## 12. Limites globales et biais possibles
 
 - **Jeu de développement unique** (178 questions) utilisé pour tous les choix : risque de sur-ajustement des conclusions.
 - **Biais d'ancrage lexical** des questions Claude (pages trouvées par extrait exact) ; questions utilisateur générées avec ChatGPT.
@@ -270,11 +329,12 @@ Pistes déjà identifiées (non encore faites) :
 - **Oracle** = borne haute.
 - **Une seule machine** (MacBook, MPS) pour les latences ; latence ES de l'étape 4 non comparable aux latences Python des études.
 - **Écart ES / études** : l'étape 4 dense utilise HNSW (approché), les études le cosinus exact (écarts de l'ordre de 0,005).
+- **Reranking** : BM25 seul et dense seul reclassés uniquement sur l'échantillon de 40 ; latence mesurée sur 40 requêtes, sur Mac.
 - **Génération non évaluée** : tout ce document porte sur le retrieval seul.
 
 ---
 
-## 12. Reproduire
+## 13. Reproduire
 
 ```bash
 python -m src.extract && python -m src.chunk
@@ -285,14 +345,19 @@ python -m eval.run                       # étape 4
 python -m eval.bench_embed all           # étude 1
 python -m eval.ablation_ctx              # étude 2
 python -m eval.robustness encode-all && python -m eval.robustness run   # étude 3
+python -m eval.rerank cands                                              # étude 4 : candidats
+python -m eval.rerank score --model base --sample && python -m eval.rerank score --model v2m3 --sample
+python -m eval.rerank latency --model base --sample && python -m eval.rerank latency --model v2m3 --sample
+python -m eval.rerank run --sample                                       # 9a
+python -m eval.rerank score --model v2m3 --rrf && python -m eval.rerank run --rrf   # 9b
 pytest -q tests
 ```
 
-Fichiers de résultats : `results/results.md`, `results/bench_embed.md`, `results/ablation_ctx.md`, `results/robustness.md`, et pour chaque étude les dossiers `runs/` (détail par question), `summary.json`, `tables.md`.
+Fichiers de résultats : `results/results.md`, `results/bench_embed.md`, `results/ablation_ctx.md`, `results/robustness.md`, `results/rerank_s40.md`, `results/rerank_rrf.md`, et pour chaque étude les dossiers `runs/` (détail par question), `summary.json`, `tables.md`.
 
 ---
 
-## 13. Questions ouvertes pour la relecture
+## 14. Questions ouvertes pour la relecture
 
 1. Les conclusions sont-elles robustes au biais lexical du jeu et à l'incomplétude du ground truth ?
 2. Le choix « RRF BM25 + BGE-M3 » est-il justifié, ou faut-il d'abord un jeu de test indépendant ?
@@ -300,3 +365,5 @@ Fichiers de résultats : `results/results.md`, `results/bench_embed.md`, `result
 4. Les reformulations conceptuelles sont-elles représentatives de vraies questions d'utilisateurs ?
 5. Faut-il garder le Contextual Retrieval (gain faible, coût de production élevé hors interface manuelle) ?
 6. Quelles métriques et quel protocole pour l'étape 5 (fidélité, citations, refus) ?
+7. Le gain de classement du reranker (Hit@1 +0.1 sur les reformulations) justifie-t-il 3 à 8 s par requête ? Le Hit@10 des originales ne bouge pas.
+8. Top 20 ou top 50 : le plafond RRF passe de 0.82 à 0.91 sur les reformulations, mais le gain mesuré reste petit.
