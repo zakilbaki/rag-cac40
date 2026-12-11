@@ -16,6 +16,7 @@ Usage :
     python -m eval.rerank run                      # metriques, IC, tableaux
 Option --sample : echantillon stratifie de 40 questions originales (4 par societe et par auteur)
 avec leurs reformulations, profondeurs 20 et 50 seulement ; sorties dans results/rerank_s40/.
+Option --rrf : toutes les questions, candidats RRF seuls, profondeurs 20 et 50 ; sorties dans results/rerank_rrf/.
 """
 
 from __future__ import annotations
@@ -52,7 +53,7 @@ N_BOOT = 10_000
 MAIN = ("hit@1", "hit@5", "hit@10", "recall@10", "mrr@20", "ndcg@10")
 N_SAMPLE = 40
 # perimetre courant ; set_sample() le restreint a l'echantillon
-SCOPE = {"depths": DEPTHS, "oids": None, "out": OUT, "suffix": ""}
+SCOPE = {"depths": DEPTHS, "oids": None, "out": OUT, "suffix": "", "retrievers": RETRIEVERS}
 
 
 def sample_oids() -> list[str]:
@@ -69,6 +70,11 @@ def sample_oids() -> list[str]:
 
 def set_sample() -> None:
     SCOPE.update(depths=(20, 50), oids=sample_oids(), out=ROOT / "results/rerank_s40", suffix="_s40")
+
+
+def set_rrf() -> None:
+    """Toutes les questions, candidats RRF seuls, profondeurs 20 et 50 ; latence reprise de l'echantillon (memes candidats RRF)."""
+    SCOPE.update(depths=(20, 50), out=ROOT / "results/rerank_rrf", suffix="_s40", retrievers=("rrf",))
 
 
 def scoped_queries() -> list[dict]:
@@ -130,7 +136,7 @@ def load_cands() -> dict:
 
 def needed(C: dict, qid: str, v: str, depth: int = MAXD) -> list[str]:
     seen: dict[str, None] = {}
-    for x in RETRIEVERS:
+    for x in SCOPE["retrievers"]:
         for d in C["lists"][f"{x}_{v}"][qid][:depth]:
             seen.setdefault(d)
     return list(seen)
@@ -235,7 +241,7 @@ def run() -> None:
     OUT = SCOPE["out"]
 
     tops: dict[str, dict[str, list[str]]] = {}
-    for x in RETRIEVERS:
+    for x in SCOPE["retrievers"]:
         for v in VARIANTS:
             base = C["lists"][f"{x}_{v}"]
             tops[f"{x}_{v}"] = {q["qid"]: base[q["qid"]][:TOP] for q in qs}
@@ -349,7 +355,7 @@ def ceiling(qs, oids, C, paras) -> dict:
         return float(any(docs[d]["company"] == o["company"] and set(docs[d]["pages"]) & set(o["pages"]) for d in lst))
 
     out = {}
-    for x in RETRIEVERS:
+    for x in SCOPE["retrievers"]:
         for v in VARIANTS:
             L = C["lists"][f"{x}_{v}"]
             out[f"{x}_{v}"] = {g: {d: statistics.mean(statistics.mean(hit(f"{o}#{t}", L[f"{o}#{t}"][:d]) for t in ts) for o in oids)
@@ -414,9 +420,12 @@ def main() -> None:
     ap.add_argument("cmd", choices=["cands", "score", "latency", "run"])
     ap.add_argument("--model", choices=list(RERANKERS))
     ap.add_argument("--sample", action="store_true", help="echantillon stratifie de 40 questions, profondeurs 20 et 50")
+    ap.add_argument("--rrf", action="store_true", help="toutes les questions, candidats RRF seuls, profondeurs 20 et 50")
     args = ap.parse_args()
     if args.sample:
         set_sample()
+    if args.rrf:
+        set_rrf()
     if args.cmd == "cands":
         cands()
     elif args.cmd == "score":

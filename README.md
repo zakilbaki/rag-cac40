@@ -81,6 +81,8 @@ Robustesse aux reformulations (178 questions × 3 reformulations, BM25 / e5-smal
 
 Reranking, échantillon stratifié de 40 questions × 4 formulations (bge-reranker-base vs bge-reranker-v2-m3, BM25 / BGE-M3 / RRF, raw / ctx, top 20 / 50) : [`results/rerank_s40.md`](results/rerank_s40.md). v2-m3 bat base partout ; base dégrade souvent RRF et le dense. Meilleure config : RRF ctx + v2-m3 top 50 (Hit@10 reform. +0.08, originales non significatif), pour environ 11 s par requête sur Mac (MPS). Architecture non encore choisie.
 
+Reranking v2-m3 sur RRF, toutes les questions (178 + 534 reformulations) : [`results/rerank_rrf.md`](results/rerank_rrf.md). Gain net sur le classement (reform. : Hit@1 +0.08 à +0.11, MRR +0.07 à +0.09), Hit@10 des originales inchangé. Après reranking, ctx = raw. rrf_raw + v2-m3 top 20 : 3 s par requête sur Mac.
+
 ## Les cinq rapports
 
 Documents d'enregistrement universel 2025, en français, pris sur les sites officiels. Les PDF ne sont pas dans Git : il faut les retélécharger pour reproduire le projet. Détail dans [`data/sources.md`](data/sources.md).
