@@ -79,6 +79,8 @@ Ablation du contexte (BM25, 5 rapports, avec et sans filtre oracle par société
 
 Robustesse aux reformulations (178 questions × 3 reformulations, BM25 / e5-small / e5-base / BGE-M3 / RRF) : [`results/robustness.md`](results/robustness.md). BM25 perd 20 points de Hit@10 après reformulation (44 sur les reformulations conceptuelles), le dense 5 à 11. RRF BM25 + BGE-M3 est la plus robuste ; le contexte LLM ne change rien à la robustesse.
 
+Reranking, échantillon stratifié de 40 questions × 4 formulations (bge-reranker-base vs bge-reranker-v2-m3, BM25 / BGE-M3 / RRF, raw / ctx, top 20 / 50) : [`results/rerank_s40.md`](results/rerank_s40.md). v2-m3 bat base partout ; base dégrade souvent RRF et le dense. Meilleure config : RRF ctx + v2-m3 top 50 (Hit@10 reform. +0.08, originales non significatif), pour environ 11 s par requête sur Mac (MPS). Architecture non encore choisie.
+
 ## Les cinq rapports
 
 Documents d'enregistrement universel 2025, en français, pris sur les sites officiels. Les PDF ne sont pas dans Git : il faut les retélécharger pour reproduire le projet. Détail dans [`data/sources.md`](data/sources.md).
