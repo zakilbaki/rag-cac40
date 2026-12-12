@@ -15,7 +15,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · Pipeline finale : migration du dense vers BGE-M3 (`cac40_bgem3`) | fait |
 | 5 · Pipeline finale : RRF + reranker v2-m3 + filtre société (`src/search.retrieve`, [`results/pipeline_step3.md`](results/pipeline_step3.md)) | fait |
 | 5 · Pipeline finale : RAG standard Gemini (`src/rag.py`, [`results/rag_trials.md`](results/rag_trials.md)) | fait |
-| 5 · Pipeline finale : évaluation des réponses, citations, abstention ([protocole](docs/protocole_eval_rag.md)) | protocole à valider |
+| 5 · Pipeline finale : évaluation des réponses, citations, abstention ([protocole](docs/protocole_eval_rag.md), [annotations](docs/annotations_rag_relecture.md)) | annotations à valider |
 | 5 · Agent LangGraph, API, MCP, Streamlit | à faire |
 | 6 · README final | à faire |
 

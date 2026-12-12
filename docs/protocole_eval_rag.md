@@ -1,6 +1,6 @@
 # Protocole d'évaluation du RAG standard (proposition, à valider)
 
-Statut : **non lancé**. Le protocole est fixé avant tout calcul : aucun choix ne sera ajusté après avoir vu les résultats.
+Statut : **validé, non lancé** (annotations en relecture : `eval/rag_annotations.jsonl`, `docs/annotations_rag_relecture.md`). Le protocole est fixé avant tout calcul : aucun choix ne sera ajusté après avoir vu les résultats.
 
 ## 1. Système évalué
 
@@ -55,7 +55,7 @@ Les fichiers de questions existants ne sont pas modifiés.
 | `expected` | `answer` (questions A) ou `abstain` (questions U) |
 | `key_facts` | Ce qu'une réponse complète doit contenir. `type` vaut `number` (contrôle automatique possible) ou `text`. `required: false` marque un détail non exigé. |
 | `key_facts[].evidence_pages` | Les **preuves de référence** : pages où le fait se trouve. On en tire les chunks de référence (chunks qui recouvrent ces pages). |
-| `accept_clarify` | `true` par défaut pour les questions N. Une clarification y compte comme une bonne réponse, au même titre qu'une réponse juste sur la société de référence. Pour une question U sans société, l'abstention et la clarification sont toutes deux acceptées. |
+| `accept_clarify` | `true` seulement si la question est réellement ambiguë (champ `ambiguous` : aucune société nommée et aucun élément propre à une seule société). La clarification y est correcte, comme une réponse juste sur la société de référence. Ailleurs, une clarification est une erreur. |
 | `accepted_companies` | Une réponse portant sur une autre société est comptée « mauvaise société ». |
 
 ## 4. Métriques
