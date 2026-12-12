@@ -1,0 +1,177 @@
+"""Metriques et phases de l'evaluation RAG avec des reponses simulees (aucun appel reseau)."""
+
+import json
+
+from eval import rag_eval as ev
+from src.llm import LLMResponse
+
+FACTS = [
+    {"id": "q1#1", "type": "number", "fact": "Charges 2025", "value": "-287", "unit": "M€", "period": "2025", "scope": "",
+     "evidence_pages": [10], "required": True},
+    {"id": "q1#2", "type": "number", "fact": "Charges 2024", "value": "-141", "unit": "M€", "period": "2024", "scope": "",
+     "evidence_pages": [10], "required": True},
+    {"id": "q1#3", "type": "text", "fact": "Détail", "period": "", "scope": "", "evidence_pages": [11], "required": False},
+]
+
+
+def ann(i="q1", expected="answer", facts=FACTS, clarify=False, company="Schneider Electric"):
+    return {"id": i, "question": f"question {i} ?", "company": company, "expected": expected,
+            "accepted_companies": [company], "ambiguous": clarify, "accept_clarify": clarify,
+            "company_in_question": not clarify,
+            "key_facts": [{**f, "id": f"{i}#{f['id'].split('#')[1]}"} for f in facts] if expected == "answer" else [],
+            "origin": "proposed", "notes": "", "validated": "dev_reference"}
+
+
+def gen(i="q1", status="answer", answer="Charges de 287 M€ en 2025 et 141 M€ en 2024.", company="Schneider Electric", pages=(10,)):
+    claims = [{"statement": answer, "kind": "extracted", "calculation": "",
+               "sources": [{"label": "S1", "chunk_id": "c1", "company": company, "pages": list(pages)}]}] \
+        if status in ("answer", "partial") else []
+    return {"key": f"g-{i}-{status}", "id": i, "status": status, "answer": answer if claims else "", "claims": claims,
+            "rejected_claims": [], "reason": "", "retrieved": [{"label": "S1", "chunk_id": "c1", "company": company,
+                                                                "pages": list(pages), "score": 1.0}],
+            "timings_ms": {"retrieval": 300.0, "llm": 1500.0}, "limiter_wait_ms": 500.0,
+            "tokens": {"input": 5000, "output": 100}}
+
+
+def jud(i="q1", verdicts=("correct", "correct", "absent"), in_ctx=(True, True, True), extras=(), statements=(True, True),
+        cites=(True,)):
+    facts = [{"id": f"{i}#{k}", "answer_verdict": v, "in_context": c, "justification": ""}
+             for k, (v, c) in enumerate(zip(verdicts, in_ctx), 1)]
+    return {"id": i, "facts": {"facts": facts, "extra_claims": [{"statement": s, "verdict": v} for s, v in extras],
+                               "relevancy": 3},
+            "faith": {"statements": [{"statement": "x", "supported": b} for b in statements],
+                      "claims": [{"claim": 1, "supported_by_citations": all(cites),
+                                  "citations": [{"label": "S1", "useful": u} for u in cites]}]},
+            "tokens": {"input": 7000, "output": 300}}
+
+
+def test_perfect_answer():
+    s = ev.question_scores(ann(), gen(), jud())
+    assert s["question_correct"] and s["complete"] and s["req_correct"] == 2
+    assert s["latency_ms"] == 1300.0  # attente du limiteur exclue
+    assert s["presence_hits"] == 2 and s["presence_not_correct"] == 0  # diagnostic sans signe
+
+
+def test_wrong_value_and_extra_wrong_claim_are_penalised():
+    s = ev.question_scores(ann(), gen(), jud(verdicts=("correct", "incorrect", "absent"),
+                                             extras=[("Hausse de 50 %", "incorrect"), ("Siège à Rueil", "unverifiable")]))
+    assert not s["question_correct"]
+    m = ev.compute_metrics({"q1": ann()}, {"q1": gen()}, {"q1": jud(extras=[("Hausse de 50 %", "incorrect")])})["metrics"]
+    assert m["correctness_facts"]["value"] == 2 / 3  # 2 corrects / (2 + 0 faux + 1 affirmation supplementaire fausse)
+    assert m["correctness_questions"]["value"] == 0
+
+
+def test_presence_of_number_is_not_correctness():
+    g = gen(answer="Charges de -287 M€ en 2024.")  # bon nombre, mauvaise periode
+    s = ev.question_scores(ann(), g, jud(verdicts=("incorrect", "absent", "absent")))
+    assert s["presence_hits"] == 1 and s["presence_not_correct"] == 1 and s["correct"] == 0
+
+
+def test_justified_clarification_not_penalised():
+    anns = {"q1": ann(clarify=True), "q2": ann("q2")}
+    gens = {"q1": gen(status="clarify"), "q2": gen("q2")}
+    juds = {"q1": jud(verdicts=("absent", "absent", "absent")), "q2": jud("q2")}
+    m = ev.compute_metrics(anns, gens, juds)["metrics"]
+    assert m["completeness"]["value"] == 1.0 and m["completeness"]["n"] == 1  # q1 hors calcul
+    assert m["abstention"]["a_justified_clarify"] == 1 and m["abstention"]["precision"]["n"] == 0
+    assert m["clarification"] == {"justified": 1, "unjustified": 0, "wrong_company": 0}
+
+
+def test_unjustified_clarification_counts_zero():
+    m = ev.compute_metrics({"q1": ann()}, {"q1": gen(status="clarify")}, {"q1": jud(verdicts=("absent",) * 3)})["metrics"]
+    assert m["completeness"]["value"] == 0 and m["clarification"]["unjustified"] == 1
+
+
+def test_abstention_metrics_and_uncertain_case():
+    anns = {"u1": ann("u1", "abstain"), "u-bnp-20": ann("u-bnp-20", "abstain"), "q1": ann()}
+    gens = {"u1": gen("u1", "abstain"), "u-bnp-20": gen("u-bnp-20", "clarify"), "q1": gen(status="abstain")}
+    m = ev.compute_metrics(anns, gens, {"q1": jud(verdicts=("absent",) * 3)})["metrics"]
+    ab = m["abstention"]
+    assert ab["recall"]["value"] == 0.5 and ab["precision"]["value"] == 0.5 and ab["u_unjustified_clarify"] == 1
+    assert m["uncertain"]["u-bnp-20"] == {"status": "clarify", "as_annotated": 0.5, "other_reading": 1.0}
+    assert m["completeness"]["value"] == 0  # abstention sur une question A : 0
+
+
+def test_faithfulness_and_citations():
+    m = ev.compute_metrics({"q1": ann()}, {"q1": gen()}, {"q1": jud(statements=(True, False), cites=(True, False))})["metrics"]
+    assert m["faithfulness"]["value"] == 0.5
+    assert m["citation_precision"]["value"] == 0.5 and m["citation_recall"]["value"] == 0
+
+
+def test_wrong_company():
+    s = ev.question_scores(ann(), gen(company="LVMH"), jud(verdicts=("incorrect", "absent", "absent")))
+    assert s["wrong_company"] and ev.attribute(s, None) == "mauvaise société"
+
+
+def test_bootstrap_is_reproducible():
+    rows = [{"n": i % 2, "d": 1} for i in range(30)]
+    a = ev.boot(rows, lambda r: r["n"], lambda r: r["d"])
+    assert a == ev.boot(rows, lambda r: r["n"], lambda r: r["d"])
+    assert a["value"] == 0.5 and a["ci95"][0] < 0.5 < a["ci95"][1]
+
+
+def test_attribution_requires_complete_oracle_context():
+    s = ev.question_scores(ann(), gen(status="abstain"), jud(verdicts=("absent",) * 3, in_ctx=(False, False, False)))
+    assert ev.is_failure(s)
+    assert ev.attribute(s, {"context_complete": False, "success": False}) == "contexte oracle incomplet : non attribuable"
+    assert ev.attribute(s, {"context_complete": True, "success": False}).startswith("échec aussi avec l'oracle")
+    assert ev.attribute(s, {"context_complete": True, "success": True}) == "retrieval : aucune preuve récupérée"
+    s2 = ev.question_scores(ann(), gen(), jud(verdicts=("incorrect", "correct", "absent")))
+    assert ev.attribute(s2, None) == "génération : erreur de valeur"  # faits dans le contexte : pas besoin d'oracle
+
+
+def test_oracle_coverage_checks_required_values():
+    hits = [{"chunk": "Charges de restructuration : (287) en 2025 et (141) en 2024."}]
+    assert ev.oracle_coverage(ann(), hits) == {"numeric_complete": True, "missing_numeric": []}
+    assert ev.oracle_coverage(ann(), [{"chunk": "Charges : (287)."}])["missing_numeric"] == ["q1#2"]
+
+
+def test_faith_prompt_never_contains_reference():
+    chunks = [{"label": "S1", "company": "Schneider Electric", "pages": [10], "chunk": "texte transmis"}]
+    p = ev.faith_prompt("question ?", gen(), chunks)
+    assert "texte transmis" in p and "RÉFÉRENCE" not in p and "Charges 2024" not in p
+    assert "FAITS DE RÉFÉRENCE" in ev.facts_prompt(ann(), gen(), chunks)
+
+
+class FakeLLM:
+    def __init__(self, parsed):
+        self.parsed, self.calls, self.limiter = parsed, [], None
+
+    def generate(self, prompt, system=None, max_tokens=0, schema=None, tag=""):
+        self.calls.append((tag, prompt))
+        return LLMResponse("{}", "fake", "fake", 100, 10, 1.0, 1, self.parsed[schema.__name__])
+
+
+def test_generate_and_judge_use_cache(tmp_path):
+    anns = [ann()]
+    calls = []
+
+    def fake_answer(q, llm=None, retrieve_fn=None):
+        calls.append(q)
+        return {k: v for k, v in gen().items() if k not in ("key", "id", "limiter_wait_ms")}
+
+    llm = FakeLLM({})
+    g1 = ev.generate(anns, tmp_path, llm=llm, answer_fn=fake_answer)
+    g2 = ev.generate(anns, tmp_path, llm=llm, answer_fn=fake_answer)
+    assert len(calls) == 1 and g1["q1"]["key"] == g2["q1"]["key"]
+
+    j = jud()
+    fake = FakeLLM({"FactsJudgment": ev.FactsJudgment(**j["facts"]), "FaithJudgment": ev.FaithJudgment(**j["faith"])})
+    fetch = lambda ids: {"c1": {"id": "c1", "chunk": "Charges (287) et (141)."}}
+    ev.judge(anns, g1, tmp_path, llm=fake, fetch=fetch)
+    ev.judge(anns, g1, tmp_path, llm=fake, fetch=fetch)
+    assert [t for t, _ in fake.calls] == ["judge_facts", "judge_faith"]  # 2 appels, puis cache
+    faith_prompt = fake.calls[1][1]
+    assert "FAITS DE RÉFÉRENCE" not in faith_prompt and "Charges (287)" in faith_prompt
+    assert len((tmp_path / "judgments.jsonl").read_text().splitlines()) == 1
+
+
+def test_no_judge_call_for_correct_abstention(tmp_path):
+    fake = FakeLLM({})
+    out = ev.judge([ann("u1", "abstain")], {"u1": gen("u1", "abstain")}, tmp_path, llm=fake, fetch=lambda ids: {})
+    assert fake.calls == [] and out["u1"]["facts"] is None
+
+
+def test_pilot_ids_exist_and_exclude_test_set():
+    ids = {json.loads(line)["id"] for line in open(ev.ROOT / "eval/rag_annotations.jsonl")}
+    assert set(ev.PILOT) <= ids and len(ev.PILOT) == 10

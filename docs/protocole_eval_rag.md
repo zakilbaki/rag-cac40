@@ -178,7 +178,7 @@ On compare la génération à deux sources : les chunks récupérés, et les pre
 - chunks qui recouvrent `evidence_pages`, au plus 10, classés par le reranker. La médiane est de 7 chunks par question, et le 90e centile de 16 ;
 - même prompt, même modèle.
 
-On estime 50 à 70 requêtes. Pour une réussite témoin, un échec avec l'oracle signale un problème de prompt ou d'annotation. Lecture du résultat :
+Avant d'attribuer un échec au générateur, on vérifie que le contexte oracle contient tous les faits requis : valeurs chiffrées cherchées dans le texte (sans LLM) et présence jugée par le juge. Sinon la question est classée « contexte oracle incomplet : non attribuable ». On estime 50 à 70 requêtes. Pour une réussite témoin, un échec avec l'oracle signale un problème de prompt ou d'annotation. Lecture du résultat :
 - **réussite avec l'oracle, échec avec les chunks récupérés** : erreur de retrieval confirmée ;
 - **échec dans les deux cas** : erreur de génération, ou annotation à revoir.
 
@@ -196,10 +196,12 @@ Le rapport donne la matrice, les effectifs de chaque catégorie et 3 exemples pa
 
 ## 6. Juge LLM
 
-- **Appel** : un seul par question, avec une sortie structurée. Il regroupe tous les jugements : faits (réponse et contexte), énoncés pour Faithfulness, affirmations et citations, et Relevancy.
-- **Entrées** : la question, les faits clés, la réponse, les affirmations avec le texte des chunks cités, et les 10 chunks transmis. Environ 7 000 tokens.
+- **Deux appels séparés** par question répondue, avec une sortie structurée (`eval/rag_eval.py`) :
+  - **facts** : faits clés (correct, incorrect ou absent), présence de chaque fait dans le contexte, affirmations supplémentaires, Relevancy. Entrées : question, réponse, faits clés, 10 chunks transmis. Fait aussi pour les questions A sans réponse (présence des faits dans le contexte, pour la section 5).
+  - **faith** : Faithfulness et citations. Entrées : question, réponse avec ses affirmations, et **uniquement les chunks transmis au générateur**. Ni faits clés ni preuves de référence dans ce prompt (vérifié par un test).
+  - Aucun appel pour une abstention correcte sur une question U.
 - **Modèle retenu** : `gemini-3.1-flash-lite` (`JUDGE_MODEL`), différent du générateur `gemini-3.5-flash-lite`. Limite : même famille « Flash Lite », donc un risque de complaisance ; il est mesuré par la relecture humaine. Le modèle figure dans la liste des modèles de la clé.
-- **Instructions du juge** : vérifier valeur, signe, unité, période, périmètre et sens de chaque fait ; lister et juger les affirmations supplémentaires ; ne jamais conclure « correct » sur la seule présence d'un chiffre.
+- **Instructions du juge** : vérifier valeur, signe, unité, période, périmètre et sens de chaque fait ; une unité équivalente correctement convertie est acceptée (0,5187 M€ = 518,7 k€ ; ajout v2 après le pilote) ; lister et juger les affirmations supplémentaires ; ne jamais conclure « correct » sur la seule présence d'un chiffre.
 - **Contrôle du juge** : tu relis 30 jugements choisis de façon représentative (graine fixée) : réponses correctes, partielles et incorrectes, abstentions et clarifications, toutes sociétés. On publie le taux d'accord. En dessous de 85 %, les métriques jugées sont présentées comme indicatives.
 - **Juge Claude possible plus tard** : l'interface LLM le permet déjà, mais il faut une clé Anthropic.
 
@@ -210,7 +212,7 @@ Quotas **par modèle** : 500 requêtes par jour pour `gemini-3.5-flash-lite` (g�
 | Jour | Phase | Requêtes | Tokens d'entrée (estimation) | Durée minimale |
 |---|---|---|---|---|
 | J1 | Génération sur les 200 questions | 200 | environ 1,15 M | environ 15 min |
-| J1 ou J2 | Jugement des 200 questions (quota du juge) | 200 | environ 1,4 M | environ 15 min |
+| J1 ou J2 | Jugement des 200 questions (quota du juge, deux appels par question répondue) | environ 300 à 350 | environ 2 M | environ 25 min |
 | J2 | Oracle sur les échecs et un échantillon de réussites (quota de génération) | 50 à 70 | environ 0,35 M | environ 5 min |
 
 - **Marge** : au moins 100 requêtes par jour restent libres pour les essais.

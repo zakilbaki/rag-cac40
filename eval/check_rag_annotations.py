@@ -173,7 +173,10 @@ def report(rows: list[dict]) -> str:
     L = ["# Annotations RAG : document de relecture", "",
          "Généré par `python -m eval.check_rag_annotations --report` à partir de `eval/rag_annotations.jsonl`.",
          "Légende : **R** fait requis, *o* optionnel ; valeurs signées ; pages = index du PDF (pas le numéro imprimé).",
-         "« Vérifié visuellement » : valeur contrôlée sur le rendu de la page du PDF.", ""]
+         "« Vérifié visuellement » : valeur contrôlée sur le rendu de la page du PDF.",
+         "Statut : validées par l'utilisateur comme **référence de développement** (`validated: \"dev_reference\"`), "
+         "sous réserve des limites documentaires. Elles **ne sont pas intégralement vérifiées par un humain** : "
+         "faits proposés à partir du texte, contrôle automatique des valeurs, vérification visuelle des seuls cas incertains.", ""]
     groups = [("Questions sans réponse (22)", [r for r in rows if r["expected"] == "abstain"]),
               ("Réponses existantes découpées (98)", [r for r in rows if r["origin"] == "existing"]),
               ("Faits proposés (80)", [r for r in rows if r["origin"] == "proposed"])]
@@ -205,7 +208,7 @@ def main() -> int:
     facts = [f for r in rows for f in r["key_facts"]]
     kinds = {t: sum(f["type"] == t for f in facts) for t in BY_TYPE}
     print(f"{len(rows)} questions, {len(facts)} faits {kinds}, {sum(r['ambiguous'] for r in rows)} ambigues, "
-          f"{sum(r['validated'] for r in rows)} validees ; "
+          f"{sum(r['validated'] == 'dev_reference' for r in rows)} validees comme reference de developpement ; "
           f"preuves {'non verifiees (data/extracted absent)' if ev is None else 'verifiees'}")
     print("\n".join(errors) if errors else "aucun probleme")
     if args.report:

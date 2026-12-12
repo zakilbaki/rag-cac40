@@ -3,6 +3,7 @@
 Généré par `python -m eval.check_rag_annotations --report` à partir de `eval/rag_annotations.jsonl`.
 Légende : **R** fait requis, *o* optionnel ; valeurs signées ; pages = index du PDF (pas le numéro imprimé).
 « Vérifié visuellement » : valeur contrôlée sur le rendu de la page du PDF.
+Statut : validées par l'utilisateur comme **référence de développement** (`validated: "dev_reference"`), sous réserve des limites documentaires. Elles **ne sont pas intégralement vérifiées par un humain** : faits proposés à partir du texte, contrôle automatique des valeurs, vérification visuelle des seuls cas incertains.
 
 ## Questions sans réponse (22)
 
@@ -70,7 +71,7 @@ Légende : **R** fait requis, *o* optionnel ; valeurs signées ; pages = index d
 - Note : Vérifiée une par une (recherche dans le corpus) : Exercice 2026 postérieur au document (seule la trajectoire 2026 est donnée).
 
 **u-bnp-20** (BNP Paribas, société non nommée, non ambiguë) : Quel pourcentage de votes favorables a été obtenu lors du vote sur le dividende 2025 à l'Assemblée générale du 12 mai 2026 ?  
-- Note : Vérifiée une par une (recherche dans le corpus) : Assemblée du 12/05/2026 postérieure au document : seule la proposition de dividende figure.
+- Note : Vérifiée une par une (recherche dans le corpus) : Assemblée du 12/05/2026 postérieure au document : seule la proposition de dividende figure. Cas incertain : la date du 12/05/2026 désigne l'assemblée de BNP Paribas, mais c'est aussi une date du calendrier du dividende de Schneider Electric. Classée non ambiguë ; l'effet de l'autre lecture est publié à part.
 
 ## Réponses existantes découpées (98)
 
