@@ -57,6 +57,7 @@ class LLMResponse:
     output_tokens: int  # reponse + reflexion eventuelle (facturees en sortie)
     latency_ms: float
     attempts: int
+    parsed: object = None  # objet pydantic quand un schema de sortie est demande
 
 
 class RetryableError(Exception):
@@ -155,10 +156,12 @@ class GeminiProvider:
     def __repr__(self) -> str:
         return f"GeminiProvider(model={self.model!r})"
 
-    def call(self, prompt: str, system: str | None, max_tokens: int, temperature: float) -> tuple[str, int, int]:
+    def call(self, prompt: str, system: str | None, max_tokens: int, temperature: float, schema=None) -> tuple[str, int, int]:
         from google.genai import errors
 
-        cfg = self._types.GenerateContentConfig(system_instruction=system, max_output_tokens=max_tokens, temperature=temperature)
+        json_out = {"response_mime_type": "application/json", "response_schema": schema} if schema else {}
+        cfg = self._types.GenerateContentConfig(system_instruction=system, max_output_tokens=max_tokens,
+                                                temperature=temperature, **json_out)
         try:
             r = self._client.models.generate_content(model=self.model, contents=prompt, config=cfg)
         except errors.APIError as e:
@@ -194,9 +197,12 @@ class ClaudeProvider:
     def __repr__(self) -> str:
         return f"ClaudeProvider(model={self.model!r})"
 
-    def call(self, prompt: str, system: str | None, max_tokens: int, temperature: float) -> tuple[str, int, int]:
+    def call(self, prompt: str, system: str | None, max_tokens: int, temperature: float, schema=None) -> tuple[str, int, int]:
         import anthropic
 
+        if schema:  # sortie JSON demandee par consigne, validee ensuite par LLM.generate
+            system = (system or "") + ("\n\nRéponds uniquement par un objet JSON conforme à ce schéma, sans texte autour :\n"
+                                       + json.dumps(schema.model_json_schema(), ensure_ascii=False))
         kw = {"system": system} if system else {}
         try:
             r = self._client.messages.create(model=self.model, max_tokens=max_tokens, temperature=temperature,
@@ -217,14 +223,16 @@ class LLM:
         self.provider, self.limiter, self.usage_path, self.sleep = provider, limiter, usage_path, sleep
 
     def generate(self, prompt: str, system: str | None = None, max_tokens: int = 1024, temperature: float = 0.0,
-                 tag: str = "") -> LLMResponse:
+                 tag: str = "", schema=None) -> LLMResponse:
+        """schema : classe pydantic ; la reponse est alors du JSON valide, lu dans LLMResponse.parsed."""
         est = estimate_tokens(prompt + (system or "")) + max_tokens
         t0 = time.perf_counter()
         for attempt in range(1, MAX_ATTEMPTS + 1):
             if self.limiter:
                 self.limiter.acquire(est)
             try:
-                text, n_in, n_out = self.provider.call(prompt, system, max_tokens, temperature)
+                extra = {"schema": schema} if schema else {}
+                text, n_in, n_out = self.provider.call(prompt, system, max_tokens, temperature, **extra)
             except RetryableError as e:
                 self._log(tag, attempt, e.code, 0, 0)
                 if attempt == MAX_ATTEMPTS:
@@ -235,7 +243,7 @@ class LLM:
                 continue
             self._log(tag, attempt, 200, n_in, n_out)
             return LLMResponse(text, self.provider.name, self.provider.model, n_in, n_out,
-                               (time.perf_counter() - t0) * 1000, attempt)
+                               (time.perf_counter() - t0) * 1000, attempt, parse_json(text, schema) if schema else None)
         raise AssertionError("inatteignable")
 
     def _log(self, tag: str, attempt: int, status: int, n_in: int, n_out: int) -> None:
@@ -247,6 +255,17 @@ class LLM:
                "output_tokens": n_out, "tag": tag}
         with self.usage_path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec) + "\n")
+
+
+def parse_json(text: str, schema):
+    """Valide la reponse contre le schema ; tolere un bloc ```json autour (Claude)."""
+    from pydantic import ValidationError
+
+    m = re.search(r"\{.*\}", text, re.S)
+    try:
+        return schema.model_validate_json(m.group(0) if m else text)
+    except ValidationError as e:
+        raise ValueError(f"sortie structuree invalide : {e.error_count()} erreur(s)") from None
 
 
 def get_llm(provider: str = LLM_PROVIDER) -> LLM:

@@ -167,7 +167,9 @@ def retrieve(query: str, size: int = 10, companies: list[str] | None = None, use
         tops = [f[:depth] for f in fused]
         scores = scorer(query, [h["text"] for top in tops for h in top])  # un seul appel pour toutes les societes
         it = iter(scores)
-        fused = [rerank(query, top, size, scorer=lambda q, texts: [next(it) for _ in texts]) for top in tops]
+        # size > depth : les candidats au-dela de depth gardent l'ordre RRF, apres les candidats reclasses
+        fused = [rerank(query, top, depth, scorer=lambda q, texts: [next(it) for _ in texts]) + f[depth:size]
+                 for top, f in zip(tops, fused)]
     t["rerank"] = (time.perf_counter() - t0) * 1000
 
     hits = fused[0][:size] if len(fused) == 1 else interleave(fused, size)
@@ -185,23 +187,29 @@ def search(query: str, mode: str = "rrf", index: str = "ctx", size: int = 10, co
     return rerank(query, hits, size) if use_rerank else hits
 
 
-def main() -> None:
+def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("query")
     ap.add_argument("--size", type=int, default=10)
-    ap.add_argument("--no-rerank", action="store_true")
+    ap.add_argument("--rerank", dest="rerank", action="store_true", default=None, help="forcer le reranking")
+    ap.add_argument("--no-rerank", dest="rerank", action="store_false", help="desactiver le reranking")
     ap.add_argument("--depth", type=int, default=RERANK_DEPTH)
     ap.add_argument("--no-filter", action="store_true", help="ignorer les societes detectees")
     ap.add_argument("--legacy", action="store_true", help="recherche historique e5-small (etape 4)")
     ap.add_argument("--mode", choices=MODES, default="rrf")
     ap.add_argument("--index", choices=["raw", "ctx"], default="ctx")
     ap.add_argument("--company")
-    args = ap.parse_args()
+    return ap.parse_args(argv)
+
+
+def main() -> None:
+    args = parse_args()
 
     if args.legacy:
-        hits = search(args.query, args.mode, args.index, args.size, args.company)
+        hits = search(args.query, args.mode, args.index, args.size, args.company, use_rerank=bool(args.rerank))
     else:
-        r = retrieve(args.query, args.size, use_rerank=not args.no_rerank, depth=args.depth, use_filter=not args.no_filter)
+        use_rerank = RERANK_ENABLED if args.rerank is None else args.rerank  # par defaut : RERANK_ENABLED (.env)
+        r = retrieve(args.query, args.size, use_rerank=use_rerank, depth=args.depth, use_filter=not args.no_filter)
         print("societes :", ", ".join(r["companies"]) or "aucune (pas de filtre)",
               "| " + ", ".join(f"{k} {v:.0f} ms" for k, v in r["timings_ms"].items()))
         hits = r["hits"]

@@ -68,6 +68,12 @@ RERANK_REVISION = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
 RERANK_MAX_LEN = 512
 RERANK_BATCH = 32
 
+# RAG standard (src/rag.py)
+RAG_TOP_K = int(os.getenv("RAG_TOP_K", "10"))  # chunks transmis au LLM
+RAG_MAX_OUTPUT_TOKENS = int(os.getenv("RAG_MAX_OUTPUT_TOKENS", "2048"))
+# Signal faible seulement (avertissement), jamais seul critere d'abstention.
+RAG_WEAK_RERANK_SCORE = float(os.getenv("RAG_WEAK_RERANK_SCORE", "0.2"))
+
 # Taille de chunk : 400 tokens au lieu des 600 demandes, parce que
 # multilingual-e5-small tronque silencieusement au-dela de 512 tokens
 # et qu'il faut laisser la place au contexte ajoute a l'etape 2.

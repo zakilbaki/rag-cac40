@@ -200,3 +200,30 @@ def test_interleave_dedup():
     a = [{"id": "1"}, {"id": "2"}, {"id": "3"}]
     b = [{"id": "x"}, {"id": "2"}]
     assert [h["id"] for h in search.interleave([a, b], 10)] == ["1", "x", "2", "3"]
+
+
+def test_retrieve_size_larger_than_depth_keeps_rrf_tail():
+    seen = []
+
+    def scorer(q, texts):
+        seen.append(len(texts))
+        return [-float(len(t)) for t in texts]
+
+    es = CompanyES()
+    r = search.retrieve("LVMH", size=15, depth=5, query_vector=[0.0] * 1024, scorer=scorer, es=es)
+    ids = [h["id"] for h in r["hits"]]
+    assert seen == [5] and len(ids) == 15 and len(set(ids)) == 15
+    assert set(ids[:5]) == {f"lv{i}" for i in range(5)}  # top 5 reclasse
+    assert ids[5:] == [f"lv{i}" for i in range(5, 15)]  # suite dans l'ordre RRF
+
+
+def test_cli_rerank_default_follows_config(monkeypatch):
+    calls = []
+    monkeypatch.setattr(search, "retrieve", lambda *a, **kw: calls.append(kw["use_rerank"]) or
+                        {"hits": [], "companies": [], "timings_ms": {}})
+    cases = ((["q"], False, False), (["q"], True, True), (["q", "--rerank"], False, True), (["q", "--no-rerank"], True, False))
+    for argv, cfg, expected in cases:
+        monkeypatch.setattr(search, "RERANK_ENABLED", cfg)
+        monkeypatch.setattr("sys.argv", ["search", *argv])
+        search.main()
+        assert calls[-1] is expected, (argv, cfg)
