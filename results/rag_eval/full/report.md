@@ -23,7 +23,9 @@ Juge : métriques indicatives tant que la relecture humaine des jugements n'est 
 | Réponses inventées sur U | 0 |
 | Abstentions sur A / partial sur A | 12 / 14 |
 | Clarifications justifiées / non justifiées / mauvaise société | 21 / 7 / 0 |
-| page_hit@10 / page_recall@10 (A) | 89% / 87% |
+| Page Hit@10 / Page Recall@10 (A, couple société-page) | 89% / 80% |
+| Faits requis dont une page de preuve est récupérée (A) | 87% |
+| Page Hit@10 / Recall@10 avec les pages des fichiers de questions (définition des benchmarks retrieval) | 89% / 78% |
 | Faits requis présents dans le contexte (juge) | 87% |
 | Latence totale P50 / P95 (hors attente du limiteur, hors 1re question) | 3 440 / 4 500 ms |
 | Recherche P50 / P95 | 2 429 / 2 646 ms |
@@ -32,6 +34,31 @@ Juge : métriques indicatives tant que la relecture humaine des jugements n'est 
 | Tokens juge (entrée / sortie, total) | 1 652 486 / 76 794 |
 | Verdicts oubliés par le juge | 22 |
 | Diagnostic : valeur présente dans la réponse mais fait non correct selon le juge | 12 sur 150 |
+
+Pages : une page compte seulement si le chunk vient de la bonne société (couple société-page). Page Recall@10 = moyenne par question de |pages de référence couvertes| / |pages de référence|, pages dédupliquées, comme `eval/metrics.py`. Pages de référence = pages de preuve des faits requis (Hit : tous les faits). K = 10 chunks transmis au générateur.
+
+## Par jeu de questions
+
+| Métrique | questions Claude | questions utilisateur |
+|---|---|---|
+| Questions (A / U) | 100 (80 / 20) | 100 (98 / 2) |
+| Correctness (faits) | 96% [92% ; 100%] (n = 77) | 92% [87% ; 97%] (n = 61) |
+| Correctness (questions) | 96% [91% ; 100%] (n = 77) | 85% [75% ; 93%] (n = 61) |
+| Completeness (A, abstention = 0) | 94% [87% ; 99%] (n = 79) | 59% [47% ; 70%] (n = 78) |
+| Completeness (répondues) | 96% [91% ; 100%] (n = 77) | 77% [67% ; 86%] (n = 61) |
+| Faithfulness | 100% [100% ; 100%] (n = 77) | 100% [100% ; 100%] (n = 61) |
+| Answer Relevancy | 100% [100% ; 100%] (n = 77) | 89% [83% ; 93%] (n = 61) |
+| Citation Recall | 100% [100% ; 100%] (n = 77) | 99% [98% ; 100%] (n = 61) |
+| Citation Precision | 83% [74% ; 92%] (n = 77) | 87% [78% ; 95%] (n = 61) |
+| Abstention Recall (U) | 100% [100% ; 100%] (n = 20) | 100% [100% ; 100%] (n = 2) |
+| Abstention Precision | 95% [86% ; 100%] (n = 21) | 15% [0% ; 38%] (n = 13) |
+| Abstentions / partial sur A | 1 / 0 | 11 / 14 |
+| Clarifications justifiées / non justifiées | 1 / 1 | 20 / 6 |
+| Page Hit@10 / Page Recall@10 | 95% / 90% | 84% / 71% |
+| Faits requis dans le contexte (juge) | 98% | 84% |
+| Latence P50 (ms) | 3 359 | 3 657 |
+
+Petits effectifs (surtout U et clarifications) : comparer les IC, pas seulement les valeurs.
 
 ## Cas incertain
 

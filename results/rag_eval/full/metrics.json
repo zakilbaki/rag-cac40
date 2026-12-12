@@ -133,7 +133,11 @@
   },
   "retrieval": {
    "page_hit@10": 0.8876404494382022,
-   "page_recall@10": 0.8679775280898876,
+   "page_recall@10": 0.795773140716961,
+   "fact_page_recall@10": 0.8679775280898876,
+   "legacy_page_hit@10": 0.8932584269662921,
+   "legacy_page_recall@10": 0.7773542001070091,
+   "n": 178,
    "required_facts_in_context_judge": 0.8689839572192514
   },
   "latency_ms": {
@@ -1251,6 +1255,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1296,6 +1303,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1341,6 +1351,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1386,6 +1399,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1431,6 +1447,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1475,7 +1494,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1521,6 +1543,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1566,6 +1591,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1611,6 +1639,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1656,6 +1687,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1701,6 +1735,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1746,6 +1783,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1791,6 +1831,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1836,6 +1879,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1881,6 +1927,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1926,6 +1975,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -1971,6 +2023,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -2014,6 +2069,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -2057,6 +2115,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -2100,6 +2161,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -2143,6 +2207,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -2186,6 +2253,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2230,7 +2300,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.3333333333333333,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.3333333333333333,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2275,7 +2348,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.6666666666666666,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2321,6 +2397,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2366,6 +2445,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2411,6 +2493,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2456,6 +2541,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2501,6 +2589,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2545,7 +2636,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.3333333333333333,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2591,6 +2685,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2636,6 +2733,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2681,6 +2781,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -2726,6 +2829,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2771,6 +2877,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2816,6 +2925,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -2861,6 +2973,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -2904,6 +3019,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -2947,6 +3065,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -2990,6 +3111,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -3033,6 +3157,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3078,6 +3205,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3123,6 +3253,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3168,6 +3301,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3213,6 +3349,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3258,6 +3397,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 1,
    "presence_hits": 2,
    "cited_companies": [
@@ -3303,6 +3445,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3348,6 +3493,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3393,6 +3541,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3438,6 +3589,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3483,6 +3637,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3528,6 +3685,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3573,6 +3733,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3618,6 +3781,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3663,6 +3829,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -3708,6 +3877,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3753,6 +3925,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -3796,6 +3971,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -3839,6 +4017,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -3882,6 +4063,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -3924,7 +4108,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.6,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5714285714285714,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -3969,7 +4156,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4015,6 +4205,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4060,6 +4253,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4105,6 +4301,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4150,6 +4349,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4195,6 +4397,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4240,6 +4445,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 1,
    "presence_hits": 2,
    "cited_companies": [
@@ -4285,6 +4493,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -4330,6 +4541,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4375,6 +4589,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4420,6 +4637,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4465,6 +4685,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4510,6 +4733,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4555,6 +4781,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4600,6 +4829,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4645,6 +4877,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -4688,6 +4923,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -4731,6 +4969,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -4774,6 +5015,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -4817,6 +5061,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4862,6 +5109,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -4907,6 +5157,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4952,6 +5205,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -4996,7 +5252,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.3333333333333333,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -5042,6 +5301,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -5085,6 +5347,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -5130,6 +5395,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -5175,6 +5443,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -5220,6 +5491,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -5265,6 +5539,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -5310,6 +5587,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -5355,6 +5635,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -5400,6 +5683,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -5442,7 +5728,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.75,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -5488,6 +5777,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 1,
    "presence_hits": 2,
    "cited_companies": [
@@ -5533,6 +5825,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -5576,6 +5871,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -5619,6 +5917,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -5662,6 +5963,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -5705,6 +6009,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -5750,6 +6057,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -5792,7 +6102,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -5838,6 +6151,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -5883,6 +6199,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -5928,6 +6247,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -5971,6 +6293,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -6014,6 +6339,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -6057,6 +6385,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -6100,6 +6431,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 0.5,
+   "fact_page_recall": 0.5,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -6145,6 +6479,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 1,
    "presence_hits": 1,
    "cited_companies": [
@@ -6190,6 +6527,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6235,6 +6575,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6280,6 +6623,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6325,6 +6671,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6369,7 +6718,10 @@
    "relevancy": null,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 0.6666666666666666,
+   "page_recall": 0.5,
+   "fact_page_recall": 0.6666666666666666,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -6413,6 +6765,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -6457,7 +6812,10 @@
    "relevancy": 2,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 0.6666666666666666,
+   "page_recall": 0.75,
+   "fact_page_recall": 0.6666666666666666,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.75,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6503,6 +6861,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -6546,6 +6907,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -6591,6 +6955,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 0.5,
+   "fact_page_recall": 0.5,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -6636,6 +7003,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6681,6 +7051,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -6726,6 +7099,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6771,6 +7147,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6815,7 +7194,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6860,7 +7242,10 @@
    "relevancy": 2,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.3333333333333333,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.3333333333333333,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6907,6 +7292,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -6952,6 +7340,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -6995,6 +7386,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7038,6 +7432,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7081,6 +7478,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7124,6 +7524,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7167,6 +7570,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -7212,6 +7618,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7257,6 +7666,9 @@
    ],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -7302,6 +7714,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 0.5,
+   "fact_page_recall": 0.5,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 3,
    "presence_hits": 6,
    "cited_companies": [
@@ -7349,7 +7764,10 @@
     "u-sch-18#7"
    ],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 4,
    "cited_companies": [
@@ -7394,7 +7812,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 2,
    "presence_hits": 2,
    "cited_companies": [
@@ -7443,6 +7864,9 @@
    ],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7485,7 +7909,10 @@
    "relevancy": null,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.3333333333333333,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.3333333333333333,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7529,6 +7956,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -7574,6 +8004,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7619,6 +8052,9 @@
    ],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -7664,6 +8100,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7707,6 +8146,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7750,6 +8192,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7799,6 +8244,9 @@
    ],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -7842,6 +8290,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 2,
    "presence_hits": 4,
    "cited_companies": [
@@ -7887,6 +8338,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 5,
    "cited_companies": [
@@ -7933,6 +8387,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -7978,6 +8435,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -8021,6 +8481,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -8066,6 +8529,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -8111,6 +8577,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -8157,6 +8626,9 @@
    ],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 5,
    "cited_companies": [
@@ -8206,6 +8678,9 @@
    ],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -8250,7 +8725,10 @@
    "relevancy": 2,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.3333333333333333,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.3333333333333333,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -8295,7 +8773,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.42857142857142855,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.42857142857142855,
    "presence_not_correct": 0,
    "presence_hits": 4,
    "cited_companies": [
@@ -8340,7 +8821,10 @@
    "relevancy": null,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 0.3333333333333333,
+   "page_recall": 0.2857142857142857,
+   "fact_page_recall": 0.3333333333333333,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.2857142857142857,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -8383,7 +8867,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.3333333333333333,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -8429,6 +8916,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -8474,6 +8964,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -8519,6 +9012,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -8562,6 +9058,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -8607,6 +9106,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -8652,6 +9154,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -8697,6 +9202,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -8742,6 +9250,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -8787,6 +9298,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -8830,6 +9344,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -8873,6 +9390,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -8918,6 +9438,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -8963,6 +9486,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9006,6 +9532,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -9051,6 +9580,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -9096,6 +9628,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 0.3333333333333333,
+   "fact_page_recall": 0.3333333333333333,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -9141,6 +9676,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9184,6 +9722,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9227,6 +9768,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9272,6 +9816,9 @@
    ],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9315,6 +9862,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9357,7 +9907,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.25,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -9402,7 +9955,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -9447,7 +10003,10 @@
    "relevancy": 3,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -9493,6 +10052,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9536,6 +10098,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.6666666666666666,
    "presence_not_correct": 0,
    "presence_hits": 3,
    "cited_companies": [
@@ -9581,6 +10146,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.3333333333333333,
    "presence_not_correct": 0,
    "presence_hits": 1,
    "cited_companies": [
@@ -9626,6 +10194,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.6666666666666666,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -9671,6 +10242,9 @@
    "missing_verdicts": [],
    "page_hit": false,
    "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": false,
+   "legacy_page_recall": 0.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9714,6 +10288,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9758,7 +10335,10 @@
     "u-lvmh-12#4"
    ],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.25,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.25,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9801,7 +10381,10 @@
    "relevancy": null,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.25,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9845,6 +10428,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -9890,6 +10476,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9932,7 +10521,10 @@
    "relevancy": null,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [],
@@ -9978,7 +10570,10 @@
     "u-lvmh-17#6"
    ],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.5,
    "presence_not_correct": 0,
    "presence_hits": 2,
    "cited_companies": [
@@ -10024,6 +10619,9 @@
    "missing_verdicts": [],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 0,
    "presence_hits": 0,
    "cited_companies": [
@@ -10072,6 +10670,9 @@
    ],
    "page_hit": true,
    "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 1.0,
    "presence_not_correct": 1,
    "presence_hits": 3,
    "cited_companies": [
@@ -10116,7 +10717,10 @@
    "relevancy": 2,
    "missing_verdicts": [],
    "page_hit": true,
-   "page_recall": 1.0,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": true,
+   "legacy_page_recall": 0.6666666666666666,
    "presence_not_correct": 0,
    "presence_hits": 6,
    "cited_companies": [
@@ -10137,5 +10741,398 @@
    "wrong_company": false,
    "complete": false
   }
- ]
+ ],
+ "by_set": {
+  "claude": {
+   "n_questions": 100,
+   "correctness_facts": {
+    "value": 0.9634146341463414,
+    "ci95": [
+     0.9176470588235294,
+     1.0
+    ],
+    "n": 77,
+    "num": 79.0,
+    "den": 82.0
+   },
+   "correctness_questions": {
+    "value": 0.961038961038961,
+    "ci95": [
+     0.9090909090909091,
+     1.0
+    ],
+    "n": 77,
+    "num": 74.0,
+    "den": 77.0
+   },
+   "completeness": {
+    "value": 0.9367088607594937,
+    "ci95": [
+     0.8734177215189873,
+     0.9873417721518988
+    ],
+    "n": 79,
+    "num": 74.0,
+    "den": 79.0
+   },
+   "completeness_answered": {
+    "value": 0.961038961038961,
+    "ci95": [
+     0.9090909090909091,
+     1.0
+    ],
+    "n": 77,
+    "num": 74.0,
+    "den": 77.0
+   },
+   "completeness_partial": {
+    "value": null,
+    "ci95": null,
+    "n": 0
+   },
+   "faithfulness": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 77,
+    "num": 77.0,
+    "den": 77.0
+   },
+   "rejected_claims_rate": 0.0,
+   "relevancy": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 77,
+    "num": 77.0,
+    "den": 77.0
+   },
+   "citation_recall": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 77,
+    "num": 91.0,
+    "den": 91.0
+   },
+   "citation_precision": {
+    "value": 0.8322147651006712,
+    "ci95": [
+     0.7378048780487805,
+     0.9248209810239885
+    ],
+    "n": 77,
+    "num": 124.0,
+    "den": 149.0
+   },
+   "extra_claims": {
+    "wrong": 0,
+    "unverifiable": 0
+   },
+   "abstention": {
+    "recall": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 20,
+     "num": 20.0,
+     "den": 20.0
+    },
+    "precision": {
+     "value": 0.9523809523809523,
+     "ci95": [
+      0.8571428571428571,
+      1.0
+     ],
+     "n": 21,
+     "num": 20.0,
+     "den": 21.0
+    },
+    "u_total": 20,
+    "u_abstained": 20,
+    "u_answered_invented": 0,
+    "u_unjustified_clarify": 0,
+    "a_abstain": 1,
+    "a_partial": 0,
+    "a_justified_clarify": 1,
+    "a_unjustified_clarify": 1
+   },
+   "clarification": {
+    "justified": 1,
+    "unjustified": 1,
+    "wrong_company": 0
+   },
+   "retrieval": {
+    "page_hit@10": 0.95,
+    "page_recall@10": 0.9033333333333333,
+    "fact_page_recall@10": 0.95,
+    "legacy_page_hit@10": 0.95,
+    "legacy_page_recall@10": 0.8936011904761905,
+    "n": 80,
+    "required_facts_in_context_judge": 0.975
+   },
+   "latency_ms": {
+    "latency_ms": {
+     "p50": 3359.4971459973485,
+     "p95": 3964.0317604041134
+    },
+    "retrieval_ms": {
+     "p50": 2406.6935414994077,
+     "p95": 2614.171410398194
+    },
+    "llm_ms": {
+     "p50": 935.1242080006341,
+     "p95": 1288.3595792050098
+    }
+   },
+   "tokens": {
+    "gen": {
+     "input": {
+      "mean": 5457.56,
+      "p50": 5483.5,
+      "p95": 5943.0,
+      "total": 545756
+     },
+     "output": {
+      "mean": 160.7,
+      "p50": 167.0,
+      "p95": 277.79999999999995,
+      "total": 16070
+     }
+    },
+    "judge": {
+     "input": {
+      "mean": 8089.46,
+      "p50": 10087.0,
+      "p95": 11113.55,
+      "total": 808946
+     },
+     "output": {
+      "mean": 236.18,
+      "p50": 258.0,
+      "p95": 473.45,
+      "total": 23618
+     }
+    }
+   },
+   "judge_missing_verdicts": 0,
+   "presence_vs_judge": {
+    "value_present": 80,
+    "present_but_not_correct": 3
+   },
+   "uncertain": {
+    "u-bnp-20": {
+     "status": "abstain",
+     "as_annotated": 1.0,
+     "other_reading": 1.0
+    }
+   }
+  },
+  "user": {
+   "n_questions": 100,
+   "correctness_facts": {
+    "value": 0.925,
+    "ci95": [
+     0.8697860054347826,
+     0.9746835443037974
+    ],
+    "n": 61,
+    "num": 148.0,
+    "den": 160.0
+   },
+   "correctness_questions": {
+    "value": 0.8524590163934426,
+    "ci95": [
+     0.7540983606557377,
+     0.9344262295081968
+    ],
+    "n": 61,
+    "num": 52.0,
+    "den": 61.0
+   },
+   "completeness": {
+    "value": 0.5857740585774058,
+    "ci95": [
+     0.4747064089550555,
+     0.6986899563318777
+    ],
+    "n": 78,
+    "num": 140.0,
+    "den": 239.0
+   },
+   "completeness_answered": {
+    "value": 0.7650273224043715,
+    "ci95": [
+     0.6683667059788739,
+     0.863905325443787
+    ],
+    "n": 61,
+    "num": 140.0,
+    "den": 183.0
+   },
+   "completeness_partial": {
+    "value": 0.5846153846153846,
+    "ci95": [
+     0.41935483870967744,
+     0.7708333333333334
+    ],
+    "n": 14,
+    "num": 38.0,
+    "den": 65.0
+   },
+   "faithfulness": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 61,
+    "num": 61.0,
+    "den": 61.0
+   },
+   "rejected_claims_rate": 0.0223463687150838,
+   "relevancy": {
+    "value": 0.8852459016393442,
+    "ci95": [
+     0.8278688524590164,
+     0.9344262295081968
+    ],
+    "n": 61,
+    "num": 54.0,
+    "den": 61.0
+   },
+   "citation_recall": {
+    "value": 0.9942857142857143,
+    "ci95": [
+     0.9805194805194806,
+     1.0
+    ],
+    "n": 61,
+    "num": 174.0,
+    "den": 175.0
+   },
+   "citation_precision": {
+    "value": 0.8663967611336032,
+    "ci95": [
+     0.7752808988764045,
+     0.9515436265454028
+    ],
+    "n": 61,
+    "num": 214.0,
+    "den": 247.0
+   },
+   "extra_claims": {
+    "wrong": 1,
+    "unverifiable": 0
+   },
+   "abstention": {
+    "recall": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 2,
+     "num": 2.0,
+     "den": 2.0
+    },
+    "precision": {
+     "value": 0.15384615384615385,
+     "ci95": [
+      0.0,
+      0.38461538461538464
+     ],
+     "n": 13,
+     "num": 2.0,
+     "den": 13.0
+    },
+    "u_total": 2,
+    "u_abstained": 2,
+    "u_answered_invented": 0,
+    "u_unjustified_clarify": 0,
+    "a_abstain": 11,
+    "a_partial": 14,
+    "a_justified_clarify": 20,
+    "a_unjustified_clarify": 6
+   },
+   "clarification": {
+    "justified": 20,
+    "unjustified": 6,
+    "wrong_company": 0
+   },
+   "retrieval": {
+    "page_hit@10": 0.8367346938775511,
+    "page_recall@10": 0.707968901846453,
+    "fact_page_recall@10": 0.8010204081632653,
+    "legacy_page_hit@10": 0.8469387755102041,
+    "legacy_page_recall@10": 0.6824586977648204,
+    "n": 98,
+    "required_facts_in_context_judge": 0.8401360544217688
+   },
+   "latency_ms": {
+    "latency_ms": {
+     "p50": 3656.770187001303,
+     "p95": 4563.761654152424
+    },
+    "retrieval_ms": {
+     "p50": 2456.4598749966535,
+     "p95": 2720.1373937485187
+    },
+    "llm_ms": {
+     "p50": 1148.136041498522,
+     "p95": 1995.8663788528256
+    }
+   },
+   "tokens": {
+    "gen": {
+     "input": {
+      "mean": 5415.77,
+      "p50": 5396.5,
+      "p95": 5993.4,
+      "total": 541577
+     },
+     "output": {
+      "mean": 293.43,
+      "p50": 238.0,
+      "p95": 691.2,
+      "total": 29343
+     }
+    },
+    "judge": {
+     "input": {
+      "mean": 8435.4,
+      "p50": 9705.0,
+      "p95": 11869.25,
+      "total": 843540
+     },
+     "output": {
+      "mean": 531.76,
+      "p50": 445.5,
+      "p95": 1223.6499999999999,
+      "total": 53176
+     }
+    }
+   },
+   "judge_missing_verdicts": 22,
+   "presence_vs_judge": {
+    "value_present": 70,
+    "present_but_not_correct": 9
+   },
+   "uncertain": {
+    "u-bnp-20": {
+     "status": "abstain",
+     "as_annotated": 1.0,
+     "other_reading": 1.0
+    }
+   }
+  }
+ }
 }

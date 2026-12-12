@@ -33,7 +33,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel
 
-from eval.check_rag_annotations import _found, fact_values, load as load_annotations
+from eval.check_rag_annotations import _found, fact_values, load as load_annotations, load_pages
 from src.config import GEMINI_MODEL, JUDGE_MODEL, RAG_TOP_K
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -324,7 +324,16 @@ def auto_present(ann: dict, gen: dict) -> list[str]:
             and _found(f["value"].lstrip("-"), text, nums)]
 
 
-def question_scores(ann: dict, gen: dict, jud: dict | None, ambiguous: bool | None = None) -> dict:
+def page_metrics(company: str, gold: list[int] | set[int], retrieved: list[dict]) -> tuple[bool, float | None]:
+    """Hit@K et Recall@K au niveau page, comme eval/metrics.py : une page compte si (societe, page) est recuperee.
+    Recall = |pages de reference couvertes| / |pages de reference| (pages dedupliquees, K = chunks transmis)."""
+    gold = {(company, p) for p in gold}
+    got = {(r["company"], p) for r in retrieved for p in r["pages"]}
+    return bool(gold & got), (len(gold & got) / len(gold) if gold else None)
+
+
+def question_scores(ann: dict, gen: dict, jud: dict | None, ambiguous: bool | None = None,
+                    legacy_pages: list[int] | None = None) -> dict:
     """Mesures d'une question a partir de son annotation, de sa generation et de son jugement."""
     ambiguous = ann["accept_clarify"] if ambiguous is None else ambiguous
     status = gen["status"]
@@ -348,7 +357,10 @@ def question_scores(ann: dict, gen: dict, jud: dict | None, ambiguous: bool | No
     st = faith.get("statements", [])
     cl = faith.get("claims", [])
     cites = [c for x in cl for c in x["citations"]]
-    pages_ret = {p for r in gen["retrieved"] for p in r["pages"]}
+    got = {(r["company"], p) for r in gen["retrieved"] for p in r["pages"]}
+    page_hit, _ = page_metrics(ann["company"], {p for f in ann["key_facts"] for p in f["evidence_pages"]}, gen["retrieved"])
+    _, page_recall = page_metrics(ann["company"], {p for i in req for p in facts[i]["evidence_pages"]}, gen["retrieved"])
+    legacy = page_metrics(ann["company"], legacy_pages, gen["retrieved"]) if legacy_pages else (None, None)
     s = {"id": ann["id"], "expected": ann["expected"], "status": status, "answered": answered,
          "justified_clarify": status == "clarify" and ambiguous,
          "correct": correct, "incorrect": incorrect, "extra_wrong": extra_wrong,
@@ -359,8 +371,10 @@ def question_scores(ann: dict, gen: dict, jud: dict | None, ambiguous: bool | No
          "citations": len(cites), "citations_useful": sum(c["useful"] for c in cites),
          "rejected_claims": len(gen.get("rejected_claims", [])), "kept_claims": len(gen.get("claims", [])),
          "relevancy": fj.get("relevancy") if answered else None, "missing_verdicts": missing_verdicts,
-         "page_hit": any(p in pages_ret for f in ann["key_facts"] for p in f["evidence_pages"]),
-         "page_recall": (sum(any(p in pages_ret for p in facts[i]["evidence_pages"]) for i in req) / len(req)) if req else None,
+         "page_hit": page_hit, "page_recall": page_recall,
+         "fact_page_recall": (sum(any((ann["company"], p) in got for p in facts[i]["evidence_pages"]) for i in req)
+                              / len(req)) if req else None,
+         "legacy_page_hit": legacy[0], "legacy_page_recall": legacy[1],
          "presence_not_correct": sum(1 for i in auto_present(ann, gen) if verdicts[i]["answer_verdict"] != "correct"),
          "presence_hits": len(auto_present(ann, gen)),
          "cited_companies": sorted({x["company"] for c in gen.get("claims", []) for x in c["sources"]}),
@@ -413,8 +427,15 @@ def abstention(scores: list[dict]) -> dict:
             "a_unjustified_clarify": sum(s["status"] == "clarify" and not s["justified_clarify"] for s in a_q)}
 
 
-def compute_metrics(anns: dict, gens: dict, juds: dict, first_id: str | None = None) -> dict:
-    scores = [question_scores(anns[i], gens[i], juds.get(i)) for i in anns if i in gens]
+def mean_of(rows: list[dict], key: str) -> float | None:
+    vals = [s[key] for s in rows if s[key] is not None]
+    return float(np.mean(vals)) if vals else None
+
+
+def compute_metrics(anns: dict, gens: dict, juds: dict, first_id: str | None = None,
+                    legacy: dict[str, list[int]] | None = None) -> dict:
+    legacy = legacy or {}
+    scores = [question_scores(anns[i], gens[i], juds.get(i), legacy_pages=legacy.get(i)) for i in anns if i in gens]
     A = [s for s in scores if s["expected"] == "answer"]
     A_eval = [s for s in A if not s["justified_clarify"]]  # clarification justifiee : hors calcul
     A_ans = [s for s in A if s["answered"]]
@@ -439,7 +460,11 @@ def compute_metrics(anns: dict, gens: dict, juds: dict, first_id: str | None = N
                           "unjustified": sum(s["status"] == "clarify" and not s["justified_clarify"] for s in scores),
                           "wrong_company": sum(s["wrong_company"] for s in scores)},
         "retrieval": {"page_hit@10": ratio(sum(s["page_hit"] for s in A), len(A)),
-                      "page_recall@10": ratio(sum(s["page_recall"] or 0 for s in A), len([s for s in A if s["page_recall"] is not None])),
+                      "page_recall@10": mean_of(A, "page_recall"),
+                      "fact_page_recall@10": mean_of(A, "fact_page_recall"),
+                      "legacy_page_hit@10": mean_of(A, "legacy_page_hit"),
+                      "legacy_page_recall@10": mean_of(A, "legacy_page_recall"),
+                      "n": len(A),
                       "required_facts_in_context_judge": ratio(sum(s["req_in_context"] for s in A), sum(s["n_required"] for s in A))},
         "latency_ms": {k: {"p50": pct([s[k] for s in lat], 50), "p95": pct([s[k] for s in lat], 95)}
                        for k in ("latency_ms", "retrieval_ms", "llm_ms")},
@@ -494,6 +519,47 @@ def fmt_boot(b: dict) -> str:
     return f"{b['value']:.0%}{ci} (n = {b['n']})"
 
 
+SETS = {"claude": "questions Claude", "user": "questions utilisateur"}
+
+
+def legacy_pages() -> dict[str, list[int]]:
+    """Pages de reference des fichiers de questions, celles des benchmarks retrieval precedents."""
+    out = {}
+    for name in ("questions_claude.jsonl", "questions_user.jsonl"):
+        for line in (ROOT / "eval" / name).read_text(encoding="utf-8").splitlines():
+            q = json.loads(line)
+            out[q["id"]] = q.get("pages") or []
+    return out
+
+
+def question_set(qid: str) -> str:
+    return "user" if qid.startswith("u-") else "claude"
+
+
+def by_set_table(by_set: dict) -> list[str]:
+    rows = [("Questions (A / U)", lambda m: f"{m['n_questions']} ({m['retrieval']['n']} / {m['abstention']['u_total']})"),
+            ("Correctness (faits)", lambda m: fmt_boot(m["correctness_facts"])),
+            ("Correctness (questions)", lambda m: fmt_boot(m["correctness_questions"])),
+            ("Completeness (A, abstention = 0)", lambda m: fmt_boot(m["completeness"])),
+            ("Completeness (répondues)", lambda m: fmt_boot(m["completeness_answered"])),
+            ("Faithfulness", lambda m: fmt_boot(m["faithfulness"])),
+            ("Answer Relevancy", lambda m: fmt_boot(m["relevancy"])),
+            ("Citation Recall", lambda m: fmt_boot(m["citation_recall"])),
+            ("Citation Precision", lambda m: fmt_boot(m["citation_precision"])),
+            ("Abstention Recall (U)", lambda m: fmt_boot(m["abstention"]["recall"])),
+            ("Abstention Precision", lambda m: fmt_boot(m["abstention"]["precision"])),
+            ("Abstentions / partial sur A", lambda m: f"{m['abstention']['a_abstain']} / {m['abstention']['a_partial']}"),
+            ("Clarifications justifiées / non justifiées", lambda m: f"{m['clarification']['justified']} / {m['clarification']['unjustified']}"),
+            ("Page Hit@10 / Page Recall@10", lambda m: f"{fmt(m['retrieval']['page_hit@10'])} / {fmt(m['retrieval']['page_recall@10'])}"),
+            ("Faits requis dans le contexte (juge)", lambda m: fmt(m["retrieval"]["required_facts_in_context_judge"])),
+            ("Latence P50 (ms)", lambda m: fmt(m["latency_ms"]["latency_ms"]["p50"], False))]
+    names = list(by_set)
+    L = ["## Par jeu de questions", "", "| Métrique | " + " | ".join(SETS[n] for n in names) + " |",
+         "|---|" + "---|" * len(names)]
+    L += [f"| {label} | " + " | ".join(f(by_set[n]) for n in names) + " |" for label, f in rows]
+    return L + ["", "Petits effectifs (surtout U et clarifications) : comparer les IC, pas seulement les valeurs.", ""]
+
+
 def report(res: dict, anns: dict, gens: dict, juds: dict, oracle: dict, run_name: str) -> str:
     m, scores = res["metrics"], res["scores"]
     ab, cl = m["abstention"], m["clarification"]
@@ -518,7 +584,10 @@ def report(res: dict, anns: dict, gens: dict, juds: dict, oracle: dict, run_name
          f"| Réponses inventées sur U | {ab['u_answered_invented']} |",
          f"| Abstentions sur A / partial sur A | {ab['a_abstain']} / {ab['a_partial']} |",
          f"| Clarifications justifiées / non justifiées / mauvaise société | {cl['justified']} / {cl['unjustified']} / {cl['wrong_company']} |",
-         f"| page_hit@10 / page_recall@10 (A) | {fmt(m['retrieval']['page_hit@10'])} / {fmt(m['retrieval']['page_recall@10'])} |",
+         f"| Page Hit@10 / Page Recall@10 (A, couple société-page) | {fmt(m['retrieval']['page_hit@10'])} / {fmt(m['retrieval']['page_recall@10'])} |",
+         f"| Faits requis dont une page de preuve est récupérée (A) | {fmt(m['retrieval']['fact_page_recall@10'])} |",
+         f"| Page Hit@10 / Recall@10 avec les pages des fichiers de questions (définition des benchmarks retrieval) | "
+         f"{fmt(m['retrieval']['legacy_page_hit@10'])} / {fmt(m['retrieval']['legacy_page_recall@10'])} |",
          f"| Faits requis présents dans le contexte (juge) | {fmt(m['retrieval']['required_facts_in_context_judge'])} |",
          f"| Latence totale P50 / P95 (hors attente du limiteur, hors 1re question) | "
          f"{fmt(m['latency_ms']['latency_ms']['p50'], False)} / {fmt(m['latency_ms']['latency_ms']['p95'], False)} ms |",
@@ -529,6 +598,12 @@ def report(res: dict, anns: dict, gens: dict, juds: dict, oracle: dict, run_name
          f"| Verdicts oubliés par le juge | {m['judge_missing_verdicts']} |",
          f"| Diagnostic : valeur présente dans la réponse mais fait non correct selon le juge | "
          f"{m['presence_vs_judge']['present_but_not_correct']} sur {m['presence_vs_judge']['value_present']} |", ""]
+    L += ["Pages : une page compte seulement si le chunk vient de la bonne société (couple société-page). "
+          "Page Recall@10 = moyenne par question de |pages de référence couvertes| / |pages de référence|, pages dédupliquées, "
+          "comme `eval/metrics.py`. Pages de référence = pages de preuve des faits requis (Hit : tous les faits). "
+          "K = 10 chunks transmis au générateur.", ""]
+    if res.get("by_set"):
+        L += by_set_table(res["by_set"])
     if m["uncertain"]:
         L += ["## Cas incertain", ""]
         for i, u in m["uncertain"].items():
@@ -607,26 +682,103 @@ def select_review(scores: list[dict], anns: dict) -> list[tuple[str, str]]:
     return chosen
 
 
-def review_sheet(chosen: list[tuple[str, str]], anns: dict, gens: dict, juds: dict) -> str:
+CHECK = "[ ] oui [ ] non"
+METRICS = ("Correctness", "Faithfulness", "Citations")
+
+
+def locate(value: str, text: str) -> re.Match | None:
+    """Position d'une valeur normalisee ('12858', '0.85') dans un texte, meme regle que _found."""
+    ip, _, dec = value.partition(".")
+    groups = re.sub(r"(?<=\d)(?=(\d{3})+$)", " ", ip).split(" ")
+    pat = r"[\s\u00a0\u202f]?".join(map(re.escape, groups)) + (r"[,.]" + dec if dec else "")
+    return re.search(r"(?<![\d,.])(?<!\d[\s\u00a0\u202f])" + pat + r"(?![\d]|[,.]\d)", text)
+
+
+def evidence_snippet(f: dict, company: str, pages: dict, width: int = 160) -> str:
+    """Extrait de la page de preuve autour de chaque valeur (faits chiffres) ; reference seule pour les faits texte."""
+    out = []
+    for value, where in fact_values(f) or [("", f["evidence_pages"])]:
+        for pg in where:
+            text = pages.get((company, pg), ("", set()))[0]
+            m = locate(value, text) if value else None
+            if m:
+                out.append(f"p{pg} : « …{' '.join(text[max(0, m.start() - width): m.end() + width].split())}… »")
+            else:
+                out.append(f"p{pg}" + (" (valeur non localisée automatiquement)" if value else " (fait texte : voir la page)"))
+    return " ; ".join(dict.fromkeys(out))
+
+
+def review_sheet(chosen: list[tuple[str, str]], anns: dict, gens: dict, juds: dict,
+                 texts: dict[str, dict] | None = None, pages: dict | None = None) -> str:
+    texts, pages = texts or {}, pages or {}
     L = ["# Relecture humaine de 30 jugements", "",
-         f"Tirage stratifié, graine {SEED} (`eval/rag_eval.py`, `select_review`). Pour chaque question, cocher l'accord "
-         "avec chaque verdict du juge. Le taux d'accord sera publié ; sous 85 %, les métriques jugées restent indicatives.", ""]
+         f"Tirage stratifié, graine {SEED} (`eval/rag_eval.py`, `select_review`). Juge `{JUDGE_MODEL}`, prompt {JUDGE_VERSION}.",
+         "Chaque verdict du juge a deux cases : **oui** (d'accord) ou **non** (pas d'accord). Cocher une seule case avec `x`. "
+         "Les verdicts sont rangés par métrique (Correctness, Faithfulness, Citations) : l'accord est calculé séparément "
+         "pour chacune avec `python -m eval.rag_eval --run full --all --phases agreement`. "
+         "Sous 85 % d'accord, la métrique reste indicative.",
+         "Rappel : Faithfulness et Citations se jugent **uniquement** avec les chunks transmis au générateur ; "
+         "la Correctness se juge avec les faits et les preuves de référence.", ""]
     for k, (i, name) in enumerate(chosen, 1):
         g, j, a = gens[i], juds.get(i) or {}, anns[i]
+        fj, faith = j.get("facts") or {}, j.get("faith") or {}
         L += [f"## {k}. {i} ({name}, {a['company']})", "", f"**Question** : {a['question']}", "",
               f"**Statut** `{g['status']}`. **Réponse** : {g.get('answer') or g.get('reason', '')}", ""]
-        for f in a["key_facts"]:
-            v = next((x for x in ((j.get("facts") or {}).get("facts") or []) if x["id"] == f["id"]), None)
-            verdict = f"**{v['answer_verdict']}**, contexte : {'oui' if v['in_context'] else 'non'} — {v['justification']}" if v else "non jugé"
-            L.append(f"- [ ] accord — {show_fact(f)} → {verdict}")
-        for e in ((j.get("facts") or {}).get("extra_claims") or []):
-            L.append(f"- [ ] accord — affirmation supplémentaire « {e['statement']} » → **{e['verdict']}**")
-        for st in ((j.get("faith") or {}).get("statements") or []):
-            L.append(f"- [ ] accord — fidélité : « {st['statement']} » → {'prouvé' if st['supported'] else '**non prouvé**'}")
-        if not j.get("facts") and not j.get("faith"):
-            L.append("- [ ] accord — aucun appel au juge (statut seul : métrique automatique)")
+        for n, c in enumerate(g.get("claims", []), 1):
+            L.append(f"{n}. {c['statement']} [sources : {', '.join(x['label'] for x in c['sources'])}]")
+        L += ["", f"<details><summary>Chunks transmis au générateur ({len(g['retrieved'])})</summary>", ""]
+        for r in g["retrieved"]:
+            body = texts.get(r["chunk_id"], {}).get("chunk", "(texte indisponible)").replace("```", "ʼʼʼ")
+            L += [f"**[{r['label']}] {r['company']} | pages {', '.join(map(str, r['pages']))}** (`{r['chunk_id']}`)", "",
+                  "```text", body, "```", ""]
+        L += ["</details>", "", "**Preuves de référence** (pages du PDF) :", ""]
+        L += [f"- {f['id']} : {evidence_snippet(f, a['company'], pages)}" for f in a["key_facts"]] or \
+             ["- aucune : question sans réponse dans le corpus"]
+        L += ["", "### Correctness", ""]
+        if fj:
+            verdicts = {v["id"]: v for v in fj.get("facts") or []}
+            for f in a["key_facts"]:
+                v = verdicts.get(f["id"])
+                verdict = (f"**{v['answer_verdict']}**, contexte : {'oui' if v['in_context'] else 'non'} — {v['justification']}"
+                           if v else "non jugé (compté absent)")
+                L.append(f"- {CHECK} — {show_fact(f)} → {verdict}")
+            for e in fj.get("extra_claims") or []:
+                L.append(f"- {CHECK} — affirmation supplémentaire « {e['statement']} » → **{e['verdict']}**")
+        else:
+            L.append(f"- {CHECK} — aucun appel au juge : statut `{g['status']}` compté automatiquement")
+        L += ["", "### Faithfulness", ""]
+        L += [f"- {CHECK} — « {st['statement']} » → {'prouvé' if st['supported'] else '**non prouvé**'} par les chunks transmis"
+              for st in faith.get("statements") or []] or ["- (pas de réponse : rien à juger)"]
+        L += ["", "### Citations", ""]
+        claims = g.get("claims", [])
+        for c in faith.get("claims") or []:
+            stmt = claims[c["claim"] - 1]["statement"] if 0 < c["claim"] <= len(claims) else "?"
+            L.append(f"- {CHECK} — affirmation {c['claim']} « {stmt} » → "
+                     f"{'prouvée' if c['supported_by_citations'] else '**non prouvée**'} par ses citations")
+            L += [f"- {CHECK} — affirmation {c['claim']}, citation [{x['label']}] → {'utile' if x['useful'] else '**inutile**'}"
+                  for x in c["citations"]]
+        if not faith.get("claims"):
+            L.append("- (pas de citation : rien à juger)")
         L.append("")
     return "\n".join(L) + "\n"
+
+
+def review_agreement(text: str) -> dict:
+    """Accord humain par metrique, d'apres les cases cochees de la fiche de relecture."""
+    out = {m: {"agree": 0, "disagree": 0, "unreviewed": 0, "invalid": 0} for m in METRICS}
+    current = None
+    for line in text.splitlines():
+        if line.startswith("## "):
+            current = None
+        elif line.startswith("### "):
+            current = line[4:].strip() if line[4:].strip() in METRICS else None
+        elif current and (m := re.match(r"- \[([ xX])\] oui \[([ xX])\] non", line)):
+            yes, no = m.group(1) != " ", m.group(2) != " "
+            out[current]["invalid" if yes and no else "agree" if yes else "disagree" if no else "unreviewed"] += 1
+    for v in out.values():
+        done = v["agree"] + v["disagree"]
+        v["rate"] = v["agree"] / done if done else None
+    return out
 
 
 # ---------- orchestration ----------
@@ -669,7 +821,8 @@ def main() -> None:
     g.add_argument("--pilot", action="store_true")
     g.add_argument("--all", action="store_true")
     g.add_argument("--ids", nargs="+")
-    ap.add_argument("--phases", nargs="+", default=["generate", "judge", "oracle", "metrics"])
+    ap.add_argument("--phases", nargs="+", default=["generate", "judge", "oracle", "metrics"],
+                    help="generate judge oracle metrics ; agreement = accord humain lu dans judge_review.md")
     ap.add_argument("--oracle-successes", type=int, default=15)
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(name)s : %(message)s")
@@ -690,7 +843,19 @@ def main() -> None:
     gens = {i: g for i, g in gens.items() if i in anns}
     juds = judge(list(anns.values()), gens, run) if "judge" in args.phases else \
         {r["id"]: r for r in read_jsonl(run / "judgments.jsonl").values()}
-    res = compute_metrics(anns, gens, juds, first_id=ids[0])
+    if "agreement" in args.phases:
+        agr = review_agreement((run / "judge_review.md").read_text(encoding="utf-8"))
+        (run / "judge_review_agreement.json").write_text(json.dumps(agr, ensure_ascii=False, indent=1), encoding="utf-8")
+        for name, v in agr.items():
+            print(f"{name:12} accord {fmt(v['rate'])} ({v['agree']} oui / {v['disagree']} non, "
+                  f"{v['unreviewed']} non relus, {v['invalid']} invalides)")
+        if args.phases == ["agreement"]:
+            return
+    legacy = legacy_pages()
+    res = compute_metrics(anns, gens, juds, first_id=ids[0], legacy=legacy)
+    res["by_set"] = {name: compute_metrics({i: a for i, a in anns.items() if question_set(i) == name}, gens, juds,
+                                           legacy=legacy)["metrics"]
+                     for name in SETS if any(question_set(i) == name for i in anns)}
     oracle = {}
     if "oracle" in args.phases:
         oracle = run_oracle(anns, res["scores"], gens, run, args.oracle_successes)
@@ -703,7 +868,9 @@ def main() -> None:
         (run / "report.md").write_text(report(res, anns, gens, juds, oracle, args.run), encoding="utf-8")
         if len(anns) >= 100:
             chosen = select_review(res["scores"], anns)
-            (run / "judge_review.md").write_text(review_sheet(chosen, anns, gens, juds), encoding="utf-8")
+            texts = fetch_chunks([r["chunk_id"] for i, _ in chosen for r in gens[i]["retrieved"]])
+            sheet = review_sheet(chosen, anns, gens, juds, texts, load_pages())
+            (run / "judge_review.md").write_text(sheet, encoding="utf-8")
         print(f"-> {(run / 'report.md').relative_to(ROOT)}")
 
 

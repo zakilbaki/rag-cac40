@@ -175,3 +175,66 @@ def test_no_judge_call_for_correct_abstention(tmp_path):
 def test_pilot_ids_exist_and_exclude_test_set():
     ids = {json.loads(line)["id"] for line in open(ev.ROOT / "eval/rag_annotations.jsonl")}
     assert set(ev.PILOT) <= ids and len(ev.PILOT) == 10
+
+
+def test_page_metrics_use_company_and_page():
+    # meme numero de page, autre societe : ne compte pas
+    assert ev.page_metrics("Safran", [10], [{"company": "LVMH", "pages": [10]}]) == (False, 0.0)
+    hit, recall = ev.page_metrics("Safran", [10, 11, 12], [{"company": "Safran", "pages": [10, 11]},
+                                                          {"company": "LVMH", "pages": [12]}])
+    assert hit and recall == 2 / 3
+    assert ev.page_metrics("Safran", [], []) == (False, None)
+
+
+def test_question_page_scores_ignore_other_company():
+    s = ev.question_scores(ann(), gen(company="LVMH"), jud(), legacy_pages=[10])
+    assert not s["page_hit"] and s["page_recall"] == 0 and s["fact_page_recall"] == 0 and s["legacy_page_hit"] is False
+    s = ev.question_scores(ann(), gen(pages=(10,)), jud(), legacy_pages=[10, 99])
+    # faits requis q1#1 et q1#2 sur p10 : recall 1 ; Hit compte aussi le fait optionnel (p11)
+    assert s["page_hit"] and s["page_recall"] == 1 and s["fact_page_recall"] == 1 and s["legacy_page_recall"] == 0.5
+
+
+def test_retrieval_metrics_are_question_means():
+    anns = {"q1": ann(), "q2": ann("q2")}
+    gens = {"q1": gen(), "q2": gen("q2", pages=(11,))}
+    r = ev.compute_metrics(anns, gens, {"q1": jud(), "q2": jud("q2")})["metrics"]["retrieval"]
+    assert r["page_hit@10"] == 1 and r["page_recall@10"] == 0.5 and r["n"] == 2
+
+
+def test_question_set_split():
+    assert ev.question_set("u-bnp-03") == "user" and ev.question_set("bnp-03") == "claude"
+    lines = ev.by_set_table({"claude": ev.compute_metrics({"q1": ann()}, {"q1": gen()}, {"q1": jud()})["metrics"]})
+    assert any("questions Claude" in x for x in lines) and any(x.startswith("| Correctness (faits) | 100%") for x in lines)
+
+
+def test_review_sheet_has_chunks_evidence_and_metric_sections():
+    texts = {"c1": {"chunk": "Les charges atteignent 287 M€."}}
+    pages = {("Schneider Electric", 10): ("Tableau : charges de -287 M€ en 2025 et -141 M€ en 2024.", set())}
+    sheet = ev.review_sheet([("q1", "réponse correcte")], {"q1": ann()}, {"q1": gen()}, {"q1": jud()}, texts, pages)
+    assert "Les charges atteignent 287 M€." in sheet  # chunk transmis
+    assert "q1#1 : p10 : « …" in sheet and "287" in sheet.split("q1#1 : p10")[1][:120]  # preuve de reference
+    assert "q1#3 : p11 (fait texte : voir la page)" in sheet
+    for title in ("### Correctness", "### Faithfulness", "### Citations"):
+        assert title in sheet
+    assert "citation [S1] → utile" in sheet and "par ses citations" in sheet
+
+
+def test_review_agreement_is_per_metric():
+    sheet = ev.review_sheet([("q1", "réponse correcte")], {"q1": ann()}, {"q1": gen()},
+                            {"q1": jud(statements=(True, False), cites=(True,))})
+    lines = sheet.splitlines()
+    ticks = iter(["x ", " x", "x ", "x ", " x", "xx"])  # oui, non, ...
+    for k, line in enumerate(lines):
+        if line.startswith("- [ ] oui [ ] non"):
+            a, b = next(ticks, "  ")
+            lines[k] = line.replace("[ ] oui [ ] non", f"[{a}] oui [{b}] non", 1)
+    agr = ev.review_agreement("\n".join(lines))
+    # Correctness : 3 faits -> oui, non, oui ; Faithfulness : 2 enonces -> oui, non ; Citations : 2 lignes -> invalide, non relue
+    assert agr["Correctness"] == {"agree": 2, "disagree": 1, "unreviewed": 0, "invalid": 0, "rate": 2 / 3}
+    assert agr["Faithfulness"]["agree"] == 1 and agr["Faithfulness"]["disagree"] == 1
+    assert agr["Citations"]["invalid"] == 1 and agr["Citations"]["unreviewed"] == 1 and agr["Citations"]["rate"] is None
+
+
+def test_legacy_pages_match_question_files():
+    legacy = ev.legacy_pages()
+    assert len(legacy) == 200 and legacy["u-tte-02"] == [7, 425]

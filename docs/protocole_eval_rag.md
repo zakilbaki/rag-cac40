@@ -164,7 +164,11 @@ Notations utilisées dans les tableaux :
 On compare la génération à deux sources : les chunks récupérés, et les preuves de référence.
 
 **a) Le fait est-il dans le contexte ?** Pour chaque fait requis, on regarde s'il est dans les 10 chunks transmis.
-- **Indicateur automatique** : une page de `evidence_pages` est-elle couverte par un chunk transmis ? On en tire `page_hit@10` et `page_recall@10`.
+- **Indicateur automatique** : une page de preuve compte seulement si un chunk transmis vient de la **bonne société** et couvre cette page (couple société-page). Définitions identiques à `eval/metrics.py` (benchmarks retrieval) :
+  - `Page Hit@10` : au moins une page de preuve (de tous les faits) couverte ;
+  - `Page Recall@10` : moyenne par question de |pages de preuve des faits requis couvertes| / |pages de preuve des faits requis|, pages dédupliquées, K = 10 chunks transmis ;
+  - `faits requis dont une page de preuve est récupérée` : indicateur par fait (c'était le « page_recall » du premier rapport, calculé alors sans la société) ;
+  - contrôle de cohérence : avec les pages des fichiers de questions, on retrouve le benchmark `results/pipeline_step3.md` (rrf + filtre + rerank : Hit@10 0,893, Recall@10 0,777).
 - **Juge** : le fait est-il réellement écrit dans le contexte ? C'est plus fiable, car les pages de référence sont incomplètes.
 
 **b) Le fait est-il juste dans la réponse ?** C'est le jugement de la section 4.1.
@@ -202,7 +206,7 @@ Le rapport donne la matrice, les effectifs de chaque catégorie et 3 exemples pa
   - Aucun appel pour une abstention correcte sur une question U.
 - **Modèle retenu** : `gemini-3.1-flash-lite` (`JUDGE_MODEL`), différent du générateur `gemini-3.5-flash-lite`. Limite : même famille « Flash Lite », donc un risque de complaisance ; il est mesuré par la relecture humaine. Le modèle figure dans la liste des modèles de la clé.
 - **Instructions du juge** : vérifier valeur, signe, unité, période, périmètre et sens de chaque fait ; une unité équivalente correctement convertie est acceptée (0,5187 M€ = 518,7 k€ ; ajout v2 après le pilote) ; lister et juger les affirmations supplémentaires ; ne jamais conclure « correct » sur la seule présence d'un chiffre.
-- **Contrôle du juge** : tu relis 30 jugements choisis de façon représentative (graine fixée) : réponses correctes, partielles et incorrectes, abstentions et clarifications, toutes sociétés. On publie le taux d'accord. En dessous de 85 %, les métriques jugées sont présentées comme indicatives.
+- **Contrôle du juge** : tu relis 30 jugements choisis de façon représentative (graine fixée) : réponses correctes, partielles et incorrectes, abstentions et clarifications, toutes sociétés. On publie le taux d'accord. En dessous de 85 %, les métriques jugées sont présentées comme indicatives. La fiche (`judge_review.md`) donne pour chaque question les chunks transmis au générateur, les preuves de référence (extrait de la page autour de chaque valeur) et les verdicts rangés par métrique : Correctness (faits et affirmations supplémentaires), Faithfulness (énoncés), Citations (affirmation prouvée par ses citations, utilité de chaque citation). Chaque verdict a une case oui / non ; `--phases agreement` calcule l'accord séparément pour chaque métrique.
 - **Juge Claude possible plus tard** : l'interface LLM le permet déjà, mais il faut une clé Anthropic.
 
 ## 7. Quotas Gemini gratuits et plan d'exécution
