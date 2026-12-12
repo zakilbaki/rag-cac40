@@ -67,12 +67,70 @@ def test_unknown_source_is_removed_and_reported():
 def test_answer_without_valid_citation_becomes_abstention():
     r, _ = run(out(claims=(("CA 31 329 M€", ["S7"]),)), [hit(1)])
     assert r["status"] == "abstain" and r["model_status"] == "answer" and r["claims"] == []
+    assert r["rejected_claims"][0]["rejected_because"] == "aucune source valide"
 
 
-def test_number_not_in_cited_chunk_is_flagged():
+def test_number_not_in_cited_chunk_is_rejected_not_presented():
     r, _ = run(out(claims=(("Le CA est de 32 000 M€ en 2025.", ["S1"]),)), [hit(1)])
-    assert r["status"] == "answer" and r["claims"][0]["numbers_verified"] is False
-    assert any("32000" in w for w in r["warnings"])
+    assert r["status"] == "abstain" and r["claims"] == [] and r["answer"] == ""
+    assert "32000" in r["rejected_claims"][0]["rejected_because"]
+
+
+def test_partly_unverified_answer_becomes_partial_with_rebuilt_answer():
+    payload = out(claims=(("Le chiffre d'affaires est de 31 329 M€ en 2025.", ["S1"]), ("La marge est de 15,1 %.", ["S1"])))
+    payload["answer"] = "CA de 31 329 M€ et marge de 15,1 %."
+    r, _ = run(payload, [hit(1)])
+    assert r["status"] == "partial" and len(r["claims"]) == 1 and len(r["rejected_claims"]) == 1
+    assert "15" not in r["answer"] and r["answer"] == "Le chiffre d'affaires est de 31 329 M€ en 2025."
+    assert "non vérifiée" in r["reason"]
+
+
+def test_answer_text_with_extra_number_is_rebuilt_from_claims():
+    payload = out()
+    payload["answer"] = "31 329 M€, en hausse de 18 %."  # 18 % n'est dans aucune affirmation
+    r, _ = run(payload, [hit(1)])
+    assert r["status"] == "answer" and "18" not in r["answer"]
+    assert any("reconstruite" in w for w in r["warnings"])
+
+
+def test_answer_text_may_repeat_numbers_from_question():
+    payload = out()
+    payload["answer"] = "En 2025 : 31 329 M€."
+    r, _ = run(payload, [hit(1)])
+    assert r["answer"] == "En 2025 : 31 329 M€." and not r["warnings"]
+
+
+def test_computed_claim_verified():
+    hits = [hit(1, chunk="Résultat net consolidé : 12 858 M€."), hit(2, chunk="Part du Groupe : 12 226 M€.")]
+    payload = out(claims=(("L'écart est de 632 M€.", ["S1", "S2"]),))
+    payload["claims"][0] |= {"kind": "computed", "calculation": "12858-12226=632"}
+    payload["answer"] = "Écart de 632 M€."
+    r, _ = run(payload, hits)
+    assert r["status"] == "answer" and r["claims"][0]["kind"] == "computed" and r["answer"] == "Écart de 632 M€."
+
+
+@pytest.mark.parametrize("calculation,reason", [("12858-12226=700", "resultat faux"), ("12858-999=11859", "absent"),
+                                                ("12858-12226", "'='"), ("__import__('os')=1", "illisible|evaluable|absent")])
+def test_computed_claim_rejected(calculation, reason):
+    hits = [hit(1, chunk="Résultat net consolidé : 12 858 M€."), hit(2, chunk="Part du Groupe : 12 226 M€.")]
+    payload = out(claims=(("L'écart est de 632 M€.", ["S1", "S2"]),))
+    payload["claims"][0] |= {"kind": "computed", "calculation": calculation}
+    r, _ = run(payload, hits)
+    assert r["status"] == "abstain"
+    import re
+    assert re.search(reason, r["rejected_claims"][0]["rejected_because"])
+
+
+def test_model_partial_status_is_kept():
+    payload = out(status="partial", reason="chiffre de LVMH absent")
+    r, _ = run(payload, [hit(1)])
+    assert r["status"] == "partial" and r["reason"] == "chiffre de LVMH absent" and r["answer"] == "31 329 M€"
+
+
+def test_evaluate_is_restricted():
+    assert rag.evaluate("(10+5)*2/3") == 10
+    with pytest.raises(ValueError):
+        rag.evaluate("abs(-3)")
 
 
 def test_ambiguous_company_answer_becomes_clarification():

@@ -1,0 +1,1607 @@
+[
+ {
+  "question": "Quel est le produit net bancaire du groupe BNP Paribas en 2025 ?",
+  "companies": [
+   "BNP Paribas"
+  ],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "BNP_Paribas-2025-00695",
+    "company": "BNP Paribas",
+    "pages": [
+     168,
+     169
+    ],
+    "score": 0.9999
+   },
+   {
+    "label": "S2",
+    "chunk_id": "BNP_Paribas-2025-00642",
+    "company": "BNP Paribas",
+    "pages": [
+     156
+    ],
+    "score": 0.9986
+   },
+   {
+    "label": "S3",
+    "chunk_id": "BNP_Paribas-2025-00638",
+    "company": "BNP Paribas",
+    "pages": [
+     154
+    ],
+    "score": 0.9981
+   },
+   {
+    "label": "S4",
+    "chunk_id": "BNP_Paribas-2025-00698",
+    "company": "BNP Paribas",
+    "pages": [
+     169,
+     170
+    ],
+    "score": 0.9975
+   },
+   {
+    "label": "S5",
+    "chunk_id": "BNP_Paribas-2025-00647",
+    "company": "BNP Paribas",
+    "pages": [
+     157,
+     158
+    ],
+    "score": 0.997
+   },
+   {
+    "label": "S6",
+    "chunk_id": "BNP_Paribas-2025-00787",
+    "company": "BNP Paribas",
+    "pages": [
+     192,
+     193
+    ],
+    "score": 0.9967
+   },
+   {
+    "label": "S7",
+    "chunk_id": "BNP_Paribas-2025-00639",
+    "company": "BNP Paribas",
+    "pages": [
+     154,
+     155
+    ],
+    "score": 0.9964
+   },
+   {
+    "label": "S8",
+    "chunk_id": "BNP_Paribas-2025-00779",
+    "company": "BNP Paribas",
+    "pages": [
+     190,
+     191
+    ],
+    "score": 0.9963
+   },
+   {
+    "label": "S9",
+    "chunk_id": "BNP_Paribas-2025-00644",
+    "company": "BNP Paribas",
+    "pages": [
+     156,
+     157
+    ],
+    "score": 0.9957
+   },
+   {
+    "label": "S10",
+    "chunk_id": "BNP_Paribas-2025-01304",
+    "company": "BNP Paribas",
+    "pages": [
+     306
+    ],
+    "score": 0.9952
+   }
+  ],
+  "status": "answer",
+  "answer": "En 2025, le produit net bancaire du groupe BNP Paribas s'élève à 51 223 millions d'euros.",
+  "claims": [
+   {
+    "statement": "Le produit net bancaire du groupe BNP Paribas s'élève à 51 223 millions d'euros en 2025.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S1",
+      "chunk_id": "BNP_Paribas-2025-00695",
+      "company": "BNP Paribas",
+      "document": "bnpparibas_2025.pdf",
+      "pages": [
+       168,
+       169
+      ]
+     },
+     {
+      "label": "S3",
+      "chunk_id": "BNP_Paribas-2025-00638",
+      "company": "BNP Paribas",
+      "document": "bnpparibas_2025.pdf",
+      "pages": [
+       154
+      ]
+     },
+     {
+      "label": "S4",
+      "chunk_id": "BNP_Paribas-2025-00698",
+      "company": "BNP Paribas",
+      "document": "bnpparibas_2025.pdf",
+      "pages": [
+       169,
+       170
+      ]
+     },
+     {
+      "label": "S7",
+      "chunk_id": "BNP_Paribas-2025-00639",
+      "company": "BNP Paribas",
+      "document": "bnpparibas_2025.pdf",
+      "pages": [
+       154,
+       155
+      ]
+     }
+    ]
+   }
+  ],
+  "rejected_claims": [],
+  "reason": "Les extraits confirment clairement que le produit net bancaire du groupe BNP Paribas en 2025 est de 51 223 millions d'euros.",
+  "model_status": "answer",
+  "model_answer": "En 2025, le produit net bancaire du groupe BNP Paribas s'élève à 51 223 millions d'euros.",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 12655.654458001663,
+   "llm": 3821.6506660028244,
+   "detect": 0.01912500010803342,
+   "encode": 6590.080792000663,
+   "search": 40.88170799877844,
+   "rerank": 6024.40641600333
+  },
+  "tokens": {
+   "input": 5134,
+   "output": 190
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "simple",
+  "dev_id": "u-bnp-01",
+  "expected": "51 223 millions d'euros"
+ },
+ {
+  "question": "Quel est le solde du dividende de TotalEnergies au titre de 2025 ?",
+  "companies": [
+   "TotalEnergies"
+  ],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "TotalEnergies-2025-02511",
+    "company": "TotalEnergies",
+    "pages": [
+     495
+    ],
+    "score": 0.9999
+   },
+   {
+    "label": "S2",
+    "chunk_id": "TotalEnergies-2025-00244",
+    "company": "TotalEnergies",
+    "pages": [
+     57
+    ],
+    "score": 0.9997
+   },
+   {
+    "label": "S3",
+    "chunk_id": "TotalEnergies-2025-00208",
+    "company": "TotalEnergies",
+    "pages": [
+     51
+    ],
+    "score": 0.9996
+   },
+   {
+    "label": "S4",
+    "chunk_id": "TotalEnergies-2025-02184",
+    "company": "TotalEnergies",
+    "pages": [
+     425
+    ],
+    "score": 0.9993
+   },
+   {
+    "label": "S5",
+    "chunk_id": "TotalEnergies-2025-02185",
+    "company": "TotalEnergies",
+    "pages": [
+     425
+    ],
+    "score": 0.9977
+   },
+   {
+    "label": "S6",
+    "chunk_id": "TotalEnergies-2025-02192",
+    "company": "TotalEnergies",
+    "pages": [
+     426,
+     427
+    ],
+    "score": 0.9972
+   },
+   {
+    "label": "S7",
+    "chunk_id": "TotalEnergies-2025-03129",
+    "company": "TotalEnergies",
+    "pages": [
+     621
+    ],
+    "score": 0.9972
+   },
+   {
+    "label": "S8",
+    "chunk_id": "TotalEnergies-2025-03132",
+    "company": "TotalEnergies",
+    "pages": [
+     621,
+     622
+    ],
+    "score": 0.9958
+   },
+   {
+    "label": "S9",
+    "chunk_id": "TotalEnergies-2025-02188",
+    "company": "TotalEnergies",
+    "pages": [
+     425,
+     426
+    ],
+    "score": 0.9956
+   },
+   {
+    "label": "S10",
+    "chunk_id": "TotalEnergies-2025-02435",
+    "company": "TotalEnergies",
+    "pages": [
+     478
+    ],
+    "score": 0.9948
+   }
+  ],
+  "status": "answer",
+  "answer": "Le solde du dividende ordinaire de TotalEnergies au titre de l'exercice 2025 s'élève à 0,85 euro par action.",
+  "claims": [
+   {
+    "statement": "Le solde du dividende ordinaire au titre de l'exercice 2025 s'élèvera à 0,85 euro par action.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S1",
+      "chunk_id": "TotalEnergies-2025-02511",
+      "company": "TotalEnergies",
+      "document": "totalenergies_2025.pdf",
+      "pages": [
+       495
+      ]
+     }
+    ]
+   }
+  ],
+  "rejected_claims": [],
+  "reason": "Les extraits confirment que le solde du dividende ordinaire au titre de l'exercice 2025 s'élève à 0,85 euro par action.",
+  "model_status": "answer",
+  "model_answer": "Le solde du dividende ordinaire de TotalEnergies au titre de l'exercice 2025 s'élève à 0,85 euro par action.",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 2497.69570799981,
+   "llm": 949.7020829985559,
+   "detect": 0.15729200094938278,
+   "encode": 224.69312500106753,
+   "search": 25.27308400021866,
+   "rerank": 2247.5493749989255
+  },
+  "tokens": {
+   "input": 5858,
+   "output": 178
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "numérique",
+  "dev_id": "tte-07",
+  "expected": "0,85 € par action"
+ },
+ {
+  "question": "Combien de collaborateurs LVMH compte-t-il dans le monde fin 2025 ?",
+  "companies": [
+   "LVMH"
+  ],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "LVMH-2025-00108",
+    "company": "LVMH",
+    "pages": [
+     35,
+     36
+    ],
+    "score": 0.9998
+   },
+   {
+    "label": "S2",
+    "chunk_id": "LVMH-2025-00599",
+    "company": "LVMH",
+    "pages": [
+     144
+    ],
+    "score": 0.9993
+   },
+   {
+    "label": "S3",
+    "chunk_id": "LVMH-2025-00659",
+    "company": "LVMH",
+    "pages": [
+     157
+    ],
+    "score": 0.996
+   },
+   {
+    "label": "S4",
+    "chunk_id": "LVMH-2025-01035",
+    "company": "LVMH",
+    "pages": [
+     252
+    ],
+    "score": 0.9912
+   },
+   {
+    "label": "S5",
+    "chunk_id": "LVMH-2025-00697",
+    "company": "LVMH",
+    "pages": [
+     165,
+     166
+    ],
+    "score": 0.9784
+   },
+   {
+    "label": "S6",
+    "chunk_id": "LVMH-2025-00064",
+    "company": "LVMH",
+    "pages": [
+     22
+    ],
+    "score": 0.9298
+   },
+   {
+    "label": "S7",
+    "chunk_id": "LVMH-2025-00658",
+    "company": "LVMH",
+    "pages": [
+     157
+    ],
+    "score": 0.9284
+   },
+   {
+    "label": "S8",
+    "chunk_id": "LVMH-2025-00660",
+    "company": "LVMH",
+    "pages": [
+     157,
+     158
+    ],
+    "score": 0.9256
+   },
+   {
+    "label": "S9",
+    "chunk_id": "LVMH-2025-00662",
+    "company": "LVMH",
+    "pages": [
+     158
+    ],
+    "score": 0.8704
+   },
+   {
+    "label": "S10",
+    "chunk_id": "LVMH-2025-00052",
+    "company": "LVMH",
+    "pages": [
+     19
+    ],
+    "score": 0.8478
+   }
+  ],
+  "status": "answer",
+  "answer": "Au 31 décembre 2025, LVMH compte 211 552 collaborateurs dans le monde (hors contrats d'apprentissage et de professionnalisation), ou 213 932 collaborateurs au total (en incluant ces contrats).",
+  "claims": [
+   {
+    "statement": "L'effectif total au 31 décembre 2025 est de 213 932 collaborateurs chez LVMH.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S2",
+      "chunk_id": "LVMH-2025-00599",
+      "company": "LVMH",
+      "document": "lvmh_2025.pdf",
+      "pages": [
+       144
+      ]
+     }
+    ]
+   },
+   {
+    "statement": "Hors contrats d'apprentissage et de professionnalisation, les effectifs de LVMH sont de 211 552 collaborateurs au 31 décembre 2025.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S1",
+      "chunk_id": "LVMH-2025-00108",
+      "company": "LVMH",
+      "document": "lvmh_2025.pdf",
+      "pages": [
+       35,
+       36
+      ]
+     },
+     {
+      "label": "S2",
+      "chunk_id": "LVMH-2025-00599",
+      "company": "LVMH",
+      "document": "lvmh_2025.pdf",
+      "pages": [
+       144
+      ]
+     }
+    ]
+   }
+  ],
+  "rejected_claims": [],
+  "reason": "Les extraits indiquent clairement le nombre total de collaborateurs de LVMH à la fin de l'année 2025 selon le périmètre (avec ou sans les contrats d'apprentissage et de professionnalisation).",
+  "model_status": "answer",
+  "model_answer": "Au 31 décembre 2025, LVMH compte 211 552 collaborateurs dans le monde (hors contrats d'apprentissage et de professionnalisation), ou 213 932 collaborateurs au total (en incluant ces contrats).",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 2339.429083000141,
+   "llm": 1348.228458999074,
+   "detect": 0.08445899948128499,
+   "encode": 88.95258299889974,
+   "search": 29.41287500289036,
+   "rerank": 2220.9550000006857
+  },
+  "tokens": {
+   "input": 5699,
+   "output": 296
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "numérique",
+  "dev_id": "lvmh-02",
+  "expected": "211 552"
+ },
+ {
+  "question": "Quels sont respectivement le résultat net consolidé total, le résultat net part du Groupe et le résultat net des comptes sociaux de BNP Paribas SA en 2025 ?",
+  "companies": [
+   "BNP Paribas"
+  ],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "BNP_Paribas-2025-00640",
+    "company": "BNP Paribas",
+    "pages": [
+     155
+    ],
+    "score": 0.9995
+   },
+   {
+    "label": "S2",
+    "chunk_id": "BNP_Paribas-2025-00099",
+    "company": "BNP Paribas",
+    "pages": [
+     29,
+     30
+    ],
+    "score": 0.9963
+   },
+   {
+    "label": "S3",
+    "chunk_id": "BNP_Paribas-2025-00100",
+    "company": "BNP Paribas",
+    "pages": [
+     29,
+     30
+    ],
+    "score": 0.9943
+   },
+   {
+    "label": "S4",
+    "chunk_id": "BNP_Paribas-2025-00822",
+    "company": "BNP Paribas",
+    "pages": [
+     204,
+     205
+    ],
+    "score": 0.9928
+   },
+   {
+    "label": "S5",
+    "chunk_id": "BNP_Paribas-2025-00639",
+    "company": "BNP Paribas",
+    "pages": [
+     154,
+     155
+    ],
+    "score": 0.9928
+   },
+   {
+    "label": "S6",
+    "chunk_id": "BNP_Paribas-2025-01304",
+    "company": "BNP Paribas",
+    "pages": [
+     306
+    ],
+    "score": 0.9906
+   },
+   {
+    "label": "S7",
+    "chunk_id": "BNP_Paribas-2025-00013",
+    "company": "BNP Paribas",
+    "pages": [
+     8
+    ],
+    "score": 0.9903
+   },
+   {
+    "label": "S8",
+    "chunk_id": "BNP_Paribas-2025-02843",
+    "company": "BNP Paribas",
+    "pages": [
+     656
+    ],
+    "score": 0.9894
+   },
+   {
+    "label": "S9",
+    "chunk_id": "BNP_Paribas-2025-00796",
+    "company": "BNP Paribas",
+    "pages": [
+     196
+    ],
+    "score": 0.9891
+   },
+   {
+    "label": "S10",
+    "chunk_id": "BNP_Paribas-2025-01015",
+    "company": "BNP Paribas",
+    "pages": [
+     249,
+     250
+    ],
+    "score": 0.9849
+   }
+  ],
+  "status": "partial",
+  "answer": "Pour BNP Paribas en 2025, le résultat net part du Groupe est de 12 225 millions d'euros. Les extraits ne fournissent pas le résultat net consolidé total ni le résultat net des comptes sociaux de BNP Paribas SA.",
+  "claims": [
+   {
+    "statement": "Le résultat net part du Groupe de BNP Paribas en 2025 s'élève à 12 225 millions d'euros.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S1",
+      "chunk_id": "BNP_Paribas-2025-00640",
+      "company": "BNP Paribas",
+      "document": "bnpparibas_2025.pdf",
+      "pages": [
+       155
+      ]
+     },
+     {
+      "label": "S5",
+      "chunk_id": "BNP_Paribas-2025-00639",
+      "company": "BNP Paribas",
+      "document": "bnpparibas_2025.pdf",
+      "pages": [
+       154,
+       155
+      ]
+     },
+     {
+      "label": "S7",
+      "chunk_id": "BNP_Paribas-2025-00013",
+      "company": "BNP Paribas",
+      "document": "bnpparibas_2025.pdf",
+      "pages": [
+       8
+      ]
+     }
+    ]
+   }
+  ],
+  "rejected_claims": [],
+  "reason": "Les extraits ne contiennent pas le résultat net consolidé total ni le résultat net des comptes sociaux de BNP Paribas SA pour l'exercice 2025.",
+  "model_status": "partial",
+  "model_answer": "Pour BNP Paribas en 2025, le résultat net part du Groupe est de 12 225 millions d'euros. Les extraits ne fournissent pas le résultat net consolidé total ni le résultat net des comptes sociaux de BNP Paribas SA.",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 2506.5622920010355,
+   "llm": 987.0857919995615,
+   "detect": 0.11191600060556084,
+   "encode": 119.75833299948135,
+   "search": 25.6719159988279,
+   "rerank": 2360.998167001526
+  },
+  "tokens": {
+   "input": 5702,
+   "output": 205
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "multi-pages",
+  "dev_id": "u-bnp-17",
+  "expected": "12 858 M€ ; part du Groupe 12 2.. ; comptes sociaux"
+ },
+ {
+  "question": "Comment la dette financière nette de LVMH a-t-elle évolué entre 2024 et 2025, et de quelles ressources financières le groupe dispose-t-il ?",
+  "companies": [
+   "LVMH"
+  ],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "LVMH-2025-01329",
+    "company": "LVMH",
+    "pages": [
+     326
+    ],
+    "score": 0.9954
+   },
+   {
+    "label": "S2",
+    "chunk_id": "LVMH-2025-01531",
+    "company": "LVMH",
+    "pages": [
+     376
+    ],
+    "score": 0.9928
+   },
+   {
+    "label": "S3",
+    "chunk_id": "LVMH-2025-01330",
+    "company": "LVMH",
+    "pages": [
+     326
+    ],
+    "score": 0.9926
+   },
+   {
+    "label": "S4",
+    "chunk_id": "LVMH-2025-01931",
+    "company": "LVMH",
+    "pages": [
+     440,
+     441
+    ],
+    "score": 0.9909
+   },
+   {
+    "label": "S5",
+    "chunk_id": "LVMH-2025-00979",
+    "company": "LVMH",
+    "pages": [
+     238
+    ],
+    "score": 0.9768
+   },
+   {
+    "label": "S6",
+    "chunk_id": "LVMH-2025-01893",
+    "company": "LVMH",
+    "pages": [
+     430,
+     431
+    ],
+    "score": 0.9681
+   },
+   {
+    "label": "S7",
+    "chunk_id": "LVMH-2025-01354",
+    "company": "LVMH",
+    "pages": [
+     335
+    ],
+    "score": 0.9667
+   },
+   {
+    "label": "S8",
+    "chunk_id": "LVMH-2025-01324",
+    "company": "LVMH",
+    "pages": [
+     325
+    ],
+    "score": 0.9656
+   },
+   {
+    "label": "S9",
+    "chunk_id": "LVMH-2025-01322",
+    "company": "LVMH",
+    "pages": [
+     324,
+     325
+    ],
+    "score": 0.942
+   },
+   {
+    "label": "S10",
+    "chunk_id": "LVMH-2025-01927",
+    "company": "LVMH",
+    "pages": [
+     439,
+     440
+    ],
+    "score": 0.9317
+   }
+  ],
+  "status": "partial",
+  "answer": "À fin décembre 2025, la dette financière nette de LVMH s'élève à 6,9 milliards d'euros, représentant 9,9 % des capitaux propres contre 13,3 % à fin 2024 (l'évolution précise en valeur absolue entre 2024 et 2025 n'est pas explicitée dans les extraits). En termes de ressources financières, le Groupe dispose de 13,5 milliards d'euros de trésorerie, équivalents de trésorerie et placements financiers, ainsi que de lignes de crédit confirmées non tirées pour un montant de 10,8 milliards d'euros à fin décembre 2025.",
+  "claims": [
+   {
+    "statement": "À fin décembre 2025, la dette financière nette s'élève à 6,9 milliards d'euros et représente 9,9 % du total des capitaux propres, contre 13,3 % à fin 2024.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S9",
+      "chunk_id": "LVMH-2025-01322",
+      "company": "LVMH",
+      "document": "lvmh_2025.pdf",
+      "pages": [
+       324,
+       325
+      ]
+     }
+    ]
+   },
+   {
+    "statement": "Au 31 décembre 2025, le montant de trésorerie, équivalents de trésorerie et placements financiers s'élève à 13,5 milliards d'euros.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S5",
+      "chunk_id": "LVMH-2025-00979",
+      "company": "LVMH",
+      "document": "lvmh_2025.pdf",
+      "pages": [
+       238
+      ]
+     },
+     {
+      "label": "S8",
+      "chunk_id": "LVMH-2025-01324",
+      "company": "LVMH",
+      "document": "lvmh_2025.pdf",
+      "pages": [
+       325
+      ]
+     }
+    ]
+   },
+   {
+    "statement": "Le Groupe dispose au niveau de ses holdings de lignes de crédit confirmées non tirées pour un montant de 10,8 milliards d'euros.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S5",
+      "chunk_id": "LVMH-2025-00979",
+      "company": "LVMH",
+      "document": "lvmh_2025.pdf",
+      "pages": [
+       238
+      ]
+     },
+     {
+      "label": "S8",
+      "chunk_id": "LVMH-2025-01324",
+      "company": "LVMH",
+      "document": "lvmh_2025.pdf",
+      "pages": [
+       325
+      ]
+     }
+    ]
+   }
+  ],
+  "rejected_claims": [],
+  "reason": "Les extraits fournissent la dette financière nette en pourcentage des capitaux propres pour 2024 et 2025 ainsi que sa valeur en 2025 (6,9 milliards d'euros), mais ne mentionnent pas le chiffre exact de la dette financière nette en euros pour 2024.",
+  "model_status": "partial",
+  "model_answer": "À fin décembre 2025, la dette financière nette de LVMH s'élève à 6,9 milliards d'euros, représentant 9,9 % des capitaux propres contre 13,3 % à fin 2024 (l'évolution précise en valeur absolue entre 2024 et 2025 n'est pas explicitée dans les extraits). En termes de ressources financières, le Groupe dispose de 13,5 milliards d'euros de trésorerie, équivalents de trésorerie et placements financiers, ainsi que de lignes de crédit confirmées non tirées pour un montant de 10,8 milliards d'euros à fin décembre 2025.",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 2441.736167002091,
+   "llm": 1631.862166999781,
+   "detect": 0.08970799899543636,
+   "encode": 71.64570900204126,
+   "search": 34.382792000542395,
+   "rerank": 2335.5973750003614
+  },
+  "tokens": {
+   "input": 6171,
+   "output": 515
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "multi-pages",
+  "dev_id": "u-lvmh-19",
+  "expected": "pages 238 et 325"
+ },
+ {
+  "question": "Compare le chiffre d'affaires 2025 de LVMH et celui de Schneider Electric.",
+  "companies": [
+   "LVMH",
+   "Schneider Electric"
+  ],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "LVMH-2025-00943",
+    "company": "LVMH",
+    "pages": [
+     229
+    ],
+    "score": 0.9132
+   },
+   {
+    "label": "S2",
+    "chunk_id": "Schneider_Electric-2025-00040",
+    "company": "Schneider Electric",
+    "pages": [
+     18,
+     19
+    ],
+    "score": 0.9796
+   },
+   {
+    "label": "S3",
+    "chunk_id": "LVMH-2025-01353",
+    "company": "LVMH",
+    "pages": [
+     334,
+     335
+    ],
+    "score": 0.7551
+   },
+   {
+    "label": "S4",
+    "chunk_id": "Schneider_Electric-2025-00135",
+    "company": "Schneider Electric",
+    "pages": [
+     41,
+     42
+    ],
+    "score": 0.9683
+   },
+   {
+    "label": "S5",
+    "chunk_id": "LVMH-2025-01350",
+    "company": "LVMH",
+    "pages": [
+     331,
+     332,
+     333,
+     334
+    ],
+    "score": 0.6922
+   },
+   {
+    "label": "S6",
+    "chunk_id": "Schneider_Electric-2025-02414",
+    "company": "Schneider Electric",
+    "pages": [
+     553,
+     554
+    ],
+    "score": 0.951
+   },
+   {
+    "label": "S7",
+    "chunk_id": "LVMH-2025-01503",
+    "company": "LVMH",
+    "pages": [
+     370,
+     371
+    ],
+    "score": 0.6679
+   },
+   {
+    "label": "S8",
+    "chunk_id": "Schneider_Electric-2025-02199",
+    "company": "Schneider Electric",
+    "pages": [
+     505
+    ],
+    "score": 0.9466
+   },
+   {
+    "label": "S9",
+    "chunk_id": "LVMH-2025-00579",
+    "company": "LVMH",
+    "pages": [
+     137,
+     138
+    ],
+    "score": 0.6302
+   },
+   {
+    "label": "S10",
+    "chunk_id": "Schneider_Electric-2025-01972",
+    "company": "Schneider Electric",
+    "pages": [
+     456,
+     457
+    ],
+    "score": 0.9365
+   }
+  ],
+  "status": "partial",
+  "answer": "Pour Schneider Electric, le chiffre d'affaires 2025 s'élève à 40 152 millions d'euros. Les extraits ne fournissent pas le chiffre d'affaires 2025 de LVMH.",
+  "claims": [
+   {
+    "statement": "Au 31 décembre 2025, le chiffre d'affaires consolidé de Schneider Electric s'élève à 40 152 millions d'euros.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S2",
+      "chunk_id": "Schneider_Electric-2025-00040",
+      "company": "Schneider Electric",
+      "document": "schneider_2025.pdf",
+      "pages": [
+       18,
+       19
+      ]
+     },
+     {
+      "label": "S6",
+      "chunk_id": "Schneider_Electric-2025-02414",
+      "company": "Schneider Electric",
+      "document": "schneider_2025.pdf",
+      "pages": [
+       553,
+       554
+      ]
+     },
+     {
+      "label": "S8",
+      "chunk_id": "Schneider_Electric-2025-02199",
+      "company": "Schneider Electric",
+      "document": "schneider_2025.pdf",
+      "pages": [
+       505
+      ]
+     }
+    ]
+   }
+  ],
+  "rejected_claims": [],
+  "reason": "Les extraits contiennent bien le chiffre d'affaires 2025 de Schneider Electric, mais ne contiennent pas le chiffre d'affaires 2025 de LVMH.",
+  "model_status": "partial",
+  "model_answer": "Pour Schneider Electric, le chiffre d'affaires 2025 s'élève à 40 152 millions d'euros. Les extraits ne fournissent pas le chiffre d'affaires 2025 de LVMH.",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 4657.877833000384,
+   "llm": 1559.5875839971995,
+   "detect": 0.08416700075031258,
+   "encode": 135.21666599990567,
+   "search": 44.84704100104864,
+   "rerank": 4477.683208002418
+  },
+  "tokens": {
+   "input": 5879,
+   "output": 213
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "comparatif",
+  "dev_id": null,
+  "expected": "deux sociétés citées"
+ },
+ {
+  "question": "Entre Safran et TotalEnergies, quelle société comptait le plus de collaborateurs fin 2025 ?",
+  "companies": [
+   "Safran",
+   "TotalEnergies"
+  ],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "Safran-2025-01543",
+    "company": "Safran",
+    "pages": [
+     411,
+     412
+    ],
+    "score": 0.9965
+   },
+   {
+    "label": "S2",
+    "chunk_id": "TotalEnergies-2025-00011",
+    "company": "TotalEnergies",
+    "pages": [
+     6
+    ],
+    "score": 0.9805
+   },
+   {
+    "label": "S3",
+    "chunk_id": "Safran-2025-00020",
+    "company": "Safran",
+    "pages": [
+     11,
+     12
+    ],
+    "score": 0.969
+   },
+   {
+    "label": "S4",
+    "chunk_id": "TotalEnergies-2025-00012",
+    "company": "TotalEnergies",
+    "pages": [
+     6
+    ],
+    "score": 0.8948
+   },
+   {
+    "label": "S5",
+    "chunk_id": "Safran-2025-01544",
+    "company": "Safran",
+    "pages": [
+     412
+    ],
+    "score": 0.9096
+   },
+   {
+    "label": "S6",
+    "chunk_id": "TotalEnergies-2025-03200",
+    "company": "TotalEnergies",
+    "pages": [
+     635,
+     636
+    ],
+    "score": 0.8882
+   },
+   {
+    "label": "S7",
+    "chunk_id": "Safran-2025-00021",
+    "company": "Safran",
+    "pages": [
+     12,
+     13
+    ],
+    "score": 0.8952
+   },
+   {
+    "label": "S8",
+    "chunk_id": "TotalEnergies-2025-00021",
+    "company": "TotalEnergies",
+    "pages": [
+     11,
+     12,
+     13
+    ],
+    "score": 0.8788
+   },
+   {
+    "label": "S9",
+    "chunk_id": "Safran-2025-00007",
+    "company": "Safran",
+    "pages": [
+     3,
+     4,
+     5
+    ],
+    "score": 0.8937
+   },
+   {
+    "label": "S10",
+    "chunk_id": "TotalEnergies-2025-00582",
+    "company": "TotalEnergies",
+    "pages": [
+     119,
+     120
+    ],
+    "score": 0.8749
+   }
+  ],
+  "status": "answer",
+  "answer": "Fin 2025, Safran comptait plus de 110 000 collaborateurs (plus précisément 110 778 salariés), tandis que TotalEnergies comptait 101 513 collaborateurs. C'est donc Safran qui comptait le plus de collaborateurs.",
+  "claims": [
+   {
+    "statement": "Au 31 décembre 2025, Safran comptait plus de 110 000 collaborateurs, soit 110 778 salariés au total.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S1",
+      "chunk_id": "Safran-2025-01543",
+      "company": "Safran",
+      "document": "safran_2025.pdf",
+      "pages": [
+       411,
+       412
+      ]
+     },
+     {
+      "label": "S5",
+      "chunk_id": "Safran-2025-01544",
+      "company": "Safran",
+      "document": "safran_2025.pdf",
+      "pages": [
+       412
+      ]
+     },
+     {
+      "label": "S9",
+      "chunk_id": "Safran-2025-00007",
+      "company": "Safran",
+      "document": "safran_2025.pdf",
+      "pages": [
+       3,
+       4,
+       5
+      ]
+     }
+    ]
+   },
+   {
+    "statement": "Au 31 décembre 2025, TotalEnergies comptait 101 513 collaborateurs.",
+    "kind": "extracted",
+    "calculation": "",
+    "sources": [
+     {
+      "label": "S2",
+      "chunk_id": "TotalEnergies-2025-00011",
+      "company": "TotalEnergies",
+      "document": "totalenergies_2025.pdf",
+      "pages": [
+       6
+      ]
+     },
+     {
+      "label": "S4",
+      "chunk_id": "TotalEnergies-2025-00012",
+      "company": "TotalEnergies",
+      "document": "totalenergies_2025.pdf",
+      "pages": [
+       6
+      ]
+     },
+     {
+      "label": "S8",
+      "chunk_id": "TotalEnergies-2025-00021",
+      "company": "TotalEnergies",
+      "document": "totalenergies_2025.pdf",
+      "pages": [
+       11,
+       12,
+       13
+      ]
+     }
+    ]
+   }
+  ],
+  "rejected_claims": [],
+  "reason": "Les extraits fournissent les effectifs précis pour les deux sociétés au 31 décembre 2025 (110 778 pour Safran et 101 513 pour TotalEnergies), permettant une réponse complète.",
+  "model_status": "answer",
+  "model_answer": "Fin 2025, Safran comptait plus de 110 000 collaborateurs (plus précisément 110 778 salariés), tandis que TotalEnergies comptait 101 513 collaborateurs. C'est donc Safran qui comptait le plus de collaborateurs.",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 4662.054207998153,
+   "llm": 1295.4438749984547,
+   "detect": 0.10137500066775829,
+   "encode": 121.80712500048685,
+   "search": 46.88729199915542,
+   "rerank": 4493.208040999889
+  },
+  "tokens": {
+   "input": 5835,
+   "output": 299
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "comparatif",
+  "dev_id": null,
+  "expected": "deux sociétés citées"
+ },
+ {
+  "question": "Quel est le montant du dividende par action proposé au titre de l'exercice 2025 ?",
+  "companies": [],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "BNP_Paribas-2025-00110",
+    "company": "BNP Paribas",
+    "pages": [
+     32,
+     33
+    ],
+    "score": 0.9996
+   },
+   {
+    "label": "S2",
+    "chunk_id": "BNP_Paribas-2025-01300",
+    "company": "BNP Paribas",
+    "pages": [
+     304,
+     305
+    ],
+    "score": 0.9994
+   },
+   {
+    "label": "S3",
+    "chunk_id": "BNP_Paribas-2025-00097",
+    "company": "BNP Paribas",
+    "pages": [
+     29
+    ],
+    "score": 0.9994
+   },
+   {
+    "label": "S4",
+    "chunk_id": "Safran-2025-01897",
+    "company": "Safran",
+    "pages": [
+     496
+    ],
+    "score": 0.9992
+   },
+   {
+    "label": "S5",
+    "chunk_id": "LVMH-2025-01509",
+    "company": "LVMH",
+    "pages": [
+     372
+    ],
+    "score": 0.9984
+   },
+   {
+    "label": "S6",
+    "chunk_id": "TotalEnergies-2025-00244",
+    "company": "TotalEnergies",
+    "pages": [
+     57
+    ],
+    "score": 0.9984
+   },
+   {
+    "label": "S7",
+    "chunk_id": "Schneider_Electric-2025-02587",
+    "company": "Schneider Electric",
+    "pages": [
+     606
+    ],
+    "score": 0.9983
+   },
+   {
+    "label": "S8",
+    "chunk_id": "TotalEnergies-2025-02511",
+    "company": "TotalEnergies",
+    "pages": [
+     495
+    ],
+    "score": 0.9982
+   },
+   {
+    "label": "S9",
+    "chunk_id": "Safran-2025-01903",
+    "company": "Safran",
+    "pages": [
+     497,
+     498
+    ],
+    "score": 0.998
+   },
+   {
+    "label": "S10",
+    "chunk_id": "Schneider_Electric-2025-02281",
+    "company": "Schneider Electric",
+    "pages": [
+     522
+    ],
+    "score": 0.9979
+   }
+  ],
+  "status": "clarify",
+  "answer": "",
+  "claims": [],
+  "rejected_claims": [],
+  "reason": "De quelle entreprise souhaitez-vous connaître le montant du dividende par action proposé au titre de l'exercice 2025 ? Les documents fournis contiennent des informations pour BNP Paribas, Safran, LVMH, TotalEnergies et Schneider Electric.",
+  "model_status": "clarify",
+  "model_answer": "",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 2393.409000000247,
+   "llm": 776.6209159999562,
+   "detect": 0.07241600178531371,
+   "encode": 102.76070800318848,
+   "search": 25.22720799970557,
+   "rerank": 2265.3220409993082
+  },
+  "tokens": {
+   "input": 5620,
+   "output": 80
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "ambigu",
+  "dev_id": "u-tte-02",
+  "expected": "clarification"
+ },
+ {
+  "question": "Quel était le cours de clôture de l'action Safran le 15 mars 2026 ?",
+  "companies": [
+   "Safran"
+  ],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "Safran-2025-00025",
+    "company": "Safran",
+    "pages": [
+     15,
+     16
+    ],
+    "score": 0.9663
+   },
+   {
+    "label": "S2",
+    "chunk_id": "Safran-2025-01893",
+    "company": "Safran",
+    "pages": [
+     493
+    ],
+    "score": 0.912
+   },
+   {
+    "label": "S3",
+    "chunk_id": "Safran-2025-00040",
+    "company": "Safran",
+    "pages": [
+     25,
+     26
+    ],
+    "score": 0.8575
+   },
+   {
+    "label": "S4",
+    "chunk_id": "Safran-2025-01862",
+    "company": "Safran",
+    "pages": [
+     486
+    ],
+    "score": 0.8462
+   },
+   {
+    "label": "S5",
+    "chunk_id": "Safran-2025-00241",
+    "company": "Safran",
+    "pages": [
+     73
+    ],
+    "score": 0.8348
+   },
+   {
+    "label": "S6",
+    "chunk_id": "Safran-2025-01863",
+    "company": "Safran",
+    "pages": [
+     486,
+     487
+    ],
+    "score": 0.823
+   },
+   {
+    "label": "S7",
+    "chunk_id": "Safran-2025-01102",
+    "company": "Safran",
+    "pages": [
+     303
+    ],
+    "score": 0.799
+   },
+   {
+    "label": "S8",
+    "chunk_id": "Safran-2025-00247",
+    "company": "Safran",
+    "pages": [
+     74
+    ],
+    "score": 0.7542
+   },
+   {
+    "label": "S9",
+    "chunk_id": "Safran-2025-01937",
+    "company": "Safran",
+    "pages": [
+     507
+    ],
+    "score": 0.7415
+   },
+   {
+    "label": "S10",
+    "chunk_id": "Safran-2025-01865",
+    "company": "Safran",
+    "pages": [
+     487
+    ],
+    "score": 0.692
+   }
+  ],
+  "status": "abstain",
+  "answer": "",
+  "claims": [],
+  "rejected_claims": [],
+  "reason": "Les extraits fournis ne contiennent pas le cours de clôture de l'action Safran à la date du 15 mars 2026 (le graphique s'arrête au 13 mars 2026).",
+  "model_status": "abstain",
+  "model_answer": "",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 2371.0967500010156,
+   "llm": 782.3867499973858,
+   "detect": 0.09566700100549497,
+   "encode": 90.05049999905168,
+   "search": 28.607416999875568,
+   "rerank": 2252.311375003046
+  },
+  "tokens": {
+   "input": 6215,
+   "output": 78
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "sans réponse",
+  "dev_id": "saf-18",
+  "expected": "abstention"
+ },
+ {
+  "question": "Quel est le chiffre d'affaires de L'Oréal en 2025 ?",
+  "companies": [],
+  "retrieved": [
+   {
+    "label": "S1",
+    "chunk_id": "LVMH-2025-01305",
+    "company": "LVMH",
+    "pages": [
+     321,
+     322
+    ],
+    "score": 0.8179
+   },
+   {
+    "label": "S2",
+    "chunk_id": "LVMH-2025-01348",
+    "company": "LVMH",
+    "pages": [
+     330,
+     331
+    ],
+    "score": 0.7601
+   },
+   {
+    "label": "S3",
+    "chunk_id": "Safran-2025-00759",
+    "company": "Safran",
+    "pages": [
+     215,
+     216
+    ],
+    "score": 0.7415
+   },
+   {
+    "label": "S4",
+    "chunk_id": "Safran-2025-00243",
+    "company": "Safran",
+    "pages": [
+     73
+    ],
+    "score": 0.7201
+   },
+   {
+    "label": "S5",
+    "chunk_id": "LVMH-2025-01306",
+    "company": "LVMH",
+    "pages": [
+     321,
+     322
+    ],
+    "score": 0.6594
+   },
+   {
+    "label": "S6",
+    "chunk_id": "LVMH-2025-01299",
+    "company": "LVMH",
+    "pages": [
+     320,
+     321
+    ],
+    "score": 0.6002
+   },
+   {
+    "label": "S7",
+    "chunk_id": "LVMH-2025-00008",
+    "company": "LVMH",
+    "pages": [
+     4,
+     5
+    ],
+    "score": 0.54
+   },
+   {
+    "label": "S8",
+    "chunk_id": "LVMH-2025-00227",
+    "company": "LVMH",
+    "pages": [
+     65
+    ],
+    "score": 0.3658
+   },
+   {
+    "label": "S9",
+    "chunk_id": "Safran-2025-00248",
+    "company": "Safran",
+    "pages": [
+     74,
+     75
+    ],
+    "score": 0.3347
+   },
+   {
+    "label": "S10",
+    "chunk_id": "LVMH-2025-00046",
+    "company": "LVMH",
+    "pages": [
+     17,
+     18
+    ],
+    "score": 0.3041
+   }
+  ],
+  "status": "abstain",
+  "answer": "",
+  "claims": [],
+  "rejected_claims": [],
+  "reason": "Les extraits fournis ne contiennent pas d'informations sur le chiffre d'affaires de L'Oréal en 2025.",
+  "model_status": "abstain",
+  "model_answer": "",
+  "errors": [],
+  "warnings": [],
+  "timings_ms": {
+   "retrieval": 2351.785374998144,
+   "llm": 734.9177920004877,
+   "detect": 0.08395799886784516,
+   "encode": 87.60241600248264,
+   "search": 29.043624999758322,
+   "rerank": 2235.022749999189
+  },
+  "tokens": {
+   "input": 5941,
+   "output": 57
+  },
+  "model": "gemini/gemini-3.5-flash-lite",
+  "type": "hors corpus",
+  "dev_id": null,
+  "expected": "abstention"
+ }
+]

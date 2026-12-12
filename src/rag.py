@@ -2,16 +2,23 @@
 
     from src.rag import answer
     r = answer("Quel est le chiffre d'affaires de Safran en 2025 ?")
-    r["status"]   # "answer" | "abstain" | "clarify"
+    r["status"]   # "answer" | "partial" | "abstain" | "clarify"
 
 Etapes :
 1. retrieve() (BM25 + BGE-M3 -> RRF -> reranker, filtre par societe) : top RAG_TOP_K chunks,
    etiquetes [S1]..[Sk] avec societe, document, pages et identifiant ;
 2. le LLM renvoie un objet structure : statut, reponse, affirmations avec leurs sources ;
+   une affirmation est soit extraite (chiffres recopies), soit calculee (calcul explicite) ;
 3. controles dans le code, independants du score du reranker :
-   - une source doit etre une etiquette transmise, sinon elle est retiree (erreur signalee) ;
-   - chaque nombre d'une affirmation doit figurer dans un de ses extraits cites ;
-   - une reponse sans aucune affirmation correctement sourcee devient une abstention ;
+   - une source doit etre une etiquette transmise, sinon elle est ignoree (erreur signalee) ;
+   - affirmation extraite : chacun de ses nombres doit figurer dans un de ses extraits cites ;
+   - affirmation calculee : les operandes doivent figurer dans les extraits cites et le
+     resultat annonce doit correspondre au calcul refait par le code ;
+   - une affirmation qui echoue n'est pas presentee : elle passe dans `rejected_claims` ;
+   - le champ answer ne doit contenir aucun nombre absent des affirmations retenues
+     (ou de la question), sinon il est reconstruit a partir de ces affirmations ;
+   - des affirmations rejetees, ou un modele qui signale un manque : statut "partial" ;
+   - aucune affirmation retenue : abstention ;
    - aucune societe dans la question, mais une reponse sur une seule societe alors que les
      extraits en melangent plusieurs : la reponse devient une demande de clarification ;
    - score du reranker faible : simple avertissement.
@@ -41,22 +48,29 @@ Règles :
 (information absente, autre période, autre entreprise), mets status = "abstain" et explique dans reason ce qui manque.
 2. Si la question ne précise pas l'entreprise alors que la réponse en dépend, mets status = "clarify" et écris \
 dans reason la question à poser à l'utilisateur. Ne choisis jamais une entreprise à sa place.
-3. Sinon, mets status = "answer". answer : réponse courte et directe. claims : chaque information importante \
-(chiffre, date, fait), une par élément, avec dans sources les étiquettes des extraits qui la prouvent (ex. "S3").
-4. Recopie les chiffres exactement comme dans les extraits, avec leur unité et leur période. Pas de calcul ni de \
-conversion non demandés ; si tu calcules un écart, cite les extraits de chaque chiffre utilisé.
-5. Comparaison entre entreprises : traite chaque entreprise demandée ; si l'information manque pour l'une, dis-le.
-6. Ne cite que des étiquettes présentes dans les extraits. Réponse partielle : réponds à ce qui est prouvé et \
-indique dans reason ce qui manque."""
+3. Si les extraits répondent entièrement, mets status = "answer". S'ils ne répondent qu'à une partie de la question \
+(une entreprise d'une comparaison, un des chiffres demandés…), mets status = "partial" : réponds à ce qui est prouvé \
+et écris dans reason ce qui manque. Ne t'abstiens pas si une partie est prouvée.
+4. answer : réponse courte et directe, qui ne contient que des informations présentes dans claims. claims : chaque \
+information importante (chiffre, date, fait), une par élément, avec dans sources les étiquettes des extraits qui la \
+prouvent (ex. "S3").
+5. Recopie les chiffres exactement comme dans les extraits, avec leur unité et leur période (kind = "extracted", \
+calculation = ""). Pas de conversion d'unité. Si la question demande un écart, une somme, un ratio ou une évolution \
+absents des extraits, tu peux calculer : kind = "computed", calculation = l'opération avec les chiffres des extraits \
+écrits sans espace et le résultat, par exemple "12858-12226=632" ; cite les extraits de chaque chiffre utilisé.
+6. Comparaison entre entreprises : traite chaque entreprise demandée ; si l'information manque pour l'une, dis-le.
+7. Ne cite que des étiquettes présentes dans les extraits."""
 
 
 class Claim(BaseModel):
     statement: str
     sources: list[str]
+    kind: Literal["extracted", "computed"] = "extracted"
+    calculation: str = ""
 
 
 class RAGOutput(BaseModel):
-    status: Literal["answer", "abstain", "clarify"]
+    status: Literal["answer", "partial", "abstain", "clarify"]
     answer: str
     claims: list[Claim]
     reason: str
@@ -81,46 +95,121 @@ def build_prompt(question: str, hits: list[dict], companies: list[str]) -> str:
 _SPACE_IN_NUMBER = re.compile(r"(?<=\d)[\s  ](?=\d{3}\b)")
 
 
+_MONTHS = "janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre"
+_DAY_OF_MONTH = re.compile(rf"\b\d{{1,2}}(?:er)?\s+(?={_MONTHS})", re.I)
+
+
 def numbers(text: str) -> set[str]:
-    """Nombres d'un texte, normalises : '7 177' -> '7177', '0,85' -> '0.85'."""
-    t = _SPACE_IN_NUMBER.sub("", text)
+    """Nombres d'un texte, normalises : '7 177' -> '7177', '0,85' -> '0.85'.
+    Le jour d'une date ('31 décembre') est ignore : c'est un repere, pas un chiffre a prouver."""
+    t = _SPACE_IN_NUMBER.sub("", _DAY_OF_MONTH.sub("", text))
     return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", t)}
 
 
-def check(out: RAGOutput, hits: list[dict], companies: list[str]) -> dict:
+def evaluate(expression: str) -> float:
+    """Calcule + - * / et parentheses, rien d'autre (pas d'eval)."""
+    import ast
+    import operator
+
+    ops = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+
+    def ev(node):
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return float(node.value)
+        if isinstance(node, ast.BinOp) and type(node.op) in ops:
+            return ops[type(node.op)](ev(node.left), ev(node.right))
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -ev(node.operand)
+        raise ValueError("operation non autorisee")
+
+    return ev(ast.parse(expression, mode="eval").body)
+
+
+def check_calculation(calculation: str, cited: set[str], allowed: set[str]) -> tuple[str | None, str | None]:
+    """Calcul 'a-b=c' : operandes dans les extraits (ou la question), resultat refait par le code.
+    Renvoie (resultat normalise, None) si valide, sinon (None, motif)."""
+    t = _SPACE_IN_NUMBER.sub("", calculation).replace(",", ".").replace("%", "").replace("×", "*").replace("÷", "/")
+    if t.count("=") != 1:
+        return None, "calcul sans '=' unique"
+    left, right = t.split("=")
+    result = re.findall(r"-?\d+(?:\.\d+)?", right)
+    if len(result) != 1:
+        return None, "resultat du calcul illisible"
+    operands = set(re.findall(r"\d+(?:\.\d+)?", left))
+    missing = sorted(operands - cited - allowed)
+    if missing:
+        return None, f"operande(s) {missing} absent(s) des extraits cites"
+    try:
+        value = evaluate(left)
+    except (ValueError, SyntaxError, ZeroDivisionError):
+        return None, "calcul non evaluable"
+    r = float(result[0])
+    if abs(value - r) > max(0.01 * abs(r), 0.051):  # tolerance d'arrondi
+        return None, f"resultat faux : {value:.4g} et non {r:g}"
+    return result[0].lstrip("-"), None
+
+
+def check(out: RAGOutput, hits: list[dict], companies: list[str], question: str = "") -> dict:
     """Valide la sortie du LLM contre les extraits transmis et fixe le statut final."""
     by_label = {label(i): h for i, h in enumerate(hits, 1)}
-    errors, warnings, claims = [], [], []
+    allowed = numbers(question)  # les nombres de la question (annee...) ne sont pas des faits nouveaux
+    errors, warnings, claims, rejected = [], [], [], []
     for c in out.claims:
         valid = [s for s in dict.fromkeys(x.strip().strip("[]") for x in c.sources) if s in by_label]
         bad = [s for s in c.sources if s.strip().strip("[]") not in by_label]
         if bad:
             errors.append(f"source inconnue {bad} pour : {c.statement[:80]}")
+        cited = set().union(*(numbers(by_label[s]["chunk"]) for s in valid)) if valid else set()
+        why, ok_numbers = None, cited | allowed
         if not valid:
-            errors.append(f"affirmation sans source valide, retiree : {c.statement[:80]}")
-            continue
-        cited = set().union(*(numbers(by_label[s]["chunk"]) for s in valid))
-        missing = sorted(numbers(c.statement) - cited)
-        if missing:
-            warnings.append(f"nombre(s) {missing} absent(s) des extraits cites : {c.statement[:80]}")
-        claims.append({"statement": c.statement, "numbers_verified": not missing, "sources": [
+            why = "aucune source valide"
+        elif c.kind == "computed":
+            result, why = check_calculation(c.calculation, cited, allowed)
+            if result:
+                ok_numbers = ok_numbers | {result} | numbers(c.calculation)
+        if not why:
+            missing = sorted(numbers(c.statement) - ok_numbers)
+            if missing:
+                why = f"nombre(s) {missing} absent(s) des extraits cites"
+        item = {"statement": c.statement, "kind": c.kind, "calculation": c.calculation, "sources": [
             {"label": s, "chunk_id": by_label[s]["id"], "company": by_label[s]["company"],
              "document": DOCUMENTS.get(by_label[s]["company"], "?"), "pages": by_label[s].get("pages") or [by_label[s]["page"]]}
-            for s in valid]})
+            for s in valid]}
+        if why:
+            rejected.append(item | {"rejected_because": why})
+            warnings.append(f"affirmation rejetee ({why}) : {c.statement[:80]}")
+        else:
+            claims.append(item | {"_numbers": ok_numbers & (numbers(c.statement) | numbers(c.calculation))})
 
-    status, reason = out.status, out.reason
-    if status == "answer" and not claims:
-        status, reason = "abstain", "réponse du modèle sans aucune citation valide : non retenue"
+    status, reason, text = out.status, out.reason, out.answer
+    if status in ("answer", "partial"):
+        if not claims:
+            status, reason = "abstain", "aucune affirmation vérifiée dans les extraits cités : réponse non retenue"
+        else:
+            if rejected:
+                status = "partial"
+                reason = (reason + " " if reason and out.status == "partial" else "") + \
+                    f"{len(rejected)} affirmation(s) non vérifiée(s) retirée(s)."
+            said = set().union(*(c["_numbers"] for c in claims)) | allowed
+            extra = sorted(numbers(text) - said)
+            if extra or rejected:  # le texte libre ne doit rien affirmer de plus que les affirmations retenues
+                if extra:
+                    warnings.append(f"réponse reconstruite : nombre(s) {extra} hors des affirmations vérifiées")
+                text = " ".join(c["statement"] for c in claims)
+    for c in claims:
+        c.pop("_numbers")
     cited_companies = {s["company"] for c in claims for s in c["sources"]}
-    if status == "answer" and not companies and len(cited_companies) == 1 and len({h["company"] for h in hits}) > 1:
+    if status in ("answer", "partial") and not companies and len(cited_companies) == 1 and len({h["company"] for h in hits}) > 1:
         status = "clarify"
         reason = (f"La question ne précise pas l'entreprise ; la réponse ne porterait que sur {next(iter(cited_companies))}. "
                   f"De quelle entreprise parlez-vous ?")
     top = max((h["score"] for h in hits if "rrf_score" in h), default=None)
-    if status == "answer" and top is not None and top < RAG_WEAK_RERANK_SCORE:
+    if status in ("answer", "partial") and top is not None and top < RAG_WEAK_RERANK_SCORE:
         warnings.append(f"preuves faibles : meilleur score du reranker {top:.2f}")
-    return {"status": status, "answer": out.answer if status == "answer" else "", "claims": claims if status == "answer" else [],
-            "reason": reason, "model_status": out.status, "errors": errors, "warnings": warnings}
+    keep = status in ("answer", "partial")
+    return {"status": status, "answer": text if keep else "", "claims": claims if keep else [],
+            "rejected_claims": rejected, "reason": reason, "model_status": out.status, "model_answer": out.answer,
+            "errors": errors, "warnings": warnings}
 
 
 # ---------- pipeline ----------
@@ -138,11 +227,11 @@ def answer(question: str, k: int = RAG_TOP_K, llm=None, retrieve_fn=None, **retr
                   "score": round(float(h["score"]), 4)} for i, h in enumerate(hits, 1)]
     base = {"question": question, "companies": r["companies"], "retrieved": retrieved}
     if not hits:
-        return base | {"status": "abstain", "answer": "", "claims": [], "reason": "aucun extrait trouvé", "errors": [],
+        return base | {"status": "abstain", "answer": "", "claims": [], "rejected_claims": [], "reason": "aucun extrait trouvé", "errors": [],
                        "warnings": [], "timings_ms": {"retrieval": t_ret, "llm": 0.0}, "tokens": {"input": 0, "output": 0}}
     resp = llm.generate(build_prompt(question, hits, r["companies"]), system=SYSTEM, max_tokens=RAG_MAX_OUTPUT_TOKENS,
                         schema=RAGOutput, tag="rag")
-    res = check(resp.parsed, hits, r["companies"])
+    res = check(resp.parsed, hits, r["companies"], question)
     return base | res | {"timings_ms": {"retrieval": t_ret, "llm": resp.latency_ms, **r.get("timings_ms", {})},
                          "tokens": {"input": resp.input_tokens, "output": resp.output_tokens},
                          "model": f"{resp.provider}/{resp.model}"}
@@ -155,7 +244,10 @@ def show(r: dict) -> str:
     for c in r["claims"]:
         src = "; ".join(f"{s['label']} {s['company']}, {s['document']}, p. {','.join(map(str, s['pages']))}, {s['chunk_id']}"
                         for s in c["sources"])
-        L.append(f"  - {c['statement']}  [{src}]" + ("" if c["numbers_verified"] else "  (chiffre non retrouvé)"))
+        calc = f"  (calcul vérifié : {c['calculation']})" if c["kind"] == "computed" else ""
+        L.append(f"  - {c['statement']}  [{src}]{calc}")
+    for c in r.get("rejected_claims", []):
+        L.append(f"  x non retenue ({c['rejected_because']}) : {c['statement']}")
     if r["reason"]:
         L.append(f"Motif : {r['reason']}")
     L += [f"Erreur : {e}" for e in r["errors"]] + [f"Avertissement : {w}" for w in r["warnings"]]

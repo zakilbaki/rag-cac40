@@ -3,11 +3,13 @@
 Questions du jeu de developpement (ids indiques) ou ecrites ici ; aucune ne vient du futur
 jeu de test independant. 10 requetes Gemini.
 
-    python -m eval.rag_trials        # -> results/rag_trials.md et results/rag_trials.json
+    python -m eval.rag_trials --tag v2   # -> results/rag_trials_v2.md / .json
+Baseline initiale (etape 4, avant le statut partial) : results/rag_trials.md / .json, conservee telle quelle.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -31,7 +33,11 @@ TRIALS = [  # (type, id du jeu de dev ou None, question, attendu)
 
 
 def main() -> None:
-    out, md = [], ["# Essais du RAG standard (Gemini 3.5 Flash-Lite, top 10 chunks, reranker v2-m3)", ""]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", required=True, help="suffixe des fichiers de sortie (la baseline n'est jamais ecrasee)")
+    tag = ap.parse_args().tag
+    assert tag not in ("", "baseline"), "tag reserve"
+    out, md = [], [f"# Essais du RAG standard {tag} (Gemini 3.5 Flash-Lite, top 10 chunks, reranker v2-m3)", ""]
     for n, (kind, qid, q, expected) in enumerate(TRIALS, 1):
         try:
             r = answer(q)
@@ -46,9 +52,9 @@ def main() -> None:
         md += ["Chunks transmis : " + ", ".join(f"{x['label']} {x['company']} p{','.join(map(str, x['pages']))} ({x['score']:.2f})"
                                                 for x in r["retrieved"]), "", "```", show(r), "```", ""]
         print(f"{n}. {kind}: {r['status']}", flush=True)
-    (ROOT / "results/rag_trials.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    (ROOT / "results/rag_trials.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("-> results/rag_trials.md")
+    (ROOT / f"results/rag_trials_{tag}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    (ROOT / f"results/rag_trials_{tag}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"-> results/rag_trials_{tag}.md")
 
 
 if __name__ == "__main__":
