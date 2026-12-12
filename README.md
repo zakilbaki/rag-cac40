@@ -13,7 +13,8 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 4 · Évaluation du retrieval (178 questions) | fait |
 | 5 · Pipeline finale : client LLM Gemini/Claude (`src/llm.py`) | fait |
 | 5 · Pipeline finale : migration du dense vers BGE-M3 (`cac40_bgem3`) | fait |
-| 5 · Pipeline finale : RRF + reranker v2-m3 + filtre société, RAG, évaluation | à faire |
+| 5 · Pipeline finale : RRF + reranker v2-m3 + filtre société (`src/search.retrieve`, [`results/pipeline_step3.md`](results/pipeline_step3.md)) | fait |
+| 5 · Pipeline finale : RAG standard, évaluation des réponses | à faire |
 | 5 · Agent LangGraph, API, MCP, Streamlit | à faire |
 | 6 · README final | à faire |
 

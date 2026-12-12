@@ -79,18 +79,19 @@ def test_rrf_fuses_bm25_and_dense():
     assert [h["id"] for h in hits] == ["c", "a"]  # c present dans les deux listes
 
 
-def test_rerank_orders_by_model_score():
-    class FakeModel:
-        def predict(self, pairs):
-            return [len(text) for _, text in pairs]
+def by_length(query, texts):
+    return [float(len(t)) for t in texts]
 
-    hits = [{"id": "a", "text": "court"}, {"id": "b", "text": "un texte bien plus long"}, {"id": "c", "text": "moyen texte"}]
-    out = search.rerank("q", hits, size=2, model=FakeModel())
-    assert [h["id"] for h in out] == ["b", "c"]
+
+def test_rerank_orders_by_model_score():
+    hits = [{"id": "a", "text": "court", "score": 0.1}, {"id": "b", "text": "un texte bien plus long", "score": 0.2},
+            {"id": "c", "text": "moyen texte", "score": 0.3}]
+    out = search.rerank("q", hits, size=2, scorer=by_length)
+    assert [h["id"] for h in out] == ["b", "c"] and out[0]["rrf_score"] == 0.2
 
 
 def test_rerank_empty():
-    assert search.rerank("q", [], model=object()) == []
+    assert search.rerank("q", [], scorer=by_length) == []
 
 
 def test_search_with_rerank_fetches_50(monkeypatch):
@@ -105,3 +106,97 @@ def test_search_with_rerank_fetches_50(monkeypatch):
     out = search.search("q", mode="rrf", size=10, use_rerank=True, es=object())
     assert seen["size"] == 50
     assert len(out) == 10
+
+
+# ---------- pipeline finale ----------
+
+class CompanyES:
+    """Chaque societe a ses propres chunks ; sans filtre, Safran domine le haut du classement."""
+
+    DOCS = {"Safran": [f"saf{i}" for i in range(30)], "LVMH": [f"lv{i}" for i in range(30)]}
+
+    def __init__(self):
+        self.calls = []
+
+    def search(self, **kw):
+        self.calls.append(kw)
+        filt = kw["knn"].get("filter") if "knn" in kw else kw["query"]["bool"]["filter"]
+        company = filt[0]["term"]["company"] if filt else None
+        ids = self.DOCS[company] if company else self.DOCS["Safran"] + self.DOCS["LVMH"]
+        comp = lambda i: "Safran" if i.startswith("saf") else "LVMH"  # noqa: E731
+        return {"hits": {"hits": [hit(i, company=comp(i)) for i in ids[: kw["size"]]]}}
+
+
+def call_companies(es):
+    out = []
+    for c in es.calls:
+        filt = c["knn"].get("filter") if "knn" in c else c["query"]["bool"]["filter"]
+        out.append(filt[0]["term"]["company"] if filt else None)
+    return out
+
+
+def run(q, **kw):
+    es = CompanyES()
+    r = search.retrieve(q, size=10, query_vector=[0.0] * 1024, scorer=by_length, es=es, **kw)
+    return r, es
+
+
+def test_retrieve_without_company_has_no_filter():
+    r, es = run("Quel est le dividende par action ?")
+    assert r["companies"] == [] and call_companies(es) == [None, None]
+    assert all(c["index"] == "cac40_bgem3" for c in es.calls)
+
+
+def test_retrieve_filters_on_detected_company():
+    r, es = run("Quel est le chiffre d'affaires de LVMH ?")
+    assert r["companies"] == ["LVMH"] and call_companies(es) == ["LVMH", "LVMH"]
+    assert {h["company"] for h in r["hits"]} == {"LVMH"}
+
+
+def test_retrieve_comparison_keeps_both_companies():
+    r, es = run("Compare la dette de Safran et de LVMH", use_rerank=False)
+    assert r["companies"] == ["Safran", "LVMH"]
+    assert call_companies(es) == ["Safran", "Safran", "LVMH", "LVMH"]  # une recherche par societe
+    assert [h["company"] for h in r["hits"][:4]] == ["Safran", "LVMH", "Safran", "LVMH"]
+
+
+def test_retrieve_comparison_reranks_each_company_at_depth():
+    seen = []
+
+    def scorer(q, texts):
+        seen.append(len(texts))
+        return by_length(q, texts)
+
+    es = CompanyES()
+    r = search.retrieve("Safran ou LVMH ?", size=10, depth=5, query_vector=[0.0] * 1024, scorer=scorer, es=es)
+    assert seen == [10]  # 5 par societe, en un seul appel au modele
+    assert {h["company"] for h in r["hits"]} == {"Safran", "LVMH"} and len(r["hits"]) == 10
+
+
+def test_retrieve_no_filter_option_ignores_detection():
+    r, es = run("Quel est le chiffre d'affaires de LVMH ?", use_filter=False)
+    assert r["companies"] == [] and call_companies(es) == [None, None]
+
+
+def test_retrieve_explicit_empty_companies():
+    r, es = run("Chiffre d'affaires de LVMH", companies=[])
+    assert call_companies(es) == [None, None]
+
+
+def test_retrieve_rerank_depth_and_toggle():
+    seen = []
+
+    def scorer(q, texts):
+        seen.append(len(texts))
+        return by_length(q, texts)
+
+    es = CompanyES()
+    search.retrieve("q", size=10, depth=20, query_vector=[0.0] * 1024, scorer=scorer, es=es)
+    search.retrieve("q", size=10, use_rerank=False, query_vector=[0.0] * 1024, scorer=scorer, es=es)
+    assert seen == [20]
+
+
+def test_interleave_dedup():
+    a = [{"id": "1"}, {"id": "2"}, {"id": "3"}]
+    b = [{"id": "x"}, {"id": "2"}]
+    assert [h["id"] for h in search.interleave([a, b], 10)] == ["1", "x", "2", "3"]

@@ -58,6 +58,16 @@ BGEM3_REVISION = "5617a9f61b028005a4858fdac845db406aefb181"
 BGEM3_DIM = 1024
 BGEM3_VECTORS = ROOT / ".cache" / "robustness" / "bge-m3_raw_8a49f86ba3012bc0.npy"  # ordre de data/contexts.jsonl
 
+# Recherche finale (src/search.retrieve) : BM25 + BGE-M3 -> RRF -> reranker, sur cac40_bgem3.
+RETRIEVAL_CANDIDATES = int(os.getenv("RETRIEVAL_CANDIDATES", "100"))  # par methode (BM25, kNN)
+RRF_K = 60
+RERANK_ENABLED = os.getenv("RERANK_ENABLED", "true").lower() in ("1", "true", "yes")
+RERANK_DEPTH = int(os.getenv("RERANK_DEPTH", "20"))  # candidats RRF reclasses (par societe si comparaison)
+RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
+RERANK_REVISION = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+RERANK_MAX_LEN = 512
+RERANK_BATCH = 32
+
 # Taille de chunk : 400 tokens au lieu des 600 demandes, parce que
 # multilingual-e5-small tronque silencieusement au-dela de 512 tokens
 # et qu'il faut laisser la place au contexte ajoute a l'etape 2.
