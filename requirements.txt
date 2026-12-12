@@ -11,7 +11,8 @@ pytesseract>=0.3.10
 elasticsearch>=8.14,<9
 sentence-transformers>=3.0,<6
 
-# Etape 5 : reponses (ANSWER_MODEL)
+# Etape 5 : reponses (src/llm.py, Gemini ou Claude)
+google-genai>=3.9,<4
 anthropic>=0.49
 
 # Etape 3 : tests

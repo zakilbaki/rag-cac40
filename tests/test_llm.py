@@ -1,0 +1,114 @@
+"""Tests sans reseau : quotas, retries, journal, absence de la cle dans les sorties."""
+
+import json
+import re
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from src.llm import LLM, QuotaExceeded, RateLimiter, RetryableError, backoff, gemini_retry_delay
+
+ROOT = Path(__file__).resolve().parent.parent
+FAKE_KEY = "AIza" + "x" * 35  # construite ici pour ne pas declencher le precheck sur ce fichier
+
+
+class Clock:
+    def __init__(self, t=1_800_000_000.0):
+        self.t = t
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, s):
+        self.t += s
+
+
+class FakeProvider:
+    name, model = "gemini", "fake-model"
+
+    def __init__(self, fails=()):
+        self.fails, self.calls = list(fails), 0
+
+    def call(self, prompt, system, max_tokens, temperature):
+        self.calls += 1
+        if self.fails:
+            raise self.fails.pop(0)
+        return "OK", 10, 2
+
+
+def test_rate_limiter_waits_for_rpm(tmp_path):
+    c = Clock()
+    lim = RateLimiter(rpm=2, tpm=10_000, rpd=100, usage_path=tmp_path / "u.jsonl", clock=c, sleep=c.sleep)
+    t0 = c.t
+    for _ in range(3):
+        lim.acquire(10)
+    assert c.t - t0 >= 60  # la 3e requete attend que la 1re sorte de la fenetre
+
+
+def test_rate_limiter_waits_for_tpm(tmp_path):
+    c = Clock()
+    lim = RateLimiter(rpm=100, tpm=1000, rpd=100, usage_path=tmp_path / "u.jsonl", clock=c, sleep=c.sleep)
+    lim.acquire(800)
+    t0 = c.t
+    lim.acquire(800)
+    assert c.t - t0 >= 59
+
+
+def test_daily_quota_counts_existing_log(tmp_path):
+    c = Clock()
+    path = tmp_path / "u.jsonl"
+    lim = RateLimiter(rpm=100, tpm=10**6, rpd=3, usage_path=path, clock=c, sleep=c.sleep)
+    rec = {"day": lim.day, "provider": "gemini"}
+    path.write_text("\n".join(json.dumps(rec) for _ in range(3)) + "\n")
+    lim = RateLimiter(rpm=100, tpm=10**6, rpd=3, usage_path=path, clock=c, sleep=c.sleep)
+    with pytest.raises(QuotaExceeded):
+        lim.acquire(1)
+
+
+def test_retry_on_429_then_success(tmp_path):
+    waits = []
+    p = FakeProvider(fails=[RetryableError(429, 7.0), RetryableError(503)])
+    llm = LLM(p, usage_path=tmp_path / "u.jsonl", sleep=waits.append)
+    r = llm.generate("q")
+    assert r.text == "OK" and r.attempts == 3 and p.calls == 3
+    assert waits[0] == 8.0  # delai demande par l'API + 1 s
+    rows = [json.loads(x) for x in (tmp_path / "u.jsonl").read_text().splitlines()]
+    assert [x["status"] for x in rows] == [429, 503, 200] and rows[-1]["input_tokens"] == 10
+
+
+def test_gives_up_after_max_attempts(tmp_path):
+    p = FakeProvider(fails=[RetryableError(429)] * 10)
+    with pytest.raises(RuntimeError, match="429"):
+        LLM(p, usage_path=tmp_path / "u.jsonl", sleep=lambda s: None).generate("q")
+
+
+def test_backoff_is_exponential_and_capped():
+    assert 2 <= backoff(1, None) <= 2.5 and 8 <= backoff(3, None) <= 10
+    assert backoff(10, None) <= 60 * 1.25 and backoff(1, 120.0) == 60
+
+
+def test_retry_delay_parsing():
+    details = {"error": {"code": 429, "details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "17s"}]}}
+    assert gemini_retry_delay(details) == 17.0 and gemini_retry_delay({"error": {}}) is None
+
+
+def test_key_never_in_repr_or_log(tmp_path, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", FAKE_KEY)
+    from src.llm import GeminiProvider
+
+    g = GeminiProvider("gemini-3.5-flash-lite")  # aucun appel reseau a la creation
+    assert FAKE_KEY not in repr(g) and FAKE_KEY not in str(vars(g))
+    llm = LLM(FakeProvider(), usage_path=tmp_path / "u.jsonl", sleep=lambda s: None)
+    llm.generate("q")
+    assert FAKE_KEY not in (tmp_path / "u.jsonl").read_text()
+
+
+def test_precheck_blocks_google_key():
+    pattern = re.search(r"grep -nIE '([^']+)'", (ROOT / "scripts/precheck.sh").read_text()).group(1)
+    assert re.search(pattern, f"GEMINI_API_KEY={FAKE_KEY}")
+
+
+def test_env_is_ignored_by_git():
+    out = subprocess.run(["git", "check-ignore", ".env"], cwd=ROOT, capture_output=True, text=True)
+    assert out.stdout.strip() == ".env"

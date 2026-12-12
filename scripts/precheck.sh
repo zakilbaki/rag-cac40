@@ -18,10 +18,10 @@ while IFS= read -r f; do
     fail=1
   fi
 
-  # Cle Anthropic, cle AWS, cle OpenAI, token GitHub, cle privee
-  if grep -nIE 'sk-ant-[A-Za-z0-9_-]{8}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{32}|gh[pousr]_[A-Za-z0-9]{20}|-----BEGIN [A-Z ]*PRIVATE KEY-----' "$f" >/dev/null 2>&1; then
+  # Cle Anthropic, cle Google (Gemini), cle AWS, cle OpenAI, token GitHub, cle privee
+  if grep -nIE 'sk-ant-[A-Za-z0-9_-]{8}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{32}|gh[pousr]_[A-Za-z0-9]{20}|-----BEGIN [A-Z ]*PRIVATE KEY-----' "$f" >/dev/null 2>&1; then
     echo "REFUS  $f : ressemble a un secret"
-    grep -nIE 'sk-ant-[A-Za-z0-9_-]{8}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{32}|gh[pousr]_[A-Za-z0-9]{20}|-----BEGIN [A-Z ]*PRIVATE KEY-----' "$f" | head -3
+    grep -nIE 'sk-ant-[A-Za-z0-9_-]{8}|AIza[0-9A-Za-z_-]{35}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{32}|gh[pousr]_[A-Za-z0-9]{20}|-----BEGIN [A-Z ]*PRIVATE KEY-----' "$f" | cut -d: -f1 | head -3 | sed "s/^/       ligne /"  # numero de ligne seulement, jamais le secret
     fail=1
   fi
 

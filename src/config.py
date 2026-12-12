@@ -16,6 +16,16 @@ RESULTS_DIR = ROOT / "results"
 CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "claude-haiku-5-5")
 ANSWER_MODEL = os.getenv("ANSWER_MODEL", "claude-sonnet-5-5")
 
+# Generation (etape 5) : fournisseur interchangeable, voir src/llm.py.
+# Les cles (GEMINI_API_KEY, ANTHROPIC_API_KEY) restent dans .env, lues par src/llm.py seulement.
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini")  # gemini | claude
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+# Quotas du Free Tier Gemini (par projet) ; le jour se remet a zero a minuit, heure du Pacifique.
+GEMINI_RPM = int(os.getenv("GEMINI_RPM", "15"))
+GEMINI_TPM = int(os.getenv("GEMINI_TPM", "250000"))
+GEMINI_RPD = int(os.getenv("GEMINI_RPD", "500"))
+LLM_USAGE_PATH = ROOT / ".cache" / "llm" / "usage.jsonl"  # hors git
+
 # Tarifs Haiku 5.5, en dollars par million de tokens, pour un prompt
 # d'au plus 100 000 tokens. Au-dela, l'entree passe a 0,50 et la sortie a
 # 2,50 : c'est la raison principale de garder les sections courtes.

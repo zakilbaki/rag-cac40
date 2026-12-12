@@ -1,0 +1,290 @@
+"""Appel LLM independant du fournisseur (Gemini ou Claude).
+
+    llm = get_llm()                      # LLM_PROVIDER dans .env, gemini par defaut
+    r = llm.generate("question", system="consignes", max_tokens=512)
+    r.text, r.input_tokens, r.output_tokens
+
+Ce module gere :
+- les quotas (requetes/minute, tokens/minute, requetes/jour), avant chaque appel ;
+- les erreurs 429 et 5xx : nouvel essai avec attente exponentielle, ou le delai
+  demande par l'API s'il est donne ;
+- le suivi des tokens : une ligne par appel dans .cache/llm/usage.jsonl (hors git).
+
+La cle API est lue dans l'environnement au moment de creer le client et n'est
+gardee nulle part ailleurs : ni dans les objets, ni dans les logs, ni dans les erreurs.
+
+    python -m src.llm ping       # verifie le modele et fait un appel de test
+    python -m src.llm usage      # consommation du jour
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import random
+import re
+import time
+from collections import deque
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from src.config import (ANSWER_MODEL, GEMINI_MODEL, GEMINI_RPD, GEMINI_RPM, GEMINI_TPM, LLM_PROVIDER,
+                        LLM_USAGE_PATH)
+
+PACIFIC = ZoneInfo("America/Los_Angeles")  # le quota journalier Gemini repart a minuit, heure du Pacifique
+RETRY_CODES = {429, 500, 502, 503, 504, 529}
+MAX_ATTEMPTS = 5
+BASE_DELAY = 2.0  # secondes ; 2, 4, 8, 16... plafonne a MAX_DELAY
+MAX_DELAY = 60.0
+
+log = logging.getLogger("llm")
+
+
+class QuotaExceeded(RuntimeError):
+    """Quota journalier atteint : inutile de reessayer avant minuit (Pacifique)."""
+
+
+@dataclass
+class LLMResponse:
+    text: str
+    provider: str
+    model: str
+    input_tokens: int
+    output_tokens: int  # reponse + reflexion eventuelle (facturees en sortie)
+    latency_ms: float
+    attempts: int
+
+
+class RetryableError(Exception):
+    """Erreur passagere (429, 5xx) normalisee par un fournisseur."""
+
+    def __init__(self, code: int, retry_after: float | None = None):
+        super().__init__(f"erreur {code}")
+        self.code, self.retry_after = code, retry_after
+
+
+def estimate_tokens(text: str) -> int:
+    """Estimation prudente (environ 3 caracteres par token en francais) pour le quota par minute."""
+    return len(text) // 3 + 1
+
+
+def backoff(attempt: int, retry_after: float | None, rng: random.Random = random.Random()) -> float:
+    """Attente avant l'essai attempt + 1 (attempt commence a 1)."""
+    if retry_after is not None:
+        return min(retry_after + 1.0, MAX_DELAY)
+    return min(BASE_DELAY * 2 ** (attempt - 1), MAX_DELAY) * (1 + 0.25 * rng.random())
+
+
+# ---------- quotas ----------
+
+class RateLimiter:
+    """Fenetre glissante de 60 s pour les requetes et les tokens ; compteur journalier relu dans le journal."""
+
+    def __init__(self, rpm: int, tpm: int, rpd: int, usage_path: Path, provider: str = "gemini",
+                 clock=time.time, sleep=time.sleep):
+        self.rpm, self.tpm, self.rpd, self.provider = rpm, tpm, rpd, provider
+        self.path, self.clock, self.sleep = usage_path, clock, sleep
+        self.window: deque[tuple[float, int]] = deque()  # (instant, tokens estimes)
+        self.day = self._day()
+        self.today = self._count_today()
+
+    def _day(self) -> str:
+        return datetime.fromtimestamp(self.clock(), PACIFIC).date().isoformat()
+
+    def _count_today(self) -> int:
+        if not self.path.exists():
+            return 0
+        n = 0
+        for line in self.path.read_text(encoding="utf-8").splitlines():
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            n += r.get("day") == self.day and r.get("provider") == self.provider
+        return n
+
+    def acquire(self, tokens: int) -> None:
+        """Bloque jusqu'a ce que l'appel tienne dans les quotas, puis le compte."""
+        if self._day() != self.day:
+            self.day, self.today = self._day(), 0
+        if self.today >= self.rpd:
+            raise QuotaExceeded(f"{self.today}/{self.rpd} requetes aujourd'hui (jour Pacifique {self.day})")
+        while True:
+            now = self.clock()
+            while self.window and now - self.window[0][0] >= 60:
+                self.window.popleft()
+            used = sum(t for _, t in self.window)
+            if len(self.window) < self.rpm and used + tokens <= self.tpm:
+                break
+            wait = 60 - (now - self.window[0][0]) + 0.1 if self.window else 1.0
+            log.info("quota par minute atteint, attente %.1f s", wait)
+            self.sleep(wait)
+        self.window.append((self.clock(), tokens))
+        self.today += 1
+
+    def status(self) -> dict:
+        now = self.clock()
+        recent = [(t0, t) for t0, t in self.window if now - t0 < 60]
+        return {"day": self.day, "requests_today": self.today, "rpd": self.rpd,
+                "requests_last_min": len(recent), "tokens_last_min_est": sum(t for _, t in recent)}
+
+
+# ---------- fournisseurs ----------
+
+class GeminiProvider:
+    name = "gemini"
+
+    def __init__(self, model: str):
+        from google import genai
+        from google.genai import types
+
+        key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY absente : la renseigner dans .env (voir .env.example)")
+        # retries du SDK coupes : ils sont faits ici, une seule fois, avec le suivi des quotas
+        self._client = genai.Client(api_key=key, http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1)))
+        self._types = types
+        self.model = model
+
+    def __repr__(self) -> str:
+        return f"GeminiProvider(model={self.model!r})"
+
+    def call(self, prompt: str, system: str | None, max_tokens: int, temperature: float) -> tuple[str, int, int]:
+        from google.genai import errors
+
+        cfg = self._types.GenerateContentConfig(system_instruction=system, max_output_tokens=max_tokens, temperature=temperature)
+        try:
+            r = self._client.models.generate_content(model=self.model, contents=prompt, config=cfg)
+        except errors.APIError as e:
+            if e.code in RETRY_CODES:
+                raise RetryableError(e.code, gemini_retry_delay(e.details)) from None
+            raise RuntimeError(f"Gemini {e.code} {e.status} : {e.message}") from None
+        u = r.usage_metadata
+        out = (u.candidates_token_count or 0) + (u.thoughts_token_count or 0) if u else 0
+        return r.text or "", (u.prompt_token_count or 0) if u else 0, out
+
+    def models(self) -> list[str]:
+        return [m.name.removeprefix("models/") for m in self._client.models.list()]
+
+
+def gemini_retry_delay(details) -> float | None:
+    """Lit le delai conseille ("retryDelay": "17s") dans le corps d'une erreur 429."""
+    m = re.search(r"'retryDelay': '([\d.]+)s'|\"retryDelay\": \"([\d.]+)s\"", str(details))
+    return float(m.group(1) or m.group(2)) if m else None
+
+
+class ClaudeProvider:
+    name = "claude"
+
+    def __init__(self, model: str):
+        import anthropic
+
+        key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
+        if not key:
+            raise RuntimeError("ANTHROPIC_API_KEY absente : la renseigner dans .env")
+        self._client = anthropic.Anthropic(api_key=key, max_retries=0)
+        self.model = model
+
+    def __repr__(self) -> str:
+        return f"ClaudeProvider(model={self.model!r})"
+
+    def call(self, prompt: str, system: str | None, max_tokens: int, temperature: float) -> tuple[str, int, int]:
+        import anthropic
+
+        kw = {"system": system} if system else {}
+        try:
+            r = self._client.messages.create(model=self.model, max_tokens=max_tokens, temperature=temperature,
+                                             messages=[{"role": "user", "content": prompt}], **kw)
+        except anthropic.APIStatusError as e:
+            if e.status_code in RETRY_CODES:
+                ra = e.response.headers.get("retry-after")
+                raise RetryableError(e.status_code, float(ra) if ra and ra.replace(".", "", 1).isdigit() else None) from None
+            raise RuntimeError(f"Claude {e.status_code} : {e.message}") from None
+        text = "".join(b.text for b in r.content if b.type == "text")
+        return text, r.usage.input_tokens, r.usage.output_tokens
+
+
+# ---------- interface commune ----------
+
+class LLM:
+    def __init__(self, provider, limiter: RateLimiter | None = None, usage_path: Path = LLM_USAGE_PATH, sleep=time.sleep):
+        self.provider, self.limiter, self.usage_path, self.sleep = provider, limiter, usage_path, sleep
+
+    def generate(self, prompt: str, system: str | None = None, max_tokens: int = 1024, temperature: float = 0.0,
+                 tag: str = "") -> LLMResponse:
+        est = estimate_tokens(prompt + (system or "")) + max_tokens
+        t0 = time.perf_counter()
+        for attempt in range(1, MAX_ATTEMPTS + 1):
+            if self.limiter:
+                self.limiter.acquire(est)
+            try:
+                text, n_in, n_out = self.provider.call(prompt, system, max_tokens, temperature)
+            except RetryableError as e:
+                self._log(tag, attempt, e.code, 0, 0)
+                if attempt == MAX_ATTEMPTS:
+                    raise RuntimeError(f"{self.provider.name} : erreur {e.code} apres {attempt} essais") from None
+                wait = backoff(attempt, e.retry_after)
+                log.warning("%s : erreur %s, nouvel essai dans %.1f s (%d/%d)", self.provider.name, e.code, wait, attempt, MAX_ATTEMPTS)
+                self.sleep(wait)
+                continue
+            self._log(tag, attempt, 200, n_in, n_out)
+            return LLMResponse(text, self.provider.name, self.provider.model, n_in, n_out,
+                               (time.perf_counter() - t0) * 1000, attempt)
+        raise AssertionError("inatteignable")
+
+    def _log(self, tag: str, attempt: int, status: int, n_in: int, n_out: int) -> None:
+        """Une ligne par requete envoyee (y compris les echecs, qui comptent dans le quota journalier)."""
+        self.usage_path.parent.mkdir(parents=True, exist_ok=True)
+        now = datetime.now(PACIFIC)
+        rec = {"ts": now.isoformat(timespec="seconds"), "day": now.date().isoformat(), "provider": self.provider.name,
+               "model": self.provider.model, "status": status, "attempt": attempt, "input_tokens": n_in,
+               "output_tokens": n_out, "tag": tag}
+        with self.usage_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+
+
+def get_llm(provider: str = LLM_PROVIDER) -> LLM:
+    if provider == "gemini":
+        return LLM(GeminiProvider(GEMINI_MODEL), RateLimiter(GEMINI_RPM, GEMINI_TPM, GEMINI_RPD, LLM_USAGE_PATH))
+    if provider == "claude":
+        return LLM(ClaudeProvider(ANSWER_MODEL))  # quotas Anthropic geres par l'API (429 + retry-after)
+    raise ValueError(f"fournisseur inconnu : {provider}")
+
+
+def usage_today(path: Path = LLM_USAGE_PATH) -> dict:
+    day = datetime.now(PACIFIC).date().isoformat()
+    rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+    rows = [r for r in rows if r["day"] == day]
+    return {"day": day, "requests": len(rows), "errors": sum(r["status"] != 200 for r in rows),
+            "input_tokens": sum(r["input_tokens"] for r in rows), "output_tokens": sum(r["output_tokens"] for r in rows)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["ping", "usage"])
+    ap.add_argument("--provider", default=LLM_PROVIDER, choices=["gemini", "claude"])
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(name)s : %(message)s")
+    for noisy in ("httpx", "httpx2", "httpcore", "google_genai", "anthropic"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)  # ces logs peuvent contenir des en-tetes HTTP
+    if args.cmd == "usage":
+        print(json.dumps(usage_today(), indent=1))
+        return
+    llm = get_llm(args.provider)
+    if args.provider == "gemini":
+        found = [m for m in llm.provider.models() if "flash-lite" in m]
+        print("modeles flash-lite disponibles :", ", ".join(found) or "aucun")
+        if llm.provider.model not in found:
+            raise SystemExit(f"{llm.provider.model} absent de la liste : verifier GEMINI_MODEL")
+    r = llm.generate("Réponds uniquement par le mot : OK", max_tokens=64, tag="ping")
+    print(f"{r.provider} {r.model} : {r.text.strip()!r} | entree {r.input_tokens} tok, sortie {r.output_tokens} tok, "
+          f"{r.latency_ms:.0f} ms, essais {r.attempts}")
+    print("aujourd'hui :", usage_today())
+
+
+if __name__ == "__main__":
+    main()
