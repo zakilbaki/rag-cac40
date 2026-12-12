@@ -111,6 +111,8 @@ class RateLimiter:
         """Bloque jusqu'a ce que l'appel tienne dans les quotas, puis le compte."""
         if self._day() != self.day:
             self.day, self.today = self._day(), 0
+        if tokens > self.tpm:  # ne tiendrait jamais dans la fenetre : attendre serait infini
+            raise ValueError(f"requete estimee a {tokens} tokens, au-dela du quota de {self.tpm} tokens/minute")
         if self.today >= self.rpd:
             raise QuotaExceeded(f"{self.today}/{self.rpd} requetes aujourd'hui (jour Pacifique {self.day})")
         while True:

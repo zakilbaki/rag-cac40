@@ -49,6 +49,15 @@ ES_INDEX_CTX = os.getenv("ES_INDEX_CTX", "cac40_ctx")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "intfloat/multilingual-e5-small")
 EMBED_DIM = 384
 
+# Dense BGE-M3 (etape 2 de la pipeline finale). Meme configuration que les
+# embeddings documents deja calcules par eval/robustness.py : pas de prefixe,
+# normalisation L2, revision figee. La requete DOIT etre encodee pareil.
+ES_INDEX_BGEM3 = os.getenv("ES_INDEX_BGEM3", "cac40_bgem3")
+BGEM3_MODEL = "BAAI/bge-m3"
+BGEM3_REVISION = "5617a9f61b028005a4858fdac845db406aefb181"
+BGEM3_DIM = 1024
+BGEM3_VECTORS = ROOT / ".cache" / "robustness" / "bge-m3_raw_8a49f86ba3012bc0.npy"  # ordre de data/contexts.jsonl
+
 # Taille de chunk : 400 tokens au lieu des 600 demandes, parce que
 # multilingual-e5-small tronque silencieusement au-dela de 512 tokens
 # et qu'il faut laisser la place au contexte ajoute a l'etape 2.

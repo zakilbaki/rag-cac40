@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from .config import EMBED_MODEL
+from .config import BGEM3_MODEL, BGEM3_REVISION, EMBED_MODEL
 
 
 @lru_cache(maxsize=1)
@@ -32,3 +32,18 @@ def encode_query(text: str):
         f"query: {text}",
         normalize_embeddings=True,
     )
+
+
+# ---------- BGE-M3 (index cac40_bgem3) ----------
+# Configuration identique a celle des vecteurs documents (eval/robustness.py) :
+# meme revision, pas de prefixe, normalisation L2, max_seq_length par defaut (8192).
+
+@lru_cache(maxsize=1)
+def bgem3():
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(BGEM3_MODEL, revision=BGEM3_REVISION)
+
+
+def encode_query_bgem3(text: str):
+    return bgem3().encode(text, normalize_embeddings=True)

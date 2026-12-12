@@ -55,6 +55,15 @@ def test_rate_limiter_waits_for_tpm(tmp_path):
     assert c.t - t0 >= 59
 
 
+def test_request_larger_than_tpm_fails_fast(tmp_path):
+    c = Clock()
+    lim = RateLimiter(rpm=100, tpm=1000, rpd=100, usage_path=tmp_path / "u.jsonl", clock=c, sleep=c.sleep)
+    t0 = c.t
+    with pytest.raises(ValueError, match="1001"):
+        lim.acquire(1001)
+    assert c.t == t0 and lim.today == 0  # ni attente ni requete comptee
+
+
 def test_daily_quota_counts_existing_log(tmp_path):
     c = Clock()
     path = tmp_path / "u.jsonl"

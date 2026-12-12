@@ -11,8 +11,15 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 2 · Contextual Retrieval (contextes écrits à la main dans ChatGPT) | fait |
 | 3 · Recherche (BM25, vecteurs, RRF, reranking) et tests | fait |
 | 4 · Évaluation du retrieval (178 questions) | fait |
+| 5 · Pipeline finale : client LLM Gemini/Claude (`src/llm.py`) | fait |
+| 5 · Pipeline finale : migration du dense vers BGE-M3 (`cac40_bgem3`) | fait |
+| 5 · Pipeline finale : RRF + reranker v2-m3 + filtre société, RAG, évaluation | à faire |
 | 5 · Agent LangGraph, API, MCP, Streamlit | à faire |
 | 6 · README final | à faire |
+
+## Migration BGE-M3
+
+`python -m src.migrate_bgem3 index` crée `cac40_bgem3` (chunks bruts, BM25 français + vecteur BGE-M3 1024 dims, cosinus, HNSW sans quantification) à partir des embeddings déjà calculés par `eval/robustness.py`, sans réencodage. Le script vérifie l'empreinte textes + paramètres, réencode 8 documents et 8 requêtes (cosinus 1.000) et compare le kNN au cosinus exact (recouvrement top 10 : 0.993 ; Hit@10 0.758 contre 0.764). `cac40_raw` et `cac40_ctx` restent en place. Résultat : `results/migration_bgem3.json`.
 
 ## Étape 2 : contextes écrits à la main
 

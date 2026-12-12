@@ -1,0 +1,24 @@
+{
+ "spot_check": {
+  "doc_cos_min": 1.0,
+  "query_cos_min": 1.0,
+  "n": 8
+ },
+ "index": "cac40_bgem3",
+ "count": 14036,
+ "vector_mapping": {
+  "type": "dense_vector",
+  "dims": 1024,
+  "index": true,
+  "similarity": "cosine",
+  "index_options": {
+   "type": "hnsw",
+   "m": 16,
+   "ef_construction": 100
+  }
+ },
+ "stored_vs_npy_max_abs_diff": 0.0,
+ "knn_vs_exact_top10_overlap_mean": 0.9926966292134831,
+ "knn_vs_exact_top10_identical": 168,
+ "n_queries": 178
+}
