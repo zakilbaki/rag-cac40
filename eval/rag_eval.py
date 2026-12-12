@@ -568,6 +568,67 @@ def report(res: dict, anns: dict, gens: dict, juds: dict, oracle: dict, run_name
     return "\n".join(L) + "\n"
 
 
+# ---------- relecture humaine du juge ----------
+
+REVIEW_STRATA = [("réponse correcte", 8), ("réponse partielle", 5), ("fait faux ou affirmation fausse", 6),
+                 ("abstention sur question avec réponse", 4), ("abstention sur question sans réponse", 2),
+                 ("clarification justifiée", 3), ("clarification non justifiée", 2)]
+
+
+def stratum(s: dict) -> str | None:
+    if s["status"] == "clarify":
+        return "clarification justifiée" if s["justified_clarify"] else "clarification non justifiée"
+    if s["status"] == "abstain":
+        return "abstention sur question avec réponse" if s["expected"] == "answer" else "abstention sur question sans réponse"
+    if s["incorrect"] or s["extra_wrong"]:
+        return "fait faux ou affirmation fausse"
+    if s["status"] == "partial":
+        return "réponse partielle"
+    return "réponse correcte" if s["question_correct"] else None
+
+
+def select_review(scores: list[dict], anns: dict) -> list[tuple[str, str]]:
+    """30 jugements representatifs : tirage par strate (graine 0), en alternant les societes."""
+    import random
+
+    rng, chosen = random.Random(SEED), []
+    for name, n in REVIEW_STRATA:
+        pool = sorted(s["id"] for s in scores if stratum(s) == name)
+        rng.shuffle(pool)
+        by_comp = {}
+        for i in pool:
+            by_comp.setdefault(anns[i]["company"], []).append(i)
+        picked = []
+        while len(picked) < min(n, len(pool)):
+            for comp in sorted(by_comp):
+                if by_comp[comp] and len(picked) < n:
+                    picked.append(by_comp[comp].pop(0))
+        chosen += [(i, name) for i in picked]
+    return chosen
+
+
+def review_sheet(chosen: list[tuple[str, str]], anns: dict, gens: dict, juds: dict) -> str:
+    L = ["# Relecture humaine de 30 jugements", "",
+         f"Tirage stratifié, graine {SEED} (`eval/rag_eval.py`, `select_review`). Pour chaque question, cocher l'accord "
+         "avec chaque verdict du juge. Le taux d'accord sera publié ; sous 85 %, les métriques jugées restent indicatives.", ""]
+    for k, (i, name) in enumerate(chosen, 1):
+        g, j, a = gens[i], juds.get(i) or {}, anns[i]
+        L += [f"## {k}. {i} ({name}, {a['company']})", "", f"**Question** : {a['question']}", "",
+              f"**Statut** `{g['status']}`. **Réponse** : {g.get('answer') or g.get('reason', '')}", ""]
+        for f in a["key_facts"]:
+            v = next((x for x in ((j.get("facts") or {}).get("facts") or []) if x["id"] == f["id"]), None)
+            verdict = f"**{v['answer_verdict']}**, contexte : {'oui' if v['in_context'] else 'non'} — {v['justification']}" if v else "non jugé"
+            L.append(f"- [ ] accord — {show_fact(f)} → {verdict}")
+        for e in ((j.get("facts") or {}).get("extra_claims") or []):
+            L.append(f"- [ ] accord — affirmation supplémentaire « {e['statement']} » → **{e['verdict']}**")
+        for st in ((j.get("faith") or {}).get("statements") or []):
+            L.append(f"- [ ] accord — fidélité : « {st['statement']} » → {'prouvé' if st['supported'] else '**non prouvé**'}")
+        if not j.get("facts") and not j.get("faith"):
+            L.append("- [ ] accord — aucun appel au juge (statut seul : métrique automatique)")
+        L.append("")
+    return "\n".join(L) + "\n"
+
+
 # ---------- orchestration ----------
 
 def run_oracle(anns: dict, scores: list[dict], gens: dict, run: Path, n_success: int) -> dict:
@@ -640,6 +701,9 @@ def main() -> None:
         res["metrics"]["failure_categories"] = {s["id"]: attribute(s, oracle.get(s["id"])) for s in res["scores"] if is_failure(s)}
         (run / "metrics.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         (run / "report.md").write_text(report(res, anns, gens, juds, oracle, args.run), encoding="utf-8")
+        if len(anns) >= 100:
+            chosen = select_review(res["scores"], anns)
+            (run / "judge_review.md").write_text(review_sheet(chosen, anns, gens, juds), encoding="utf-8")
         print(f"-> {(run / 'report.md').relative_to(ROOT)}")
 
 
