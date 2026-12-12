@@ -32,7 +32,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from src.config import (ANSWER_MODEL, GEMINI_MODEL, GEMINI_RPD, GEMINI_RPM, GEMINI_TPM, LLM_PROVIDER,
+from src.config import (ANSWER_MODEL, GEMINI_LIMITS, GEMINI_MODEL, GEMINI_RPD, GEMINI_RPM, GEMINI_TPM, LLM_PROVIDER,
                         LLM_USAGE_PATH)
 
 PACIFIC = ZoneInfo("America/Los_Angeles")  # le quota journalier Gemini repart a minuit, heure du Pacifique
@@ -83,11 +83,15 @@ def backoff(attempt: int, retry_after: float | None, rng: random.Random = random
 # ---------- quotas ----------
 
 class RateLimiter:
-    """Fenetre glissante de 60 s pour les requetes et les tokens ; compteur journalier relu dans le journal."""
+    """Fenetre glissante de 60 s pour les requetes et les tokens ; compteur journalier relu dans le journal.
+
+    Un limiteur par modele : Gemini compte les quotas separement pour chaque modele.
+    model=None compte toutes les requetes du fournisseur (ancien comportement).
+    """
 
     def __init__(self, rpm: int, tpm: int, rpd: int, usage_path: Path, provider: str = "gemini",
-                 clock=time.time, sleep=time.sleep):
-        self.rpm, self.tpm, self.rpd, self.provider = rpm, tpm, rpd, provider
+                 model: str | None = None, clock=time.time, sleep=time.sleep):
+        self.rpm, self.tpm, self.rpd, self.provider, self.model = rpm, tpm, rpd, provider, model
         self.path, self.clock, self.sleep = usage_path, clock, sleep
         self.window: deque[tuple[float, int]] = deque()  # (instant, tokens estimes)
         self.day = self._day()
@@ -105,7 +109,8 @@ class RateLimiter:
                 r = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            n += r.get("day") == self.day and r.get("provider") == self.provider
+            n += (r.get("day") == self.day and r.get("provider") == self.provider
+                  and (self.model is None or r.get("model") == self.model))
         return n
 
     def acquire(self, tokens: int) -> None:
@@ -115,7 +120,8 @@ class RateLimiter:
         if tokens > self.tpm:  # ne tiendrait jamais dans la fenetre : attendre serait infini
             raise ValueError(f"requete estimee a {tokens} tokens, au-dela du quota de {self.tpm} tokens/minute")
         if self.today >= self.rpd:
-            raise QuotaExceeded(f"{self.today}/{self.rpd} requetes aujourd'hui (jour Pacifique {self.day})")
+            raise QuotaExceeded(f"{self.model or self.provider} : {self.today}/{self.rpd} requetes aujourd'hui "
+                                f"(jour Pacifique {self.day})")
         while True:
             now = self.clock()
             while self.window and now - self.window[0][0] >= 60:
@@ -132,7 +138,7 @@ class RateLimiter:
     def status(self) -> dict:
         now = self.clock()
         recent = [(t0, t) for t0, t in self.window if now - t0 < 60]
-        return {"day": self.day, "requests_today": self.today, "rpd": self.rpd,
+        return {"model": self.model, "day": self.day, "requests_today": self.today, "rpd": self.rpd,
                 "requests_last_min": len(recent), "tokens_last_min_est": sum(t for _, t in recent)}
 
 
@@ -268,9 +274,12 @@ def parse_json(text: str, schema):
         raise ValueError(f"sortie structuree invalide : {e.error_count()} erreur(s)") from None
 
 
-def get_llm(provider: str = LLM_PROVIDER) -> LLM:
+def get_llm(provider: str = LLM_PROVIDER, model: str | None = None) -> LLM:
+    """model : GEMINI_MODEL (generation) par defaut, JUDGE_MODEL pour le juge ; quotas propres a chaque modele."""
     if provider == "gemini":
-        return LLM(GeminiProvider(GEMINI_MODEL), RateLimiter(GEMINI_RPM, GEMINI_TPM, GEMINI_RPD, LLM_USAGE_PATH))
+        model = model or GEMINI_MODEL
+        rpm, tpm, rpd = GEMINI_LIMITS.get(model, (GEMINI_RPM, GEMINI_TPM, GEMINI_RPD))
+        return LLM(GeminiProvider(model), RateLimiter(rpm, tpm, rpd, LLM_USAGE_PATH, model=model))
     if provider == "claude":
         return LLM(ClaudeProvider(ANSWER_MODEL))  # quotas Anthropic geres par l'API (429 + retry-after)
     raise ValueError(f"fournisseur inconnu : {provider}")
@@ -280,7 +289,10 @@ def usage_today(path: Path = LLM_USAGE_PATH) -> dict:
     day = datetime.now(PACIFIC).date().isoformat()
     rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
     rows = [r for r in rows if r["day"] == day]
-    return {"day": day, "requests": len(rows), "errors": sum(r["status"] != 200 for r in rows),
+    by_model = {}
+    for r in rows:
+        by_model[r.get("model", "?")] = by_model.get(r.get("model", "?"), 0) + 1
+    return {"day": day, "requests": len(rows), "requests_by_model": by_model, "errors": sum(r["status"] != 200 for r in rows),
             "input_tokens": sum(r["input_tokens"] for r in rows), "output_tokens": sum(r["output_tokens"] for r in rows)}
 
 

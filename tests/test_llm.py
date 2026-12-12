@@ -121,3 +121,17 @@ def test_precheck_blocks_google_key():
 def test_env_is_ignored_by_git():
     out = subprocess.run(["git", "check-ignore", ".env"], cwd=ROOT, capture_output=True, text=True)
     assert out.stdout.strip() == ".env"
+
+
+def test_daily_quota_is_counted_per_model(tmp_path):
+    c = Clock()
+    path = tmp_path / "u.jsonl"
+    day = RateLimiter(rpm=100, tpm=10**6, rpd=2, usage_path=path, clock=c, sleep=c.sleep).day
+    gen = {"day": day, "provider": "gemini", "model": "gemini-3.5-flash-lite"}
+    path.write_text("\n".join(json.dumps(gen) for _ in range(2)) + "\n")
+    judge = RateLimiter(rpm=100, tpm=10**6, rpd=2, usage_path=path, model="gemini-3.1-flash-lite", clock=c, sleep=c.sleep)
+    assert judge.today == 0
+    judge.acquire(1)  # le quota du juge est intact
+    gen_lim = RateLimiter(rpm=100, tpm=10**6, rpd=2, usage_path=path, model="gemini-3.5-flash-lite", clock=c, sleep=c.sleep)
+    with pytest.raises(QuotaExceeded, match="gemini-3.5-flash-lite"):
+        gen_lim.acquire(1)

@@ -19,11 +19,17 @@ ANSWER_MODEL = os.getenv("ANSWER_MODEL", "claude-sonnet-5-5")
 # Generation (etape 5) : fournisseur interchangeable, voir src/llm.py.
 # Les cles (GEMINI_API_KEY, ANTHROPIC_API_KEY) restent dans .env, lues par src/llm.py seulement.
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini")  # gemini | claude
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-# Quotas du Free Tier Gemini (par projet) ; le jour se remet a zero a minuit, heure du Pacifique.
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")  # generation
+JUDGE_MODEL = os.getenv("JUDGE_MODEL", "gemini-3.1-flash-lite")  # juge de l'evaluation
+# Quotas du Free Tier Gemini, comptes par modele ; le jour se remet a zero a minuit, heure du Pacifique.
+# RPD : 500 par modele, valeur affichee dans Google AI Studio pour ce compte (verifiee par l'utilisateur).
 GEMINI_RPM = int(os.getenv("GEMINI_RPM", "15"))
 GEMINI_TPM = int(os.getenv("GEMINI_TPM", "250000"))
 GEMINI_RPD = int(os.getenv("GEMINI_RPD", "500"))
+GEMINI_LIMITS = {  # modele -> (requetes/min, tokens/min, requetes/jour)
+    GEMINI_MODEL: (GEMINI_RPM, GEMINI_TPM, GEMINI_RPD),
+    JUDGE_MODEL: (int(os.getenv("JUDGE_RPM", "15")), int(os.getenv("JUDGE_TPM", "250000")), int(os.getenv("JUDGE_RPD", "500"))),
+}
 LLM_USAGE_PATH = ROOT / ".cache" / "llm" / "usage.jsonl"  # hors git
 
 # Tarifs Haiku 5.5, en dollars par million de tokens, pour un prompt

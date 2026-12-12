@@ -11,6 +11,7 @@ def test_annotations_structure_matches_dev_questions():
     assert c.check_structure(rows, qids) == []
     assert len(rows) == 200
     assert sum(r["expected"] == "abstain" for r in rows) == 22
+    assert {"bnp-14", "u-bnp-03"} <= {r["id"] for r in rows if r["ambiguous"]}
 
 
 def test_ambiguity_only_for_questions_without_company():
@@ -30,3 +31,24 @@ def test_structure_detects_errors():
     rows = c.load()
     bad = [dict(rows[0], expected="maybe")] + rows[1:]
     assert any("expected invalide" in e for e in c.check_structure(bad, [r["id"] for r in rows]))
+
+
+def test_computed_facts_match_their_formula():
+    computed = [f for r in c.load() for f in r["key_facts"] if f["type"] == "computed"]
+    assert computed
+    for f in computed:
+        assert c.within(c.formula_value(f), float(f["expected"]), f["tolerance"]), f["id"]
+
+
+def test_atomic_numbers_have_one_value():
+    for r in c.load():
+        for f in r["key_facts"]:
+            if f["type"] == "number":
+                assert isinstance(f["value"], str) and "values" not in f
+
+
+def test_wrong_formula_is_detected():
+    f = {"id": "x#1", "type": "computed", "fact": "écart", "period": "", "scope": "", "evidence_pages": [1],
+         "required": True, "unit": "M€", "formula": "a - b", "expected": "10", "tolerance": {"abs": 0.5, "rel": 0.01},
+         "operands": [{"name": "a", "value": "30"}, {"name": "b", "value": "15"}]}
+    assert any("attendu 10" in e for e in c.check_fact("x", f))

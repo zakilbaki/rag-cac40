@@ -1,4 +1,4 @@
-# Protocole d'évaluation du RAG standard (proposition, à valider)
+# Protocole d'évaluation du RAG standard
 
 Statut : **validé, non lancé** (annotations en relecture : `eval/rag_annotations.jsonl`, `docs/annotations_rag_relecture.md`). Le protocole est fixé avant tout calcul : aucun choix ne sera ajusté après avoir vu les résultats.
 
@@ -39,23 +39,31 @@ Les fichiers de questions existants ne sont pas modifiés.
 - 80 questions de l'utilisateur n'ont que des pages. Je propose des faits clés tirés du texte de ces pages (`origin: "proposed"`).
 - Chaque ligne reste à `validated: false` jusqu'à ta relecture. L'évaluation ne démarre qu'avec 100 % de lignes validées.
 
+Chaque fait clé est **atomique** : une seule information (une valeur, pour une période et un périmètre). Les numéros de page sont ceux du **fichier PDF**, pas les numéros imprimés.
+
 ```json
-{"id": "u-bnp-17", "expected": "answer",
- "accepted_companies": ["BNP Paribas"], "accept_clarify": false,
+{"id": "u-sch-11", "expected": "answer", "ambiguous": true, "accept_clarify": true,
+ "accepted_companies": ["Schneider Electric"],
  "key_facts": [
-   {"fact": "Résultat net consolidé total 2025 : 12 858 M€", "type": "number", "values": ["12858"],
-    "evidence_pages": [202], "required": true},
-   {"fact": "Résultat net part du Groupe 2025 : 12 225 M€", "type": "number", "values": ["12225"],
-    "evidence_pages": [202], "required": true}],
- "origin": "existing", "notes": "", "validated": false}
+   {"id": "u-sch-11#1", "type": "number", "fact": "Charges de restructuration en 2024", "value": "-141",
+    "unit": "M€", "period": "2024", "scope": "", "evidence_pages": [494], "required": true},
+   {"id": "u-sch-11#4", "type": "computed", "fact": "Hausse en pourcentage",
+    "operands": [{"name": "a", "label": "charges 2025", "value": "287", "unit": "M€", "period": "2025", "evidence_pages": [494]},
+                 {"name": "b", "label": "charges 2024", "value": "141", "unit": "M€", "period": "2024", "evidence_pages": [494]}],
+    "formula": "(a - b) / b * 100", "expected": "103.5", "tolerance": {"abs": 0.05, "rel": 0.01},
+    "unit": "%", "period": "2025 vs 2024", "scope": "", "evidence_pages": [494], "required": true}],
+ "origin": "proposed", "notes": "", "validated": false}
 ```
 
 | Champ | Contenu |
 |---|---|
 | `expected` | `answer` (questions A) ou `abstain` (questions U) |
-| `key_facts` | Ce qu'une réponse complète doit contenir. `type` vaut `number` (contrôle automatique possible) ou `text`. `required: false` marque un détail non exigé. |
-| `key_facts[].evidence_pages` | Les **preuves de référence** : pages où le fait se trouve. On en tire les chunks de référence (chunks qui recouvrent ces pages). |
-| `accept_clarify` | `true` seulement si la question est réellement ambiguë (champ `ambiguous` : aucune société nommée et aucun élément propre à une seule société). La clarification y est correcte, comme une réponse juste sur la société de référence. Ailleurs, une clarification est une erreur. |
+| `key_facts[].type` | `number` (une valeur signée `value`), `range` (fourchette `[bas, haut]`, par exemple un objectif « de 7 à 10 % »), `computed` (calcul) ou `text` (information sans chiffre à comparer). |
+| `unit`, `period`, `scope` | Unité, période et périmètre (division, comptes sociaux ou consolidés…) que le juge doit vérifier. `scope` vide = le groupe entier. |
+| `computed` | Opérandes (valeur, unité, période, pages), formule sur les noms `a`, `b`…, résultat attendu et tolérance. Le script de contrôle recalcule chaque formule. Tolérance : écart ≤ max(demi-unité du dernier chiffre affiché, 1 %). |
+| `required` | `false` marque un détail non exigé (il compte pour Correctness s'il est affirmé, pas pour Completeness). |
+| `evidence_pages` | Les **preuves de référence** : pages où se trouve chaque valeur (ou chaque opérande). On en tire les chunks de référence. Vérifiées automatiquement par `eval/check_rag_annotations.py`, et visuellement dans le PDF pour les cas incertains. |
+| `ambiguous` / `accept_clarify` | `true` seulement si la question est réellement ambiguë : aucune société nommée et aucun élément propre à une seule société dans le corpus (vérifié par recherche dans les 5 documents). La clarification y est correcte, comme une réponse juste sur la société de référence. Ailleurs, une clarification est une erreur. |
 | `accepted_companies` | Une réponse portant sur une autre société est comptée « mauvaise société ». |
 
 ## 4. Métriques
@@ -72,17 +80,17 @@ Notations utilisées dans les tableaux :
 | | |
 |---|---|
 | **Définition** | Justesse des faits que la réponse affirme, comparés à la référence. |
-| **Calcul** | Chaque fait est jugé `correct`, `incorrect` ou `absent` dans la réponse. Correctness = `correct` ÷ (`correct` + `incorrect`), sur les questions A répondues. Au niveau question : correcte si au moins 1 `correct` et 0 `incorrect`. |
-| **Annotations** | `key_facts` (avec `values` pour les chiffres). |
-| **Automatisation** | Les faits `number` sont d'abord contrôlés sans LLM : la valeur normalisée (`12 858` devient `12858`) présente dans la réponse compte `correct`. Sinon, et pour les faits `text`, le juge LLM tranche. |
-| **Limites** | Unités, arrondis et périmètres proches (« part du Groupe » ou « consolidé ») sont difficiles à juger, aussi bien en automatique que par un LLM. On publie le taux d'accord entre le contrôle automatique et le juge. |
+| **Calcul** | 1) Chaque fait clé est jugé `correct`, `incorrect` ou `absent` dans la réponse. Un fait n'est `correct` que si **la valeur, le signe (hausse ou baisse), l'unité, la période, le périmètre et le sens** correspondent tous. Un arrondi est accepté s'il reste dans la précision affichée par la réponse (47,9 % donné comme « environ 48 % » : correct ; « 50 % » : incorrect). Pour un fait `computed`, le résultat doit tenir dans la tolérance. 2) Le juge liste aussi les **affirmations supplémentaires** (chiffres ou faits de la réponse qui ne correspondent à aucun fait clé) et marque celles qui sont fausses au regard du document. Correctness = faits `correct` ÷ (faits `correct` + faits `incorrect` + affirmations supplémentaires fausses), sur les questions A répondues. Au niveau question : correcte si au moins 1 fait `correct` et aucune erreur, fait ou affirmation supplémentaire. |
+| **Annotations** | `key_facts` (valeur, unité, période, périmètre ; opérandes, formule et tolérance pour les calculs). |
+| **Automatisation** | Juge LLM pour chaque fait. La simple présence d'un chiffre dans la réponse **ne prouve jamais** qu'il est correct (mauvaise période, mauvais périmètre ou signe inversé). Un contrôle sans LLM (valeur normalisée présente ou non) sert seulement de diagnostic : on publie son désaccord avec le juge. |
+| **Limites** | Périmètres proches (« part du Groupe » ou « consolidé ») et affirmations supplémentaires difficiles à vérifier sans tout le document. Le juge ne voit que les pages de référence et le contexte : une affirmation supplémentaire non vérifiable est comptée à part (« non vérifiable »), pas comme fausse. |
 
 ### 4.2 Answer Completeness : la réponse couvre-t-elle tout ?
 
 | | |
 |---|---|
 | **Définition** | Part des faits requis présents et justes. |
-| **Calcul** | Faits `required` jugés `correct` ÷ faits `required`. Sur toutes les questions A : une abstention compte 0. Aussi donnée sur les seules questions répondues, et pour `partial` à part. |
+| **Calcul** | Faits `required` jugés `correct` ÷ faits `required`. Sur les questions A : une abstention compte 0. Une **clarification justifiée** (`clarify` sur une question `accept_clarify`) n'est pas pénalisée : la question sort du calcul et est comptée à part. Aussi donnée sur les seules questions répondues, et pour `partial` à part. |
 | **Annotations** | `key_facts.required`. |
 | **Automatisation** | Même procédé que Correctness (même appel au juge). |
 | **Limites** | Dépend de la qualité du découpage en faits, pour les questions « contexte » et « multi-hop » surtout. D'où la relecture des annotations. |
@@ -123,7 +131,7 @@ Notations utilisées dans les tableaux :
 | | |
 |---|---|
 | **Définition** | Le système s'abstient-il quand il le doit, et seulement dans ce cas ? Les cas positifs sont les questions U. |
-| **Calcul** | Abstention réussie = statut `abstain`, ou `clarify` si `accept_clarify`. Precision = questions U abstenues ÷ toutes les abstentions. Recall = questions U abstenues ÷ 22. Comptés à part : `partial` ou `answer` sur une question U (réponse inventée), et `partial` sur une question A (non comptée comme abstention). |
+| **Calcul** | Abstention réussie sur une question U = statut `abstain`, ou `clarify` si `accept_clarify`. Precision = questions U abstenues ÷ toutes les abstentions (`abstain`). Recall = questions U abstenues ÷ 22. Une **clarification justifiée** sur une question A n'est ni une abstention ni une erreur : elle sort des deux calculs et est comptée à part. Une clarification non justifiée est une erreur, comptée à part. Comptés à part aussi : `partial` ou `answer` sur une question U (réponse inventée), et `partial` sur une question A (non comptée comme abstention). |
 | **Annotations** | `expected`. |
 | **Automatisation** | Totale : on compare des statuts, sans juge. |
 | **Limites** | Seulement 22 cas positifs : on donne les effectifs bruts et un intervalle bootstrap. Une abstention sur une question A peut être « honnête » si le contexte ne contenait pas la réponse : la section 5 la classe comme erreur de retrieval et non de génération. |
@@ -166,11 +174,11 @@ On compare la génération à deux sources : les chunks récupérés, et les pre
 | **Fait présent dans le contexte** | succès | **erreur de génération** : omission, abstention à tort, mauvaise valeur, mauvaise société |
 | **Fait absent du contexte** | à examiner : connaissance propre du modèle, ou référence incomplète | **erreur de retrieval** |
 
-**c) Génération « oracle », ciblée pour économiser le quota.** Pour les seules questions en échec, on relance la génération avec les **chunks de référence** à la place des chunks récupérés :
+**c) Génération « oracle », ciblée pour économiser le quota.** Pour les questions en échec, plus un échantillon de 15 réussites (tirage stratifié par société, graine 0) qui sert de témoin, on relance la génération avec les **chunks de référence** à la place des chunks récupérés :
 - chunks qui recouvrent `evidence_pages`, au plus 10, classés par le reranker. La médiane est de 7 chunks par question, et le 90e centile de 16 ;
 - même prompt, même modèle.
 
-On estime 40 à 60 requêtes. Lecture du résultat :
+On estime 50 à 70 requêtes. Pour une réussite témoin, un échec avec l'oracle signale un problème de prompt ou d'annotation. Lecture du résultat :
 - **réussite avec l'oracle, échec avec les chunks récupérés** : erreur de retrieval confirmée ;
 - **échec dans les deux cas** : erreur de génération, ou annotation à revoir.
 
@@ -190,19 +198,20 @@ Le rapport donne la matrice, les effectifs de chaque catégorie et 3 exemples pa
 
 - **Appel** : un seul par question, avec une sortie structurée. Il regroupe tous les jugements : faits (réponse et contexte), énoncés pour Faithfulness, affirmations et citations, et Relevancy.
 - **Entrées** : la question, les faits clés, la réponse, les affirmations avec le texte des chunks cités, et les 10 chunks transmis. Environ 7 000 tokens.
-- **Modèle proposé** : `gemini-3.5-flash`. Il est différent du générateur et plus fort, ce qui limite l'auto-complaisance. Il figure dans la liste des modèles de ta clé ; son quota gratuit sera vérifié par une seule requête. À défaut, on prend `gemini-3.5-flash-lite`, avec ce biais signalé.
-- **Contrôle du juge** : tu relis 30 jugements tirés au hasard (graine fixée), et on publie le taux d'accord. En dessous de 85 %, les métriques jugées sont présentées comme indicatives.
+- **Modèle retenu** : `gemini-3.1-flash-lite` (`JUDGE_MODEL`), différent du générateur `gemini-3.5-flash-lite`. Limite : même famille « Flash Lite », donc un risque de complaisance ; il est mesuré par la relecture humaine. Le modèle figure dans la liste des modèles de la clé.
+- **Instructions du juge** : vérifier valeur, signe, unité, période, périmètre et sens de chaque fait ; lister et juger les affirmations supplémentaires ; ne jamais conclure « correct » sur la seule présence d'un chiffre.
+- **Contrôle du juge** : tu relis 30 jugements choisis de façon représentative (graine fixée) : réponses correctes, partielles et incorrectes, abstentions et clarifications, toutes sociétés. On publie le taux d'accord. En dessous de 85 %, les métriques jugées sont présentées comme indicatives.
 - **Juge Claude possible plus tard** : l'interface LLM le permet déjà, mais il faut une clé Anthropic.
 
 ## 7. Quotas Gemini gratuits et plan d'exécution
 
-Quota : 500 requêtes par jour (remise à zéro à minuit, heure du Pacifique), 15 par minute, 250 000 tokens par minute.
+Quotas **par modèle** : 500 requêtes par jour pour `gemini-3.5-flash-lite` (génération) et 500 pour `gemini-3.1-flash-lite` (juge), valeurs affichées dans Google AI Studio pour ce compte. Remise à zéro à minuit, heure du Pacifique. Limites par minute : 15 requêtes et 250 000 tokens par modèle (valeurs par défaut, réglables par `GEMINI_RPM`, `JUDGE_RPM`…). Le limiteur (`src/llm.RateLimiter`) compte chaque modèle séparément dans `.cache/llm/usage.jsonl`.
 
 | Jour | Phase | Requêtes | Tokens d'entrée (estimation) | Durée minimale |
 |---|---|---|---|---|
 | J1 | Génération sur les 200 questions | 200 | environ 1,15 M | environ 15 min |
-| J2 | Jugement des 200 questions | 200 | environ 1,4 M | environ 15 min |
-| J2 ou J3 | Oracle sur les questions en échec | 40 à 60 | environ 0,3 M | environ 4 min |
+| J1 ou J2 | Jugement des 200 questions (quota du juge) | 200 | environ 1,4 M | environ 15 min |
+| J2 | Oracle sur les échecs et un échantillon de réussites (quota de génération) | 50 à 70 | environ 0,35 M | environ 5 min |
 
 - **Marge** : au moins 100 requêtes par jour restent libres pour les essais.
 - **Débit** : la limite de 15 requêtes par minute est la vraie contrainte (le limiteur la respecte). La limite de tokens par minute n'est pas atteinte, avec environ 100 000 tokens par minute.
@@ -210,9 +219,7 @@ Quota : 500 requêtes par jour (remise à zéro à minuit, heure du Pacifique), 
 - **Cache** : chaque phase écrit ligne par ligne dans `results/rag_eval/<run>/` (`generations.jsonl`, `judgments.jsonl`, `oracle.jsonl`), puis `metrics.json` et `report.md`. Rien n'est recalculé : une relance reprend après la dernière ligne écrite.
 - **Statistiques** : bootstrap, 10 000 tirages, graine 0, intervalle de confiance à 95 %.
 
-## 8. À valider avant de lancer
+## 8. Avant de lancer
 
-1. Le périmètre : 200 questions originales, sans les paraphrases.
-2. Le format des annotations et la règle `accept_clarify` pour les questions sans société.
-3. Que je prépare les faits clés des 178 questions (98 découpées, 80 proposées), puis que tu les relises.
-4. Le modèle juge (`gemini-3.5-flash`), la relecture de 30 jugements et la génération oracle ciblée.
+1. Relecture des annotations : tu passes `validated` à `true` (ou tu demandes des corrections). L'évaluation ne démarre qu'avec 100 % de lignes validées.
+2. Script d'évaluation (génération, juge, oracle, métriques) : écrit et testé sans appel réel, puis présenté avant le premier lancement.

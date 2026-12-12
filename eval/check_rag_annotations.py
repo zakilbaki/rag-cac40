@@ -1,9 +1,19 @@
 """Controle des annotations RAG (eval/rag_annotations.jsonl), sans LLM.
 
+Un fait = une seule information (fait atomique), de l'un de ces types :
+- number   : une valeur signee ("value"), avec unite, periode et perimetre ;
+- range    : une fourchette ("range": [bas, haut]), par exemple un objectif « de 7 a 10 % » ;
+- computed : un calcul ; "operands" (nom, libelle, valeur, unite, periode, pages), "formula"
+             (sur les noms a, b, ...), "expected" et "tolerance" {"abs", "rel"} ;
+- text     : une information sans chiffre a comparer.
+
+Controles :
 1. structure : 200 lignes, memes ids que les questions de developpement, champs attendus ;
-2. coherence : expected / key_facts / accept_clarify ;
-3. preuves (si data/extracted/ est present) : chaque valeur d'un fait "number" figure sur
-   une de ses evidence_pages ; les faits "computed" et les artefacts notes sont exclus.
+2. coherence : expected / key_facts / ambiguous / accept_clarify ; chaque formule redonne
+   le resultat attendu, a la tolerance pres ;
+3. preuves (si data/extracted/ est present) : chaque valeur (number, range, operandes)
+   figure sur une de ses pages de preuve. Les quelques valeurs coupees ou ecrites en lettres
+   dans le PDF (ARTEFACTS) ont ete verifiees a la main.
 
     python -m eval.check_rag_annotations           # -> resume + liste des problemes
     python -m eval.check_rag_annotations --report  # -> docs/annotations_rag_relecture.md
@@ -17,21 +27,54 @@ import re
 import sys
 from pathlib import Path
 
-from src.rag import numbers
+from src.rag import evaluate, numbers
 
 ROOT = Path(__file__).resolve().parent.parent
 ANNOTATIONS = ROOT / "eval/rag_annotations.jsonl"
 QUESTIONS = [ROOT / "eval/questions_claude.jsonl", ROOT / "eval/questions_user.jsonl"]
 EXTRACTED = {"BNP Paribas": "bnpparibas", "LVMH": "lvmh", "Safran": "safran", "Schneider Electric": "schneider",
              "TotalEnergies": "totalenergies"}
-ARTEFACTS = {("u-sch-20", "2472"), ("u-sch-17", "800")}  # valeurs coupees ou collees par l extraction PDF, verifiees a la main
+# valeurs coupees, collees ou ecrites en lettres dans le PDF, verifiees a la main (voir les notes)
+ARTEFACTS = {("bnp-12", "8"), ("u-sch-20", "2472"), ("u-sch-17", "800"), ("u-lvmh-04", "29"), ("u-lvmh-04", "18"),
+             ("u-lvmh-04", "4"), ("u-lvmh-04", "3")}
 FIELDS = {"id", "question", "company", "expected", "accepted_companies", "ambiguous", "accept_clarify",
           "company_in_question", "key_facts", "origin", "notes", "validated"}
-FACT_FIELDS = {"fact", "type", "values", "unit", "period", "evidence_pages", "required"}
+COMMON = {"id", "type", "fact", "period", "scope", "evidence_pages", "required"}
+BY_TYPE = {"number": {"value", "unit"}, "range": {"range", "unit"}, "text": set(),
+           "computed": {"operands", "formula", "expected", "tolerance", "unit"}}
 
 
 def load(path: Path = ANNOTATIONS) -> list[dict]:
     return [json.loads(line) for line in path.open(encoding="utf-8")]
+
+
+def formula_value(fact: dict) -> float:
+    """Evalue la formule d'un fait calcule avec ses operandes (evaluateur sur de src.rag)."""
+    values = {o["name"]: o["value"] for o in fact["operands"]}
+    return evaluate(re.sub(r"\b([a-z])\b", lambda m: f"({values[m.group(1)]})", fact["formula"]))
+
+
+def within(x: float, expected: float, tol: dict) -> bool:
+    return abs(x - expected) <= max(tol["abs"], tol["rel"] * abs(expected))
+
+
+def check_fact(qid: str, f: dict) -> list[str]:
+    need = COMMON | BY_TYPE.get(f.get("type"), set())
+    if f.get("type") not in BY_TYPE or need - set(f):
+        return [f"{qid}: fait mal forme : {f.get('fact', '')[:50]}"]
+    errors = []
+    if not f["evidence_pages"]:
+        errors.append(f"{f['id']}: aucune page de preuve")
+    if f["type"] == "number" and not re.fullmatch(r"-?\d+(\.\d+)?", f["value"]):
+        errors.append(f"{f['id']}: valeur non normalisee {f['value']!r}")
+    if f["type"] == "range" and not float(f["range"][0]) <= float(f["range"][1]):
+        errors.append(f"{f['id']}: fourchette inversee")
+    if f["type"] == "computed":
+        if {o["name"] for o in f["operands"]} != set(re.findall(r"\b([a-z])\b", f["formula"])):
+            errors.append(f"{f['id']}: operandes et formule ne correspondent pas")
+        elif not within(formula_value(f), float(f["expected"]), f["tolerance"]):
+            errors.append(f"{f['id']}: {f['formula']} = {formula_value(f):.3f}, attendu {f['expected']}")
+    return errors
 
 
 def check_structure(rows: list[dict], question_ids: list[str]) -> list[str]:
@@ -46,19 +89,17 @@ def check_structure(rows: list[dict], question_ids: list[str]) -> list[str]:
             continue
         if r["expected"] not in ("answer", "abstain"):
             errors.append(f"{r['id']}: expected invalide")
-        if r["expected"] == "answer" and not any(f["required"] for f in r["key_facts"]):
+        if r["expected"] == "answer" and not any(f.get("required") for f in r["key_facts"]):
             errors.append(f"{r['id']}: aucun fait requis")
         if r["expected"] == "abstain" and r["key_facts"]:
             errors.append(f"{r['id']}: question sans reponse avec des faits")
         if r["accept_clarify"] != r["ambiguous"] or (r["ambiguous"] and r["company_in_question"]):
             errors.append(f"{r['id']}: accept_clarify/ambiguous incoherents")
+        fids = [f.get("id") for f in r["key_facts"]]
+        if fids != [f"{r['id']}#{i}" for i in range(1, len(fids) + 1)]:
+            errors.append(f"{r['id']}: ids de faits non sequentiels")
         for f in r["key_facts"]:
-            if FACT_FIELDS - set(f) or f["type"] not in ("number", "text", "computed"):
-                errors.append(f"{r['id']}: fait mal forme : {f.get('fact', '')[:50]}")
-            elif f["type"] in ("number", "computed") and not f["values"]:
-                errors.append(f"{r['id']}: fait chiffre sans valeur : {f['fact'][:50]}")
-            elif not f["evidence_pages"]:
-                errors.append(f"{r['id']}: fait sans page de preuve : {f['fact'][:50]}")
+            errors += check_fact(r["id"], f)
     return errors
 
 
@@ -69,36 +110,70 @@ def _found(value: str, text: str, nums: set[str]) -> bool:
     ip, _, dec = value.partition(".")
     groups = re.sub(r"(?<=\d)(?=(\d{3})+$)", " ", ip).split(" ")
     pat = r"[\s  ]?".join(map(re.escape, groups)) + (r"[,.]" + dec if dec else "")
-    return re.search(r"(?<![\d,.])(?<!\d[\s\u00a0\u202f])" + pat + r"(?![\d]|[,.]\d)", text) is not None
+    return re.search(r"(?<![\d,.])(?<!\d[\s  ])" + pat + r"(?![\d]|[,.]\d)", text) is not None
 
 
-def check_evidence(rows: list[dict]) -> list[str] | None:
+def load_pages() -> dict:
+    """(societe, page du PDF) -> (texte, nombres normalises) ; vide si data/extracted/ est absent (CI)."""
     folder = ROOT / "data/extracted"
-    if not folder.exists():
-        return None
     pages = {}
+    if not folder.exists():
+        return pages
     for company, stem in EXTRACTED.items():
         for line in (folder / f"{stem}_2025.jsonl").open(encoding="utf-8"):
             d = json.loads(line)
             text = d["text"] + " " + " ".join(d["tables"]) + " " + (d.get("ocr") or "")
             pages[(company, d["page"])] = (text, numbers(text))
+    return pages
+
+
+def fact_values(f: dict) -> list[tuple[str, list[int]]]:
+    """(valeur sans signe, pages ou la chercher) pour chaque chiffre a prouver."""
+    if f["type"] == "number":
+        return [(f["value"].lstrip("-"), f["evidence_pages"])]
+    if f["type"] == "range":
+        return [(v.lstrip("-"), f["evidence_pages"]) for v in f["range"]]
+    if f["type"] == "computed":
+        return [(o["value"].lstrip("-"), o["evidence_pages"]) for o in f["operands"]]
+    return []
+
+
+def check_evidence(rows: list[dict]) -> list[str] | None:
+    pages = load_pages()
+    if not pages:
+        return None
     errors = []
     for r in rows:
         for f in r["key_facts"]:
-            if f["type"] != "number":
-                continue
-            for v in f["values"]:
+            for v, where in fact_values(f):
                 if (r["id"], v) in ARTEFACTS:
                     continue
-                if not any(_found(v, *pages.get((r["company"], p), ("", set()))) for p in f["evidence_pages"]):
-                    errors.append(f"{r['id']}: {v} absent des pages {f['evidence_pages']} ({f['fact'][:50]})")
+                if not any(_found(v, *pages.get((r["company"], p), ("", set()))) for p in where):
+                    errors.append(f"{f['id']}: {v} absent des pages {where} ({f['fact'][:50]})")
     return errors
+
+
+def describe(f: dict) -> str:
+    sign = lambda v: v.replace(".", ",")
+    if f["type"] == "number":
+        what = f"**{sign(f['value'])} {f['unit']}**"
+    elif f["type"] == "range":
+        what = f"**{sign(f['range'][0])} à {sign(f['range'][1])} {f['unit']}**"
+    elif f["type"] == "computed":
+        ops = ", ".join(f"{o['name']} = {sign(o['value'])} {o['unit']} ({o['label']}, {o['period']})" for o in f["operands"])
+        what = (f"`calcul` {f['formula']} = **{sign(f['expected'])} {f['unit']}** "
+                f"(tolérance ±max({f['tolerance']['abs']:g} ; {f['tolerance']['rel']:.0%})) ; {ops}")
+    else:
+        what = ""
+    ctx = " ; ".join(x for x in (f["period"], f["scope"]) if x)
+    return f"{f['fact']}" + (f" : {what}" if what else "") + (f" — {ctx}" if ctx else "")
 
 
 def report(rows: list[dict]) -> str:
     L = ["# Annotations RAG : document de relecture", "",
          "Généré par `python -m eval.check_rag_annotations --report` à partir de `eval/rag_annotations.jsonl`.",
-         "Légende : **R** fait requis, *o* optionnel ; `calcul` = valeur calculée ; ⚠ = note à vérifier en priorité.", ""]
+         "Légende : **R** fait requis, *o* optionnel ; valeurs signées ; pages = index du PDF (pas le numéro imprimé).",
+         "« Vérifié visuellement » : valeur contrôlée sur le rendu de la page du PDF.", ""]
     groups = [("Questions sans réponse (22)", [r for r in rows if r["expected"] == "abstain"]),
               ("Réponses existantes découpées (98)", [r for r in rows if r["origin"] == "existing"]),
               ("Faits proposés (80)", [r for r in rows if r["origin"] == "proposed"])]
@@ -111,12 +186,9 @@ def report(rows: list[dict]) -> str:
             if r.get("reference_answer"):
                 L.append(f"Réponse existante : {r['reference_answer']}  ")
             for f in r["key_facts"]:
-                req = "R" if f["required"] else "o"
-                kind = " `calcul`" if f["type"] == "computed" else ""
-                period = f" — {f['period']}" if f["period"] else ""
-                L.append(f"- [{req}] {f['fact']}{kind}{period} (p. {', '.join(map(str, f['evidence_pages']))})")
+                L.append(f"- [{'R' if f['required'] else 'o'}] {describe(f)} (p. {', '.join(map(str, f['evidence_pages']))})")
             if r["notes"]:
-                L.append(f"- ⚠ {r['notes']}" if r["expected"] == "answer" else f"- {r['notes']}")
+                L.append(f"- Note : {r['notes']}")
             L.append("")
     return "\n".join(L) + "\n"
 
@@ -130,8 +202,10 @@ def main() -> int:
     errors = check_structure(rows, qids)
     ev = check_evidence(rows)
     errors += ev or []
-    n_facts = sum(len(r["key_facts"]) for r in rows)
-    print(f"{len(rows)} questions, {n_facts} faits, {sum(r['validated'] for r in rows)} validees ; "
+    facts = [f for r in rows for f in r["key_facts"]]
+    kinds = {t: sum(f["type"] == t for f in facts) for t in BY_TYPE}
+    print(f"{len(rows)} questions, {len(facts)} faits {kinds}, {sum(r['ambiguous'] for r in rows)} ambigues, "
+          f"{sum(r['validated'] for r in rows)} validees ; "
           f"preuves {'non verifiees (data/extracted absent)' if ev is None else 'verifiees'}")
     print("\n".join(errors) if errors else "aucun probleme")
     if args.report:
