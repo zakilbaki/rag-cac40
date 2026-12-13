@@ -1,0 +1,4712 @@
+{
+ "consistency": 40,
+ "scores": {
+  "A": {
+   "u-tte-06": {
+    "id": "u-tte-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 14,
+    "missing": [
+     {
+      "fact": "u-tte-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 184
+   },
+   "u-tte-07": {
+    "id": "u-tte-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.1,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-tte-07#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-07#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 172
+   },
+   "u-tte-08": {
+    "id": "u-tte-08",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.1,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-tte-08#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-08#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 153
+   },
+   "u-tte-09": {
+    "id": "u-tte-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 1,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.1111111111111111,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.6,
+    "distinct_pages": 6,
+    "missing": [],
+    "pool_size": 164
+   },
+   "u-tte-10": {
+    "id": "u-tte-10",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.0,
+    "distinct_pages": 11,
+    "missing": [
+     {
+      "fact": "u-tte-10#2",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-16": {
+    "id": "u-tte-16",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.6666666666666666,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 16,
+    "missing": [
+     {
+      "fact": "u-tte-16#2",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 169
+   },
+   "u-tte-17": {
+    "id": "u-tte-17",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-tte-17#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-18": {
+    "id": "u-tte-18",
+    "page_hit": true,
+    "page_recall": 0.75,
+    "complete": false,
+    "fact_page_recall": 0.6666666666666666,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 0.75,
+    "pool_recall": 0.75,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.7,
+    "wrong_company": null,
+    "distinct_pages": 8,
+    "missing": [
+     {
+      "fact": "u-tte-18#2",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-19": {
+    "id": "u-tte-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.5,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-tte-20": {
+    "id": "u-tte-20",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 152
+   },
+   "u-sch-11": {
+    "id": "u-sch-11",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.2,
+    "distinct_pages": 8,
+    "missing": [
+     {
+      "fact": "u-sch-11#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-12": {
+    "id": "u-sch-12",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.7,
+    "distinct_pages": 11,
+    "missing": [
+     {
+      "fact": "u-sch-12#1",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#2",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#4",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#5",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-13": {
+    "id": "u-sch-13",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 5,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.7,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-sch-13#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 171
+   },
+   "u-sch-14": {
+    "id": "u-sch-14",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 166
+   },
+   "u-sch-15": {
+    "id": "u-sch-15",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": 0.6,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 171
+   },
+   "u-sch-16": {
+    "id": "u-sch-16",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-sch-16#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-16#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 166
+   },
+   "u-sch-17": {
+    "id": "u-sch-17",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-sch-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#8",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 154
+   },
+   "u-sch-18": {
+    "id": "u-sch-18",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 5,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-sch-19": {
+    "id": "u-sch-19",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 0.5,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 160
+   },
+   "u-sch-20": {
+    "id": "u-sch-20",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [
+     {
+      "fact": "u-sch-20#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-sch-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-20#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-sch-20#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 170
+   },
+   "u-saf-06": {
+    "id": "u-saf-06",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 12,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.16666666666666666,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-saf-07": {
+    "id": "u-saf-07",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.125,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": 0.5,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-08": {
+    "id": "u-saf-08",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.4,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-saf-08#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-saf-08#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-saf-08#5",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 181
+   },
+   "u-saf-09": {
+    "id": "u-saf-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.25,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 154
+   },
+   "u-saf-10": {
+    "id": "u-saf-10",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": 0.4,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 158
+   },
+   "u-saf-16": {
+    "id": "u-saf-16",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.0,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-17": {
+    "id": "u-saf-17",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 177
+   },
+   "u-saf-18": {
+    "id": "u-saf-18",
+    "page_hit": true,
+    "page_recall": 0.3333333333333333,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 4,
+    "pool20_recall": 0.3333333333333333,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-saf-19": {
+    "id": "u-saf-19",
+    "page_hit": true,
+    "page_recall": 0.42857142857142855,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.8,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-saf-20": {
+    "id": "u-saf-20",
+    "page_hit": true,
+    "page_recall": 0.2857142857142857,
+    "complete": false,
+    "fact_page_recall": 0.3333333333333333,
+    "value_found": 0,
+    "value_total": 4,
+    "pool20_recall": 0.42857142857142855,
+    "pool_recall": 0.8571428571428571,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.7,
+    "distinct_pages": 11,
+    "missing": [
+     {
+      "fact": "u-saf-20#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-saf-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-saf-20#4",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-saf-20#5",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 163
+   },
+   "u-lvmh-06": {
+    "id": "u-lvmh-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.6666666666666666,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.6,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-lvmh-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 168
+   },
+   "u-lvmh-07": {
+    "id": "u-lvmh-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.0,
+    "distinct_pages": 8,
+    "missing": [
+     {
+      "fact": "u-lvmh-07#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#3",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 164
+   },
+   "u-lvmh-08": {
+    "id": "u-lvmh-08",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 16,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-09": {
+    "id": "u-lvmh-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.5,
+    "wrong_company": null,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 156
+   },
+   "u-lvmh-10": {
+    "id": "u-lvmh-10",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 6,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 1.0,
+    "distinct_pages": 8,
+    "missing": [
+     {
+      "fact": "u-lvmh-10#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#4",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#5",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#6",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 146
+   },
+   "u-lvmh-16": {
+    "id": "u-lvmh-16",
+    "page_hit": true,
+    "page_recall": 0.6666666666666666,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 0.16666666666666666,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.9,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-lvmh-17": {
+    "id": "u-lvmh-17",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.6,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-18": {
+    "id": "u-lvmh-18",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.3,
+    "wrong_company": 0.0,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 149
+   },
+   "u-lvmh-19": {
+    "id": "u-lvmh-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 172
+   },
+   "u-lvmh-20": {
+    "id": "u-lvmh-20",
+    "page_hit": true,
+    "page_recall": 0.6666666666666666,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 11,
+    "value_total": 12,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.0,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 156
+   }
+  },
+  "RRF": {
+   "u-tte-06": {
+    "id": "u-tte-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 16,
+    "missing": [
+     {
+      "fact": "u-tte-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 184
+   },
+   "u-tte-07": {
+    "id": "u-tte-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.1,
+    "distinct_pages": 13,
+    "missing": [
+     {
+      "fact": "u-tte-07#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-07#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 172
+   },
+   "u-tte-08": {
+    "id": "u-tte-08",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.1,
+    "distinct_pages": 7,
+    "missing": [
+     {
+      "fact": "u-tte-08#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-08#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 153
+   },
+   "u-tte-09": {
+    "id": "u-tte-09",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.9,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-tte-09#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-tte-09#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-tte-09#3",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 164
+   },
+   "u-tte-10": {
+    "id": "u-tte-10",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.0,
+    "distinct_pages": 13,
+    "missing": [
+     {
+      "fact": "u-tte-10#2",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-16": {
+    "id": "u-tte-16",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.16666666666666666,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 16,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-tte-17": {
+    "id": "u-tte-17",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-tte-17#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-18": {
+    "id": "u-tte-18",
+    "page_hit": true,
+    "page_recall": 0.75,
+    "complete": false,
+    "fact_page_recall": 0.6666666666666666,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 0.75,
+    "pool_recall": 0.75,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.7,
+    "wrong_company": null,
+    "distinct_pages": 5,
+    "missing": [
+     {
+      "fact": "u-tte-18#2",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-19": {
+    "id": "u-tte-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.6,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-tte-20": {
+    "id": "u-tte-20",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 152
+   },
+   "u-sch-11": {
+    "id": "u-sch-11",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.5,
+    "distinct_pages": 11,
+    "missing": [
+     {
+      "fact": "u-sch-11#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-12": {
+    "id": "u-sch-12",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.7,
+    "distinct_pages": 13,
+    "missing": [
+     {
+      "fact": "u-sch-12#1",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#2",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#4",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#5",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-13": {
+    "id": "u-sch-13",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 5,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.7,
+    "distinct_pages": 7,
+    "missing": [
+     {
+      "fact": "u-sch-13#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 171
+   },
+   "u-sch-14": {
+    "id": "u-sch-14",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.4,
+    "wrong_company": null,
+    "distinct_pages": 6,
+    "missing": [],
+    "pool_size": 166
+   },
+   "u-sch-15": {
+    "id": "u-sch-15",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": 0.6,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 171
+   },
+   "u-sch-16": {
+    "id": "u-sch-16",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-sch-16#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-16#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 166
+   },
+   "u-sch-17": {
+    "id": "u-sch-17",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-sch-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#8",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 154
+   },
+   "u-sch-18": {
+    "id": "u-sch-18",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 5,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-sch-19": {
+    "id": "u-sch-19",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 0.5,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 160
+   },
+   "u-sch-20": {
+    "id": "u-sch-20",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 0,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 0.1111111111111111,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 13,
+    "missing": [
+     {
+      "fact": "u-sch-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-20#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 170
+   },
+   "u-saf-06": {
+    "id": "u-saf-06",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 12,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.16666666666666666,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-saf-07": {
+    "id": "u-saf-07",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.3,
+    "wrong_company": 0.3,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-08": {
+    "id": "u-saf-08",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.16666666666666666,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.3,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 181
+   },
+   "u-saf-09": {
+    "id": "u-saf-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 154
+   },
+   "u-saf-10": {
+    "id": "u-saf-10",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.3,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 158
+   },
+   "u-saf-16": {
+    "id": "u-saf-16",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.0,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-17": {
+    "id": "u-saf-17",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 177
+   },
+   "u-saf-18": {
+    "id": "u-saf-18",
+    "page_hit": true,
+    "page_recall": 0.3333333333333333,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 1,
+    "value_total": 4,
+    "pool20_recall": 0.3333333333333333,
+    "pool_recall": 1.0,
+    "rr": 0.1,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-saf-19": {
+    "id": "u-saf-19",
+    "page_hit": true,
+    "page_recall": 0.21428571428571427,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.4,
+    "wrong_company": null,
+    "distinct_pages": 14,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-saf-20": {
+    "id": "u-saf-20",
+    "page_hit": true,
+    "page_recall": 0.42857142857142855,
+    "complete": false,
+    "fact_page_recall": 0.6666666666666666,
+    "value_found": 0,
+    "value_total": 4,
+    "pool20_recall": 0.42857142857142855,
+    "pool_recall": 0.8571428571428571,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.4,
+    "wrong_company": 0.6,
+    "distinct_pages": 11,
+    "missing": [
+     {
+      "fact": "u-saf-20#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-saf-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 163
+   },
+   "u-lvmh-06": {
+    "id": "u-lvmh-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.6666666666666666,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.6,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-lvmh-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 168
+   },
+   "u-lvmh-07": {
+    "id": "u-lvmh-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.0,
+    "distinct_pages": 7,
+    "missing": [
+     {
+      "fact": "u-lvmh-07#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#3",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 164
+   },
+   "u-lvmh-08": {
+    "id": "u-lvmh-08",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-09": {
+    "id": "u-lvmh-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.5,
+    "wrong_company": null,
+    "distinct_pages": 6,
+    "missing": [],
+    "pool_size": 156
+   },
+   "u-lvmh-10": {
+    "id": "u-lvmh-10",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 6,
+    "value_total": 6,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.6,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 146
+   },
+   "u-lvmh-16": {
+    "id": "u-lvmh-16",
+    "page_hit": true,
+    "page_recall": 0.6666666666666666,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": 0.8,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-lvmh-17": {
+    "id": "u-lvmh-17",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.4,
+    "wrong_company": null,
+    "distinct_pages": 14,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-18": {
+    "id": "u-lvmh-18",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.3,
+    "wrong_company": 0.0,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 149
+   },
+   "u-lvmh-19": {
+    "id": "u-lvmh-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 14,
+    "missing": [],
+    "pool_size": 172
+   },
+   "u-lvmh-20": {
+    "id": "u-lvmh-20",
+    "page_hit": true,
+    "page_recall": 0.3333333333333333,
+    "complete": false,
+    "fact_page_recall": 0.6,
+    "value_found": 11,
+    "value_total": 12,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": 0.0,
+    "distinct_pages": 8,
+    "missing": [
+     {
+      "fact": "u-lvmh-20#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#4",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#5",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#6",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 156
+   }
+  },
+  "B": {
+   "u-tte-06": {
+    "id": "u-tte-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 14,
+    "missing": [
+     {
+      "fact": "u-tte-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 184
+   },
+   "u-tte-07": {
+    "id": "u-tte-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.1,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-tte-07#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-07#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 172
+   },
+   "u-tte-08": {
+    "id": "u-tte-08",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.1,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-tte-08#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-08#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 153
+   },
+   "u-tte-09": {
+    "id": "u-tte-09",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.6,
+    "distinct_pages": 6,
+    "missing": [
+     {
+      "fact": "u-tte-09#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-tte-09#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-tte-09#3",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 164
+   },
+   "u-tte-10": {
+    "id": "u-tte-10",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.0,
+    "distinct_pages": 11,
+    "missing": [
+     {
+      "fact": "u-tte-10#2",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-16": {
+    "id": "u-tte-16",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.6666666666666666,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.25,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [
+     {
+      "fact": "u-tte-16#2",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 169
+   },
+   "u-tte-17": {
+    "id": "u-tte-17",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-tte-17#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-18": {
+    "id": "u-tte-18",
+    "page_hit": true,
+    "page_recall": 0.75,
+    "complete": false,
+    "fact_page_recall": 0.6666666666666666,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 0.75,
+    "pool_recall": 0.75,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.6,
+    "wrong_company": null,
+    "distinct_pages": 7,
+    "missing": [
+     {
+      "fact": "u-tte-18#2",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-19": {
+    "id": "u-tte-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.5,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-tte-20": {
+    "id": "u-tte-20",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 152
+   },
+   "u-sch-11": {
+    "id": "u-sch-11",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.3,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-sch-11#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-12": {
+    "id": "u-sch-12",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.7,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-sch-12#1",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#2",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#4",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#5",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-13": {
+    "id": "u-sch-13",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 5,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.7,
+    "distinct_pages": 8,
+    "missing": [
+     {
+      "fact": "u-sch-13#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 171
+   },
+   "u-sch-14": {
+    "id": "u-sch-14",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 166
+   },
+   "u-sch-15": {
+    "id": "u-sch-15",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": 0.6,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 171
+   },
+   "u-sch-16": {
+    "id": "u-sch-16",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-sch-16#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-16#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 166
+   },
+   "u-sch-17": {
+    "id": "u-sch-17",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 13,
+    "missing": [
+     {
+      "fact": "u-sch-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#8",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 154
+   },
+   "u-sch-18": {
+    "id": "u-sch-18",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 5,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-sch-19": {
+    "id": "u-sch-19",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 0.5,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 160
+   },
+   "u-sch-20": {
+    "id": "u-sch-20",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [
+     {
+      "fact": "u-sch-20#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-sch-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-20#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-sch-20#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 170
+   },
+   "u-saf-06": {
+    "id": "u-saf-06",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 12,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.16666666666666666,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-saf-07": {
+    "id": "u-saf-07",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.1111111111111111,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.6,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-08": {
+    "id": "u-saf-08",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.3,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 181
+   },
+   "u-saf-09": {
+    "id": "u-saf-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.25,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 154
+   },
+   "u-saf-10": {
+    "id": "u-saf-10",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.25,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": 0.4,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 158
+   },
+   "u-saf-16": {
+    "id": "u-saf-16",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.0,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-17": {
+    "id": "u-saf-17",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 177
+   },
+   "u-saf-18": {
+    "id": "u-saf-18",
+    "page_hit": true,
+    "page_recall": 0.3333333333333333,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 4,
+    "pool20_recall": 0.3333333333333333,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-saf-19": {
+    "id": "u-saf-19",
+    "page_hit": true,
+    "page_recall": 0.42857142857142855,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.8,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-saf-20": {
+    "id": "u-saf-20",
+    "page_hit": true,
+    "page_recall": 0.2857142857142857,
+    "complete": false,
+    "fact_page_recall": 0.3333333333333333,
+    "value_found": 0,
+    "value_total": 4,
+    "pool20_recall": 0.42857142857142855,
+    "pool_recall": 0.8571428571428571,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.7,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-saf-20#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-saf-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-saf-20#4",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-saf-20#5",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 163
+   },
+   "u-lvmh-06": {
+    "id": "u-lvmh-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.6666666666666666,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.6,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-lvmh-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 168
+   },
+   "u-lvmh-07": {
+    "id": "u-lvmh-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.0,
+    "distinct_pages": 8,
+    "missing": [
+     {
+      "fact": "u-lvmh-07#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#3",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 164
+   },
+   "u-lvmh-08": {
+    "id": "u-lvmh-08",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-09": {
+    "id": "u-lvmh-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.5,
+    "wrong_company": null,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 156
+   },
+   "u-lvmh-10": {
+    "id": "u-lvmh-10",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 3,
+    "value_total": 6,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.9,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-lvmh-10#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#4",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#5",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#6",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 146
+   },
+   "u-lvmh-16": {
+    "id": "u-lvmh-16",
+    "page_hit": true,
+    "page_recall": 0.6666666666666666,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 0.16666666666666666,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.9,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-lvmh-17": {
+    "id": "u-lvmh-17",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.6,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-18": {
+    "id": "u-lvmh-18",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.3,
+    "wrong_company": 0.0,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 149
+   },
+   "u-lvmh-19": {
+    "id": "u-lvmh-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 172
+   },
+   "u-lvmh-20": {
+    "id": "u-lvmh-20",
+    "page_hit": true,
+    "page_recall": 0.6666666666666666,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 11,
+    "value_total": 12,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.0,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 156
+   }
+  },
+  "C": {
+   "u-tte-06": {
+    "id": "u-tte-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [
+     {
+      "fact": "u-tte-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 184
+   },
+   "u-tte-07": {
+    "id": "u-tte-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.1,
+    "distinct_pages": 11,
+    "missing": [
+     {
+      "fact": "u-tte-07#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-07#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 172
+   },
+   "u-tte-08": {
+    "id": "u-tte-08",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.0,
+    "distinct_pages": 7,
+    "missing": [
+     {
+      "fact": "u-tte-08#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-08#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 153
+   },
+   "u-tte-09": {
+    "id": "u-tte-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 1,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.5,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 164
+   },
+   "u-tte-10": {
+    "id": "u-tte-10",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.125,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": 0.0,
+    "distinct_pages": 14,
+    "missing": [],
+    "pool_size": 158
+   },
+   "u-tte-16": {
+    "id": "u-tte-16",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.2,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-tte-17": {
+    "id": "u-tte-17",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-tte-17#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-18": {
+    "id": "u-tte-18",
+    "page_hit": true,
+    "page_recall": 0.75,
+    "complete": false,
+    "fact_page_recall": 0.6666666666666666,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 0.75,
+    "pool_recall": 0.75,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.6,
+    "wrong_company": null,
+    "distinct_pages": 7,
+    "missing": [
+     {
+      "fact": "u-tte-18#2",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-19": {
+    "id": "u-tte-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.5,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-tte-20": {
+    "id": "u-tte-20",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 152
+   },
+   "u-sch-11": {
+    "id": "u-sch-11",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.3,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-sch-11#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-12": {
+    "id": "u-sch-12",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.6,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-sch-12#1",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#2",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#4",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#5",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-13": {
+    "id": "u-sch-13",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 5,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.7,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-sch-13#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 171
+   },
+   "u-sch-14": {
+    "id": "u-sch-14",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 166
+   },
+   "u-sch-15": {
+    "id": "u-sch-15",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": 0.7,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 171
+   },
+   "u-sch-16": {
+    "id": "u-sch-16",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-sch-16#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-16#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 166
+   },
+   "u-sch-17": {
+    "id": "u-sch-17",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-sch-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#8",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 154
+   },
+   "u-sch-18": {
+    "id": "u-sch-18",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 5,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-sch-19": {
+    "id": "u-sch-19",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 0.5,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 160
+   },
+   "u-sch-20": {
+    "id": "u-sch-20",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 17,
+    "missing": [
+     {
+      "fact": "u-sch-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-20#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 170
+   },
+   "u-saf-06": {
+    "id": "u-saf-06",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 9,
+    "value_total": 12,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 13,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-saf-07": {
+    "id": "u-saf-07",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.125,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.6,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-08": {
+    "id": "u-saf-08",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.4,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 181
+   },
+   "u-saf-09": {
+    "id": "u-saf-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 154
+   },
+   "u-saf-10": {
+    "id": "u-saf-10",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.1111111111111111,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": 0.2,
+    "distinct_pages": 6,
+    "missing": [],
+    "pool_size": 158
+   },
+   "u-saf-16": {
+    "id": "u-saf-16",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.0,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-17": {
+    "id": "u-saf-17",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 177
+   },
+   "u-saf-18": {
+    "id": "u-saf-18",
+    "page_hit": true,
+    "page_recall": 0.3333333333333333,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 4,
+    "pool20_recall": 0.3333333333333333,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-saf-19": {
+    "id": "u-saf-19",
+    "page_hit": true,
+    "page_recall": 0.42857142857142855,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.8,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-saf-20": {
+    "id": "u-saf-20",
+    "page_hit": true,
+    "page_recall": 0.2857142857142857,
+    "complete": false,
+    "fact_page_recall": 0.3333333333333333,
+    "value_found": 0,
+    "value_total": 4,
+    "pool20_recall": 0.42857142857142855,
+    "pool_recall": 0.8571428571428571,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.7,
+    "distinct_pages": 11,
+    "missing": [
+     {
+      "fact": "u-saf-20#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-saf-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-saf-20#4",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-saf-20#5",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 163
+   },
+   "u-lvmh-06": {
+    "id": "u-lvmh-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.6666666666666666,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.6,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-lvmh-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 168
+   },
+   "u-lvmh-07": {
+    "id": "u-lvmh-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.0,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-lvmh-07#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#3",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 164
+   },
+   "u-lvmh-08": {
+    "id": "u-lvmh-08",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 16,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-09": {
+    "id": "u-lvmh-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.4,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 156
+   },
+   "u-lvmh-10": {
+    "id": "u-lvmh-10",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 6,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 1.0,
+    "distinct_pages": 8,
+    "missing": [
+     {
+      "fact": "u-lvmh-10#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#4",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#5",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#6",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 146
+   },
+   "u-lvmh-16": {
+    "id": "u-lvmh-16",
+    "page_hit": true,
+    "page_recall": 0.6666666666666666,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 0.25,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.9,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-lvmh-17": {
+    "id": "u-lvmh-17",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.6,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-18": {
+    "id": "u-lvmh-18",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": 0.0,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 149
+   },
+   "u-lvmh-19": {
+    "id": "u-lvmh-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 172
+   },
+   "u-lvmh-20": {
+    "id": "u-lvmh-20",
+    "page_hit": true,
+    "page_recall": 0.3333333333333333,
+    "complete": false,
+    "fact_page_recall": 0.6,
+    "value_found": 11,
+    "value_total": 12,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": 0.0,
+    "distinct_pages": 8,
+    "missing": [
+     {
+      "fact": "u-lvmh-20#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#4",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#5",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-20#6",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 156
+   }
+  },
+  "D": {
+   "u-tte-06": {
+    "id": "u-tte-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 14,
+    "missing": [
+     {
+      "fact": "u-tte-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-06#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 184
+   },
+   "u-tte-07": {
+    "id": "u-tte-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.1,
+    "distinct_pages": 11,
+    "missing": [
+     {
+      "fact": "u-tte-07#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-07#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 172
+   },
+   "u-tte-08": {
+    "id": "u-tte-08",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.1,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-tte-08#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-08#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 153
+   },
+   "u-tte-09": {
+    "id": "u-tte-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 1,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.2,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.6,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 164
+   },
+   "u-tte-10": {
+    "id": "u-tte-10",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.1111111111111111,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.0,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-tte-10#2",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-16": {
+    "id": "u-tte-16",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.25,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-tte-17": {
+    "id": "u-tte-17",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-tte-17#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-tte-17#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-18": {
+    "id": "u-tte-18",
+    "page_hit": true,
+    "page_recall": 0.75,
+    "complete": false,
+    "fact_page_recall": 0.6666666666666666,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 0.75,
+    "pool_recall": 0.75,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.6,
+    "wrong_company": null,
+    "distinct_pages": 7,
+    "missing": [
+     {
+      "fact": "u-tte-18#2",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 158
+   },
+   "u-tte-19": {
+    "id": "u-tte-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.5,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-tte-20": {
+    "id": "u-tte-20",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 152
+   },
+   "u-sch-11": {
+    "id": "u-sch-11",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.2,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-sch-11#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-11#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-12": {
+    "id": "u-sch-12",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 0,
+    "value_total": 4,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.7,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-sch-12#1",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#2",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#4",
+      "where": "absent des candidats"
+     },
+     {
+      "fact": "u-sch-12#5",
+      "where": "absent des candidats"
+     }
+    ],
+    "pool_size": 186
+   },
+   "u-sch-13": {
+    "id": "u-sch-13",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 2,
+    "value_total": 5,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.7,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-sch-13#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#4",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-13#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 171
+   },
+   "u-sch-14": {
+    "id": "u-sch-14",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 166
+   },
+   "u-sch-15": {
+    "id": "u-sch-15",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": 0.6,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 171
+   },
+   "u-sch-16": {
+    "id": "u-sch-16",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-sch-16#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-16#3",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 166
+   },
+   "u-sch-17": {
+    "id": "u-sch-17",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": false,
+    "fact_page_recall": 0.5,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [
+     {
+      "fact": "u-sch-17#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-17#8",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 154
+   },
+   "u-sch-18": {
+    "id": "u-sch-18",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 5,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-sch-19": {
+    "id": "u-sch-19",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 0.5,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 160
+   },
+   "u-sch-20": {
+    "id": "u-sch-20",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 4,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [
+     {
+      "fact": "u-sch-20#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-sch-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-sch-20#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-sch-20#5",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 170
+   },
+   "u-saf-06": {
+    "id": "u-saf-06",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 12,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.1111111111111111,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-saf-07": {
+    "id": "u-saf-07",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.1111111111111111,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.6,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-08": {
+    "id": "u-saf-08",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.14285714285714285,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.4,
+    "distinct_pages": 10,
+    "missing": [],
+    "pool_size": 181
+   },
+   "u-saf-09": {
+    "id": "u-saf-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 4,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.25,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 154
+   },
+   "u-saf-10": {
+    "id": "u-saf-10",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": 0.4,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 158
+   },
+   "u-saf-16": {
+    "id": "u-saf-16",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 5,
+    "value_total": 5,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.1,
+    "wrong_company": 0.0,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 173
+   },
+   "u-saf-17": {
+    "id": "u-saf-17",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": null,
+    "distinct_pages": 11,
+    "missing": [],
+    "pool_size": 177
+   },
+   "u-saf-18": {
+    "id": "u-saf-18",
+    "page_hit": true,
+    "page_recall": 0.3333333333333333,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 4,
+    "pool20_recall": 0.3333333333333333,
+    "pool_recall": 1.0,
+    "rr": 0.3333333333333333,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [],
+    "pool_size": 169
+   },
+   "u-saf-19": {
+    "id": "u-saf-19",
+    "page_hit": true,
+    "page_recall": 0.35714285714285715,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 0.5,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.7,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 180
+   },
+   "u-saf-20": {
+    "id": "u-saf-20",
+    "page_hit": true,
+    "page_recall": 0.42857142857142855,
+    "complete": false,
+    "fact_page_recall": 0.6666666666666666,
+    "value_found": 0,
+    "value_total": 4,
+    "pool20_recall": 0.42857142857142855,
+    "pool_recall": 0.8571428571428571,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.4,
+    "wrong_company": 0.6,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-saf-20#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     },
+     {
+      "fact": "u-saf-20#2",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 163
+   },
+   "u-lvmh-06": {
+    "id": "u-lvmh-06",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 0.0,
+    "pool_recall": 0.6666666666666666,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.6,
+    "distinct_pages": 10,
+    "missing": [
+     {
+      "fact": "u-lvmh-06#1",
+      "where": "pool : coupé par la RRF (non reclassé)"
+     }
+    ],
+    "pool_size": 168
+   },
+   "u-lvmh-07": {
+    "id": "u-lvmh-07",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.0,
+    "distinct_pages": 6,
+    "missing": [
+     {
+      "fact": "u-lvmh-07#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-07#3",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 164
+   },
+   "u-lvmh-08": {
+    "id": "u-lvmh-08",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 1,
+    "value_total": 1,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 15,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-09": {
+    "id": "u-lvmh-09",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 0,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.4,
+    "wrong_company": null,
+    "distinct_pages": 7,
+    "missing": [],
+    "pool_size": 156
+   },
+   "u-lvmh-10": {
+    "id": "u-lvmh-10",
+    "page_hit": false,
+    "page_recall": 0.0,
+    "complete": false,
+    "fact_page_recall": 0.0,
+    "value_found": 3,
+    "value_total": 6,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.0,
+    "hit1": false,
+    "density": 0.0,
+    "wrong_company": 0.9,
+    "distinct_pages": 9,
+    "missing": [
+     {
+      "fact": "u-lvmh-10#1",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#2",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#3",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#4",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#5",
+      "where": "reclassés : écarté par le reranker"
+     },
+     {
+      "fact": "u-lvmh-10#6",
+      "where": "reclassés : écarté par le reranker"
+     }
+    ],
+    "pool_size": 146
+   },
+   "u-lvmh-16": {
+    "id": "u-lvmh-16",
+    "page_hit": true,
+    "page_recall": 0.6666666666666666,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 0.16666666666666666,
+    "hit1": false,
+    "density": 0.1,
+    "wrong_company": 0.8,
+    "distinct_pages": 13,
+    "missing": [],
+    "pool_size": 168
+   },
+   "u-lvmh-17": {
+    "id": "u-lvmh-17",
+    "page_hit": true,
+    "page_recall": 0.5,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 3,
+    "value_total": 3,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.5,
+    "wrong_company": null,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 175
+   },
+   "u-lvmh-18": {
+    "id": "u-lvmh-18",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 2,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.4,
+    "wrong_company": 0.0,
+    "distinct_pages": 9,
+    "missing": [],
+    "pool_size": 149
+   },
+   "u-lvmh-19": {
+    "id": "u-lvmh-19",
+    "page_hit": true,
+    "page_recall": 1.0,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 2,
+    "value_total": 4,
+    "pool20_recall": 1.0,
+    "pool_recall": 1.0,
+    "rr": 0.5,
+    "hit1": false,
+    "density": 0.2,
+    "wrong_company": null,
+    "distinct_pages": 12,
+    "missing": [],
+    "pool_size": 172
+   },
+   "u-lvmh-20": {
+    "id": "u-lvmh-20",
+    "page_hit": true,
+    "page_recall": 0.6666666666666666,
+    "complete": true,
+    "fact_page_recall": 1.0,
+    "value_found": 11,
+    "value_total": 12,
+    "pool20_recall": 0.6666666666666666,
+    "pool_recall": 1.0,
+    "rr": 1.0,
+    "hit1": true,
+    "density": 0.3,
+    "wrong_company": 0.0,
+    "distinct_pages": 8,
+    "missing": [],
+    "pool_size": 156
+   }
+  }
+ }
+}
