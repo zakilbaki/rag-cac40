@@ -9,6 +9,7 @@ data/extracted/
 data/chunks.jsonl
 data/contexts.jsonl
 data/*.jsonl
+data/tables/
 
 # Index et caches de modeles
 .index/
