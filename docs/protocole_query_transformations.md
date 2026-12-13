@@ -139,6 +139,8 @@ Principe : **un seul appel LLM par question et par technique**, mis en cache (cl
 
 **Résultat de la phase 0** (`results/qt_retrieval/phase0.md`, `python -m eval.qt_retrieval`) : BASE refaite identique à `full_v3` (178 / 178, même ordre). Pool Recall@max 97 % : sur 68 faits requis absents du top 10, 6 seulement sont hors des candidats ; 41 sont coupés par la RRF (rang > 20), 21 écartés par le reranker. Plafond par fuite : Page Recall@10 +2 pts (ajout) en global, malgré Pool Recall@20 +7 pts ; marge surtout en multi-hop (58 → 68 %) et en tableau (Value Recall 48 → 94 % quand la requête de fuite remplace la question). Le goulot est le reranker et la profondeur de fusion ; la règle de passage globale (+3 pts) dépasse le plafond « ajout ».
 
+**Essai BASE-40** (même rapport, section 4) : reclasser 40 candidats au lieu de 20 ne gagne rien en global (Page Recall@10 80 → 79 %, Value Recall 79 → 76 %) et double la latence du reranker (P50 2,2 → 4,4 s sur Mac). Pool Recall des reclassés 84 → 91 %, mais les faits écartés par le reranker passent de 21 à 51 (tableau 13 → 28). Multi-hop +5 pts, contexte −14 pts. La profondeur n'est pas le levier ; la variante MQ-40 perd son intérêt.
+
 ### Phase 1 : criblage sur 60 questions
 
 - Échantillon figé (graine 0) : les 20 multi-hop, les 20 tableau, 5 factuel, 5 contexte, 10 non classées (5 à contexte incomplet, 5 complets). Il contient des échecs et des réussites du retrieval, pour mesurer les pertes autant que les gains.

@@ -72,7 +72,7 @@
 
 Un fait est couvert si une de ses pages de preuve est dans le top 10. Pour chaque fait non couvert : sa meilleure position. « Absent des candidats » : ni BM25 ni le kNN ne le trouvent dans leurs 100 premiers ; c'est le seul cas qu'une transformation de requête peut corriger. Les deux autres relèvent de la profondeur de fusion ou du reranker.
 
-| Catégorie | faits requis | non couverts | top 20 : écarté par le reranker | pool : coupé par la RRF (rang > 20) | absent des candidats |
+| Catégorie | faits requis | non couverts | reclassés : écarté par le reranker | pool : coupé par la RRF (non reclassé) | absent des candidats |
 |---|---|---|---|---|---|
 | non classées | 118 | 10 | 2 | 8 | 0 |
 | factuel | 37 | 5 | 1 | 3 | 1 |
@@ -81,7 +81,62 @@ Un fait est couvert si une de ses pages de preuve est dans le top 10. Pour chaqu
 | multi-hop | 90 | 19 | 5 | 13 | 1 |
 | total | 374 | 68 | 21 | 41 | 6 |
 
-## 4. Plafond par fuite (requête construite avec les faits de référence)
+## 4. Profondeur du reranker : 40 candidats reclassés (BASE-40)
+
+Même recherche que BASE (question d'origine, mêmes candidats, même RRF), sans transformation : le reranker note les 40 premiers candidats fusionnés au lieu des 20 premiers, puis on garde le top 10.
+
+| Métrique | BASE | BASE-40 |
+|---|---|---|
+| Page Hit@10 | 89% [84% ; 93%] (n = 178) | 88% [83% ; 93%] (n = 178) |
+| Page Recall@10 | 80% [74% ; 84%] (n = 178) | 79% [74% ; 84%] (n = 178) |
+| Contexte complet@10 | 85% [79% ; 90%] (n = 178) | 84% [79% ; 89%] (n = 178) |
+| Fact Page Recall@10 | 87% [82% ; 91%] (n = 178) | 86% [81% ; 91%] (n = 178) |
+| Value Recall@10 | 79% [71% ; 86%] (n = 153) | 76% [68% ; 84%] (n = 153) |
+| MRR@10 | 69% [63% ; 75%] (n = 178) | 70% [64% ; 76%] (n = 178) |
+| Hit@1 | 60% [52% ; 67%] (n = 178) | 61% [53% ; 68%] (n = 178) |
+| Densité de preuve@10 | 22% [19% ; 24%] (n = 178) | 22% [20% ; 25%] (n = 178) |
+| Mauvaise société@10 (sans société citée) | 31% [22% ; 39%] (n = 51) | 30% [22% ; 39%] (n = 51) |
+
+Pool Recall des candidats reclassés : BASE (20) 84% ; BASE-40 (40) 91%.
+
+### Écart apparié BASE-40 − BASE [IC 95 %]
+
+| Métrique | global | non classées (98) | factuel (20) | tableau (20) | contexte (20) | multi-hop (20) |
+|---|---|---|---|---|---|---|
+| Page Hit@10 | -1 pts [-4 ; +3] | +3 pts [+0 ; +7] | -5 pts [-15 ; +0] | -10 pts [-30 ; +10] | -10 pts [-25 ; +0] | +5 pts [+0 ; +15] |
+| Page Recall@10 | -0 pts [-4 ; +3] | +4 pts [+1 ; +9] | -5 pts [-15 ; +0] | -9 pts [-25 ; +5] | -14 pts [-27 ; -4] | +5 pts [+0 ; +11] |
+| Contexte complet@10 | -1 pts [-4 ; +3] | +3 pts [+0 ; +7] | -5 pts [-15 ; +0] | -5 pts [-20 ; +10] | -10 pts [-25 ; +0] | +0 pts [+0 ; +0] |
+| Value Recall@10 | -3 pts [-7 ; -0] | +0 pts [+0 ; +0] | -4 pts [-10 ; +0] | -7 pts [-23 ; +0] | -5 pts [-16 ; +0] | -1 pts [-5 ; +0] |
+| MRR@10 | +1 pts [-0 ; +3] | +2 pts [-0 ; +5] | -1 pts [-2 ; +0] | +3 pts [-4 ; +14] | -1 pts [-3 ; +0] | +1 pts [-2 ; +6] |
+| Densité de preuve@10 | +0 pts [-1 ; +1] | +1 pts [+0 ; +3] | -0 pts [-2 ; +2] | -1 pts [-4 ; +2] | -2 pts [-5 ; -0] | -2 pts [-5 ; +2] |
+| Mauvaise société@10 (sans société citée) | -1 pts [-4 ; +3] | -3 pts [-7 ; +1] | +7 pts [+0 ; +20] | -1 pts [-8 ; +7] | +5 pts [-2 ; +14] | -7 pts [-17 ; +0] |
+
+### Questions qui changent (BASE → BASE-40)
+
+- Contexte complet : gagnées 4 (saf-02, bnp-02, u-bnp-07, u-lvmh-06) ; perdues 5 (u-tte-09, u-sch-07, u-saf-07, u-saf-11, u-lvmh-02).
+- Page Hit : gagnées 5 (saf-02, bnp-02, u-sch-20, u-bnp-07, u-lvmh-06) ; perdues 6 (u-tte-09, u-tte-10, u-sch-07, u-saf-07, u-saf-11, u-lvmh-02).
+
+### Marge avec 40 candidats reclassés
+
+| Catégorie | faits requis | non couverts | reclassés : écarté par le reranker | pool : coupé par la RRF (non reclassé) | absent des candidats |
+|---|---|---|---|---|---|
+| non classées | 118 | 4 | 2 | 2 | 0 |
+| factuel | 37 | 6 | 5 | 0 | 1 |
+| tableau | 72 | 41 | 28 | 9 | 4 |
+| contexte | 57 | 6 | 6 | 0 | 0 |
+| multi-hop | 90 | 16 | 10 | 5 | 1 |
+| total | 374 | 73 | 51 | 16 | 6 |
+
+### Latence du reranker (en direct, Mac MPS, fp16)
+
+30 questions tirées au hasard (graine 0), après chauffe, reranker seul.
+
+| Paires reclassées | P50 | P95 |
+|---|---|---|
+| 20 | 2.2 s | 2.4 s |
+| 40 | 4.4 s | 4.7 s |
+
+## 5. Plafond par fuite (requête construite avec les faits de référence)
 
 Pas une technique : la requête contient les réponses. CEIL-ajout = listes de la question + listes de la requête de fuite ; CEIL-remplace = requête de fuite seule. Reranker : question d'origine. Si même ce plafond ne trouve pas une page, aucune transformation ne la trouvera.
 
@@ -119,16 +174,17 @@ Pas une technique : la requête contient les réponses. CEIL-ajout = listes de l
 | contexte (20) | 88% / 100% / 85% / 88% | 87% / 100% / 90% / 91% | 76% / 85% / 100% / 77% |
 | multi-hop (20) | 58% / 65% / 81% / 67% | 68% / 70% / 83% / 85% | 65% / 65% / 87% / 81% |
 
-## 5. Lecture
+## 6. Lecture
 
 - La BASE refaite donne exactement la baseline `full_v3` : le banc d'essai est fiable.
 - Les candidats contiennent déjà presque toutes les preuves (Pool Recall@max 97 %). Sur les faits requis absents du top 10, très peu sont hors des candidats : la plupart sont coupés par la RRF (rang > 20) ou écartés par le reranker. Une transformation de requête ne peut agir que par la fusion, en remontant un candidat dans les 20 reclassés ; la décision finale reste au reranker, qui note la question d'origine.
 - Même avec les réponses dans la requête, le gain global en Page Recall@10 reste faible : le Pool Recall@20 monte nettement, mais le reranker écarte une bonne partie des candidats remontés. Le goulot est le reranker et la profondeur de fusion, pas la formulation de la requête.
 - La marge existe surtout en multi-hop (fusion : Pool Recall@20 et Page Recall@10 en hausse) et en tableau (Value Recall, surtout quand la requête de fuite remplace la question ; cette requête contient les valeurs, un vrai LLM ne les aura pas). Les baisses en factuel et contexte touchent peu de questions et viennent en partie d'autres pages valides, hors référence (la valeur reste trouvée).
-- Conséquence pour la phase 1 : un gain global de 3 points de Page Recall@10 dépasse le plafond « ajout » ; les seuls gains plausibles sont en multi-hop et en tableau, et la variante DEC-quota (reranker par sous-question) est la seule qui contourne le goulot du reranker.
+- Reclasser 40 candidats au lieu de 20 ne rapporte rien en global (Page Recall@10 stable, Value Recall en légère baisse) et double la latence du reranker. Les preuves entrent bien dans les candidats reclassés (Pool Recall en hausse), mais le reranker les écarte : les faits perdus par le reranker font plus que doubler, surtout en tableau. Petit gain en multi-hop et sur les questions non classées, perte en contexte et en tableau. La profondeur n'est pas le levier : c'est le classement du reranker, en particulier sur les chunks de tableau (hypothèse à vérifier : pas de troncature, les chunks font au plus 512 tokens).
+- Conséquence pour la phase 1 : un gain global de 3 points de Page Recall@10 dépasse le plafond « ajout » ; les seuls gains plausibles sont en multi-hop et en tableau, et la variante DEC-quota (reranker par sous-question) est la seule qui contourne le goulot du reranker. La variante MQ-40 perd son intérêt.
 
-## 6. Limites
+## 7. Limites
 
 - Pages de référence incomplètes : une autre page valide n'est pas comptée (Value Recall corrige en partie).
 - Le plafond par fuite surestime ce qu'une vraie transformation peut faire : il contient les valeurs.
-- Phase 0 : aucune latence mesurée (scores du reranker en cache).
+- Latence : seul le reranker est mesuré en direct (section 4) ; encodage et Elasticsearch : `results/pipeline_step3.md`.

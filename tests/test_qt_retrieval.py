@@ -61,8 +61,7 @@ def test_question_scores_margin_and_value_recall():
     s = qt.question_scores(ann, run)
     assert s["page_recall"] == 0.25 and not s["complete"] and s["rr"] == 1.0 and s["hit1"]
     assert s["value_found"] == 1 and s["value_total"] == 4 and s["wrong_company"] is None
-    assert [m["where"] for m in s["missing"]] == ["top 20 : écarté par le reranker",
-                                                  "pool : coupé par la RRF (rang > 20)", "absent des candidats"]
+    assert [m["where"] for m in s["missing"]] == qt.WHERES
 
 
 def test_read_jsonl_keeps_paragraph_separator_inside_text(tmp_path):
@@ -71,3 +70,12 @@ def test_read_jsonl_keeps_paragraph_separator_inside_text(tmp_path):
     path = tmp_path / "r.jsonl"
     ev.append_jsonl(path, {"key": "k", "text": "avant\u2029après"})
     assert ev.read_jsonl(path)["k"]["text"] == "avant\u2029après"
+
+
+def test_search_depth_limits_reranked_candidates(tmp_path):
+    bm25 = lambda t, index, size, c: [h("a"), h("b"), h("c")]
+    knn = lambda v, index, size, c: []
+    seen = []
+    scorer = lambda q, texts: seen.extend(texts) or [1.0] * len(texts)
+    r = qt.search("q", [], ["q"], [], qt.Reranker(path=tmp_path / "s.jsonl", scorer=scorer, seed=False), bm25, knn, depth=2)
+    assert seen == ["texte a", "texte b"] and [x["id"] for x in r["top"]] == ["a", "b"] and len(r["pool"]) == 3
