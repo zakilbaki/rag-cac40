@@ -141,6 +141,12 @@ Principe : **un seul appel LLM par question et par technique**, mis en cache (cl
 
 **Essai BASE-40** (même rapport, section 4) : reclasser 40 candidats au lieu de 20 ne gagne rien en global (Page Recall@10 80 → 79 %, Value Recall 79 → 76 %) et double la latence du reranker (P50 2,2 → 4,4 s sur Mac). Pool Recall des reclassés 84 → 91 %, mais les faits écartés par le reranker passent de 21 à 51 (tableau 13 → 28). Multi-hop +5 pts, contexte −14 pts. La profondeur n'est pas le levier ; la variante MQ-40 perd son intérêt.
 
+**Essai ciblé, 40 questions tableau et multi-hop** (`results/qt_retrieval/targeted40.md`, `python -m eval.qt_targeted`) :
+
+- reranking sur les mêmes 20 candidats : aucune paire originale tronquée (5 % avec contexte, quelques tokens) ; la RRF seule fait au moins aussi bien que le reranker (Page Recall@10 53 → 58 %, Value Recall tableau 48 → 65 %) ; le contexte enrichi aide les valeurs (+6 pts) mais pas les pages (−2 pts) ;
+- décomposition (40 appels, 8 replis sur BASE) : DEC-global ≈ BASE (+1 pt), DEC-quota −1 pt de Page Recall@10 et −10 pts de Contexte complet en multi-hop ; aucune ne passe la règle de passage ;
+- Query Rewriting et Multi-Query restent dans le protocole : ils agissent sur l'ordre de la RRF.
+
 ### Phase 1 : criblage sur 60 questions
 
 - Échantillon figé (graine 0) : les 20 multi-hop, les 20 tableau, 5 factuel, 5 contexte, 10 non classées (5 à contexte incomplet, 5 complets). Il contient des échecs et des réussites du retrieval, pour mesurer les pertes autant que les gains.
