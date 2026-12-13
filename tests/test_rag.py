@@ -173,3 +173,41 @@ def test_parse_json_rejects_invalid_and_accepts_fenced():
     assert parse_json(good, rag.RAGOutput).status == "abstain"
     with pytest.raises(ValueError):
         parse_json('{"status": "peut-etre"}', rag.RAGOutput)
+
+
+# ---------- option contexte enrichi (essai A/B) ----------
+
+def run_ctx(payload, hits, companies=("Safran",)):
+    p = FakeProvider(payload)
+    llm = LLM(p, usage_path=__import__("pathlib").Path("/dev/null"), sleep=lambda s: None)
+    return rag.answer("Quel est le CA ?", llm=llm, retrieve_fn=fake_retrieve(hits, list(companies)), with_context=True), p
+
+
+def test_default_prompt_unchanged_without_context():
+    _, p = run(out(), [dict(hit(1), context="Tableau du compte de résultat")])
+    system, prompt = p.prompts[0]
+    assert system == rag.SYSTEM and "Contexte explicatif" not in prompt and "Tableau du compte" not in prompt
+
+
+def test_context_prompt_separates_metadata_context_and_original():
+    _, p = run_ctx(out(), [dict(hit(1), context="Tableau du compte de résultat consolidé")])
+    system, prompt = p.prompts[0]
+    assert system == rag.system_prompt(True) and "jamais une preuve" in system and "suis le contenu original" in system
+    meta = prompt.index("Métadonnées : Entreprise : Safran")
+    ctx = prompt.index("Contexte explicatif (généré automatiquement, pas une preuve) : Tableau du compte")
+    orig = prompt.index("Contenu original du document :\nLe chiffre d'affaires atteint 31 329 M€")
+    assert meta < ctx < orig
+
+
+def test_number_only_in_context_is_rejected():
+    h = dict(hit(1), context="Chiffre d'affaires de 32 000 M€ selon le tableau.")  # absent du contenu original
+    r, _ = run_ctx(out(claims=(("Le CA est de 32 000 M€ en 2025.", ["S1"]),)), [h])
+    assert r["status"] == "abstain" and r["claims"] == []
+    assert "32000" in r["rejected_claims"][0]["rejected_because"]
+
+
+def test_load_contexts_reads_only_requested_ids(tmp_path):
+    f = tmp_path / "contexts.jsonl"
+    f.write_text("\n".join(json.dumps({"id": i, "context": f"ctx {i}", "text": "x"}) for i in ("a", "b", "c")),
+                 encoding="utf-8")
+    assert rag.load_contexts({"a", "c"}, path=f) == {"a": "ctx a", "c": "ctx c"}

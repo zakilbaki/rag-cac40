@@ -36,7 +36,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from .config import RAG_MAX_OUTPUT_TOKENS, RAG_TOP_K, RAG_WEAK_RERANK_SCORE, REPORTS
+from .config import CONTEXTS_PATH, RAG_MAX_OUTPUT_TOKENS, RAG_TOP_K, RAG_WEAK_RERANK_SCORE, REPORTS
 
 DOCUMENTS = {r["company"]: r["file"] for r in REPORTS}
 
@@ -61,6 +61,29 @@ absents des extraits, tu peux calculer : kind = "computed", calculation = l'opé
 6. Comparaison entre entreprises : traite chaque entreprise demandée ; si l'information manque pour l'une, dis-le.
 7. Ne cite que des étiquettes présentes dans les extraits."""
 
+# Option « contexte enrichi » : le contexte explicatif (Contextual Retrieval, data/contexts.jsonl) est
+# transmis au generateur pour situer l'extrait ; les controles du code ne lisent que le contenu original.
+CONTEXT_RULES = """8. Chaque extrait a trois parties : les métadonnées, un contexte explicatif généré automatiquement, puis le contenu original du document.
+- Utilise le contexte explicatif pour situer et interpréter le contenu original (section, tableau, indicateur, entité, période).
+- Fonde toutes les affirmations factuelles et toutes les citations exclusivement sur le contenu original : chaque chiffre ou fait de claims doit figurer dans le contenu original des extraits cités.
+- Le contexte explicatif n'est jamais une preuve à lui seul : une information qui ne figure que dans le contexte explicatif ne doit pas être affirmée.
+- En cas de contradiction entre le contexte explicatif et le contenu original, suis le contenu original."""
+
+
+def system_prompt(with_context: bool = False) -> str:
+    return SYSTEM + ("\n" + CONTEXT_RULES if with_context else "")
+
+
+def load_contexts(ids: set[str], path=CONTEXTS_PATH) -> dict[str, str]:
+    """Contexte explicatif de chaque chunk demande (fichier local, non versionne)."""
+    out = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            d = json.loads(line)
+            if d["id"] in ids:
+                out[d["id"]] = d.get("context") or ""
+    return out
+
 
 class Claim(BaseModel):
     statement: str
@@ -80,12 +103,18 @@ def label(i: int) -> str:
     return f"S{i}"
 
 
-def build_prompt(question: str, hits: list[dict], companies: list[str]) -> str:
+def build_prompt(question: str, hits: list[dict], companies: list[str], with_context: bool = False) -> str:
     blocks = []
     for i, h in enumerate(hits, 1):
         pages = ", ".join(map(str, h.get("pages") or [h["page"]]))
-        blocks.append(f"[{label(i)}] Entreprise : {h['company']} | Document : {DOCUMENTS.get(h['company'], '?')} | "
-                      f"Pages : {pages} | Chunk : {h['id']}\n{h['chunk']}")
+        meta = (f"Entreprise : {h['company']} | Document : {DOCUMENTS.get(h['company'], '?')} | "
+                f"Pages : {pages} | Chunk : {h['id']}")
+        if with_context:
+            blocks.append(f"[{label(i)}]\nMétadonnées : {meta}\n"
+                          f"Contexte explicatif (généré automatiquement, pas une preuve) : {h.get('context') or '(aucun)'}\n"
+                          f"Contenu original du document :\n{h['chunk']}")
+        else:
+            blocks.append(f"[{label(i)}] {meta}\n{h['chunk']}")
     detected = ", ".join(companies) if companies else "aucune"
     return f"Question : {question}\nEntreprises citées dans la question : {detected}\n\nExtraits :\n\n" + "\n\n".join(blocks)
 
@@ -214,7 +243,9 @@ def check(out: RAGOutput, hits: list[dict], companies: list[str], question: str 
 
 # ---------- pipeline ----------
 
-def answer(question: str, k: int = RAG_TOP_K, llm=None, retrieve_fn=None, **retrieve_kw) -> dict:
+def answer(question: str, k: int = RAG_TOP_K, llm=None, retrieve_fn=None, with_context: bool = False,
+           **retrieve_kw) -> dict:
+    """with_context : chaque extrait est transmis avec son contexte explicatif (config B de l'essai A/B)."""
     from .llm import get_llm
     from .search import retrieve
 
@@ -229,8 +260,11 @@ def answer(question: str, k: int = RAG_TOP_K, llm=None, retrieve_fn=None, **retr
     if not hits:
         return base | {"status": "abstain", "answer": "", "claims": [], "rejected_claims": [], "reason": "aucun extrait trouvé", "errors": [],
                        "warnings": [], "timings_ms": {"retrieval": t_ret, "llm": 0.0}, "tokens": {"input": 0, "output": 0}}
-    resp = llm.generate(build_prompt(question, hits, r["companies"]), system=SYSTEM, max_tokens=RAG_MAX_OUTPUT_TOKENS,
-                        schema=RAGOutput, tag="rag")
+    if with_context and any("context" not in h for h in hits):
+        ctx = load_contexts({h["id"] for h in hits})
+        hits = [h if "context" in h else {**h, "context": ctx.get(h["id"], "")} for h in hits]
+    resp = llm.generate(build_prompt(question, hits, r["companies"], with_context), system=system_prompt(with_context),
+                        max_tokens=RAG_MAX_OUTPUT_TOKENS, schema=RAGOutput, tag="rag")
     res = check(resp.parsed, hits, r["companies"], question)
     return base | res | {"timings_ms": {"retrieval": t_ret, "llm": resp.latency_ms, **r.get("timings_ms", {})},
                          "tokens": {"input": resp.input_tokens, "output": resp.output_tokens},
@@ -262,8 +296,9 @@ def main() -> None:
     ap.add_argument("question")
     ap.add_argument("--k", type=int, default=RAG_TOP_K, help="chunks transmis au LLM")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--with-context", action="store_true", help="transmet le contexte explicatif de chaque extrait")
     args = ap.parse_args()
-    r = answer(args.question, k=args.k)
+    r = answer(args.question, k=args.k, with_context=args.with_context)
     print(json.dumps(r, ensure_ascii=False, indent=1) if args.json else show(r))
 
 

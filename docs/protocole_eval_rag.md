@@ -237,3 +237,17 @@ Quotas **par modèle** : 500 requêtes par jour pour `gemini-3.5-flash-lite` (g�
 
 1. Relecture des annotations : tu passes `validated` à `true` (ou tu demandes des corrections). L'évaluation ne démarre qu'avec 100 % de lignes validées.
 2. Script d'évaluation (génération, juge, oracle, métriques) : écrit et testé sans appel réel, puis présenté avant le premier lancement.
+
+## 9. Essais comparatifs sur la baseline
+
+Chaque essai part de la baseline `full_v3`, change une seule chose et la compare question par question.
+
+### 9.1 Contexte explicatif transmis au générateur (`eval/context_ab.py`, `results/rag_eval/ctx_ab/`)
+
+- **A** : générations de la baseline (cache), chunks originaux.
+- **B** : mêmes 10 chunks, dans le même ordre (relus dans la baseline, sans nouvelle recherche), avec pour chaque chunk trois parties séparées : métadonnées, contexte explicatif (`data/contexts.jsonl`, écrit avec ChatGPT à l'étape 2), contenu original. Le prompt système ajoute la règle 8 (`CONTEXT_RULES`) : le contexte situe et interprète, seules les affirmations prouvées par le contenu original sont permises, le contexte n'est jamais une preuve, le contenu original l'emporte en cas de contradiction.
+- **A2** : A regénérée pendant l'essai, même prompt : A2 − A donne le bruit d'un nouveau tirage, à comparer à B − A.
+- Même modèle, température 0, même nombre de tokens de sortie. Le validateur Python et le juge v3 ne lisent que les contenus originaux.
+- Échantillon de 40 questions, figé dans `sample.json` (graine 0) : 20 échecs et 14 réussites de la baseline par catégorie (dont les 11 questions tableau évaluables), plus 6 questions sans réponse. Exclus : clarifications justifiées et échecs décidés par la règle de clarification du code, que le contexte ne peut pas changer.
+- Comparaison appariée : écart B − A et IC 95 % par bootstrap sur les questions (10 000 tirages), liste des questions améliorées ou dégradées. L'échantillon surreprésente les échecs : pas d'extrapolation aux 200 questions.
+- **Résultat (40 questions, non concluant)** : B s'abstient moins (17 → 10 abstentions) ; Completeness +10 pts [IC 95 % +0 ; +21] contre −3 pts [−15 ; +8] pour le bruit A2 − A ; Faithfulness et Citation Recall inchangées (100 %) ; +916 tokens d'entrée par question (+17 %). Trois questions passent d'une abstention à une réponse correcte avec B seulement ; quatre des treize changements de B se retrouvent dans A2 (bruit). Le générateur est peu stable à température 0 : A2 ne reproduit A que sur 20 questions sur 40. Détail : `results/rag_eval/ctx_ab/report.md`.

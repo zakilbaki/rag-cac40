@@ -1,0 +1,202 @@
+[
+ {
+  "id": "u-saf-08",
+  "kind": "échec",
+  "level": "tableau"
+ },
+ {
+  "id": "u-tte-06",
+  "kind": "échec",
+  "level": "tableau"
+ },
+ {
+  "id": "u-lvmh-09",
+  "kind": "échec",
+  "level": "tableau"
+ },
+ {
+  "id": "u-saf-06",
+  "kind": "échec",
+  "level": "tableau"
+ },
+ {
+  "id": "u-saf-07",
+  "kind": "échec",
+  "level": "tableau"
+ },
+ {
+  "id": "u-saf-09",
+  "kind": "échec",
+  "level": "tableau"
+ },
+ {
+  "id": "u-saf-03",
+  "kind": "échec",
+  "level": "factuel"
+ },
+ {
+  "id": "u-saf-01",
+  "kind": "échec",
+  "level": "factuel"
+ },
+ {
+  "id": "u-sch-05",
+  "kind": "échec",
+  "level": "factuel"
+ },
+ {
+  "id": "u-lvmh-01",
+  "kind": "échec",
+  "level": "factuel"
+ },
+ {
+  "id": "u-tte-16",
+  "kind": "échec",
+  "level": "multi-hop"
+ },
+ {
+  "id": "u-saf-16",
+  "kind": "échec",
+  "level": "multi-hop"
+ },
+ {
+  "id": "u-saf-20",
+  "kind": "échec",
+  "level": "multi-hop"
+ },
+ {
+  "id": "u-tte-17",
+  "kind": "échec",
+  "level": "multi-hop"
+ },
+ {
+  "id": "u-sch-18",
+  "kind": "échec",
+  "level": "multi-hop"
+ },
+ {
+  "id": "u-lvmh-12",
+  "kind": "échec",
+  "level": "contexte"
+ },
+ {
+  "id": "u-sch-08",
+  "kind": "échec",
+  "level": "contexte"
+ },
+ {
+  "id": "lvmh-01",
+  "kind": "échec",
+  "level": "non classées"
+ },
+ {
+  "id": "bnp-06",
+  "kind": "échec",
+  "level": "non classées"
+ },
+ {
+  "id": "tte-09",
+  "kind": "échec",
+  "level": "non classées"
+ },
+ {
+  "id": "u-lvmh-07",
+  "kind": "réussite",
+  "level": "tableau"
+ },
+ {
+  "id": "u-tte-10",
+  "kind": "réussite",
+  "level": "tableau"
+ },
+ {
+  "id": "u-saf-10",
+  "kind": "réussite",
+  "level": "tableau"
+ },
+ {
+  "id": "u-lvmh-08",
+  "kind": "réussite",
+  "level": "tableau"
+ },
+ {
+  "id": "u-sch-14",
+  "kind": "réussite",
+  "level": "tableau"
+ },
+ {
+  "id": "u-sch-04",
+  "kind": "réussite",
+  "level": "factuel"
+ },
+ {
+  "id": "u-lvmh-04",
+  "kind": "réussite",
+  "level": "factuel"
+ },
+ {
+  "id": "u-sch-01",
+  "kind": "réussite",
+  "level": "factuel"
+ },
+ {
+  "id": "u-saf-19",
+  "kind": "réussite",
+  "level": "multi-hop"
+ },
+ {
+  "id": "u-saf-17",
+  "kind": "réussite",
+  "level": "multi-hop"
+ },
+ {
+  "id": "u-sch-17",
+  "kind": "réussite",
+  "level": "multi-hop"
+ },
+ {
+  "id": "u-bnp-08",
+  "kind": "réussite",
+  "level": "non classées"
+ },
+ {
+  "id": "lvmh-15",
+  "kind": "réussite",
+  "level": "non classées"
+ },
+ {
+  "id": "tte-12",
+  "kind": "réussite",
+  "level": "non classées"
+ },
+ {
+  "id": "sch-20",
+  "kind": "sans réponse",
+  "level": "non classées"
+ },
+ {
+  "id": "sch-19",
+  "kind": "sans réponse",
+  "level": "non classées"
+ },
+ {
+  "id": "tte-17",
+  "kind": "sans réponse",
+  "level": "non classées"
+ },
+ {
+  "id": "saf-17",
+  "kind": "sans réponse",
+  "level": "non classées"
+ },
+ {
+  "id": "bnp-18",
+  "kind": "sans réponse",
+  "level": "non classées"
+ },
+ {
+  "id": "bnp-17",
+  "kind": "sans réponse",
+  "level": "non classées"
+ }
+]

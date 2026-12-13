@@ -272,3 +272,50 @@ def test_compare_runs_lists_changed_questions():
     assert len(rows) == 1 and rows[0].startswith("| q1 | mieux |")
     resegmented = {"scores": [base, dict(same, supported=3, statements=3)]}  # meme verdict, autre decoupage
     assert cr.changes(a, resegmented) == []
+
+
+# ---------- essai A/B contexte enrichi ----------
+
+def test_paired_boot_zero_for_identical_runs():
+    from eval import context_ab as ab
+    rows = [{"id": f"q{i}", "x": i % 2} for i in range(10)]
+    d = ab.paired_boot(rows, rows, lambda s: True, lambda s: s["x"], lambda s: 1)
+    assert d["diff"] == 0 and d["ci95"] == [0.0, 0.0] and d["n_a"] == d["n_b"] == 10
+
+
+def test_paired_boot_detects_shift_and_uses_each_filter():
+    from eval import context_ab as ab
+    a = [{"id": f"q{i}", "ok": False, "in": i < 5} for i in range(10)]
+    b = [{"id": f"q{i}", "ok": True, "in": True} for i in range(10)]
+    d = ab.paired_boot(a, b, lambda s: s["in"], lambda s: s["ok"], lambda s: 1)
+    assert d["a"] == 0 and d["b"] == 1 and d["diff"] == 1 and d["n_a"] == 5 and d["n_b"] == 10
+
+
+def test_ab_sample_excludes_clarify_rule_failures():
+    from eval import context_ab as ab
+    base = {"expected": "answer", "justified_clarify": False, "question_correct": True, "complete": True}
+    scores = [dict(base, id="t1"), dict(base, id="t2", question_correct=False), dict(base, id="t3", complete=False),
+              dict(base, id="u1", expected="abstain")]
+    anns = {"t1": {"level": "tableau"}, "t2": {"level": "tableau"}, "t3": {"level": "tableau"}, "u1": {"level": None}}
+    gens = {"t1": {"status": "answer"}, "t2": {"status": "answer"},
+            "t3": {"status": "clarify", "model_status": "answer"}, "u1": {"status": "abstain"}}
+    got = {x["id"]: x["kind"] for x in ab.select_sample(scores, anns, gens)}
+    assert got == {"t1": "réussite", "t2": "échec", "u1": "sans réponse"}
+
+
+def test_ab_rebuild_hits_keeps_order_and_original_text():
+    from eval import context_ab as ab
+    gen = {"retrieved": [{"label": "S1", "chunk_id": "b", "company": "LVMH", "pages": [3], "score": 0.9},
+                         {"label": "S2", "chunk_id": "a", "company": "LVMH", "pages": [4, 5], "score": 0.8}]}
+    texts = {"a": {"chunk": "texte a"}, "b": {"chunk": "texte b"}}
+    hits = ab.rebuild_hits(gen, texts, {"b": "contexte b"})
+    assert [h["id"] for h in hits] == ["b", "a"] and hits[0]["chunk"] == "texte b"
+    assert hits[0]["context"] == "contexte b" and hits[1]["context"] == ""
+
+
+def test_ab_changed_rows_and_same_answer():
+    from eval import context_ab as ab
+    rows = ["| q1 | mieux | a | b |", "| q2 | moins bien | a | b |"]
+    assert ab.changed(rows) == {"q1": "mieux", "q2": "moins bien"}
+    g = {"status": "answer", "answer": "x", "claims": [{"statement": "s"}]}
+    assert ab.same_answer(g, dict(g)) and not ab.same_answer(g, dict(g, answer="y"))
