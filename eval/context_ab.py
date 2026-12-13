@@ -170,14 +170,33 @@ def fmt_diff(d: dict, pts: bool = True) -> str:
     return f"{d['diff']:+.0f} [{d['ci95'][0]:+.0f} ; {d['ci95'][1]:+.0f}]"
 
 
+PAIRS = [("B", "A"), ("A2", "A"), ("B", "A2")]  # (config comparee, reference) ; B - A2 : deux tirages du meme moment
+
+
+def fixed_scope(scores: dict[str, list[dict]]) -> tuple[list, int]:
+    """Completeness sur les memes questions pour toutes les configs (les clarifications justifiees varient)."""
+    common = {s["id"] for s in next(iter(scores.values())) if s["expected"] == "answer"}
+    for rows in scores.values():
+        common -= {s["id"] for s in rows if s["justified_clarify"]}
+    req = (lambda s: s["req_correct"], lambda s: s["n_required"])
+    return [(f"Completeness, périmètre commun ({len(common)} questions évaluables dans toutes les configs)",
+             lambda s: s["id"] in common, *req),
+            ("Completeness, toutes les questions avec réponse attendue (clarification = 0)",
+             lambda s: s["expected"] == "answer", *req)], len(common)
+
+
 def compare(sample: list[dict], anns: dict, runs: dict[str, tuple[dict, dict]]) -> dict:
     """runs : nom -> (generations, jugements). Scores par question, alignes sur l'echantillon."""
     scores = {name: [ev.question_scores(anns[x["id"]], g[x["id"]], j.get(x["id"])) for x in sample]
               for name, (g, j) in runs.items()}
-    res = {"scores": scores, "metrics": {}, "costs": {}}
-    for other in (n for n in scores if n != "A"):
-        res["metrics"][other] = {lab: paired_boot(scores["A"], scores[other], k, n, d) for lab, k, n, d in METRICS}
-        res["costs"][other] = {lab: paired_mean(scores["A"], scores[other], get) for lab, get in COSTS}
+    fixed, n_common = fixed_scope(scores)
+    res = {"scores": scores, "pairs": {}, "fixed": {}, "costs": {}, "n_common": n_common}
+    for new, ref in PAIRS:
+        if new in scores and ref in scores:
+            key = f"{new} − {ref}"
+            res["pairs"][key] = {lab: paired_boot(scores[ref], scores[new], k, n, d) for lab, k, n, d in METRICS}
+            res["fixed"][key] = {lab: paired_boot(scores[ref], scores[new], k, n, d) for lab, k, n, d in fixed}
+            res["costs"][key] = {lab: paired_mean(scores[ref], scores[new], get) for lab, get in COSTS}
     return res
 
 
@@ -192,7 +211,7 @@ def changed(rows: list[str]) -> dict[str, str]:
 
 
 def report(sample: list[dict], res: dict, gens: dict[str, dict]) -> str:
-    sc, m = res["scores"], res["metrics"]
+    sc = res["scores"]
     comp = {}
     for x in sample:
         comp[(x["kind"], x["level"])] = comp.get((x["kind"], x["level"]), 0) + 1
@@ -208,50 +227,70 @@ def report(sample: list[dict], res: dict, gens: dict[str, dict]) -> str:
          "sans aucun changement.", "",
          "Métriques indicatives (pas de validation humaine). L'échantillon surreprésente les échecs : les écarts ne "
          "s'extrapolent pas aux 200 questions.", "",
+         "Conclusion retenue : prometteur mais non concluant. L'option reste expérimentale et désactivée par défaut "
+         "(`with_context=False`) ; pas d'extension aux 200 questions pour l'instant.", "",
          "## Échantillon", "", "| Rôle dans la baseline | Catégorie | Questions |", "|---|---|---|"]
     L += [f"| {k} | {lvl} | {n} |" for (k, lvl), n in comp.items()]
-    names = [n for n in m]
+    pairs = list(res["pairs"])
+    head = "| Métrique | A | B | A2 | " + " | ".join(f"{k} [IC 95 %]" for k in pairs) + " |"
+    sep = "|---|---|---|---|" + "---|" * len(pairs)
+
+    def values(block: dict, lab: str) -> str:
+        ba, a2a = block["B − A"][lab], block.get("A2 − A", {}).get(lab)
+        cells = [f"{ev.fmt(ba['a'])} (n = {ba['n_a']})", f"{ev.fmt(ba['b'])} (n = {ba['n_b']})",
+                 f"{ev.fmt(a2a['b'])} (n = {a2a['n_b']})" if a2a else "—"]
+        return "| " + lab + " | " + " | ".join(cells + [fmt_diff(block[k][lab]) for k in pairs]) + " |"
+
     L += ["", "## Métriques (comparaison appariée)", "",
           "Écart et IC 95 % par bootstrap apparié sur les questions (10 000 tirages). n = questions qui entrent dans "
-          "la métrique pour chaque config.", "",
-          "| Métrique | A | B | B − A [IC 95 %] | A2 | A2 − A (bruit) |", "|---|---|---|---|---|---|"]
-    for lab, *_ in METRICS:
-        b, a2 = m["B"][lab], m.get("A2", {}).get(lab)
-        L.append(f"| {lab} | {ev.fmt(b['a'])} (n = {b['n_a']}) | {ev.fmt(b['b'])} (n = {b['n_b']}) | {fmt_diff(b)} | "
-                 + (f"{ev.fmt(a2['b'])} (n = {a2['n_b']}) | {fmt_diff(a2)} |" if a2 else "— | — |"))
+          "la métrique pour chaque config. A2 − A = bruit d'un nouveau tirage ; B − A2 compare deux tirages faits au "
+          "même moment.", "", head, sep]
+    L += [values(res["pairs"], lab) for lab, *_ in METRICS]
+    L += ["", "## Completeness à périmètre fixe", "",
+          "La Completeness ci-dessus exclut les clarifications justifiées, qui diffèrent selon la config : les "
+          "questions comptées ne sont pas les mêmes. Ici, mêmes questions pour A, B et A2.", "", head, sep]
+    L += [values(res["fixed"], lab) for lab in res["fixed"]["B − A"]]
     slow = {n: [x["id"] for x, s in zip(sample, sc[n]) if s["llm_ms"] > 10_000] for n in sc}
     L += ["", "## Coût", "", "Moyenne par question ; médiane entre parenthèses. La latence de A a été mesurée lors du run "
-          "de la baseline, celle de A2 pendant l'essai : comparer B à A2 pour la latence. La latence LLM inclut les "
-          "attentes de nouvel essai après une erreur 429 ou 503 : préférer la médiane. Appels de plus de 10 s : "
-          + ", ".join(f"{n} {v}" for n, v in slow.items() if v) + "." if any(slow.values()) else "", "",
-          "| Mesure | A | B | B − A [IC 95 %] | A2 |", "|---|---|---|---|---|"]
+          "de la baseline, celles de B et A2 pendant l'essai : pour la latence, lire B − A2. La latence LLM inclut les "
+          "attentes de nouvel essai après une erreur 429 ou 503 : préférer la médiane."
+          + (" Appels de plus de 10 s : " + ", ".join(f"{n} {v}" for n, v in slow.items() if v) + "."
+             if any(slow.values()) else ""), "",
+          "| Mesure | A | B | A2 | " + " | ".join(f"{k} [IC 95 %]" for k in pairs) + " |", sep]
     for lab, _ in COSTS:
-        c, a2 = res["costs"]["B"][lab], res["costs"].get("A2", {}).get(lab)
-        L.append(f"| {lab} | {c['a']:.0f} ({c['a_p50']:.0f}) | {c['b']:.0f} ({c['b_p50']:.0f}) | {fmt_diff(c, False)} | "
-                 + (f"{a2['b']:.0f} ({a2['b_p50']:.0f}) |" if a2 else "— |"))
+        c = res["costs"]
+        a2 = c.get("A2 − A", {}).get(lab)
+        L.append(f"| {lab} | {c['B − A'][lab]['a']:.0f} ({c['B − A'][lab]['a_p50']:.0f}) | "
+                 f"{c['B − A'][lab]['b']:.0f} ({c['B − A'][lab]['b_p50']:.0f}) | "
+                 + (f"{a2['b']:.0f} ({a2['b_p50']:.0f})" if a2 else "—") + " | "
+                 + " | ".join(fmt_diff(c[k][lab], False) for k in pairs) + " |")
     rej = {n: sum(s["rejected_claims"] for s in sc[n]) for n in sc}
     stat = {n: {st: sum(s["status"] == st for s in sc[n]) for st in ("answer", "partial", "abstain", "clarify")} for n in sc}
     L += ["", "## Statuts et contrôles du code", "", "| Config | answer | partial | abstain | clarify | affirmations rejetées |",
           "|---|---|---|---|---|---|"]
     L += [f"| {n} | {stat[n]['answer']} | {stat[n]['partial']} | {stat[n]['abstain']} | {stat[n]['clarify']} | {rej[n]} |"
           for n in sc]
-    ident = {n: sum(same_answer(gens[n][x["id"]], gens["A"][x["id"]]) for x in sample) for n in names}
+    others = [n for n in sc if n != "A"]
+    ident = {n: sum(same_answer(gens[n][x["id"]], gens["A"][x["id"]]) for x in sample) for n in others}
     L += ["", "## Bruit", "", "Réponses identiques à A (statut, texte et affirmations), température 0 : "
-          + ", ".join(f"{n} {ident[n]} / {len(sample)}" for n in names) + ". "
+          + ", ".join(f"{n} {ident[n]} / {len(sample)}" for n in others) + ". "
           "Un écart B − A n'est attribuable au contexte que s'il dépasse le bruit A2 − A ; une question qui change "
           "de la même façon dans A2 n'est pas un effet du contexte."]
     noise = changed(changes({"scores": sc["A"]}, {"scores": sc["A2"]})) if "A2" in sc else {}
-    for other in names:
-        ch = changes({"scores": sc["A"]}, {"scores": sc[other]})
+    for new, ref in PAIRS:
+        if new not in sc or ref not in sc:
+            continue
+        ch = changes({"scores": sc[ref]}, {"scores": sc[new]})
         count = {t: sum(f"| {t} |" in r for r in ch) for t in ("mieux", "moins bien", "autre")}
-        if other != "A2" and noise:
+        extra = new == "B" and ref == "A" and bool(noise)
+        if extra:
             ch = [r + (f" {'oui, même sens' if noise.get(i) == t else 'oui, autre sens' if i in noise else 'non'} |")
                   for r, (i, t) in zip(ch, changed(ch).items())]
-        L += ["", f"## Questions dont le verdict change : {other} vs A ({len(ch)})", "",
+        L += ["", f"## Questions dont le verdict change : {new} vs {ref} ({len(ch)})", "",
               f"{count['mieux']} mieux, {count['moins bien']} moins bien, {count['autre']} autre "
               "(« autre » : même correction, autre nombre d'énoncés non prouvés ou autre statut).", "",
-              f"| id | sens | A | {other} |" + (" change aussi dans A2 |" if other != "A2" and noise else ""),
-              "|---|---|---|---|" + ("---|" if other != "A2" and noise else "")] + ch
+              f"| id | sens | {ref} | {new} |" + (" change aussi dans A2 |" if extra else ""),
+              "|---|---|---|---|" + ("---|" if extra else "")] + ch
     return "\n".join(L) + "\n"
 
 

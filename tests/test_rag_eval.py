@@ -319,3 +319,15 @@ def test_ab_changed_rows_and_same_answer():
     assert ab.changed(rows) == {"q1": "mieux", "q2": "moins bien"}
     g = {"status": "answer", "answer": "x", "claims": [{"statement": "s"}]}
     assert ab.same_answer(g, dict(g)) and not ab.same_answer(g, dict(g, answer="y"))
+
+
+def test_ab_fixed_scope_uses_same_questions_for_all_configs():
+    from eval import context_ab as ab
+    row = lambda i, jc=False, exp="answer": {"id": i, "expected": exp, "justified_clarify": jc}
+    scores = {"A": [row("q1"), row("q2"), row("u1", exp="abstain")],
+              "B": [row("q1"), row("q2", jc=True), row("u1", exp="abstain")]}
+    specs, n = ab.fixed_scope(scores)
+    assert n == 1
+    common, all_a = specs[0][1], specs[1][1]
+    assert [s["id"] for s in scores["A"] if common(s)] == ["q1"]
+    assert [s["id"] for s in scores["B"] if all_a(s)] == ["q1", "q2"]

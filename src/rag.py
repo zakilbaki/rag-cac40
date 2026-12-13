@@ -61,8 +61,9 @@ absents des extraits, tu peux calculer : kind = "computed", calculation = l'opé
 6. Comparaison entre entreprises : traite chaque entreprise demandée ; si l'information manque pour l'une, dis-le.
 7. Ne cite que des étiquettes présentes dans les extraits."""
 
-# Option « contexte enrichi » : le contexte explicatif (Contextual Retrieval, data/contexts.jsonl) est
-# transmis au generateur pour situer l'extrait ; les controles du code ne lisent que le contenu original.
+# Option experimentale « contexte enrichi », desactivee par defaut (with_context=False) : le contexte explicatif
+# (Contextual Retrieval, data/contexts.jsonl) est transmis au generateur pour situer l'extrait ; les controles du
+# code ne lisent que le contenu original. Essai A/B sur 40 questions : prometteur, non concluant (results/rag_eval/ctx_ab).
 CONTEXT_RULES = """8. Chaque extrait a trois parties : les métadonnées, un contexte explicatif généré automatiquement, puis le contenu original du document.
 - Utilise le contexte explicatif pour situer et interpréter le contenu original (section, tableau, indicateur, entité, période).
 - Fonde toutes les affirmations factuelles et toutes les citations exclusivement sur le contenu original : chaque chiffre ou fait de claims doit figurer dans le contenu original des extraits cités.
