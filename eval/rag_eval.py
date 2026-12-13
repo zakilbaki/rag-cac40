@@ -143,7 +143,8 @@ def digest(obj) -> str:
 def read_jsonl(path: Path) -> dict[str, dict]:
     if not path.exists():
         return {}
-    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    # split("\n") et non splitlines() : le texte des chunks peut contenir U+2029, que splitlines() coupe
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line.strip()]
     return {r["key"]: r for r in rows}  # la derniere ligne d'une cle l'emporte
 
 

@@ -137,6 +137,8 @@ Principe : **un seul appel LLM par question et par technique**, mis en cache (cl
 2. Analyse de marge, par catégorie : pour les 52 questions à Page Recall < 1, la page manquante est-elle dans les 100 + 100 candidats ? dans les 20 reclassés ? Si elle est déjà dans le pool mais coupée par la RRF ou le reranker, une transformation de requête n'y peut rien : c'est la profondeur qu'il faudrait changer.
 3. Plafond par fuite, présenté comme tel et jamais comme une technique : requête construite à partir des faits de référence (texte et valeurs). Si même cette requête ne trouve pas la page, aucune transformation ne la trouvera.
 
+**Résultat de la phase 0** (`results/qt_retrieval/phase0.md`, `python -m eval.qt_retrieval`) : BASE refaite identique à `full_v3` (178 / 178, même ordre). Pool Recall@max 97 % : sur 68 faits requis absents du top 10, 6 seulement sont hors des candidats ; 41 sont coupés par la RRF (rang > 20), 21 écartés par le reranker. Plafond par fuite : Page Recall@10 +2 pts (ajout) en global, malgré Pool Recall@20 +7 pts ; marge surtout en multi-hop (58 → 68 %) et en tableau (Value Recall 48 → 94 % quand la requête de fuite remplace la question). Le goulot est le reranker et la profondeur de fusion ; la règle de passage globale (+3 pts) dépasse le plafond « ajout ».
+
 ### Phase 1 : criblage sur 60 questions
 
 - Échantillon figé (graine 0) : les 20 multi-hop, les 20 tableau, 5 factuel, 5 contexte, 10 non classées (5 à contexte incomplet, 5 complets). Il contient des échecs et des réussites du retrieval, pour mesurer les pertes autant que les gains.
