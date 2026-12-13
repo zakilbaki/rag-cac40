@@ -127,13 +127,14 @@ def live_latency(anns: dict, base: dict, hits: dict, contexts: dict) -> dict:
 
 # ---------- decomposition ----------
 
-def transforms(anns: dict, call: bool) -> dict:
-    """Une decomposition par question, en cache (cle : technique, version du prompt, modele, question)."""
-    from src.query_transform import decompose
+def transforms(anns: dict, call: bool, technique: str = "DEC") -> dict:
+    """Une transformation par question (DEC, QR ou MQ), en cache (cle : technique, version du prompt, modele, question)."""
+    from src.query_transform import TECHNIQUES
 
+    version, fn = TECHNIQUES[technique]
     cache, out, llm = ev.read_jsonl(TRANSFORMS), {}, None
     for i, a in anns.items():
-        key = ev.digest(["DEC", DEC_VERSION, GEMINI_MODEL, a["question"]])
+        key = ev.digest([technique, version, GEMINI_MODEL, a["question"]])
         if key in cache:
             out[i] = cache[key]
             continue
@@ -143,21 +144,21 @@ def transforms(anns: dict, call: bool) -> dict:
 
         llm = llm or get_llm()
         try:
-            r = decompose(a["question"], llm)
+            r = fn(a["question"], llm)
         except QuotaExceeded:
             raise
         except (ValueError, RuntimeError) as e:  # non mis en cache : un nouveau lancement reessaie
-            log.warning("%s : decomposition en echec (%s), repli sur BASE", i, e)
+            log.warning("%s %s : transformation en echec (%s), repli", technique, i, e)
             out[i] = {"id": i, "error": str(e), "raw": [], "kept": [], "rejected": []}
             continue
-        row = {"key": key, "id": i, "question": a["question"], "technique": "DEC", "version": DEC_VERSION, **r}
+        row = {"key": key, "id": i, "question": a["question"], "technique": technique, "version": version, **r}
         ev.append_jsonl(TRANSFORMS, row)
         out[i] = row
-        log.info("DEC %s : %d sous-questions gardees", i, len(r["kept"]))
+        log.info("%s %s : %d requete(s) gardee(s)", technique, i, len(r["kept"]))
     return out
 
 
-def search_quota(subs: list[str], companies: list[str], vectors: list, reranker: qt.Reranker,
+def search_quota(subs: list[str], companies: list[str], vectors: list, reranker: qt.Reranker | None,
                  bm25=None, knn=None, depth: int = qt.DEPTH) -> dict:
     """DEC-quota : chaque sous-question a ses ceil(depth / n) candidats, reclasses avec la sous-question elle-meme,
     puis entrelacement (A1, B1, A2, B2...) sans doublon jusqu'a 10. Plusieurs societes citees : listes fusionnees
@@ -172,8 +173,11 @@ def search_quota(subs: list[str], companies: list[str], vectors: list, reranker:
             lists += [bm25(s, "bgem3", qt.CANDIDATES, c), knn(v, "bgem3", qt.CANDIDATES, c)]
         pool = fuse(lists, qt.RRF_K)
         top = pool[:quota]
-        sc = reranker.scores(s, top)
-        ranked.append([h for _, h in sorted(zip(sc, top), key=lambda x: -x[0])])
+        if reranker is None:  # sans reranker : ordre de la RRF de la sous-question
+            ranked.append(top)
+        else:
+            sc = reranker.scores(s, top)
+            ranked.append([h for _, h in sorted(zip(sc, top), key=lambda x: -x[0])])
         tops += top
         pools += pool
     return {"final": [qt.compact(h, True) for h in interleave(ranked, qt.SIZE)],

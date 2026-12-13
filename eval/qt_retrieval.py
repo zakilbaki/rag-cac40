@@ -93,7 +93,7 @@ def compact(h: dict, with_text: bool = False) -> dict:
     return out | ({"text": h.get("chunk") or h["text"]} if with_text else {})
 
 
-def search(question: str, companies: list[str], bm25_queries: list[str], vectors: list, reranker: Reranker,
+def search(question: str, companies: list[str], bm25_queries: list[str], vectors: list, reranker: Reranker | None,
            bm25=None, knn=None, depth: int = DEPTH) -> dict:
     """Meme logique que src.search.retrieve, avec plusieurs requetes : listes BM25 et kNN par requete,
     RRF sur toutes les listes (deduplication par chunk), `depth` premiers (20) reclasses avec la question d'origine."""
@@ -105,8 +105,11 @@ def search(question: str, companies: list[str], bm25_queries: list[str], vectors
         lists = [bm25(t, "bgem3", CANDIDATES, c) for t in bm25_queries] + [knn(v, "bgem3", CANDIDATES, c) for v in vectors]
         pools.append(fuse(lists, RRF_K))
     tops = [p[:depth] for p in pools]
-    it = iter(reranker.scores(question, [h for top in tops for h in top]))
-    ranked = [[h for _, h in sorted(((next(it), h) for h in top), key=lambda x: -x[0])] for top in tops]
+    if reranker is None:  # sans reranker : ordre de la RRF
+        ranked = tops
+    else:
+        it = iter(reranker.scores(question, [h for top in tops for h in top]))
+        ranked = [[h for _, h in sorted(((next(it), h) for h in top), key=lambda x: -x[0])] for top in tops]
     final = ranked[0][:SIZE] if len(ranked) == 1 else interleave(ranked, SIZE)
     return {"final": [compact(h, True) for h in final],
             "top": [compact(h) for top in tops for h in top],

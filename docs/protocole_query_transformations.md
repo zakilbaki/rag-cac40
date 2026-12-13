@@ -147,6 +147,12 @@ Principe : **un seul appel LLM par question et par technique**, mis en cache (cl
 - décomposition (40 appels, 8 replis sur BASE) : DEC-global ≈ BASE (+1 pt), DEC-quota −1 pt de Page Recall@10 et −10 pts de Contexte complet en multi-hop ; aucune ne passe la règle de passage ;
 - Query Rewriting et Multi-Query restent dans le protocole : ils agissent sur l'ordre de la RRF.
 
+**Avec et sans reranker** (`results/qt_retrieval/compare.md`, `python -m eval.qt_compare`, 80 appels QR et MQ) :
+
+- RRF seule sur les 178 questions : MRR −5 pts (IC excluant 0), Page Recall −3 pts, factuel −15 pts ; gain seulement en tableau et multi-hop. Le reranker reste dans la pipeline principale ;
+- 40 questions tableau et multi-hop : QR-ajout avec reranker est le seul gain régulier (Page Recall@10 +6 pts, IC [+1 ; +12], aucun contexte complet perdu) → candidat pour la phase 2 ; MQ, QR-remplace et DEC-quota écartés ;
+- piste exploratoire, définie après coup : DEC-route (DEC-global sans reranker si la question se décompose, BASE sinon), Contexte complet +7 pts ; à tester sur les 178 questions.
+
 ### Phase 1 : criblage sur 60 questions
 
 - Échantillon figé (graine 0) : les 20 multi-hop, les 20 tableau, 5 factuel, 5 contexte, 10 non classées (5 à contexte incomplet, 5 complets). Il contient des échecs et des réussites du retrieval, pour mesurer les pertes autant que les gains.
