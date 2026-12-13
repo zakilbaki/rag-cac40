@@ -254,3 +254,21 @@ def test_cached_oracle_contexts_keep_order(tmp_path):
     fetch = lambda ids: {i: {"id": i, "chunk": i.upper()} for i in ids}
     ctx = ev.cached_oracle_contexts(tmp_path, fetch=fetch)
     assert [h["id"] for h in ctx["q1"]] == ["b", "a"]
+
+
+def test_question_level_default():
+    assert ev.question_level({"level": "tableau"}) == "tableau"
+    assert ev.question_level({"level": None}) == "non classées"
+
+
+def test_compare_runs_lists_changed_questions():
+    from eval import compare_runs as cr
+    base = {"id": "q1", "answered": True, "status": "answer", "question_correct": False, "req_correct": 0,
+            "n_required": 1, "incorrect": 1, "supported": 1, "statements": 1}
+    same = dict(base, id="q2")
+    a = {"scores": [base, same]}
+    b = {"scores": [dict(base, question_correct=True, req_correct=1, incorrect=0), same]}
+    rows = cr.changes(a, b)
+    assert len(rows) == 1 and rows[0].startswith("| q1 | mieux |")
+    resegmented = {"scores": [base, dict(same, supported=3, statements=3)]}  # meme verdict, autre decoupage
+    assert cr.changes(a, resegmented) == []

@@ -551,7 +551,22 @@ def question_set(qid: str) -> str:
     return "user" if qid.startswith("u-") else "claude"
 
 
-def by_set_table(by_set: dict) -> list[str]:
+LEVELS = ["factuel", "tableau", "contexte", "multi-hop", "non classées"]
+
+
+def question_level(ann: dict) -> str:
+    """Catégorie des questions utilisateur (hors BNP) ; les autres questions n'en ont pas."""
+    return ann.get("level") or "non classées"
+
+
+def by_level_table(by_level: dict) -> list[str]:
+    L = by_set_table(by_level, title="## Par catégorie de question", labels={n: n for n in by_level})
+    return L[:-2] + ["Catégories : questions utilisateur de LVMH, Safran, Schneider et TotalEnergies (20 par catégorie, "
+                     "toutes avec réponse). « non classées » = questions Claude, questions utilisateur BNP et les 22 "
+                     "questions sans réponse. Effectifs de 20 : tendances seulement.", ""]
+
+
+def by_set_table(by_set: dict, title: str = "## Par jeu de questions", labels: dict = SETS) -> list[str]:
     rows = [("Questions (A / U)", lambda m: f"{m['n_questions']} ({m['retrieval']['n']} / {m['abstention']['u_total']})"),
             ("Correctness (faits)", lambda m: fmt_boot(m["correctness_facts"])),
             ("Correctness (questions)", lambda m: fmt_boot(m["correctness_questions"])),
@@ -569,7 +584,7 @@ def by_set_table(by_set: dict) -> list[str]:
             ("Faits requis dans le contexte (juge)", lambda m: fmt(m["retrieval"]["required_facts_in_context_judge"])),
             ("Latence P50 (ms)", lambda m: fmt(m["latency_ms"]["latency_ms"]["p50"], False))]
     names = list(by_set)
-    L = ["## Par jeu de questions", "", "| Métrique | " + " | ".join(SETS[n] for n in names) + " |",
+    L = [title, "", "| Métrique | " + " | ".join(labels[n] for n in names) + " |",
          "|---|" + "---|" * len(names)]
     L += [f"| {label} | " + " | ".join(f(by_set[n]) for n in names) + " |" for label, f in rows]
     return L + ["", "Petits effectifs (surtout U et clarifications) : comparer les IC, pas seulement les valeurs.", ""]
@@ -619,6 +634,8 @@ def report(res: dict, anns: dict, gens: dict, juds: dict, oracle: dict, run_name
           "K = 10 chunks transmis au générateur.", ""]
     if res.get("by_set"):
         L += by_set_table(res["by_set"])
+    if res.get("by_level"):
+        L += by_level_table(res["by_level"])
     if m["uncertain"]:
         L += ["## Cas incertain", ""]
         for i, u in m["uncertain"].items():
@@ -880,6 +897,9 @@ def main() -> None:
     res["by_set"] = {name: compute_metrics({i: a for i, a in anns.items() if question_set(i) == name}, gens, juds,
                                            legacy=legacy)["metrics"]
                      for name in SETS if any(question_set(i) == name for i in anns)}
+    res["by_level"] = {lvl: compute_metrics({i: a for i, a in anns.items() if question_level(a) == lvl}, gens, juds,
+                                            legacy=legacy)["metrics"]
+                       for lvl in LEVELS if any(question_level(a) == lvl for a in anns.values())}
     oracle = {}
     if "oracle" in args.phases:
         oracle = run_oracle(anns, res["scores"], gens, run, args.oracle_successes)
