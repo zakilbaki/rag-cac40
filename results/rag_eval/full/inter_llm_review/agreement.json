@@ -1,0 +1,391 @@
+{
+ "by_metric": {
+  "Correctness": {
+   "agree": 93,
+   "disagree": 10,
+   "uncertain": 1,
+   "missing": 0,
+   "rate": 0.9029126213592233
+  },
+  "Faithfulness": {
+   "agree": 52,
+   "disagree": 3,
+   "uncertain": 5,
+   "missing": 0,
+   "rate": 0.9454545454545454
+  },
+  "Citation Recall": {
+   "agree": 46,
+   "disagree": 3,
+   "uncertain": 5,
+   "missing": 0,
+   "rate": 0.9387755102040817
+  },
+  "Citation Precision": {
+   "agree": 62,
+   "disagree": 7,
+   "uncertain": 0,
+   "missing": 0,
+   "rate": 0.8985507246376812
+  }
+ },
+ "correctness_answered_only": {
+  "agree": 63,
+  "disagree": 10,
+  "rate": 0.863013698630137
+ },
+ "confusion_gemini_vs_claude": {
+  "absent -> absent": 53,
+  "absent -> correct": 1,
+  "correct -> absent": 3,
+  "correct -> correct": 37,
+  "incorrect -> absent": 3,
+  "incorrect -> correct": 3,
+  "incorrect -> incorrect": 3
+ },
+ "extra_wrong_claims": [
+  {
+   "id": "u-lvmh-20",
+   "gemini": [],
+   "claude": [
+    {
+     "statement": "Part de marché champagne France 36,8 % (2023) → 41,9 % (2025)",
+     "verdict": "incorrect"
+    },
+    {
+     "statement": "Part de marché champagne export 49,0 % (2023) → 48,1 % (2025)",
+     "verdict": "incorrect"
+    }
+   ]
+  },
+  {
+   "id": "u-tte-18",
+   "gemini": [
+    {
+     "statement": "En 2025, la société a réalisé un programme de rachats d’actions en vue de leur annulation de 7,5 milliards de dollars",
+     "verdict": "incorrect"
+    }
+   ],
+   "claude": [
+    {
+     "statement": "Programme de rachats d'actions de 7,5 G$ mené en 2025",
+     "verdict": "uncertain"
+    }
+   ]
+  }
+ ],
+ "disagreements": [
+  {
+   "id": "bnp-05",
+   "metric": "Citation Precision",
+   "unit": "1:S3",
+   "gemini": false,
+   "claude": true,
+   "gemini_text": "",
+   "note": "S5 = tableau rémunération, Réalisé 19 849 M€ : prouve aussi."
+  },
+  {
+   "id": "bnp-05",
+   "metric": "Citation Precision",
+   "unit": "1:S5",
+   "gemini": false,
+   "claude": true,
+   "gemini_text": "",
+   "note": "S5 = tableau rémunération, Réalisé 19 849 M€ : prouve aussi."
+  },
+  {
+   "id": "u-saf-17",
+   "metric": "Correctness",
+   "unit": "u-saf-17#6",
+   "gemini": "absent",
+   "claude": "correct",
+   "gemini_text": "non jugé : compté absent",
+   "note": "Anciens objectifs (6-6,5 ; 15-17) non cités : absents, optionnels."
+  },
+  {
+   "id": "u-tte-04",
+   "metric": "Citation Precision",
+   "unit": "3:S7",
+   "gemini": false,
+   "claude": true,
+   "gemini_text": "",
+   "note": "Affirmations sup. (>1 G$ R&D+innovation+digital ; 72 % bas carbone) correctes."
+  },
+  {
+   "id": "u-bnp-17",
+   "metric": "Citation Precision",
+   "unit": "1:S5",
+   "gemini": false,
+   "claude": true,
+   "gemini_text": "",
+   "note": "12 858 et 10 254 absents des 10 chunks (S8 = compte de résultat SA tronqué avant le résultat) : « non fourni » est fidèle."
+  },
+  {
+   "id": "u-bnp-17",
+   "metric": "Citation Precision",
+   "unit": "1:S7",
+   "gemini": false,
+   "claude": true,
+   "gemini_text": "",
+   "note": "12 858 et 10 254 absents des 10 chunks (S8 = compte de résultat SA tronqué avant le résultat) : « non fourni » est fidèle."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Faithfulness",
+   "unit": "1",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "Pour Safran, les émissions indirectes brutes totales du scope 3 s'élevaient à 119 352 341 tCO2eq en 2018.",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Faithfulness",
+   "unit": "2",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "Pour Safran, les émissions indirectes brutes totales du scope 3 s'élevaient à 67 552 741 tCO2eq en 2024.",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Faithfulness",
+   "unit": "3",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "Pour Safran, les émissions indirectes brutes totales du scope 3 s'élevaient à 77 219 205 tCO2eq en 2025.",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Faithfulness",
+   "unit": "4",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "Pour Safran, la variation des émissions indirectes brutes totales du scope 3 était de -35,3 % entre 2018 et 2025.",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Faithfulness",
+   "unit": "5",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "Pour Safran, la variation des émissions indirectes brutes totales du scope 3 était de 14,3 % entre 2024 et 2025.",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Citation Recall",
+   "unit": "1",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Citation Recall",
+   "unit": "2",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Citation Recall",
+   "unit": "3",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Citation Recall",
+   "unit": "4",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-saf-10",
+   "metric": "Citation Recall",
+   "unit": "5",
+   "gemini": true,
+   "claude": "uncertain",
+   "gemini_text": "",
+   "note": "S8 n'a pas les en-têtes de colonnes : l'attribution 2018/2024/2025 et des variations se déduit seulement des chunks voisins (S1, S2, S6). Valeurs justes au regard du PDF. Claims Schneider vrais mais hors périmètre (question ambiguë)."
+  },
+  {
+   "id": "u-sch-07",
+   "metric": "Correctness",
+   "unit": "u-sch-07#2",
+   "gemini": "correct",
+   "claude": "absent",
+   "gemini_text": "La réponse indique que le modèle vise à répondre aux besoins des clients avec des solutions adaptées aux spécificités locales.",
+   "note": "Organisation multi-pôle = régionalisation (#1). Proximité client / solutions adaptées (#2) non dite dans la réponse (talents et dirigeants locaux seulement)."
+  },
+  {
+   "id": "u-tte-17",
+   "metric": "Citation Precision",
+   "unit": "2:S3",
+   "gemini": false,
+   "claude": true,
+   "gemini_text": "",
+   "note": "La part (65,3 %) a été rejetée par le code (affirmation calculée) : absente de la réponse finale."
+  },
+  {
+   "id": "u-tte-17",
+   "metric": "Citation Precision",
+   "unit": "2:S6",
+   "gemini": false,
+   "claude": true,
+   "gemini_text": "",
+   "note": "La part (65,3 %) a été rejetée par le code (affirmation calculée) : absente de la réponse finale."
+  },
+  {
+   "id": "u-lvmh-20",
+   "metric": "Correctness",
+   "unit": "u-lvmh-20#10",
+   "gemini": "correct",
+   "claude": "absent",
+   "gemini_text": "La valeur de 48,7 % pour 2023 est correctement citée.",
+   "note": "Erreur de périmètre : S6 est le tableau COGNAC (Hennessy : total 48,7 / 53,7 / 47,9), sans libellé de produit dans le chunk ; le générateur l'attribue au champagne. Champagne réel : 22,9 / 22,6 / 22,1 (S1, non utilisé). Les chiffres Hennessy ne sont pas exprimés comme tels : faits #10-12 absents, faits champagne #7 et #9 faux. Rien sur 2026 dans le contexte : E6 fidèle."
+  },
+  {
+   "id": "u-lvmh-20",
+   "metric": "Correctness",
+   "unit": "u-lvmh-20#12",
+   "gemini": "correct",
+   "claude": "absent",
+   "gemini_text": "La valeur de 47,9 % pour 2025 est correctement citée.",
+   "note": "Erreur de périmètre : S6 est le tableau COGNAC (Hennessy : total 48,7 / 53,7 / 47,9), sans libellé de produit dans le chunk ; le générateur l'attribue au champagne. Champagne réel : 22,9 / 22,6 / 22,1 (S1, non utilisé). Les chiffres Hennessy ne sont pas exprimés comme tels : faits #10-12 absents, faits champagne #7 et #9 faux. Rien sur 2026 dans le contexte : E6 fidèle."
+  },
+  {
+   "id": "u-lvmh-20",
+   "metric": "Correctness",
+   "unit": "u-lvmh-20#8",
+   "gemini": "incorrect",
+   "claude": "absent",
+   "gemini_text": "L'assistant ne mentionne pas la part de marché globale de 22,6 % pour 2024.",
+   "note": "Erreur de périmètre : S6 est le tableau COGNAC (Hennessy : total 48,7 / 53,7 / 47,9), sans libellé de produit dans le chunk ; le générateur l'attribue au champagne. Champagne réel : 22,9 / 22,6 / 22,1 (S1, non utilisé). Les chiffres Hennessy ne sont pas exprimés comme tels : faits #10-12 absents, faits champagne #7 et #9 faux. Rien sur 2026 dans le contexte : E6 fidèle."
+  },
+  {
+   "id": "u-lvmh-20",
+   "metric": "Faithfulness",
+   "unit": "3",
+   "gemini": true,
+   "claude": false,
+   "gemini_text": "La part de marché de LVMH pour le champagne en France était de 36,8 % en 2023 et de 41,9 % en 2025.",
+   "note": "Erreur de périmètre : S6 est le tableau COGNAC (Hennessy : total 48,7 / 53,7 / 47,9), sans libellé de produit dans le chunk ; le générateur l'attribue au champagne. Champagne réel : 22,9 / 22,6 / 22,1 (S1, non utilisé). Les chiffres Hennessy ne sont pas exprimés comme tels : faits #10-12 absents, faits champagne #7 et #9 faux. Rien sur 2026 dans le contexte : E6 fidèle."
+  },
+  {
+   "id": "u-lvmh-20",
+   "metric": "Faithfulness",
+   "unit": "4",
+   "gemini": true,
+   "claude": false,
+   "gemini_text": "La part de marché de LVMH pour le champagne à l'export était de 49,0 % en 2023 et de 48,1 % en 2025.",
+   "note": "Erreur de périmètre : S6 est le tableau COGNAC (Hennessy : total 48,7 / 53,7 / 47,9), sans libellé de produit dans le chunk ; le générateur l'attribue au champagne. Champagne réel : 22,9 / 22,6 / 22,1 (S1, non utilisé). Les chiffres Hennessy ne sont pas exprimés comme tels : faits #10-12 absents, faits champagne #7 et #9 faux. Rien sur 2026 dans le contexte : E6 fidèle."
+  },
+  {
+   "id": "u-lvmh-20",
+   "metric": "Faithfulness",
+   "unit": "5",
+   "gemini": true,
+   "claude": false,
+   "gemini_text": "La part de marché totale de LVMH pour le champagne était de 48,7 % en 2023 et de 47,9 % en 2025.",
+   "note": "Erreur de périmètre : S6 est le tableau COGNAC (Hennessy : total 48,7 / 53,7 / 47,9), sans libellé de produit dans le chunk ; le générateur l'attribue au champagne. Champagne réel : 22,9 / 22,6 / 22,1 (S1, non utilisé). Les chiffres Hennessy ne sont pas exprimés comme tels : faits #10-12 absents, faits champagne #7 et #9 faux. Rien sur 2026 dans le contexte : E6 fidèle."
+  },
+  {
+   "id": "u-lvmh-20",
+   "metric": "Citation Recall",
+   "unit": "3",
+   "gemini": true,
+   "claude": false,
+   "gemini_text": "",
+   "note": "Erreur de périmètre : S6 est le tableau COGNAC (Hennessy : total 48,7 / 53,7 / 47,9), sans libellé de produit dans le chunk ; le générateur l'attribue au champagne. Champagne réel : 22,9 / 22,6 / 22,1 (S1, non utilisé). Les chiffres Hennessy ne sont pas exprimés comme tels : faits #10-12 absents, faits champagne #7 et #9 faux. Rien sur 2026 dans le contexte : E6 fidèle."
+  },
+  {
+   "id": "u-lvmh-20",
+   "metric": "Citation Recall",
+   "unit": "4",
+   "gemini": true,
+   "claude": false,
+   "gemini_text": "",
+   "note": "Erreur de périmètre : S6 est le tableau COGNAC (Hennessy : total 48,7 / 53,7 / 47,9), sans libellé de produit dans le chunk ; le générateur l'attribue au champagne. Champagne réel : 22,9 / 22,6 / 22,1 (S1, non utilisé). Les chiffres Hennessy ne sont pas exprimés comme tels : faits #10-12 absents, faits champagne #7 et #9 faux. Rien sur 2026 dans le contexte : E6 fidèle."
+  },
+  {
+   "id": "u-lvmh-20",
+   "metric": "Citation Recall",
+   "unit": "5",
+   "gemini": true,
+   "claude": false,
+   "gemini_text": "",
+   "note": "Erreur de périmètre : S6 est le tableau COGNAC (Hennessy : total 48,7 / 53,7 / 47,9), sans libellé de produit dans le chunk ; le générateur l'attribue au champagne. Champagne réel : 22,9 / 22,6 / 22,1 (S1, non utilisé). Les chiffres Hennessy ne sont pas exprimés comme tels : faits #10-12 absents, faits champagne #7 et #9 faux. Rien sur 2026 dans le contexte : E6 fidèle."
+  },
+  {
+   "id": "u-saf-16",
+   "metric": "Correctness",
+   "unit": "u-saf-16#6",
+   "gemini": "incorrect",
+   "claude": "absent",
+   "gemini_text": "L'assistant indique que le calendrier opérationnel n'est pas précisé pour Hyderabad, alors que les extraits mentionnent qu'il a été inauguré en 2025.",
+   "note": "#6 : la réponse dit « calendrier non précisé » alors que S1/S2 disent « inauguré » (2025). Aucune date fausse n'est affirmée : omission (absent), pas fait faux. Cas limite à signaler."
+  },
+  {
+   "id": "u-sch-19",
+   "metric": "Correctness",
+   "unit": "u-sch-19#3",
+   "gemini": "correct",
+   "claude": "uncertain",
+   "gemini_text": "L'assistant mentionne le maintien d'une solide notation de crédit de catégorie A.",
+   "note": "« 2026-2030 » n'est pas une erreur de période : p18 (S3) écrit « ambitions à moyen terme pour 2026–2030 » et p25 « TCAC 2025-2030 » (base 2025, années de croissance 2026-2030) ; la conversion du cash-flow libre est « cumulée, 2026-2030 » sur p25 même. #3 non atomique (notation A dite, gestion active du portefeuille non dite)."
+  },
+  {
+   "id": "u-sch-19",
+   "metric": "Correctness",
+   "unit": "u-sch-19#4",
+   "gemini": "incorrect",
+   "claude": "correct",
+   "gemini_text": "L'assistant indique la période 2026-2030 au lieu de 2025-2030.",
+   "note": "« 2026-2030 » n'est pas une erreur de période : p18 (S3) écrit « ambitions à moyen terme pour 2026–2030 » et p25 « TCAC 2025-2030 » (base 2025, années de croissance 2026-2030) ; la conversion du cash-flow libre est « cumulée, 2026-2030 » sur p25 même. #3 non atomique (notation A dite, gestion active du portefeuille non dite)."
+  },
+  {
+   "id": "u-sch-19",
+   "metric": "Correctness",
+   "unit": "u-sch-19#5",
+   "gemini": "incorrect",
+   "claude": "correct",
+   "gemini_text": "L'assistant indique la période 2026-2030 au lieu de 2025-2030.",
+   "note": "« 2026-2030 » n'est pas une erreur de période : p18 (S3) écrit « ambitions à moyen terme pour 2026–2030 » et p25 « TCAC 2025-2030 » (base 2025, années de croissance 2026-2030) ; la conversion du cash-flow libre est « cumulée, 2026-2030 » sur p25 même. #3 non atomique (notation A dite, gestion active du portefeuille non dite)."
+  },
+  {
+   "id": "u-sch-19",
+   "metric": "Correctness",
+   "unit": "u-sch-19#6",
+   "gemini": "incorrect",
+   "claude": "correct",
+   "gemini_text": "L'assistant indique la période 2026-2030 au lieu de 2025-2030.",
+   "note": "« 2026-2030 » n'est pas une erreur de période : p18 (S3) écrit « ambitions à moyen terme pour 2026–2030 » et p25 « TCAC 2025-2030 » (base 2025, années de croissance 2026-2030) ; la conversion du cash-flow libre est « cumulée, 2026-2030 » sur p25 même. #3 non atomique (notation A dite, gestion active du portefeuille non dite)."
+  },
+  {
+   "id": "u-lvmh-14",
+   "metric": "Correctness",
+   "unit": "u-lvmh-14#5",
+   "gemini": "incorrect",
+   "claude": "absent",
+   "gemini_text": "L'assistant ne mentionne pas la stratégie centralisée, la séparation des fonctions ou les comités de gouvernance pour la gestion du change.",
+   "note": "La réponse ne cite aucun risque critique (#1-4 absents). Ses mesures de change sont vraies (S4/S5) mais ce ne sont pas celles du fait #5 (stratégie centralisée, séparation des fonctions, comités) : absent, pas faux."
+  }
+ ],
+ "sample_metrics": {
+  "correctness_facts_gemini": 0.82,
+  "correctness_facts_claude": 0.9318181818181818,
+  "faithfulness_gemini": 1.0,
+  "faithfulness_claude": 0.9454545454545454
+ }
+}
