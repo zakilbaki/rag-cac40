@@ -238,3 +238,19 @@ def test_review_agreement_is_per_metric():
 def test_legacy_pages_match_question_files():
     legacy = ev.legacy_pages()
     assert len(legacy) == 200 and legacy["u-tte-02"] == [7, 425]
+
+
+def test_judge_v3_rules_in_prompts():
+    assert ev.JUDGE_VERSION == "v3"
+    assert "Une omission n'est jamais \"incorrect\"" in ev.FACTS_SYSTEM
+    assert "jamais correct" in ev.FACTS_SYSTEM and "entité" in ev.FACTS_SYSTEM
+    assert "MÊME SI une autre citation la prouve aussi" in ev.FAITH_SYSTEM
+    assert "faits de référence" not in ev.FAITH_SYSTEM.lower()  # faith : chunks transmis seulement
+
+
+def test_cached_oracle_contexts_keep_order(tmp_path):
+    row = {"key": "k", "id": "q1", "retrieved": [{"label": "S1", "chunk_id": "b"}, {"label": "S2", "chunk_id": "a"}]}
+    (tmp_path / "oracle.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+    fetch = lambda ids: {i: {"id": i, "chunk": i.upper()} for i in ids}
+    ctx = ev.cached_oracle_contexts(tmp_path, fetch=fetch)
+    assert [h["id"] for h in ctx["q1"]] == ["b", "a"]

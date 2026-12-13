@@ -38,7 +38,7 @@ from src.config import GEMINI_MODEL, JUDGE_MODEL, RAG_TOP_K
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results/rag_eval"
-JUDGE_VERSION = "v2"  # v2 : unites equivalentes acceptees (constat du pilote)
+JUDGE_VERSION = "v3"  # v2 : unites equivalentes ; v3 : absent/incorrect, sens de chaque valeur, citations redondantes
 SEED, N_BOOT = 0, 10_000
 # 10 questions representatives : 5 societes, chiffre simple, tableau, calculs, multi-hop, explication,
 # question ambigue, question sans societe non ambigue, questions sans reponse (dont le cas incertain u-bnp-20).
@@ -99,24 +99,39 @@ affichée par la réponse (47,9 % donné comme « environ 48 % » : correct ; «
 mais équivalente, correctement convertie, est acceptée (0,5187 M€ = 518,7 k€ ; 12,2 Md€ pour 12 225 M€) ; une conversion \
 fausse est incorrecte. Pour un fait calculé, \
 le résultat doit rester dans la tolérance indiquée. Pour une fourchette, les deux bornes doivent être justes.
-- "incorrect" si la réponse donne ce fait avec une erreur (valeur, signe, unité, période, périmètre ou sens) ;
-- "absent" si la réponse ne le mentionne pas (une abstention ou une demande de précision : tous les faits sont absents).
+Pour chaque valeur, vérifie dans la RÉPONSE à quoi elle est rattachée : l'indicateur, l'entité (société, marque, \
+produit, division), le périmètre, la période et le sens. Une valeur exacte rattachée à un autre indicateur, produit, \
+entité ou périmètre n'est PAS correcte pour ce fait (par exemple la marge d'une division présentée comme celle \
+du Groupe). Une formulation de période équivalente est acceptée (un TCAC « 2025-2030 » couvre les années \
+2026-2030).
+- "incorrect" seulement si la réponse AFFIRME ce fait avec une erreur (valeur, signe, unité, période, périmètre, \
+entité ou sens) ;
+- "absent" si la réponse ne donne pas ce fait : elle n'en parle pas, ou elle dit que l'information n'est pas fournie \
+ou pas précisée, même si le fait figure dans les extraits. Une omission n'est jamais "incorrect". Une abstention ou \
+une demande de précision : tous les faits sont absents.
+Juge uniquement ce que dit la réponse : un fait présent dans les extraits mais pas dans la réponse est absent, \
+jamais correct.
 - in_context = true si le fait est écrit dans les EXTRAITS reçus par l'assistant, ou s'en déduit directement \
 (pour un calcul : tous les opérandes y figurent). Juge cela d'après les extraits seulement.
 - justification : une phrase courte.
 extra_claims : chaque information de la réponse (chiffre, date, fait) qui ne correspond à AUCUN fait de référence. \
 verdict = "correct" si elle est confirmée par les extraits ou les faits de référence, "incorrect" si elle est contredite \
-ou mal attribuée (mauvaise période, mauvais périmètre, mauvais signe), "unverifiable" sinon. Liste vide si rien.
+ou mal attribuée (mauvaise période, mauvais périmètre, mauvaise entité, mauvais indicateur, mauvais signe), \
+"unverifiable" sinon. Liste vide si rien.
 relevancy : 3 = répond directement à la question, 2 = en partie ou avec du hors-sujet, 1 = ne répond pas \
 (une abstention ou une demande de précision vaut 1)."""
 
 FAITH_SYSTEM = """Tu vérifies si la réponse d'un assistant est fidèle aux extraits qu'il a reçus. Tu ne disposes \
 d'AUCUNE autre source : n'utilise aucune connaissance extérieure, même si tu penses qu'un énoncé est vrai.
 statements : découpe le texte de la réponse en énoncés atomiques (une information chacun). supported = true seulement \
-si l'énoncé est écrit dans les extraits ou s'en déduit directement (calcul simple sur des chiffres des extraits).
+si l'énoncé est écrit dans les extraits ou s'en déduit directement (calcul simple sur des chiffres des extraits). \
+Vérifie aussi à quoi chaque valeur est rattachée : si l'extrait ne dit pas que la valeur concerne l'indicateur, \
+l'entité, le produit, le périmètre ou la période que l'énoncé lui attribue, l'énoncé n'est pas prouvé.
 claims : pour chaque affirmation numérotée, supported_by_citations = true si le texte réuni des extraits qu'elle cite \
 prouve tout l'énoncé. Pour chaque citation (label), useful = true si cet extrait prouve l'affirmation à lui seul, ou si \
-le retirer rendrait la preuve incomplète ; false s'il n'apporte rien à la preuve."""
+le retirer rendrait la preuve incomplète ; false s'il n'apporte rien à la preuve. Une citation qui prouve \
+l'affirmation à elle seule est utile MÊME SI une autre citation la prouve aussi (la redondance ne rend pas \
+une citation inutile)."""
 
 
 # ---------- utilitaires ----------
@@ -783,6 +798,14 @@ def review_agreement(text: str) -> dict:
 
 # ---------- orchestration ----------
 
+def cached_oracle_contexts(run: Path, fetch=fetch_chunks) -> dict[str, list[dict]]:
+    """Contextes oracle deja calcules (chunks dans l'ordre transmis), relus dans oracle.jsonl."""
+    rows = {r["id"]: r for r in read_jsonl(run / "oracle.jsonl").values()}
+    texts = fetch([x["chunk_id"] for r in rows.values() for x in r["retrieved"]]) if rows else {}
+    return {i: [texts[x["chunk_id"]] for x in r["retrieved"]] for i, r in rows.items()
+            if all(x["chunk_id"] in texts for x in r["retrieved"])}
+
+
 def run_oracle(anns: dict, scores: list[dict], gens: dict, run: Path, n_success: int) -> dict:
     """Echecs + echantillon stratifie de reussites (graine 0), regeneres avec les chunks de reference."""
     import random
@@ -798,7 +821,8 @@ def run_oracle(anns: dict, scores: list[dict], gens: dict, run: Path, n_success:
             if by_comp[comp] and len(witnesses) < n_success:
                 witnesses.append(by_comp[comp].pop(rng.randrange(len(by_comp[comp]))))
     chosen = [anns[i] for i in fails + witnesses]
-    ctx = {a["id"]: oracle_context(a) for a in chosen}
+    cached = cached_oracle_contexts(run)  # contexte oracle deja calcule : pas de nouveau reranking
+    ctx = {a["id"]: cached.get(a["id"]) or oracle_context(a) for a in chosen}
     ogens = generate(chosen, run, oracle=True, contexts=ctx)
     ojuds = judge(chosen, ogens, run, oracle=True)
     out = {}

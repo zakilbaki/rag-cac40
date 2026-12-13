@@ -206,6 +206,13 @@ Le rapport donne la matrice, les effectifs de chaque catégorie et 3 exemples pa
   - Aucun appel pour une abstention correcte sur une question U.
 - **Modèle retenu** : `gemini-3.1-flash-lite` (`JUDGE_MODEL`), différent du générateur `gemini-3.5-flash-lite`. Limite : même famille « Flash Lite », donc un risque de complaisance ; il est mesuré par la relecture humaine. Le modèle figure dans la liste des modèles de la clé.
 - **Instructions du juge** : vérifier valeur, signe, unité, période, périmètre et sens de chaque fait ; une unité équivalente correctement convertie est acceptée (0,5187 M€ = 518,7 k€ ; ajout v2 après le pilote) ; lister et juger les affirmations supplémentaires ; ne jamais conclure « correct » sur la seule présence d'un chiffre.
+- **Juge v3** (après la mesure d'accord inter-LLM sur 30 jugements, `results/rag_eval/full/inter_llm_review/`) :
+  - absent et incorrect strictement séparés : une omission, ou une réponse qui dit l'information non fournie, est « absent », jamais « incorrect » ;
+  - chaque valeur est rattachée à son indicateur, son entité, son périmètre, sa période et son sens : une valeur exacte rattachée au mauvais produit ou à la mauvaise entité n'est ni correcte ni prouvée ;
+  - un fait présent dans les chunks mais pas dans la réponse n'est jamais correct ;
+  - une citation qui prouve seule l'affirmation est utile même si elle est redondante (définition ALCE) ;
+  - formulations de période équivalentes acceptées (TCAC « 2025-2030 » = années 2026-2030) ; annotation u-sch-19 #4-6 corrigée après vérification p18 et p25.
+  Les résultats v2 restent dans `results/rag_eval/full/`, ceux de v3 dans `results/rag_eval/full_v3/` (mêmes générations, copiées du cache).
 - **Contrôle du juge** : tu relis 30 jugements choisis de façon représentative (graine fixée) : réponses correctes, partielles et incorrectes, abstentions et clarifications, toutes sociétés. On publie le taux d'accord. En dessous de 85 %, les métriques jugées sont présentées comme indicatives. La fiche (`judge_review.md`) donne pour chaque question les chunks transmis au générateur, les preuves de référence (extrait de la page autour de chaque valeur) et les verdicts rangés par métrique : Correctness (faits et affirmations supplémentaires), Faithfulness (énoncés), Citations (affirmation prouvée par ses citations, utilité de chaque citation). Chaque verdict a une case oui / non ; `--phases agreement` calcule l'accord séparément pour chaque métrique.
 - **Juge Claude possible plus tard** : l'interface LLM le permet déjà, mais il faut une clé Anthropic.
 

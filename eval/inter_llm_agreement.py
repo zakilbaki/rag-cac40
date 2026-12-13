@@ -159,14 +159,17 @@ def disagreements_md(res: dict, anns: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--run", default="full")
+    ap.add_argument("--run", default="full", help="run dont on compare les jugements")
+    ap.add_argument("--verdicts", default="full", help="run qui contient inter_llm_review/claude_verdicts.jsonl")
     args = ap.parse_args()
     run = ev.OUT / args.run
     out = run / "inter_llm_review"
+    out.mkdir(exist_ok=True)
     anns = {a["id"]: a for a in ev.load_annotations()}
     gens = {r["id"]: r for r in ev.read_jsonl(run / "generations.jsonl").values()}
     juds = {r["id"]: r for r in ev.read_jsonl(run / "judgments.jsonl").values()}
-    mine = {r["id"]: r for r in map(json.loads, (out / "claude_verdicts.jsonl").read_text(encoding="utf-8").splitlines())}
+    src = ev.OUT / args.verdicts / "inter_llm_review" / "claude_verdicts.jsonl"
+    mine = {r["id"]: r for r in map(json.loads, src.read_text(encoding="utf-8").splitlines())}
     res = compare(anns, gens, juds, mine)
     res["sample_metrics"] = sample_metrics(anns, gens, juds, mine)
     (out / "agreement.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
