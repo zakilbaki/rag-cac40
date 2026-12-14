@@ -240,7 +240,7 @@ def gen_config() -> dict:
     if TABLE_RETRIEVER:  # retrieval Q2 (cac40_tables) : cle distincte
         cfg["tables"] = TABLE_QUOTA
     if RAG_ADAPTIVE:  # graphe adaptatif (src/graph.py)
-        cfg["adaptive"] = "v1"
+        cfg["adaptive"] = "v2"  # v2 : gardes partial -> answer et contexte faible
     return cfg
 
 

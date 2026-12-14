@@ -80,3 +80,22 @@ Pistes simples, non faites :
   question sans réponse.
 
 Les deux pistes sont à mesurer avant tout changement de baseline.
+
+## v2 : deux gardes ajoutées, mesurées sans appel API
+
+Code : `select_best` et `weak_first_pass` (`src/graph.py`), clé de cache `adaptive: v2`. Rejeu :
+`eval/guard_replay.py` recalcule, avec le code du graphe, les deux seules décisions qui changent, à partir de
+`adaptive_v1` et du 1er passage v4. Run `results/rag_eval/adaptive_v2/`.
+
+- **partial → answer seulement avec un extrait nouveau cité.** tte-17 revient à « partial », comme en v4.
+  C'est toujours une réponse donnée à une question sans réponse : la garde évite d'aggraver, elle ne corrige pas v4.
+- **Pas de relance d'une abstention si le 1er contexte est faible** (meilleur score du reranker < 0,2, seuil
+  `RAG_WEAK_RERANK_SCORE` fixé avant le graphe). Seules 2 relances sont supprimées (lvmh-19, sch-20, toutes deux
+  sans réponse) : 2 × 2 appels LLM économisés, aucune perte.
+- **Seuil non retouché.** Sur les 46 questions relancées, les 10 dont le score est sous 0,7 sont toutes des
+  questions sans réponse ; un seuil à 0,7 supprimerait donc 10 relances sans perte sur le dev. Mais ce seuil
+  serait choisi sur le dev : non appliqué.
+
+Métriques v2 contre v4 : identiques à v1 (mêmes jugements), sauf le statut de tte-17. Correctness 98 %,
+Completeness 78 % (+4 pts [−1 ; +8]), Faithfulness 99 %, clarifications injustifiées 2 (v4 : 8), 15 questions
+gagnées pour 1 perdue. Le statut « answer » à une question sans réponse disparaît (v4 : 0 ; v1 : 1 ; v2 : 0).

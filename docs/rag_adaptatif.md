@@ -69,7 +69,9 @@ flowchart TD
    version n'ajoute pas de juge LLM de suffisance : ces omissions ne sont pas rattrapées.
 2. **clarifier** si la route est « ambigu » et que le générateur (ou la règle du code) demande une clarification.
 3. **rechercher** si `status` est « partial » ou « abstain » (ou « answer » avec des affirmations rejetées) et
-   `attempt < MAX_ATTEMPTS`. Choix de la requête dans `reformuler` :
+   `attempt < MAX_ATTEMPTS`, sauf une abstention sur un 1er contexte faible (meilleur score du reranker sous
+   `RAG_WEAK_RERANK_SCORE` = 0,2, seuil fixé avant le graphe) : question probablement sans réponse, **fin** sans
+   relance (v2). Choix de la requête dans `reformuler` :
    - au moins 2 éléments manquants nommés dans `reason` : DEC ;
    - sinon : QR-ajout sur la question.
 4. **fin** sinon (budget épuisé).
@@ -99,8 +101,9 @@ Seule la question peut lever l'ambiguïté ; le contexte ne sert qu'à informer 
 - La nouvelle réponse est prise entière si elle couvre tous les faits précédents sans contradiction. Sinon,
   fusion : faits précédents + faits nouveaux compatibles. Les doublons et les contradictions sont écartés, et le
   fait déjà vérifié l'emporte.
-- Une abstention ou une clarification ne devient une réponse que si une affirmation cite un extrait absent du
-  1er contexte (protection pour tte-17 et les questions sans réponse).
+- Le statut ne monte (abstention ou clarification → réponse, partial → answer) que si une affirmation cite un
+  extrait absent du 1er contexte (protection des questions sans réponse ; le cas partial → answer est ajouté en v2
+  après tte-17).
 - Limites : deux formulations d'un même fait peuvent passer pour deux faits, et une contradiction exprimée sans
   nombre n'est pas vue.
 

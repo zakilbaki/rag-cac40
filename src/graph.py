@@ -25,7 +25,7 @@ from typing import Callable, TypedDict
 from . import rag, search
 from . import query_transform as qt
 from .companies import detect_companies, normalize
-from .config import RAG_TOP_K, RERANK_DEPTH, TABLE_RETRIEVER
+from .config import RAG_TOP_K, RAG_WEAK_RERANK_SCORE, RERANK_DEPTH, TABLE_RETRIEVER
 from .cues import question_cues
 from .numeric import numbers
 
@@ -97,8 +97,8 @@ def relation(claim: dict, others: list[dict]) -> str:
 def select_best(prev: dict, new: dict, first_ids: set[str]) -> tuple[dict, dict]:
     """Heuristique de choix entre la reponse retenue et la nouvelle, pas une garantie de non-regression :
     - les faits verifies deja retenus sont gardes ; un fait nouveau qui les contredit est ecarte, un doublon aussi ;
-    - une abstention ou clarification ne devient une reponse que si une affirmation cite un extrait absent du
-      premier contexte (protection des questions sans reponse)."""
+    - le statut ne monte (abstention ou clarification -> reponse, partial -> answer) que si une affirmation cite un
+      extrait absent du premier contexte (protection des questions sans reponse)."""
     old, add = prev["claims"], new["claims"] if new["status"] in ("answer", "partial") else []
     if not add:
         return prev, {"choix": "precedente", "motif": "nouvelle reponse sans affirmation verifiee"}
@@ -111,7 +111,11 @@ def select_best(prev: dict, new: dict, first_ids: set[str]) -> tuple[dict, dict]
     covered = all(relation(o, add) == "same" for o in old)
     conflicts = rel.count("conflict")
     if covered and not conflicts:
-        return new, {"choix": "nouvelle", "motif": "couvre tous les faits precedents", "faits_nouveaux": rel.count("new")}
+        info = {"choix": "nouvelle", "motif": "couvre tous les faits precedents", "faits_nouveaux": rel.count("new")}
+        if RANK[new["status"]] > RANK[prev["status"]] and not any(
+                s["chunk_id"] not in first_ids for c in add for s in c["sources"]):
+            return new | {"status": prev["status"]}, info | {"statut_garde": prev["status"]}
+        return new, info
     extra = [c for c, r in zip(add, rel) if r == "new"]
     if not extra:
         return prev, {"choix": "precedente", "motif": "aucun fait nouveau compatible", "conflits": conflicts}
@@ -121,6 +125,13 @@ def select_best(prev: dict, new: dict, first_ids: set[str]) -> tuple[dict, dict]
     status = "answer" if prev["status"] == new["status"] == "answer" else "partial"
     return new | {"status": status, "claims": merged, "answer": " ".join(c["statement"] for c in merged)}, {
         "choix": "fusion", "faits_gardes": len(old), "faits_ajoutes": len(extra), "conflits_ecartes": conflicts}
+
+
+def weak_first_pass(best: dict, hits: list[dict]) -> float | None:
+    """Abstention sur un premier contexte faible (meilleur score du reranker < RAG_WEAK_RERANK_SCORE, seuil fixe
+    avant le graphe) : question probablement sans reponse, pas de relance. Renvoie le score, None sinon."""
+    top = max((h["score"] for h in hits if "rrf_score" in h), default=None)
+    return top if best["status"] == "abstain" and top is not None and top < RAG_WEAK_RERANK_SCORE else None
 
 
 def keep_constraints(question: str, queries: list[str]) -> tuple[list[str], list[str]]:
@@ -208,6 +219,8 @@ def build(deps: Deps):
             d, why = "clarifier", "clarification demandee"
         elif b["status"] == "answer" and not b["rejected_claims"]:
             d, why = "fin", "answer sans affirmation rejetee (completude non garantie)"
+        elif s["attempt"] == 1 and (top := weak_first_pass(b, s["hits"])) is not None:
+            d, why = "fin", f"abstention, contexte faible (score {top:.2f}) : pas de relance"
         elif s["attempt"] < MAX_ATTEMPTS and s["budget"]["llm"] + 1 < MAX_LLM_CALLS:
             d, why = "rechercher", f"{b['status']}, {len(b['rejected_claims'])} affirmation(s) rejetee(s)"
         else:

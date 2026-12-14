@@ -23,7 +23,7 @@ JUDGED = ("status", "reason", "answer", "claims", "retrieved")  # champs lus par
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--run", default="adaptive_v1")
+    ap.add_argument("--run", default="adaptive_v2")
     ap.add_argument("--base", default="q2_v2")
     args = ap.parse_args()
     if not RAG_ADAPTIVE:

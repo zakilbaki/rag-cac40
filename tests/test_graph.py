@@ -223,3 +223,28 @@ def test_seed_reuses_v4_first_pass_only_for_identical_context():
     deps.llm, deps.seed = LLM(p3, usage_path=Path("/dev/null"), sleep=lambda s: None), {q: {**cached, "status": "clarify"}}
     graph.answer(q, deps=deps)
     assert len(p3.prompts) == 1
+
+
+def test_partial_not_upgraded_to_answer_without_new_chunk():
+    first = [{"chunk_id": "S-1", "label": "S1"}]
+    claim = {"statement": "Le chiffre d'affaires est de 31 329 M€ en 2025.",
+             "sources": [{"chunk_id": "S-1", "label": "S1", "company": "Safran"}]}
+    prev = {"status": "partial", "claims": [claim], "retrieved": first}
+    new = {"status": "answer", "claims": [claim], "retrieved": first}
+    best, info = graph.select_best(prev, new, {"S-1"})
+    assert best["status"] == "partial" and info["statut_garde"] == "partial"
+    # extrait nouveau cite : la montee est permise
+    fresh = {**claim, "sources": [{"chunk_id": "S-9", "label": "S2", "company": "Safran"}]}
+    best, info = graph.select_best(prev, {**new, "claims": [claim, fresh]}, {"S-1"})
+    assert best["status"] == "answer" and "statut_garde" not in info
+
+
+def test_no_relaunch_of_abstention_on_weak_first_context():
+    weak = [hit("S-1", score=0.1), hit("S-2", score=0.05)]
+    r, p, c = run("Quel est le CA de Safran en 2025 ?", gen("abstain", claims=()), calls=Calls(first=weak))
+    assert nodes(r)[-2:] == ["evaluer", "finaliser"] and len(p.prompts) == 1 and len(c.searches) == 1
+    assert "contexte faible" in r["trace"][3]["motif"]
+    # contexte fort : relance
+    r, p, _ = run("Quel est le CA de Safran en 2025 ?", gen("abstain", claims=()), {"query": "CA Safran 2025"},
+                  gen("abstain", claims=()))
+    assert "reformuler" in nodes(r)
