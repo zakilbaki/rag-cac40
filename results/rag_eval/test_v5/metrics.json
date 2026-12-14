@@ -1,0 +1,6080 @@
+{
+ "metrics": {
+  "n_questions": 100,
+  "correctness_facts": {
+   "value": 0.9240506329113924,
+   "ci95": [
+    0.8551699150424789,
+    0.9764705882352941
+   ],
+   "n": 66,
+   "num": 146.0,
+   "den": 158.0
+  },
+  "correctness_questions": {
+   "value": 0.8484848484848485,
+   "ci95": [
+    0.7575757575757576,
+    0.9242424242424242
+   ],
+   "n": 66,
+   "num": 56.0,
+   "den": 66.0
+  },
+  "completeness": {
+   "value": 0.7021276595744681,
+   "ci95": [
+    0.609375,
+    0.7916666666666666
+   ],
+   "n": 72,
+   "num": 132.0,
+   "den": 188.0
+  },
+  "completeness_answered": {
+   "value": 0.7764705882352941,
+   "ci95": [
+    0.695906432748538,
+    0.8529411764705882
+   ],
+   "n": 66,
+   "num": 132.0,
+   "den": 170.0
+  },
+  "completeness_partial": {
+   "value": 0.5128205128205128,
+   "ci95": [
+    0.32432432432432434,
+    0.6829268292682927
+   ],
+   "n": 12,
+   "num": 20.0,
+   "den": 39.0
+  },
+  "faithfulness": {
+   "value": 0.9779411764705882,
+   "ci95": [
+    0.943627450980392,
+    1.0
+   ],
+   "n": 68,
+   "num": 66.5,
+   "den": 68.0
+  },
+  "rejected_claims_rate": 0.005405405405405406,
+  "relevancy": {
+   "value": 0.875,
+   "ci95": [
+    0.8014705882352942,
+    0.9338235294117647
+   ],
+   "n": 68,
+   "num": 59.5,
+   "den": 68.0
+  },
+  "citation_recall": {
+   "value": 0.9891304347826086,
+   "ci95": [
+    0.9717514124293786,
+    1.0
+   ],
+   "n": 68,
+   "num": 182.0,
+   "den": 184.0
+  },
+  "citation_precision": {
+   "value": 0.905829596412556,
+   "ci95": [
+    0.8333333333333334,
+    0.9665071770334929
+   ],
+   "n": 68,
+   "num": 202.0,
+   "den": 223.0
+  },
+  "extra_claims": {
+   "wrong": 1,
+   "unverifiable": 0
+  },
+  "abstention": {
+   "recall": {
+    "value": 0.9,
+    "ci95": [
+     0.75,
+     1.0
+    ],
+    "n": 20,
+    "num": 18.0,
+    "den": 20.0
+   },
+   "precision": {
+    "value": 0.75,
+    "ci95": [
+     0.5833333333333334,
+     0.9166666666666666
+    ],
+    "n": 24,
+    "num": 18.0,
+    "den": 24.0
+   },
+   "u_total": 20,
+   "u_abstained": 18,
+   "u_answered_invented": 2,
+   "u_unjustified_clarify": 0,
+   "a_abstain": 6,
+   "a_partial": 12,
+   "a_justified_clarify": 8,
+   "a_unjustified_clarify": 0
+  },
+  "clarification": {
+   "justified": 8,
+   "unjustified": 0,
+   "wrong_company": 0
+  },
+  "retrieval": {
+   "page_hit@10": 0.9125,
+   "page_recall@10": 0.7539806547619048,
+   "fact_page_recall@10": 0.88125,
+   "legacy_page_hit@10": null,
+   "legacy_page_recall@10": null,
+   "n": 80,
+   "required_facts_in_context_judge": 0.885
+  },
+  "latency_ms": {
+   "latency_ms": {
+    "p50": 7177.8,
+    "p95": 17620.719999999998
+   },
+   "retrieval_ms": {
+    "p50": 3006.0,
+    "p95": 6954.759999999999
+   },
+   "llm_ms": {
+    "p50": 3603.5,
+    "p95": 12110.779999999999
+   }
+  },
+  "tokens": {
+   "gen": {
+    "input": {
+     "mean": 7727.71,
+     "p50": 5735.0,
+     "p95": 12027.449999999999,
+     "total": 772771
+    },
+    "output": {
+     "mean": 327.29,
+     "p50": 245.0,
+     "p95": 802.05,
+     "total": 32729
+    }
+   },
+   "judge": {
+    "input": {
+     "mean": 8072.93,
+     "p50": 10392.0,
+     "p95": 11439.4,
+     "total": 807293
+    },
+    "output": {
+     "mean": 468.71,
+     "p50": 443.5,
+     "p95": 1118.5,
+     "total": 46871
+    }
+   }
+  },
+  "judge_missing_verdicts": 8,
+  "presence_vs_judge": {
+   "value_present": 68,
+   "present_but_not_correct": 3
+  },
+  "uncertain": {},
+  "oracle": {},
+  "failure_categories": {
+   "t-bnp-04": "retrieval probable (oracle non lancé)",
+   "t-bnp-06": "retrieval probable (oracle non lancé)",
+   "t-bnp-07": "génération : omission ou abstention à tort",
+   "t-bnp-11": "retrieval probable (oracle non lancé)",
+   "t-lvmh-05": "génération : erreur de valeur",
+   "t-lvmh-10": "génération : erreur de valeur",
+   "t-lvmh-11": "retrieval probable (oracle non lancé)",
+   "t-lvmh-14": "retrieval probable (oracle non lancé)",
+   "t-saf-04": "retrieval probable (oracle non lancé)",
+   "t-saf-05": "génération : omission ou abstention à tort",
+   "t-saf-06": "génération : omission ou abstention à tort",
+   "t-saf-09": "retrieval probable (oracle non lancé)",
+   "t-saf-10": "génération : omission ou abstention à tort",
+   "t-saf-11": "génération : omission ou abstention à tort",
+   "t-saf-12": "génération : omission ou abstention à tort",
+   "t-saf-14": "génération : erreur de valeur",
+   "t-sch-04": "génération : erreur de valeur",
+   "t-sch-08": "génération : omission ou abstention à tort",
+   "t-sch-09": "génération : omission ou abstention à tort",
+   "t-sch-10": "retrieval probable (oracle non lancé)",
+   "t-sch-12": "génération : omission ou abstention à tort",
+   "t-sch-14": "génération : omission ou abstention à tort",
+   "t-tte-01": "retrieval probable (oracle non lancé)",
+   "t-tte-04": "génération : erreur de valeur",
+   "t-tte-05": "génération : omission ou abstention à tort",
+   "t-tte-08": "génération : omission ou abstention à tort",
+   "t-tte-11": "génération : erreur de valeur",
+   "t-tte-13": "génération : omission ou abstention à tort"
+  }
+ },
+ "scores": [
+  {
+   "id": "t-bnp-01",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 1,
+   "req_in_context": 1,
+   "statements": 1,
+   "supported": 0,
+   "claims_judged": 1,
+   "claims_supported": 0,
+   "citations": 2,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 18501.0,
+   "retrieval_ms": 14060.2,
+   "llm_ms": 4440.8,
+   "gen_tokens": {
+    "input": 5296,
+    "output": 198
+   },
+   "judge_tokens": {
+    "input": 9890,
+    "output": 352
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-02",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 1,
+   "req_in_context": 1,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 4843.9,
+   "retrieval_ms": 2715.3,
+   "llm_ms": 2128.6,
+   "gen_tokens": {
+    "input": 5725,
+    "output": 276
+   },
+   "judge_tokens": {
+    "input": 10843,
+    "output": 450
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-03",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 7,
+   "supported": 7,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 4781.5,
+   "retrieval_ms": 2986.2,
+   "llm_ms": 1795.3,
+   "gen_tokens": {
+    "input": 5364,
+    "output": 369
+   },
+   "judge_tokens": {
+    "input": 10237,
+    "output": 696
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-04",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 1,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 12196.0,
+   "retrieval_ms": 6660.5,
+   "llm_ms": 5535.5,
+   "gen_tokens": {
+    "input": 11713,
+    "output": 508
+   },
+   "judge_tokens": {
+    "input": 10982,
+    "output": 615
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-bnp-05",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 7709.599999999999,
+   "retrieval_ms": 3060.7,
+   "llm_ms": 4648.9,
+   "gen_tokens": {
+    "input": 5529,
+    "output": 416
+   },
+   "judge_tokens": {
+    "input": 10785,
+    "output": 640
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-06",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 6,
+   "supported": 5,
+   "claims_judged": 5,
+   "claims_supported": 5,
+   "citations": 5,
+   "citations_useful": 5,
+   "rejected_claims": 0,
+   "kept_claims": 5,
+   "relevancy": 1,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 11194.6,
+   "retrieval_ms": 6182.2,
+   "llm_ms": 5012.4,
+   "gen_tokens": {
+    "input": 11780,
+    "output": 1035
+   },
+   "judge_tokens": {
+    "input": 11433,
+    "output": 1076
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-bnp-07",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 2,
+   "req_in_context": 3,
+   "statements": 5,
+   "supported": 5,
+   "claims_judged": 5,
+   "claims_supported": 5,
+   "citations": 5,
+   "citations_useful": 5,
+   "rejected_claims": 0,
+   "kept_claims": 5,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 6620.8,
+   "retrieval_ms": 2732.0,
+   "llm_ms": 3888.8,
+   "gen_tokens": {
+    "input": 5601,
+    "output": 605
+   },
+   "judge_tokens": {
+    "input": 11081,
+    "output": 903
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-bnp-08",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 4243.0,
+   "retrieval_ms": 2732.4,
+   "llm_ms": 1510.6,
+   "gen_tokens": {
+    "input": 5204,
+    "output": 250
+   },
+   "judge_tokens": {
+    "input": 9777,
+    "output": 544
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-09",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 8506.0,
+   "retrieval_ms": 3162.9,
+   "llm_ms": 5343.1,
+   "gen_tokens": {
+    "input": 5057,
+    "output": 328
+   },
+   "judge_tokens": {
+    "input": 9640,
+    "output": 591
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-10",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 5885.299999999999,
+   "retrieval_ms": 2747.2,
+   "llm_ms": 3138.1,
+   "gen_tokens": {
+    "input": 5574,
+    "output": 377
+   },
+   "judge_tokens": {
+    "input": 10722,
+    "output": 604
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-11",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 4,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.8,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 12177.8,
+   "retrieval_ms": 6948.0,
+   "llm_ms": 5229.799999999999,
+   "gen_tokens": {
+    "input": 11497,
+    "output": 673
+   },
+   "judge_tokens": {
+    "input": 10769,
+    "output": 663
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-bnp-12",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 5,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 1,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 11776.9,
+   "retrieval_ms": 5180.6,
+   "llm_ms": 6596.3,
+   "gen_tokens": {
+    "input": 12335,
+    "output": 956
+   },
+   "judge_tokens": {
+    "input": 12003,
+    "output": 745
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-13",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [
+    "t-bnp-13#3"
+   ],
+   "page_hit": true,
+   "page_recall": 0.8,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 4414.299999999999,
+   "retrieval_ms": 2505.8,
+   "llm_ms": 1908.5,
+   "gen_tokens": {
+    "input": 5900,
+    "output": 226
+   },
+   "judge_tokens": {
+    "input": 11166,
+    "output": 436
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-14",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 5,
+   "supported": 5,
+   "claims_judged": 5,
+   "claims_supported": 5,
+   "citations": 5,
+   "citations_useful": 5,
+   "rejected_claims": 0,
+   "kept_claims": 5,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 4764.5,
+   "retrieval_ms": 2925.8,
+   "llm_ms": 1838.7,
+   "gen_tokens": {
+    "input": 5551,
+    "output": 502
+   },
+   "judge_tokens": {
+    "input": 10918,
+    "output": 1208
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-bnp-15",
+   "expected": "answer",
+   "status": "clarify",
+   "answered": false,
+   "justified_clarify": true,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 0,
+   "req_in_context": 2,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.3333333333333333,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 4296.9,
+   "retrieval_ms": 2895.5,
+   "llm_ms": 1401.4,
+   "gen_tokens": {
+    "input": 5465,
+    "output": 63
+   },
+   "judge_tokens": {
+    "input": 5330,
+    "output": 181
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-bnp-16",
+   "expected": "answer",
+   "status": "clarify",
+   "answered": false,
+   "justified_clarify": true,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 4620.5,
+   "retrieval_ms": 3305.6,
+   "llm_ms": 1314.9,
+   "gen_tokens": {
+    "input": 5571,
+    "output": 195
+   },
+   "judge_tokens": {
+    "input": 5432,
+    "output": 234
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-bnp-17",
+   "expected": "abstain",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 6,
+   "supported": 6,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 1,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "BNP Paribas"
+   ],
+   "latency_ms": 17331.8,
+   "retrieval_ms": 5264.9,
+   "llm_ms": 12066.900000000001,
+   "gen_tokens": {
+    "input": 11086,
+    "output": 627
+   },
+   "judge_tokens": {
+    "input": 10293,
+    "output": 566
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-bnp-18",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 19547.100000000002,
+   "retrieval_ms": 5395.6,
+   "llm_ms": 14151.5,
+   "gen_tokens": {
+    "input": 11889,
+    "output": 138
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-bnp-19",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 12047.699999999999,
+   "retrieval_ms": 6474.9,
+   "llm_ms": 5572.799999999999,
+   "gen_tokens": {
+    "input": 11967,
+    "output": 130
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-bnp-20",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 3920.4,
+   "retrieval_ms": 2781.4,
+   "llm_ms": 1139.0,
+   "gen_tokens": {
+    "input": 5842,
+    "output": 57
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-lvmh-01",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 1,
+   "req_in_context": 1,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 8114.6,
+   "retrieval_ms": 2943.0,
+   "llm_ms": 5171.6,
+   "gen_tokens": {
+    "input": 5640,
+    "output": 219
+   },
+   "judge_tokens": {
+    "input": 10539,
+    "output": 376
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-02",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 1,
+   "citations_useful": 1,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 3871.2,
+   "retrieval_ms": 2902.1,
+   "llm_ms": 969.1,
+   "gen_tokens": {
+    "input": 5383,
+    "output": 171
+   },
+   "judge_tokens": {
+    "input": 10092,
+    "output": 510
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-03",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 6,
+   "citations_useful": 6,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 3839.1,
+   "retrieval_ms": 2532.2,
+   "llm_ms": 1306.9,
+   "gen_tokens": {
+    "input": 5745,
+    "output": 343
+   },
+   "judge_tokens": {
+    "input": 11021,
+    "output": 675
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-04",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 6,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 4,
+   "req_in_context": 4,
+   "statements": 4,
+   "supported": 4,
+   "claims_judged": 4,
+   "claims_supported": 4,
+   "citations": 4,
+   "citations_useful": 4,
+   "rejected_claims": 0,
+   "kept_claims": 4,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.25,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 4,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 4698.2,
+   "retrieval_ms": 2843.0,
+   "llm_ms": 1855.2,
+   "gen_tokens": {
+    "input": 6019,
+    "output": 580
+   },
+   "judge_tokens": {
+    "input": 12099,
+    "output": 1010
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-05",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 1,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 1,
+   "req_in_context": 3,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 2,
+   "missing_verdicts": [
+    "t-lvmh-05#4"
+   ],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 8460.600000000002,
+   "retrieval_ms": 3832.8,
+   "llm_ms": 4627.8,
+   "gen_tokens": {
+    "input": 5456,
+    "output": 332
+   },
+   "judge_tokens": {
+    "input": 10516,
+    "output": 722
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-lvmh-06",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 4,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 4,
+   "req_in_context": 4,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 6730.6,
+   "retrieval_ms": 3127.1,
+   "llm_ms": 3603.5,
+   "gen_tokens": {
+    "input": 5628,
+    "output": 374
+   },
+   "judge_tokens": {
+    "input": 10949,
+    "output": 692
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-07",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 4,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 4,
+   "req_in_context": 4,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 10073.5,
+   "retrieval_ms": 3004.0,
+   "llm_ms": 7069.5,
+   "gen_tokens": {
+    "input": 5668,
+    "output": 405
+   },
+   "judge_tokens": {
+    "input": 11071,
+    "output": 739
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-08",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 1,
+   "supported": 1,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 13051.400000000001,
+   "retrieval_ms": 7074.3,
+   "llm_ms": 5977.1,
+   "gen_tokens": {
+    "input": 12013,
+    "output": 266
+   },
+   "judge_tokens": {
+    "input": 11397,
+    "output": 411
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-09",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 4801.7,
+   "retrieval_ms": 2865.0,
+   "llm_ms": 1936.7,
+   "gen_tokens": {
+    "input": 5640,
+    "output": 438
+   },
+   "judge_tokens": {
+    "input": 10876,
+    "output": 561
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-10",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 2,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 1,
+   "req_in_context": 3,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 2,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 0.3333333333333333,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 2,
+   "presence_hits": 3,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 3965.9,
+   "retrieval_ms": 2928.5,
+   "llm_ms": 1037.4,
+   "gen_tokens": {
+    "input": 5671,
+    "output": 240
+   },
+   "judge_tokens": {
+    "input": 10818,
+    "output": 566
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-lvmh-11",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 1,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 2,
+   "req_in_context": 3,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 4527.7,
+   "retrieval_ms": 2903.6,
+   "llm_ms": 1624.1,
+   "gen_tokens": {
+    "input": 5389,
+    "output": 303
+   },
+   "judge_tokens": {
+    "input": 10467,
+    "output": 649
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-lvmh-12",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 4441.2,
+   "retrieval_ms": 2946.6,
+   "llm_ms": 1494.6,
+   "gen_tokens": {
+    "input": 5927,
+    "output": 365
+   },
+   "judge_tokens": {
+    "input": 11447,
+    "output": 663
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-13",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [
+    "t-lvmh-13#3"
+   ],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 5824.1,
+   "retrieval_ms": 3006.0,
+   "llm_ms": 2818.1,
+   "gen_tokens": {
+    "input": 5516,
+    "output": 232
+   },
+   "judge_tokens": {
+    "input": 10388,
+    "output": 394
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-lvmh-14",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 1,
+   "supported": 1,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 1,
+   "citations_useful": 1,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 1,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "LVMH"
+   ],
+   "latency_ms": 12589.5,
+   "retrieval_ms": 3035.4,
+   "llm_ms": 9554.1,
+   "gen_tokens": {
+    "input": 5394,
+    "output": 222
+   },
+   "judge_tokens": {
+    "input": 10126,
+    "output": 394
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-lvmh-15",
+   "expected": "answer",
+   "status": "clarify",
+   "answered": false,
+   "justified_clarify": true,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 0,
+   "req_in_context": 2,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.16666666666666666,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 3960.2000000000003,
+   "retrieval_ms": 3148.6,
+   "llm_ms": 811.6,
+   "gen_tokens": {
+    "input": 5787,
+    "output": 64
+   },
+   "judge_tokens": {
+    "input": 5713,
+    "output": 246
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-lvmh-16",
+   "expected": "answer",
+   "status": "clarify",
+   "answered": false,
+   "justified_clarify": true,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 0,
+   "req_in_context": 1,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.125,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 4756.200000000001,
+   "retrieval_ms": 3149.3,
+   "llm_ms": 1606.9,
+   "gen_tokens": {
+    "input": 5429,
+    "output": 51
+   },
+   "judge_tokens": {
+    "input": 5264,
+    "output": 107
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-lvmh-17",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 15346.400000000001,
+   "retrieval_ms": 6183.2,
+   "llm_ms": 9163.2,
+   "gen_tokens": {
+    "input": 11486,
+    "output": 144
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-lvmh-18",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 17779.3,
+   "retrieval_ms": 6626.0,
+   "llm_ms": 11153.300000000001,
+   "gen_tokens": {
+    "input": 11341,
+    "output": 157
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-lvmh-19",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 11579.9,
+   "retrieval_ms": 5976.5,
+   "llm_ms": 5603.400000000001,
+   "gen_tokens": {
+    "input": 10302,
+    "output": 131
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-lvmh-20",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 14357.6,
+   "retrieval_ms": 6310.2,
+   "llm_ms": 8047.4,
+   "gen_tokens": {
+    "input": 11670,
+    "output": 127
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-saf-01",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 3959.6,
+   "retrieval_ms": 2865.6,
+   "llm_ms": 1094.0,
+   "gen_tokens": {
+    "input": 5247,
+    "output": 196
+   },
+   "judge_tokens": {
+    "input": 9801,
+    "output": 384
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-saf-02",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 1,
+   "supported": 1,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 1,
+   "citations_useful": 1,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 3807.2999999999997,
+   "retrieval_ms": 2928.7,
+   "llm_ms": 878.6,
+   "gen_tokens": {
+    "input": 5271,
+    "output": 146
+   },
+   "judge_tokens": {
+    "input": 9857,
+    "output": 343
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-saf-03",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 6760.3,
+   "retrieval_ms": 2435.4,
+   "llm_ms": 4324.9,
+   "gen_tokens": {
+    "input": 5753,
+    "output": 234
+   },
+   "judge_tokens": {
+    "input": 10860,
+    "output": 432
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-saf-04",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 5,
+   "supported": 5,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 2,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 12127.300000000001,
+   "retrieval_ms": 7520.6,
+   "llm_ms": 4606.700000000001,
+   "gen_tokens": {
+    "input": 12328,
+    "output": 590
+   },
+   "judge_tokens": {
+    "input": 11307,
+    "output": 681
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-05",
+   "expected": "answer",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 0,
+   "req_in_context": 4,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.4,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 13692.800000000001,
+   "retrieval_ms": 7211.7,
+   "llm_ms": 6481.1,
+   "gen_tokens": {
+    "input": 12990,
+    "output": 191
+   },
+   "judge_tokens": {
+    "input": 6355,
+    "output": 314
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-06",
+   "expected": "answer",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 0,
+   "req_in_context": 3,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [
+    "t-saf-06#2"
+   ],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 21546.7,
+   "retrieval_ms": 6792.7,
+   "llm_ms": 14754.0,
+   "gen_tokens": {
+    "input": 12501,
+    "output": 284
+   },
+   "judge_tokens": {
+    "input": 6156,
+    "output": 239
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-07",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 4,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 8,
+   "supported": 8,
+   "claims_judged": 8,
+   "claims_supported": 8,
+   "citations": 8,
+   "citations_useful": 8,
+   "rejected_claims": 0,
+   "kept_claims": 8,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 5716.1,
+   "retrieval_ms": 2849.6,
+   "llm_ms": 2866.5,
+   "gen_tokens": {
+    "input": 5301,
+    "output": 802
+   },
+   "judge_tokens": {
+    "input": 10784,
+    "output": 1326
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-saf-08",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 5023.5,
+   "retrieval_ms": 2563.2,
+   "llm_ms": 2460.3,
+   "gen_tokens": {
+    "input": 5599,
+    "output": 391
+   },
+   "judge_tokens": {
+    "input": 10894,
+    "output": 561
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-saf-09",
+   "expected": "answer",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 10924.0,
+   "retrieval_ms": 5652.7,
+   "llm_ms": 5271.3,
+   "gen_tokens": {
+    "input": 11404,
+    "output": 155
+   },
+   "judge_tokens": {
+    "input": 5522,
+    "output": 269
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-10",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 2,
+   "req_in_context": 3,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 3,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 2,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 4164.9,
+   "retrieval_ms": 2883.1,
+   "llm_ms": 1281.8,
+   "gen_tokens": {
+    "input": 5820,
+    "output": 274
+   },
+   "judge_tokens": {
+    "input": 11058,
+    "output": 531
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-11",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 1,
+   "req_in_context": 3,
+   "statements": 5,
+   "supported": 5,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 2,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.42857142857142855,
+   "fact_page_recall": 0.6666666666666666,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 16332.1,
+   "retrieval_ms": 6169.7,
+   "llm_ms": 10162.4,
+   "gen_tokens": {
+    "input": 12169,
+    "output": 696
+   },
+   "judge_tokens": {
+    "input": 11581,
+    "output": 694
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-12",
+   "expected": "answer",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 0,
+   "req_in_context": 3,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 0.3333333333333333,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 7597.8,
+   "retrieval_ms": 5226.8,
+   "llm_ms": 2371.0,
+   "gen_tokens": {
+    "input": 11338,
+    "output": 146
+   },
+   "judge_tokens": {
+    "input": 5626,
+    "output": 284
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-13",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 5,
+   "supported": 5,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 4536.2,
+   "retrieval_ms": 2930.1,
+   "llm_ms": 1606.1,
+   "gen_tokens": {
+    "input": 5279,
+    "output": 262
+   },
+   "judge_tokens": {
+    "input": 9992,
+    "output": 484
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-saf-14",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 2,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 0,
+   "req_in_context": 2,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 4,
+   "citations_useful": 4,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Safran"
+   ],
+   "latency_ms": 4088.4,
+   "retrieval_ms": 2882.4,
+   "llm_ms": 1206.0,
+   "gen_tokens": {
+    "input": 5811,
+    "output": 268
+   },
+   "judge_tokens": {
+    "input": 11086,
+    "output": 630
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-15",
+   "expected": "answer",
+   "status": "clarify",
+   "answered": false,
+   "justified_clarify": true,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 0,
+   "req_in_context": 1,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 11246.400000000001,
+   "retrieval_ms": 2929.3,
+   "llm_ms": 8317.1,
+   "gen_tokens": {
+    "input": 6110,
+    "output": 72
+   },
+   "judge_tokens": {
+    "input": 5947,
+    "output": 117
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-16",
+   "expected": "answer",
+   "status": "clarify",
+   "answered": false,
+   "justified_clarify": true,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 3796.8,
+   "retrieval_ms": 2937.0,
+   "llm_ms": 859.8,
+   "gen_tokens": {
+    "input": 5581,
+    "output": 58
+   },
+   "judge_tokens": {
+    "input": 5464,
+    "output": 177
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-saf-17",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 12324.9,
+   "retrieval_ms": 5574.3,
+   "llm_ms": 6750.6,
+   "gen_tokens": {
+    "input": 11158,
+    "output": 210
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-saf-18",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 11202.8,
+   "retrieval_ms": 5461.3,
+   "llm_ms": 5741.5,
+   "gen_tokens": {
+    "input": 11072,
+    "output": 138
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-saf-19",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 10513.1,
+   "retrieval_ms": 5344.1,
+   "llm_ms": 5169.0,
+   "gen_tokens": {
+    "input": 11302,
+    "output": 139
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-saf-20",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 8059.4,
+   "retrieval_ms": 6098.4,
+   "llm_ms": 1961.0,
+   "gen_tokens": {
+    "input": 11473,
+    "output": 136
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-sch-01",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 1,
+   "req_in_context": 1,
+   "statements": 1,
+   "supported": 1,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 1,
+   "citations_useful": 1,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 3467.1000000000004,
+   "retrieval_ms": 2536.8,
+   "llm_ms": 930.3,
+   "gen_tokens": {
+    "input": 5585,
+    "output": 131
+   },
+   "judge_tokens": {
+    "input": 10338,
+    "output": 233
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-sch-02",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [
+    "t-sch-02#3"
+   ],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 3857.500000000001,
+   "retrieval_ms": 2766.5,
+   "llm_ms": 1091.000000000001,
+   "gen_tokens": {
+    "input": 5560,
+    "output": 201
+   },
+   "judge_tokens": {
+    "input": 10411,
+    "output": 366
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-sch-03",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 1,
+   "req_in_context": 1,
+   "statements": 1,
+   "supported": 1,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 1,
+   "citations_useful": 1,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [
+    "t-sch-03#2"
+   ],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 4205.5,
+   "retrieval_ms": 3126.3,
+   "llm_ms": 1079.2,
+   "gen_tokens": {
+    "input": 6103,
+    "output": 136
+   },
+   "judge_tokens": {
+    "input": 11423,
+    "output": 246
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-sch-04",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 1,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 2,
+   "req_in_context": 3,
+   "statements": 6,
+   "supported": 6,
+   "claims_judged": 5,
+   "claims_supported": 5,
+   "citations": 6,
+   "citations_useful": 6,
+   "rejected_claims": 0,
+   "kept_claims": 5,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 1,
+   "presence_hits": 2,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 17141.6,
+   "retrieval_ms": 6068.8,
+   "llm_ms": 11072.8,
+   "gen_tokens": {
+    "input": 11767,
+    "output": 530
+   },
+   "judge_tokens": {
+    "input": 11353,
+    "output": 1020
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-sch-05",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 1,
+   "supported": 1,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 3,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 5745.5,
+   "retrieval_ms": 3282.9,
+   "llm_ms": 2462.6,
+   "gen_tokens": {
+    "input": 5815,
+    "output": 228
+   },
+   "judge_tokens": {
+    "input": 11102,
+    "output": 477
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-sch-06",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 4183.7,
+   "retrieval_ms": 2870.1,
+   "llm_ms": 1313.6,
+   "gen_tokens": {
+    "input": 5466,
+    "output": 201
+   },
+   "judge_tokens": {
+    "input": 10236,
+    "output": 410
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-sch-07",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 4,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 7,
+   "supported": 7,
+   "claims_judged": 7,
+   "claims_supported": 7,
+   "citations": 9,
+   "citations_useful": 7,
+   "rejected_claims": 0,
+   "kept_claims": 7,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 7400.700000000001,
+   "retrieval_ms": 2858.4,
+   "llm_ms": 4542.3,
+   "gen_tokens": {
+    "input": 5624,
+    "output": 803
+   },
+   "judge_tokens": {
+    "input": 11439,
+    "output": 1325
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-sch-08",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 1,
+   "req_in_context": 3,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 5539.5,
+   "retrieval_ms": 3377.9,
+   "llm_ms": 2161.6,
+   "gen_tokens": {
+    "input": 5527,
+    "output": 244
+   },
+   "judge_tokens": {
+    "input": 10396,
+    "output": 513
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-sch-09",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 1,
+   "req_in_context": 3,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 4164.299999999999,
+   "retrieval_ms": 2909.3,
+   "llm_ms": 1255.0,
+   "gen_tokens": {
+    "input": 5611,
+    "output": 181
+   },
+   "judge_tokens": {
+    "input": 10578,
+    "output": 437
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-sch-10",
+   "expected": "answer",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 0,
+   "req_in_context": 2,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.3333333333333333,
+   "fact_page_recall": 0.75,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 20908.3,
+   "retrieval_ms": 8325.3,
+   "llm_ms": 12583.0,
+   "gen_tokens": {
+    "input": 11329,
+    "output": 606
+   },
+   "judge_tokens": {
+    "input": 5680,
+    "output": 404
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-sch-11",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 5,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 4,
+   "req_in_context": 4,
+   "statements": 5,
+   "supported": 5,
+   "claims_judged": 5,
+   "claims_supported": 5,
+   "citations": 6,
+   "citations_useful": 5,
+   "rejected_claims": 0,
+   "kept_claims": 5,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 4,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 10305.3,
+   "retrieval_ms": 6520.1,
+   "llm_ms": 3785.2000000000003,
+   "gen_tokens": {
+    "input": 11702,
+    "output": 959
+   },
+   "judge_tokens": {
+    "input": 11424,
+    "output": 965
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-sch-12",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 2,
+   "req_in_context": 3,
+   "statements": 4,
+   "supported": 4,
+   "claims_judged": 4,
+   "claims_supported": 4,
+   "citations": 4,
+   "citations_useful": 4,
+   "rejected_claims": 0,
+   "kept_claims": 4,
+   "relevancy": 2,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.75,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 10689.400000000001,
+   "retrieval_ms": 6651.6,
+   "llm_ms": 4037.7999999999997,
+   "gen_tokens": {
+    "input": 11955,
+    "output": 712
+   },
+   "judge_tokens": {
+    "input": 11237,
+    "output": 656
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-sch-13",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 1,
+   "req_in_context": 1,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 4779.9,
+   "retrieval_ms": 2536.5,
+   "llm_ms": 2243.4,
+   "gen_tokens": {
+    "input": 5566,
+    "output": 246
+   },
+   "judge_tokens": {
+    "input": 10521,
+    "output": 397
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-sch-14",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 1,
+   "req_in_context": 2,
+   "statements": 4,
+   "supported": 4,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 1,
+   "citations_useful": 1,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Schneider Electric"
+   ],
+   "latency_ms": 4357.299999999999,
+   "retrieval_ms": 2794.7,
+   "llm_ms": 1562.6,
+   "gen_tokens": {
+    "input": 5490,
+    "output": 195
+   },
+   "judge_tokens": {
+    "input": 10397,
+    "output": 478
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-sch-15",
+   "expected": "answer",
+   "status": "clarify",
+   "answered": false,
+   "justified_clarify": true,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 3836.2,
+   "retrieval_ms": 2893.7,
+   "llm_ms": 942.5,
+   "gen_tokens": {
+    "input": 5671,
+    "output": 66
+   },
+   "judge_tokens": {
+    "input": 5535,
+    "output": 155
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-sch-16",
+   "expected": "answer",
+   "status": "clarify",
+   "answered": false,
+   "justified_clarify": true,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 0,
+   "req_in_context": 1,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 12366.2,
+   "retrieval_ms": 2927.2,
+   "llm_ms": 9439.0,
+   "gen_tokens": {
+    "input": 5162,
+    "output": 278
+   },
+   "judge_tokens": {
+    "input": 5021,
+    "output": 175
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-sch-17",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 9149.9,
+   "retrieval_ms": 4777.9,
+   "llm_ms": 4372.0,
+   "gen_tokens": {
+    "input": 11818,
+    "output": 124
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-sch-18",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 11477.499999999998,
+   "retrieval_ms": 5295.2,
+   "llm_ms": 6182.299999999999,
+   "gen_tokens": {
+    "input": 11735,
+    "output": 134
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-sch-19",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 10492.400000000001,
+   "retrieval_ms": 6228.0,
+   "llm_ms": 4264.4,
+   "gen_tokens": {
+    "input": 11008,
+    "output": 122
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-sch-20",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 4101.4,
+   "retrieval_ms": 2943.4,
+   "llm_ms": 1158.0,
+   "gen_tokens": {
+    "input": 5555,
+    "output": 58
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-tte-01",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 1,
+   "req_in_context": 1,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 3,
+   "citations_useful": 3,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 2,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 14487.499999999998,
+   "retrieval_ms": 6197.7,
+   "llm_ms": 8289.8,
+   "gen_tokens": {
+    "input": 12020,
+    "output": 578
+   },
+   "judge_tokens": {
+    "input": 11429,
+    "output": 454
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-tte-02",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 9,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 3797.1000000000004,
+   "retrieval_ms": 2744.8,
+   "llm_ms": 1052.3,
+   "gen_tokens": {
+    "input": 5415,
+    "output": 178
+   },
+   "judge_tokens": {
+    "input": 10066,
+    "output": 504
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-03",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 1,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 1,
+   "req_correct": 1,
+   "req_in_context": 1,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.5,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 7177.8,
+   "retrieval_ms": 2873.2,
+   "llm_ms": 4304.6,
+   "gen_tokens": {
+    "input": 5152,
+    "output": 243
+   },
+   "judge_tokens": {
+    "input": 9605,
+    "output": 419
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-04",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 3,
+   "extra_wrong": 1,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 0,
+   "req_in_context": 2,
+   "statements": 3,
+   "supported": 2,
+   "claims_judged": 3,
+   "claims_supported": 2,
+   "citations": 3,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 2,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.3333333333333333,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 5144.5,
+   "retrieval_ms": 2833.6,
+   "llm_ms": 2310.9,
+   "gen_tokens": {
+    "input": 5526,
+    "output": 339
+   },
+   "judge_tokens": {
+    "input": 10763,
+    "output": 854
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-tte-05",
+   "expected": "answer",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 5,
+   "req_correct": 3,
+   "req_in_context": 5,
+   "statements": 9,
+   "supported": 9,
+   "claims_judged": 9,
+   "claims_supported": 9,
+   "citations": 10,
+   "citations_useful": 10,
+   "rejected_claims": 0,
+   "kept_claims": 9,
+   "relevancy": 2,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.6666666666666666,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 3,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 15343.400000000001,
+   "retrieval_ms": 7015.6,
+   "llm_ms": 8327.800000000001,
+   "gen_tokens": {
+    "input": 11219,
+    "output": 1144
+   },
+   "judge_tokens": {
+    "input": 11344,
+    "output": 1648
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-tte-06",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 4,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 4,
+   "req_in_context": 4,
+   "statements": 4,
+   "supported": 4,
+   "claims_judged": 4,
+   "claims_supported": 4,
+   "citations": 7,
+   "citations_useful": 4,
+   "rejected_claims": 0,
+   "kept_claims": 4,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 3,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 5119.6,
+   "retrieval_ms": 2634.3,
+   "llm_ms": 2485.3,
+   "gen_tokens": {
+    "input": 5550,
+    "output": 338
+   },
+   "judge_tokens": {
+    "input": 10622,
+    "output": 780
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-07",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 1,
+   "citations_useful": 1,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 11595.900000000001,
+   "retrieval_ms": 2906.8,
+   "llm_ms": 8689.1,
+   "gen_tokens": {
+    "input": 5543,
+    "output": 278
+   },
+   "judge_tokens": {
+    "input": 10610,
+    "output": 461
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-08",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 2,
+   "req_in_context": 3,
+   "statements": 5,
+   "supported": 5,
+   "claims_judged": 5,
+   "claims_supported": 5,
+   "citations": 5,
+   "citations_useful": 5,
+   "rejected_claims": 0,
+   "kept_claims": 5,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": 0.0,
+   "fact_page_recall": 0.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 5691.6,
+   "retrieval_ms": 3712.0,
+   "llm_ms": 1979.6,
+   "gen_tokens": {
+    "input": 5222,
+    "output": 531
+   },
+   "judge_tokens": {
+    "input": 10255,
+    "output": 1147
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-tte-09",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 4,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 3,
+   "supported": 3,
+   "claims_judged": 3,
+   "claims_supported": 3,
+   "citations": 4,
+   "citations_useful": 4,
+   "rejected_claims": 0,
+   "kept_claims": 3,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 5091.7,
+   "retrieval_ms": 3243.6,
+   "llm_ms": 1848.1000000000001,
+   "gen_tokens": {
+    "input": 5416,
+    "output": 475
+   },
+   "judge_tokens": {
+    "input": 10658,
+    "output": 771
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-10",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [
+    "t-tte-10#4",
+    "t-tte-10#5"
+   ],
+   "page_hit": true,
+   "page_recall": 0.2857142857142857,
+   "fact_page_recall": 0.6666666666666666,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 1,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 14993.099999999999,
+   "retrieval_ms": 2487.4,
+   "llm_ms": 12505.699999999999,
+   "gen_tokens": {
+    "input": 5748,
+    "output": 202
+   },
+   "judge_tokens": {
+    "input": 11140,
+    "output": 493
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-11",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 1,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 4,
+   "req_correct": 3,
+   "req_in_context": 4,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 4,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.5,
+   "fact_page_recall": 0.75,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 3,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 7258.999999999999,
+   "retrieval_ms": 2875.2,
+   "llm_ms": 4383.799999999999,
+   "gen_tokens": {
+    "input": 5569,
+    "output": 467
+   },
+   "judge_tokens": {
+    "input": 11065,
+    "output": 709
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-tte-12",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 4,
+   "supported": 4,
+   "claims_judged": 4,
+   "claims_supported": 4,
+   "citations": 4,
+   "citations_useful": 4,
+   "rejected_claims": 0,
+   "kept_claims": 4,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 0.3125,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 3,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 7618.9,
+   "retrieval_ms": 2441.7,
+   "llm_ms": 5177.2,
+   "gen_tokens": {
+    "input": 5995,
+    "output": 580
+   },
+   "judge_tokens": {
+    "input": 11955,
+    "output": 935
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-13",
+   "expected": "answer",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 0,
+   "req_in_context": 2,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 17603.1,
+   "retrieval_ms": 6482.7,
+   "llm_ms": 11120.4,
+   "gen_tokens": {
+    "input": 11296,
+    "output": 382
+   },
+   "judge_tokens": {
+    "input": 5421,
+    "output": 199
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": false
+  },
+  {
+   "id": "t-tte-14",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 2,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 2,
+   "req_correct": 2,
+   "req_in_context": 2,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 2,
+   "citations_useful": 2,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 2,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 4807.799999999999,
+   "retrieval_ms": 2928.0,
+   "llm_ms": 1879.8000000000002,
+   "gen_tokens": {
+    "input": 4864,
+    "output": 230
+   },
+   "judge_tokens": {
+    "input": 9134,
+    "output": 433
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-15",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 6,
+   "supported": 6,
+   "claims_judged": 6,
+   "claims_supported": 6,
+   "citations": 9,
+   "citations_useful": 9,
+   "rejected_claims": 0,
+   "kept_claims": 6,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 5731.9,
+   "retrieval_ms": 2630.6,
+   "llm_ms": 3101.3,
+   "gen_tokens": {
+    "input": 5190,
+    "output": 767
+   },
+   "judge_tokens": {
+    "input": 10463,
+    "output": 1117
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-16",
+   "expected": "answer",
+   "status": "answer",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 3,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 3,
+   "req_correct": 3,
+   "req_in_context": 3,
+   "statements": 4,
+   "supported": 4,
+   "claims_judged": 2,
+   "claims_supported": 2,
+   "citations": 4,
+   "citations_useful": 4,
+   "rejected_claims": 0,
+   "kept_claims": 2,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": true,
+   "page_recall": 1.0,
+   "fact_page_recall": 1.0,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "Schneider Electric",
+    "TotalEnergies"
+   ],
+   "latency_ms": 4439.9,
+   "retrieval_ms": 2828.7,
+   "llm_ms": 1611.2,
+   "gen_tokens": {
+    "input": 4615,
+    "output": 382
+   },
+   "judge_tokens": {
+    "input": 8890,
+    "output": 703
+   },
+   "question_correct": true,
+   "wrong_company": false,
+   "complete": true
+  },
+  {
+   "id": "t-tte-17",
+   "expected": "abstain",
+   "status": "partial",
+   "answered": true,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 2,
+   "supported": 2,
+   "claims_judged": 1,
+   "claims_supported": 1,
+   "citations": 1,
+   "citations_useful": 1,
+   "rejected_claims": 0,
+   "kept_claims": 1,
+   "relevancy": 3,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [
+    "TotalEnergies"
+   ],
+   "latency_ms": 13840.2,
+   "retrieval_ms": 5001.0,
+   "llm_ms": 8839.2,
+   "gen_tokens": {
+    "input": 11368,
+    "output": 570
+   },
+   "judge_tokens": {
+    "input": 10408,
+    "output": 302
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-tte-18",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 14682.6,
+   "retrieval_ms": 5550.0,
+   "llm_ms": 9132.6,
+   "gen_tokens": {
+    "input": 11495,
+    "output": 126
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-tte-19",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 21422.1,
+   "retrieval_ms": 6532.4,
+   "llm_ms": 14889.7,
+   "gen_tokens": {
+    "input": 11422,
+    "output": 149
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  },
+  {
+   "id": "t-tte-20",
+   "expected": "abstain",
+   "status": "abstain",
+   "answered": false,
+   "justified_clarify": false,
+   "correct": 0,
+   "incorrect": 0,
+   "extra_wrong": 0,
+   "extra_unverifiable": 0,
+   "n_required": 0,
+   "req_correct": 0,
+   "req_in_context": 0,
+   "statements": 0,
+   "supported": 0,
+   "claims_judged": 0,
+   "claims_supported": 0,
+   "citations": 0,
+   "citations_useful": 0,
+   "rejected_claims": 0,
+   "kept_claims": 0,
+   "relevancy": null,
+   "missing_verdicts": [],
+   "page_hit": false,
+   "page_recall": null,
+   "fact_page_recall": null,
+   "legacy_page_hit": null,
+   "legacy_page_recall": null,
+   "presence_not_correct": 0,
+   "presence_hits": 0,
+   "cited_companies": [],
+   "latency_ms": 8835.4,
+   "retrieval_ms": 6367.9,
+   "llm_ms": 2467.5,
+   "gen_tokens": {
+    "input": 11540,
+    "output": 134
+   },
+   "judge_tokens": {
+    "input": 0,
+    "output": 0
+   },
+   "question_correct": false,
+   "wrong_company": false,
+   "complete": null
+  }
+ ],
+ "by_set": {
+  "test": {
+   "n_questions": 100,
+   "correctness_facts": {
+    "value": 0.9240506329113924,
+    "ci95": [
+     0.8551699150424789,
+     0.9764705882352941
+    ],
+    "n": 66,
+    "num": 146.0,
+    "den": 158.0
+   },
+   "correctness_questions": {
+    "value": 0.8484848484848485,
+    "ci95": [
+     0.7575757575757576,
+     0.9242424242424242
+    ],
+    "n": 66,
+    "num": 56.0,
+    "den": 66.0
+   },
+   "completeness": {
+    "value": 0.7021276595744681,
+    "ci95": [
+     0.609375,
+     0.7916666666666666
+    ],
+    "n": 72,
+    "num": 132.0,
+    "den": 188.0
+   },
+   "completeness_answered": {
+    "value": 0.7764705882352941,
+    "ci95": [
+     0.695906432748538,
+     0.8529411764705882
+    ],
+    "n": 66,
+    "num": 132.0,
+    "den": 170.0
+   },
+   "completeness_partial": {
+    "value": 0.5128205128205128,
+    "ci95": [
+     0.32432432432432434,
+     0.6829268292682927
+    ],
+    "n": 12,
+    "num": 20.0,
+    "den": 39.0
+   },
+   "faithfulness": {
+    "value": 0.9779411764705882,
+    "ci95": [
+     0.943627450980392,
+     1.0
+    ],
+    "n": 68,
+    "num": 66.5,
+    "den": 68.0
+   },
+   "rejected_claims_rate": 0.005405405405405406,
+   "relevancy": {
+    "value": 0.875,
+    "ci95": [
+     0.8014705882352942,
+     0.9338235294117647
+    ],
+    "n": 68,
+    "num": 59.5,
+    "den": 68.0
+   },
+   "citation_recall": {
+    "value": 0.9891304347826086,
+    "ci95": [
+     0.9717514124293786,
+     1.0
+    ],
+    "n": 68,
+    "num": 182.0,
+    "den": 184.0
+   },
+   "citation_precision": {
+    "value": 0.905829596412556,
+    "ci95": [
+     0.8333333333333334,
+     0.9665071770334929
+    ],
+    "n": 68,
+    "num": 202.0,
+    "den": 223.0
+   },
+   "extra_claims": {
+    "wrong": 1,
+    "unverifiable": 0
+   },
+   "abstention": {
+    "recall": {
+     "value": 0.9,
+     "ci95": [
+      0.75,
+      1.0
+     ],
+     "n": 20,
+     "num": 18.0,
+     "den": 20.0
+    },
+    "precision": {
+     "value": 0.75,
+     "ci95": [
+      0.5833333333333334,
+      0.9166666666666666
+     ],
+     "n": 24,
+     "num": 18.0,
+     "den": 24.0
+    },
+    "u_total": 20,
+    "u_abstained": 18,
+    "u_answered_invented": 2,
+    "u_unjustified_clarify": 0,
+    "a_abstain": 6,
+    "a_partial": 12,
+    "a_justified_clarify": 8,
+    "a_unjustified_clarify": 0
+   },
+   "clarification": {
+    "justified": 8,
+    "unjustified": 0,
+    "wrong_company": 0
+   },
+   "retrieval": {
+    "page_hit@10": 0.9125,
+    "page_recall@10": 0.7539806547619048,
+    "fact_page_recall@10": 0.88125,
+    "legacy_page_hit@10": null,
+    "legacy_page_recall@10": null,
+    "n": 80,
+    "required_facts_in_context_judge": 0.885
+   },
+   "latency_ms": {
+    "latency_ms": {
+     "p50": 7218.4,
+     "p95": 17815.385
+    },
+    "retrieval_ms": {
+     "p50": 3020.7,
+     "p95": 7018.535
+    },
+    "llm_ms": {
+     "p50": 3694.3500000000004,
+     "p95": 12088.84
+    }
+   },
+   "tokens": {
+    "gen": {
+     "input": {
+      "mean": 7727.71,
+      "p50": 5735.0,
+      "p95": 12027.449999999999,
+      "total": 772771
+     },
+     "output": {
+      "mean": 327.29,
+      "p50": 245.0,
+      "p95": 802.05,
+      "total": 32729
+     }
+    },
+    "judge": {
+     "input": {
+      "mean": 8072.93,
+      "p50": 10392.0,
+      "p95": 11439.4,
+      "total": 807293
+     },
+     "output": {
+      "mean": 468.71,
+      "p50": 443.5,
+      "p95": 1118.5,
+      "total": 46871
+     }
+    }
+   },
+   "judge_missing_verdicts": 8,
+   "presence_vs_judge": {
+    "value_present": 68,
+    "present_but_not_correct": 3
+   },
+   "uncertain": {}
+  }
+ },
+ "by_level": {
+  "factuel": {
+   "n_questions": 21,
+   "correctness_facts": {
+    "value": 0.9375,
+    "ci95": [
+     0.8,
+     1.0
+    ],
+    "n": 18,
+    "num": 30.0,
+    "den": 32.0
+   },
+   "correctness_questions": {
+    "value": 0.9444444444444444,
+    "ci95": [
+     0.8333333333333334,
+     1.0
+    ],
+    "n": 18,
+    "num": 17.0,
+    "den": 18.0
+   },
+   "completeness": {
+    "value": 0.9,
+    "ci95": [
+     0.75,
+     1.0
+    ],
+    "n": 18,
+    "num": 27.0,
+    "den": 30.0
+   },
+   "completeness_answered": {
+    "value": 0.9,
+    "ci95": [
+     0.75,
+     1.0
+    ],
+    "n": 18,
+    "num": 27.0,
+    "den": 30.0
+   },
+   "completeness_partial": {
+    "value": 0.5,
+    "ci95": [
+     0.5,
+     0.5
+    ],
+    "n": 1,
+    "num": 1.0,
+    "den": 2.0
+   },
+   "faithfulness": {
+    "value": 0.9444444444444444,
+    "ci95": [
+     0.8333333333333334,
+     1.0
+    ],
+    "n": 18,
+    "num": 17.0,
+    "den": 18.0
+   },
+   "rejected_claims_rate": 0.0,
+   "relevancy": {
+    "value": 0.9722222222222222,
+    "ci95": [
+     0.9166666666666666,
+     1.0
+    ],
+    "n": 18,
+    "num": 17.5,
+    "den": 18.0
+   },
+   "citation_recall": {
+    "value": 0.9705882352941176,
+    "ci95": [
+     0.896551724137931,
+     1.0
+    ],
+    "n": 18,
+    "num": 33.0,
+    "den": 34.0
+   },
+   "citation_precision": {
+    "value": 0.8085106382978723,
+    "ci95": [
+     0.5882033248081842,
+     1.0
+    ],
+    "n": 18,
+    "num": 38.0,
+    "den": 47.0
+   },
+   "extra_claims": {
+    "wrong": 0,
+    "unverifiable": 0
+   },
+   "abstention": {
+    "recall": {
+     "value": null,
+     "ci95": null,
+     "n": 0
+    },
+    "precision": {
+     "value": null,
+     "ci95": null,
+     "n": 0
+    },
+    "u_total": 0,
+    "u_abstained": 0,
+    "u_answered_invented": 0,
+    "u_unjustified_clarify": 0,
+    "a_abstain": 0,
+    "a_partial": 1,
+    "a_justified_clarify": 3,
+    "a_unjustified_clarify": 0
+   },
+   "clarification": {
+    "justified": 3,
+    "unjustified": 0,
+    "wrong_company": 0
+   },
+   "retrieval": {
+    "page_hit@10": 1.0,
+    "page_recall@10": 0.8476190476190476,
+    "fact_page_recall@10": 1.0,
+    "legacy_page_hit@10": null,
+    "legacy_page_recall@10": null,
+    "n": 21,
+    "required_facts_in_context_judge": 0.9411764705882353
+   },
+   "latency_ms": {
+    "latency_ms": {
+     "p50": 4414.299999999999,
+     "p95": 14487.499999999998
+    },
+    "retrieval_ms": {
+     "p50": 2882.4,
+     "p95": 6197.7
+    },
+    "llm_ms": {
+     "p50": 1314.9,
+     "p95": 8289.8
+    }
+   },
+   "tokens": {
+    "gen": {
+     "input": {
+      "mean": 5904.952380952381,
+      "p50": 5585.0,
+      "p95": 6110.0,
+      "total": 124004
+     },
+     "output": {
+      "mean": 223.33333333333334,
+      "p50": 201.0,
+      "p95": 369.0,
+      "total": 4690
+     }
+    },
+    "judge": {
+     "input": {
+      "mean": 9822.714285714286,
+      "p50": 10338.0,
+      "p95": 11423.0,
+      "total": 206277
+     },
+     "output": {
+      "mean": 404.76190476190476,
+      "p50": 397.0,
+      "p95": 675.0,
+      "total": 8500
+     }
+    }
+   },
+   "judge_missing_verdicts": 3,
+   "presence_vs_judge": {
+    "value_present": 15,
+    "present_but_not_correct": 0
+   },
+   "uncertain": {}
+  },
+  "tableau": {
+   "n_questions": 21,
+   "correctness_facts": {
+    "value": 0.8461538461538461,
+    "ci95": [
+     0.625,
+     1.0
+    ],
+    "n": 16,
+    "num": 33.0,
+    "den": 39.0
+   },
+   "correctness_questions": {
+    "value": 0.625,
+    "ci95": [
+     0.375,
+     0.875
+    ],
+    "n": 16,
+    "num": 10.0,
+    "den": 16.0
+   },
+   "completeness": {
+    "value": 0.543859649122807,
+    "ci95": [
+     0.34545454545454546,
+     0.7333593749999996
+    ],
+    "n": 19,
+    "num": 31.0,
+    "den": 57.0
+   },
+   "completeness_answered": {
+    "value": 0.6458333333333334,
+    "ci95": [
+     0.4499744897959184,
+     0.8235294117647058
+    ],
+    "n": 16,
+    "num": 31.0,
+    "den": 48.0
+   },
+   "completeness_partial": {
+    "value": 0.35,
+    "ci95": [
+     0.1111111111111111,
+     0.5454545454545454
+    ],
+    "n": 6,
+    "num": 7.0,
+    "den": 20.0
+   },
+   "faithfulness": {
+    "value": 0.96875,
+    "ci95": [
+     0.9166666666666666,
+     1.0
+    ],
+    "n": 16,
+    "num": 15.5,
+    "den": 16.0
+   },
+   "rejected_claims_rate": 0.0,
+   "relevancy": {
+    "value": 0.6875,
+    "ci95": [
+     0.5,
+     0.875
+    ],
+    "n": 16,
+    "num": 11.0,
+    "den": 16.0
+   },
+   "citation_recall": {
+    "value": 0.9811320754716981,
+    "ci95": [
+     0.9333333333333333,
+     1.0
+    ],
+    "n": 16,
+    "num": 52.0,
+    "den": 53.0
+   },
+   "citation_precision": {
+    "value": 0.9333333333333333,
+    "ci95": [
+     0.8333333333333334,
+     1.0
+    ],
+    "n": 16,
+    "num": 56.0,
+    "den": 60.0
+   },
+   "extra_claims": {
+    "wrong": 1,
+    "unverifiable": 0
+   },
+   "abstention": {
+    "recall": {
+     "value": null,
+     "ci95": null,
+     "n": 0
+    },
+    "precision": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 3,
+     "num": 0.0,
+     "den": 3.0
+    },
+    "u_total": 0,
+    "u_abstained": 0,
+    "u_answered_invented": 0,
+    "u_unjustified_clarify": 0,
+    "a_abstain": 3,
+    "a_partial": 6,
+    "a_justified_clarify": 2,
+    "a_unjustified_clarify": 0
+   },
+   "clarification": {
+    "justified": 2,
+    "unjustified": 0,
+    "wrong_company": 0
+   },
+   "retrieval": {
+    "page_hit@10": 0.8095238095238095,
+    "page_recall@10": 0.640079365079365,
+    "fact_page_recall@10": 0.8095238095238095,
+    "legacy_page_hit@10": null,
+    "legacy_page_recall@10": null,
+    "n": 21,
+    "required_facts_in_context_judge": 0.8
+   },
+   "latency_ms": {
+    "latency_ms": {
+     "p50": 7709.599999999999,
+     "p95": 17603.1
+    },
+    "retrieval_ms": {
+     "p50": 3149.3,
+     "p95": 7211.7
+    },
+    "llm_ms": {
+     "p50": 4606.700000000001,
+     "p95": 11120.4
+    }
+   },
+   "tokens": {
+    "gen": {
+     "input": {
+      "mean": 7971.523809523809,
+      "p50": 5628.0,
+      "p95": 12501.0,
+      "total": 167402
+     },
+     "output": {
+      "mean": 406.42857142857144,
+      "p50": 339.0,
+      "p95": 1035.0,
+      "total": 8535
+     }
+    },
+    "judge": {
+     "input": {
+      "mean": 9634.714285714286,
+      "p50": 10763.0,
+      "p95": 11433.0,
+      "total": 202329
+     },
+     "output": {
+      "mean": 652.1904761904761,
+      "p50": 640.0,
+      "p95": 1208.0,
+      "total": 13696
+     }
+    }
+   },
+   "judge_missing_verdicts": 2,
+   "presence_vs_judge": {
+    "value_present": 27,
+    "present_but_not_correct": 1
+   },
+   "uncertain": {}
+  },
+  "contexte": {
+   "n_questions": 23,
+   "correctness_facts": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 19,
+    "num": 48.0,
+    "den": 48.0
+   },
+   "correctness_questions": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 19,
+    "num": 19.0,
+    "den": 19.0
+   },
+   "completeness": {
+    "value": 0.8269230769230769,
+    "ci95": [
+     0.6938775510204082,
+     0.9423076923076923
+    ],
+    "n": 20,
+    "num": 43.0,
+    "den": 52.0
+   },
+   "completeness_answered": {
+    "value": 0.86,
+    "ci95": [
+     0.74,
+     0.96
+    ],
+    "n": 19,
+    "num": 43.0,
+    "den": 50.0
+   },
+   "completeness_partial": {
+    "value": null,
+    "ci95": null,
+    "n": 0
+   },
+   "faithfulness": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 19,
+    "num": 19.0,
+    "den": 19.0
+   },
+   "rejected_claims_rate": 0.0,
+   "relevancy": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 19,
+    "num": 19.0,
+    "den": 19.0
+   },
+   "citation_recall": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 19,
+    "num": 58.0,
+    "den": 58.0
+   },
+   "citation_precision": {
+    "value": 0.9714285714285714,
+    "ci95": [
+     0.9178082191780822,
+     1.0
+    ],
+    "n": 19,
+    "num": 68.0,
+    "den": 70.0
+   },
+   "extra_claims": {
+    "wrong": 0,
+    "unverifiable": 0
+   },
+   "abstention": {
+    "recall": {
+     "value": null,
+     "ci95": null,
+     "n": 0
+    },
+    "precision": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 1,
+     "num": 0.0,
+     "den": 1.0
+    },
+    "u_total": 0,
+    "u_abstained": 0,
+    "u_answered_invented": 0,
+    "u_unjustified_clarify": 0,
+    "a_abstain": 1,
+    "a_partial": 0,
+    "a_justified_clarify": 3,
+    "a_unjustified_clarify": 0
+   },
+   "clarification": {
+    "justified": 3,
+    "unjustified": 0,
+    "wrong_company": 0
+   },
+   "retrieval": {
+    "page_hit@10": 0.8695652173913043,
+    "page_recall@10": 0.8188405797101449,
+    "fact_page_recall@10": 0.8695652173913043,
+    "legacy_page_hit@10": null,
+    "legacy_page_recall@10": null,
+    "n": 23,
+    "required_facts_in_context_judge": 0.9298245614035088
+   },
+   "latency_ms": {
+    "latency_ms": {
+     "p50": 5691.6,
+     "p95": 12289.17
+    },
+    "retrieval_ms": {
+     "p50": 2906.8,
+     "p95": 5458.629999999997
+    },
+    "llm_ms": {
+     "p50": 2460.3,
+     "p95": 8527.139999999998
+    }
+   },
+   "tokens": {
+    "gen": {
+     "input": {
+      "mean": 5948.608695652174,
+      "p50": 5516.0,
+      "p95": 10830.699999999992,
+      "total": 136818
+     },
+     "output": {
+      "mean": 365.0869565217391,
+      "p50": 278.0,
+      "p95": 798.5,
+      "total": 8397
+     }
+    },
+    "judge": {
+     "input": {
+      "mean": 9608.434782608696,
+      "p50": 10397.0,
+      "p95": 11365.4,
+      "total": 220994
+     },
+     "output": {
+      "mean": 619.3913043478261,
+      "p50": 544.0,
+      "p95": 1307.1999999999998,
+      "total": 14246
+     }
+    }
+   },
+   "judge_missing_verdicts": 1,
+   "presence_vs_judge": {
+    "value_present": 2,
+    "present_but_not_correct": 0
+   },
+   "uncertain": {}
+  },
+  "multi-hop": {
+   "n_questions": 15,
+   "correctness_facts": {
+    "value": 0.8974358974358975,
+    "ci95": [
+     0.7804878048780488,
+     1.0
+    ],
+    "n": 13,
+    "num": 35.0,
+    "den": 39.0
+   },
+   "correctness_questions": {
+    "value": 0.7692307692307693,
+    "ci95": [
+     0.5384615384615384,
+     1.0
+    ],
+    "n": 13,
+    "num": 10.0,
+    "den": 13.0
+   },
+   "completeness": {
+    "value": 0.6326530612244898,
+    "ci95": [
+     0.4444444444444444,
+     0.8085106382978723
+    ],
+    "n": 15,
+    "num": 31.0,
+    "den": 49.0
+   },
+   "completeness_answered": {
+    "value": 0.7380952380952381,
+    "ci95": [
+     0.6046511627906976,
+     0.875
+    ],
+    "n": 13,
+    "num": 31.0,
+    "den": 42.0
+   },
+   "completeness_partial": {
+    "value": 0.7058823529411765,
+    "ci95": [
+     0.47058823529411764,
+     0.9411764705882353
+    ],
+    "n": 5,
+    "num": 12.0,
+    "den": 17.0
+   },
+   "faithfulness": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 13,
+    "num": 13.0,
+    "den": 13.0
+   },
+   "rejected_claims_rate": 0.02702702702702703,
+   "relevancy": {
+    "value": 0.8461538461538461,
+    "ci95": [
+     0.7307692307692307,
+     0.9615384615384616
+    ],
+    "n": 13,
+    "num": 11.0,
+    "den": 13.0
+   },
+   "citation_recall": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 13,
+    "num": 36.0,
+    "den": 36.0
+   },
+   "citation_precision": {
+    "value": 0.8604651162790697,
+    "ci95": [
+     0.7446808510638298,
+     0.973701079622132
+    ],
+    "n": 13,
+    "num": 37.0,
+    "den": 43.0
+   },
+   "extra_claims": {
+    "wrong": 0,
+    "unverifiable": 0
+   },
+   "abstention": {
+    "recall": {
+     "value": null,
+     "ci95": null,
+     "n": 0
+    },
+    "precision": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 2,
+     "num": 0.0,
+     "den": 2.0
+    },
+    "u_total": 0,
+    "u_abstained": 0,
+    "u_answered_invented": 0,
+    "u_unjustified_clarify": 0,
+    "a_abstain": 2,
+    "a_partial": 5,
+    "a_justified_clarify": 0,
+    "a_unjustified_clarify": 0
+   },
+   "clarification": {
+    "justified": 0,
+    "unjustified": 0,
+    "wrong_company": 0
+   },
+   "retrieval": {
+    "page_hit@10": 1.0,
+    "page_recall@10": 0.6828968253968255,
+    "fact_page_recall@10": 0.8333333333333333,
+    "legacy_page_hit@10": null,
+    "legacy_page_recall@10": null,
+    "n": 15,
+    "required_facts_in_context_judge": 0.8979591836734694
+   },
+   "latency_ms": {
+    "latency_ms": {
+     "p50": 7618.9,
+     "p95": 17704.959999999995
+    },
+    "retrieval_ms": {
+     "p50": 2946.6,
+     "p95": 7361.189999999999
+    },
+    "llm_ms": {
+     "p50": 4037.7999999999997,
+     "p95": 12528.89
+    }
+   },
+   "tokens": {
+    "gen": {
+     "input": {
+      "mean": 8534.533333333333,
+      "p50": 5995.0,
+      "p95": 12218.8,
+      "total": 128018
+     },
+     "output": {
+      "mean": 503.73333333333335,
+      "p50": 467.0,
+      "p95": 956.9,
+      "total": 7556
+     }
+    },
+    "judge": {
+     "input": {
+      "mean": 10466.133333333333,
+      "p50": 11065.0,
+      "p95": 11969.4,
+      "total": 156992
+     },
+     "output": {
+      "mean": 637.4,
+      "p50": 656.0,
+      "p95": 944.0,
+      "total": 9561
+     }
+    }
+   },
+   "judge_missing_verdicts": 2,
+   "presence_vs_judge": {
+    "value_present": 24,
+    "present_but_not_correct": 2
+   },
+   "uncertain": {}
+  },
+  "non classées": {
+   "n_questions": 20,
+   "correctness_facts": {
+    "value": null,
+    "ci95": null,
+    "n": 0
+   },
+   "correctness_questions": {
+    "value": null,
+    "ci95": null,
+    "n": 0
+   },
+   "completeness": {
+    "value": null,
+    "ci95": null,
+    "n": 0
+   },
+   "completeness_answered": {
+    "value": null,
+    "ci95": null,
+    "n": 0
+   },
+   "completeness_partial": {
+    "value": null,
+    "ci95": null,
+    "n": 0
+   },
+   "faithfulness": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 2,
+    "num": 2.0,
+    "den": 2.0
+   },
+   "rejected_claims_rate": 0.0,
+   "relevancy": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n": 2,
+    "num": 1.0,
+    "den": 2.0
+   },
+   "citation_recall": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 2,
+    "num": 3.0,
+    "den": 3.0
+   },
+   "citation_precision": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 2,
+    "num": 3.0,
+    "den": 3.0
+   },
+   "extra_claims": {
+    "wrong": 0,
+    "unverifiable": 0
+   },
+   "abstention": {
+    "recall": {
+     "value": 0.9,
+     "ci95": [
+      0.75,
+      1.0
+     ],
+     "n": 20,
+     "num": 18.0,
+     "den": 20.0
+    },
+    "precision": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 18,
+     "num": 18.0,
+     "den": 18.0
+    },
+    "u_total": 20,
+    "u_abstained": 18,
+    "u_answered_invented": 2,
+    "u_unjustified_clarify": 0,
+    "a_abstain": 0,
+    "a_partial": 0,
+    "a_justified_clarify": 0,
+    "a_unjustified_clarify": 0
+   },
+   "clarification": {
+    "justified": 0,
+    "unjustified": 0,
+    "wrong_company": 0
+   },
+   "retrieval": {
+    "page_hit@10": null,
+    "page_recall@10": null,
+    "fact_page_recall@10": null,
+    "legacy_page_hit@10": null,
+    "legacy_page_recall@10": null,
+    "n": 0,
+    "required_facts_in_context_judge": null
+   },
+   "latency_ms": {
+    "latency_ms": {
+     "p50": 11813.8,
+     "p95": 19640.850000000002
+    },
+    "retrieval_ms": {
+     "p50": 5562.15,
+     "p95": 6537.08
+    },
+    "llm_ms": {
+     "p50": 5961.9,
+     "p95": 14188.41
+    }
+   },
+   "tokens": {
+    "gen": {
+     "input": {
+      "mean": 10826.45,
+      "p50": 11395.0,
+      "p95": 11892.9,
+      "total": 216529
+     },
+     "output": {
+      "mean": 177.55,
+      "p50": 135.0,
+      "p95": 572.85,
+      "total": 3551
+     }
+    },
+    "judge": {
+     "input": {
+      "mean": 1035.05,
+      "p50": 0.0,
+      "p95": 10298.75,
+      "total": 20701
+     },
+     "output": {
+      "mean": 43.4,
+      "p50": 0.0,
+      "p95": 315.20000000000016,
+      "total": 868
+     }
+    }
+   },
+   "judge_missing_verdicts": 0,
+   "presence_vs_judge": {
+    "value_present": 0,
+    "present_but_not_correct": 0
+   },
+   "uncertain": {}
+  }
+ }
+}

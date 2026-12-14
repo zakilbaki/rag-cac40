@@ -1,6 +1,6 @@
 # Protocole d'évaluation finale sur le jeu de test indépendant
 
-Statut : **validé le 2026-12-14, non lancé.** Jeu de test construit (100 questions, 243 faits clés) dans
+Statut : **validé, exécuté le 2026-12-14** (tag `test-set-v1` ; rapport : `results/rapport_test_final.md`). Jeu de test construit (100 questions, 243 faits clés) dans
 `question/`, validé (`validated: true` sur les 100 lignes), non figé.
 
 **Mode de validation (2026-12-14)** : l'utilisateur a déclaré avoir relu les 100 questions et leurs faits clés,
