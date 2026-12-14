@@ -10,6 +10,7 @@ Variables : RAG_API_URL (adresse de l'API), UI_ASK_TIMEOUT_S (120 s, plus que le
 """
 from __future__ import annotations
 
+import html
 import os
 import re
 import uuid
@@ -20,28 +21,28 @@ API_URL = os.getenv("RAG_API_URL", "http://127.0.0.1:8000")
 ASK_TIMEOUT_S = float(os.getenv("UI_ASK_TIMEOUT_S", "120"))
 COMPANIES = ["BNP Paribas", "LVMH", "Safran", "Schneider Electric", "TotalEnergies"]
 # Questions du jeu de développement (identifiant en commentaire) ; aucune du jeu de test indépendant.
-EXAMPLES = [
-    ("LVMH · bilan", "Quel est le total des capitaux propres de LVMH fin 2025 ?"),  # lvmh-11
-    ("Schneider Electric · activité", "Quel est le chiffre d'affaires total de Schneider Electric en 2025 ?"),  # sch-01
-    ("TotalEnergies · actionnaires", "Quel est le solde du dividende de TotalEnergies au titre de 2025 ?"),  # tte-07
-    ("Safran · rentabilité", "Quelle est la marge opérationnelle de Safran en 2025 ?"),  # saf-05
-    ("Calcul · BNP Paribas", "Quelle est la différence entre la rentabilité des fonds propres tangibles réalisée "
+EXAMPLES = [  # (société · thème, question)
+    ("LVMH · Bilan", "Quel est le total des capitaux propres de LVMH fin 2025 ?"),  # lvmh-11
+    ("Schneider Electric · Activité", "Quel est le chiffre d'affaires total de Schneider Electric en 2025 ?"),  # sch-01
+    ("TotalEnergies · Actionnaires", "Quel est le solde du dividende de TotalEnergies au titre de 2025 ?"),  # tte-07
+    ("Safran · Rentabilité", "Quelle est la marge opérationnelle de Safran en 2025 ?"),  # saf-05
+    ("BNP Paribas · Calcul", "Quelle est la différence entre la rentabilité des fonds propres tangibles réalisée "
                              "en 2025 et l'objectif fixé pour 2026 ?"),  # u-bnp-14
-    ("Question ambiguë · précision", "Quel est le résultat net part du Groupe en 2025 ?"),  # u-lvmh-02
+    ("Société non précisée · Demande de précision", "Quel est le résultat net part du Groupe en 2025 ?"),  # u-lvmh-02
 ]
 MODES = {"v5": "v5 · adaptatif", "v4": "v4 · passage unique"}
-STATUS = {  # libellé, couleur, icône
-    "answer": ("Réponse vérifiée", "green", ":material/verified:"),
-    "partial": ("Réponse partielle", "orange", ":material/rule:"),
-    "abstain": ("Absent des documents", "gray", ":material/search_off:"),
-    "clarify": ("Précision nécessaire", "blue", ":material/help:"),
+STATUS = {  # libellé, classe CSS de la couleur du statut (DESIGN.md)
+    "answer": ("Réponse vérifiée", "verified"),
+    "partial": ("Réponse partielle", "partial"),
+    "abstain": ("Absent des documents", "absent"),
+    "clarify": ("Précision nécessaire", "clarify"),
 }
 HEALTH = {
-    "ok": ("API disponible", "green"),
-    "starting": ("Démarrage : chargement des modèles", "orange"),
-    "degraded": ("Service dégradé", "orange"),
-    "error": ("Erreur du service", "red"),
-    "unreachable": ("API injoignable", "red"),
+    "ok": ("API disponible", "verified"),
+    "starting": ("Démarrage : chargement des modèles", "partial"),
+    "degraded": ("Service dégradé", "partial"),
+    "error": ("Erreur du service", "error"),
+    "unreachable": ("API injoignable", "error"),
 }
 RETRYABLE = {"unreachable", "client_timeout", "busy", "not_ready", "timeout", "llm_unavailable", "search_unavailable",
              "upstream_rate_limited"}
@@ -126,6 +127,17 @@ def md(text: str) -> str:
     return re.sub(r"([\\`*_{}\[\]<>#|$~])", r"\\\1", text)
 
 
+def esc(text: str) -> str:
+    """Texte brut pour un bloc HTML : espaces fusionnés (une ligne vide ou un « --- » ne devient pas du Markdown)."""
+    return html.escape(" ".join(str(text).split()))
+
+
+def excerpt_text(text: str) -> str:
+    """Extrait lisible : marques de gras et lignes de séparation des tableaux Markdown retirées, texte inchangé sinon."""
+    text = re.sub(r"\|(?:\s*:?-{3,}:?\s*\|)+", "", text.replace("**", ""))
+    return esc(text)
+
+
 def compose_question(question: str, company: str) -> str:
     """Question complète après une demande de précision : la société est ajoutée, le reste ne change pas."""
     q = question.strip()
@@ -181,11 +193,120 @@ def trace_rows(steps: list[dict]) -> list[dict]:
 
 # ---------- interface ----------
 
+# Direction artistique et valeurs : DESIGN.md (registre annoté : filets fins, une couleur d'action, quatre statuts).
 CSS = """<style>
+:root {
+  --ink: #15191e; --ink-muted: #454d59; --ink-faint: #5f6773; --rule: #e3e6ea; --rule-strong: #cbd1d8;
+  --panel: #f6f7f9; --prussian: #1c4a73; --prussian-tint: #eef3f8;
+  --verified: #17703f; --partial: #8a5a00; --absent: #525b67; --error: #a32020;
+  --mono: "Source Code Pro", SFMono-Regular, Menlo, monospace;
+}
+.stApp {font-variant-numeric: tabular-nums;}
+::selection {background: #d6e2ee;}
+.block-container {max-width: 1080px; padding-top: 2rem; padding-bottom: 1rem;}
+[data-testid="stBottomBlockContainer"] {max-width: 1080px; margin: 0 auto;}
 [data-testid="stSidebarHeader"] {padding-bottom: 0;}
-[data-testid="stChatMessage"] {padding: 0.75rem 0.25rem;}
-.block-container {max-width: 1100px; padding-top: 2.5rem;}
-[data-testid="stMetricValue"] {font-size: 1.25rem;}
+[data-testid="stSidebarUserContent"] {padding-top: 0.5rem;}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: var(--ink-faint);}
+h1 {letter-spacing: -0.01em;}
+[data-testid="stMainBlockContainer"] h2 {text-transform: uppercase; letter-spacing: 0.06em;
+                                         color: var(--ink-faint) !important;}
+[role="dialog"] h2 {font-size: 1rem; font-weight: 600;}
+
+/* rôles typographiques */
+.label {font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+        color: var(--ink-faint); margin: 0.5rem 0 0.25rem;}
+.meta {font-size: 0.8125rem; color: var(--ink-faint);}
+.verified {color: var(--verified);} .partial {color: var(--partial);} .absent {color: var(--absent);}
+.clarify {color: var(--prussian);} .error {color: var(--error);}
+
+/* barre latérale */
+.st-key-mode [data-testid="stWidgetLabel"] p {font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+                                             text-transform: uppercase; color: var(--ink-faint);}
+.brand {font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--ink);}
+.corpus {list-style: none; padding: 0; margin: 0; font-size: 0.875rem;}
+.corpus li {margin: 0; padding: 4px 0; border-bottom: 1px solid var(--rule);}
+.corpus li:first-child {border-top: 1px solid var(--rule);}
+.health {display: flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 600;}
+.dot {width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none;}
+
+/* échanges : la question ouvre l'échange, sans bulle ni avatar */
+[data-testid="stChatMessageAvatarCustom"], [data-testid="stChatMessageAvatarUser"],
+[data-testid="stChatMessageAvatarAssistant"] {display: none;}
+[data-testid="stChatMessage"] {background: transparent; padding: 0; gap: 0;}
+[data-testid="stChatMessage"]:has(.question) {border-top: 1px solid var(--rule); padding-top: 1.25rem; margin-top: 0.5rem;}
+.question {font-size: 1.0625rem; font-weight: 600; line-height: 1.45; color: var(--ink); max-width: 72ch;}
+[data-testid="stChatMessageContent"] p {max-width: 72ch; line-height: 1.6;}
+
+/* ligne de verdict */
+.verdict {display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 0.8125rem;
+          color: var(--ink-faint); margin-top: 4px;}
+.state {display: inline-flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 600;
+        letter-spacing: 0.05em; text-transform: uppercase;}
+.sq {width: 8px; height: 8px; background: currentColor; flex: none;}
+.note {border: 1px solid #ecd9a6; background: #fbf5e6; border-radius: 4px; padding: 10px 14px; max-width: 72ch;
+       line-height: 1.55;}
+.note b {color: var(--partial); font-weight: 600;}
+
+/* registre des sources */
+[class*="st-key-ledger_"] {gap: 0;}
+[class*="st-key-ledger_"] > div > [data-testid="stHorizontalBlock"] {border-bottom: 1px solid var(--rule);
+                                                                     padding: 5px 0;}
+[class*="st-key-ledger_"] > div:first-child > [data-testid="stHorizontalBlock"] {border-top: 1px solid var(--rule);}
+.src {font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--prussian);}
+.row-src {display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 0.875rem;}
+.row-src .co {font-weight: 600; color: var(--ink);}
+.row-src .doc {font-size: 0.8125rem; color: var(--ink-faint);}
+[class*="st-key-pg_"] button {min-height: 0; padding: 1px 9px; font-size: 0.8125rem; color: var(--prussian);
+                              border-color: var(--rule-strong); background: #fff;}
+[class*="st-key-pg_"] button:hover {background: var(--prussian-tint); border-color: var(--prussian);
+                                    color: var(--prussian);}
+
+/* affirmations et extraits */
+.claims {margin: 0 0 0.25rem; padding-left: 1.4rem;}
+.claims li {margin: 0 0 6px; line-height: 1.55; max-width: 72ch;}
+.claims .src {margin-left: 6px;}
+.claims .meta {display: block; margin-top: 2px;}
+.excerpt {border-top: 1px solid var(--rule); padding: 10px 0 2px;}
+.excerpt .row-src {font-size: 0.8125rem;}
+.excerpt p {font-size: 0.875rem; line-height: 1.55; color: var(--ink-muted); margin: 4px 0 0; max-width: 80ch;}
+
+/* volets repliés */
+.ids {display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 0.8125rem; color: var(--ink-faint);}
+.ids span {white-space: nowrap;}
+.ids code {font-family: var(--mono); font-size: 0.75rem; color: var(--ink-muted); background: none; padding: 0;}
+[data-testid="stExpander"] details {border-color: var(--rule);}
+[data-testid="stExpander"] summary p {font-size: 0.875rem;}
+[data-testid="stMetricLabel"] p {font-size: 0.75rem; color: var(--ink-faint);}
+
+/* exemples : liste réglée, pas de cartes */
+.st-key-examples {gap: 0;}
+.st-key-examples > div > [data-testid="stHorizontalBlock"] {border-bottom: 1px solid var(--rule); padding: 7px 8px;}
+.st-key-examples > div:first-child > [data-testid="stHorizontalBlock"] {border-top: 1px solid var(--rule);}
+.st-key-examples > div > [data-testid="stHorizontalBlock"]:hover {background: var(--panel);}
+.st-key-examples button {width: 100%; justify-content: flex-start; text-align: left; color: var(--ink);}
+.st-key-examples button p {text-align: left;}
+.st-key-examples button:hover {color: var(--prussian);}
+.ex-co {display: block; font-size: 0.875rem; font-weight: 600; color: var(--ink); line-height: 1.35;}
+.ex-th {display: block; font-size: 0.8125rem; color: var(--ink-faint); line-height: 1.35;}
+
+/* petits écrans : colonnes empilées, sans grand écart */
+@media (max-width: 640px) {
+  .block-container {padding-top: 1rem;}
+  .st-key-examples [data-testid="stHorizontalBlock"], [class*="st-key-ledger_"] [data-testid="stHorizontalBlock"]
+    {row-gap: 2px;}
+  .ex-co, .ex-th {display: inline; margin-right: 8px;}
+  [class*="st-key-pg_"] button {min-height: 40px; padding: 4px 14px;}
+}
+
+/* demande de précision */
+[class*="st-key-clarify_"] [data-testid="stButtonGroup"] button {border-radius: 3px;}
+
+/* alertes : filet et fond teinté, sans aplat */
+[data-testid="stAlertContainer"] {border: 1px solid; padding: 10px 14px;}
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {border-color: #efc4c4; background: #fbeeee;}
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {border-color: #ecd9a6; background: #fbf5e6;}
+[data-testid="stAlertContentError"] p, [data-testid="stAlertContentWarning"] p {color: var(--ink);}
 </style>"""
 
 
@@ -228,11 +349,22 @@ def main() -> None:
 
     # ----- barre latérale -----
     with st.sidebar:
-        st.markdown("### Analyse documentaire")
-        st.caption("Documents d'enregistrement universel 2025 : " + ", ".join(COMPANIES) + ".")
+        st.markdown('<div class="brand">Analyse documentaire</div><div class="meta">DEU 2025 · CAC 40</div>',
+                    unsafe_allow_html=True)
+        st.button("Nouvelle conversation", icon=":material/add:", width="stretch",
+                  on_click=lambda: ss.messages.clear(), disabled=not ss.messages)
+        st.segmented_control("Moteur", list(MODES), format_func=MODES.get, default="v5", required=True, key="mode",
+                             help="v5 : graphe adaptatif (relance la recherche si la première réponse est incomplète). "
+                                  "v4 : un seul passage, plus rapide.")
+        st.toggle("Trace LangGraph", key="trace", help="Ajoute la trace des décisions du graphe aux détails techniques.")
+        st.markdown('<div class="label">Corpus</div><ul class="corpus">'
+                    + "".join(f"<li>{c}</li>" for c in COMPANIES) + "</ul>", unsafe_allow_html=True)
+        st.caption("Documents d'enregistrement universel 2025. Chaque question est traitée indépendamment : "
+                   "l'assistant ne garde pas de mémoire des échanges.")
+        st.markdown('<div class="label">Service</div>', unsafe_allow_html=True)
         health = client.health()
-        label, color = HEALTH.get(health.get("status"), ("État inconnu", "gray"))
-        st.badge(label, icon=":material/circle:", color=color)
+        label, tone = HEALTH.get(health.get("status"), ("État inconnu", "absent"))
+        st.markdown(f'<div class="health {tone}"><span class="dot"></span>{label}</div>', unsafe_allow_html=True)
         if health.get("status") == "degraded":
             why = [x for x, bad in [("Elasticsearch injoignable", health.get("elasticsearch") != "ok"),
                                     ("clé API absente", not health.get("llm", {}).get("key_configured"))] if bad]
@@ -242,38 +374,31 @@ def main() -> None:
         if counter := health.get("llm", {}).get("local_counter"):
             st.caption(f"Compteur local : {counter['requests']} / {counter['limit']} requêtes aujourd'hui "
                        "(estimation ; le quota réel est géré par Google).")
-        st.button("Actualiser l'état", icon=":material/refresh:", type="tertiary")
-        st.divider()
-        st.segmented_control("Moteur", list(MODES), format_func=MODES.get, default="v5", required=True, key="mode",
-                             help="v5 : graphe adaptatif (relance la recherche si la première réponse est incomplète). "
-                                  "v4 : un seul passage, plus rapide.")
-        st.toggle("Trace LangGraph", key="trace", help="Ajoute la trace des décisions du graphe aux détails techniques.")
-        st.divider()
-        st.button("Nouvelle conversation", icon=":material/add_comment:", width="stretch",
-                  on_click=lambda: ss.messages.clear(), disabled=not ss.messages)
-        st.caption("Chaque question est traitée indépendamment : l'assistant ne garde pas de mémoire des échanges.")
         st.caption(f"API : `{client.base_url}`")
+        st.button("Actualiser l'état", icon=":material/refresh:", type="tertiary")
 
     # ----- en-tête -----
-    st.markdown("## Assistant d'analyse financière")
+    st.title("Assistant d'analyse financière", anchor=False)
     st.caption("Réponses fondées uniquement sur les DEU 2025, avec des citations vérifiées et les pages d'origine.")
     if health.get("status") == "unreachable":
         st.error(f"L'API ne répond pas à l'adresse `{client.base_url}`. Lancez-la avec `python -m src.api`, "
                  "puis actualisez l'état.", icon=":material/cloud_off:")
 
     if not ss.messages:
-        st.markdown("#### Explorer le corpus")
-        cols = st.columns(3)
-        for k, (tag, question) in enumerate(EXAMPLES):
-            with cols[k % 3].container(border=True):
-                st.caption(tag)
-                st.button(question, key=f"ex_{k}", type="tertiary", on_click=ask_later, args=(question,))
+        st.header("Exemples de questions", anchor=False)
+        with st.container(key="examples", gap=None):
+            for k, (tag, question) in enumerate(EXAMPLES):
+                company, theme = tag.split(" · ")
+                c1, c2 = st.columns([0.28, 0.72], vertical_alignment="center", gap="medium")
+                c1.markdown(f'<span class="ex-co">{company}</span><span class="ex-th">{theme}</span>',
+                            unsafe_allow_html=True)
+                c2.button(question, key=f"ex_{k}", type="tertiary", on_click=ask_later, args=(question,), wrap=True)
 
     # ----- historique -----
     for i, m in enumerate(ss.messages):
         if m["role"] == "user":
             with st.chat_message("user", avatar=":material/person:"):
-                st.markdown(md(m["content"]))
+                st.markdown(f'<div class="question">{esc(m["content"])}</div>', unsafe_allow_html=True)
             continue
         with st.chat_message("assistant", avatar=":material/query_stats:"):
             last = i == len(ss.messages) - 1
@@ -293,7 +418,7 @@ def main() -> None:
         mode = ss.get("mode") or "v5"
         ss.messages.append({"role": "user", "content": question, "mode": mode})
         with st.chat_message("user", avatar=":material/person:"):
-            st.markdown(md(question))
+            st.markdown(f'<div class="question">{esc(question)}</div>', unsafe_allow_html=True)
         with st.chat_message("assistant", avatar=":material/query_stats:"):
             with st.spinner("Recherche dans les documents et vérification des citations…"):
                 result = client.ask(question, mode, bool(ss.get("trace")))
@@ -301,21 +426,31 @@ def main() -> None:
         st.rerun()
 
 
+def source_line(s: dict) -> str:
+    return (f'<span class="row-src"><span class="src">{esc(s["label"])}</span><span class="co">{esc(s["company"])}</span>'
+            f'<span class="doc">{esc(s["document"])} · {pages_label(s["pages"])}</span></span>')
+
+
 def render_response(st, ss, m: dict, i: int, last: bool, ask_later, page_dialog) -> None:
     r = m["response"]
-    label, color, icon = STATUS[r["status"]]
-    st.badge(label, icon=icon, color=color)
+    label, tone = STATUS[r["status"]]
+    cited = [s for s in r["sources"] if s["cited"]]
+    t, u, system = r["timings_ms"], r["usage"], r["system"]
+    n = len(cited)
+    st.markdown(f'<div class="verdict"><span class="state {tone}"><span class="sq"></span>{label}</span>'
+                f'<span>{MODES[system["mode"]]} · {fmt_ms(t["total_ms"])} · '
+                f'{n} source{"s" if n > 1 else ""} citée{"s" if n > 1 else ""}</span></div>', unsafe_allow_html=True)
     if r["status"] in ("answer", "partial"):
         st.markdown(md(r["answer"]))
     if r["status"] == "partial" and r["reason"]:
-        st.warning(f"**Ce qui manque.** {md(r['reason'])}", icon=":material/info:")
+        st.markdown(f'<div class="note"><b>Ce qui manque.</b> {esc(r["reason"])}</div>', unsafe_allow_html=True)
     elif r["status"] == "abstain":
         st.markdown(md(r["reason"]))
         st.caption("Les extraits consultés ne permettent pas de répondre. Précisez l'indicateur, la période ou la société.")
     elif r["status"] == "clarify":
-        st.markdown(f"**{md(r['reason'])}**")
+        st.markdown(md(r["reason"]))
         if last:
-            with st.container(border=True):
+            with st.container(border=True, key=f"clarify_{i}"):
                 company = st.pills("Préciser la société", clarify_options(r), key=f"cl_co_{i}")
                 if company:
                     key = f"cl_q_{i}_{company}"
@@ -324,32 +459,30 @@ def render_response(st, ss, m: dict, i: int, last: bool, ask_later, page_dialog)
                     st.button("Envoyer la question complète", key=f"cl_send_{i}", type="primary",
                               icon=":material/send:", on_click=lambda: ask_later(ss[key]))
 
-    cited = [s for s in r["sources"] if s["cited"]]
     if r["claims"]:
-        st.markdown("**Sources** " + " ".join(
-            f":blue-badge[{s['label']} · {s['company']} · {pages_label(s['pages'])}]" for s in cited))
-        with st.expander(f"Affirmations ({len(r['claims'])}) et extraits justificatifs ({len(cited)})",
-                         icon=":material/format_quote:"):
-            for k, c in enumerate(r["claims"], 1):
-                refs = " ".join(f"`{x['label']}`" for x in c["sources"])
-                st.markdown(f"{k}. {md(c['statement'])} {refs}")
-                if c["kind"] == "computed" and c["calculation"]:
-                    st.caption(f"Calcul vérifié : {md(c['calculation'])}")
+        st.markdown('<div class="label">Sources</div>', unsafe_allow_html=True)
+        with st.container(key=f"ledger_{i}", gap=None):
             for s in cited:
-                with st.container(border=True):
-                    st.markdown(f"**{s['label']}** · {s['company']} · `{s['document']}` · {pages_label(s['pages'])}")
-                    if s.get("excerpt"):
-                        st.caption(md(s["excerpt"]))
-                    cols = st.columns(min(len(s["pages"]), 4) + 2)
-                    for j, p in enumerate(s["pages"][:4]):
-                        if cols[j].button(f"Page {p}", key=f"pg_{i}_{s['label']}_{p}", icon=":material/description:"):
+                c1, c2 = st.columns([0.66, 0.34], vertical_alignment="center")
+                c1.markdown(source_line(s), unsafe_allow_html=True)
+                with c2.container(horizontal=True, horizontal_alignment="right", gap="small"):
+                    for p in s["pages"][:4]:
+                        if st.button(f"p. {p}", key=f"pg_{i}_{s['label']}_{p}", help=f"Ouvrir la page {p} du PDF"):
                             ss.viewer = {"source": s, "page": p}
                             page_dialog()
+        with st.expander(f"Affirmations ({len(r['claims'])}) et extraits justificatifs ({n})"):
+            items = []
+            for c in r["claims"]:
+                refs = "".join(f'<span class="src">{esc(x["label"])}</span>' for x in c["sources"])
+                calc = (f'<span class="meta">Calcul vérifié : {esc(c["calculation"])}</span>'
+                        if c["kind"] == "computed" and c["calculation"] else "")
+                items.append(f"<li>{esc(c['statement'])}{refs}{calc}</li>")
+            st.markdown(f'<ol class="claims">{"".join(items)}</ol>', unsafe_allow_html=True)
+            for s in cited:
+                excerpt = f"<p>{excerpt_text(s['excerpt'])}</p>" if s.get("excerpt") else ""
+                st.markdown(f'<div class="excerpt">{source_line(s)}{excerpt}</div>', unsafe_allow_html=True)
 
-    t, u, system = r["timings_ms"], r["usage"], r["system"]
-    st.caption(f"{MODES[system['mode']]} · {fmt_ms(t['total_ms'])} · "
-               f"{len(cited)} source{'s' if len(cited) > 1 else ''} citée{'s' if len(cited) > 1 else ''}")
-    with st.expander("Détails techniques", icon=":material/tune:"):
+    with st.expander("Détails techniques"):
         c = st.columns(4)
         c[0].metric("Durée totale", fmt_ms(t["total_ms"]))
         c[1].metric("Recherche", fmt_ms(t["retrieval_ms"]))
@@ -360,20 +493,22 @@ def render_response(st, ss, m: dict, i: int, last: bool, ask_later, page_dialog)
         c[1].metric("Tokens en entrée", fmt_int(u["input_tokens"]))
         c[2].metric("Tokens en sortie", fmt_int(u["output_tokens"]))
         c[3].metric("Moteur", system["mode"])
-        st.caption(f"Modèle `{system['model']}` · prompt `{system['prompt']}` · `{system['baseline']}` · "
-                   f"requête `{r['request_id']}`")
-        st.markdown("**Extraits récupérés et scores**")
+        ids = [("Modèle", system["model"]), ("Prompt", system["prompt"]), ("Baseline", system["baseline"]),
+               ("Requête", r["request_id"])]
+        st.markdown('<div class="ids">' + "".join(f'<span>{k} <code>{esc(v)}</code></span>' for k, v in ids)
+                    + "</div>", unsafe_allow_html=True)
+        st.markdown('<div class="label">Extraits récupérés et scores</div>', unsafe_allow_html=True)
         st.dataframe([{"Label": s["label"], "Société": s["company"], "Pages": pages_label(s["pages"]),
                        "Score": s["score"], "Cité": s["cited"]} for s in r["sources"]], hide_index=True,
                      column_config={"Score": st.column_config.NumberColumn(format="%.3f")})
         if r["warnings"]:
-            st.markdown("**Avertissements du contrôle**")
+            st.markdown('<div class="label">Avertissements du contrôle</div>', unsafe_allow_html=True)
             for w in r["warnings"]:
                 st.caption(md(w))
         if system["mode"] == "v4":
             st.caption("Mode v4 : un seul passage, sans graphe LangGraph.")
         elif r.get("trace"):
-            st.markdown("**Trace LangGraph**")
+            st.markdown('<div class="label">Trace LangGraph</div>', unsafe_allow_html=True)
             st.dataframe(trace_rows(r["trace"]["steps"]), hide_index=True)
             if adaptive := r["trace"].get("adaptive"):
                 b = adaptive.get("budget", {})

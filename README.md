@@ -167,6 +167,7 @@ L'interface (`ui/app.py`) passe uniquement par l'API, en HTTP ; elle n'importe a
 - **Détails techniques** (repliés) : durées, tokens, appels LLM, scores des extraits et, en option, trace LangGraph.
 - **État et erreurs** : état de l'API dans la barre latérale. Messages dédiés pour l'API injoignable, le service occupé ou en démarrage, le quota, les délais dépassés et les indisponibilités, avec un bouton « Réessayer » quand c'est utile.
 - **Exemples** : six questions tirées du jeu de développement, aucune du jeu de test.
+- **Direction visuelle** : [`DESIGN.md`](DESIGN.md) (palette, typographie, composants) ; contexte produit : [`PRODUCT.md`](PRODUCT.md).
 
 ## Choix de l'étape 0
 

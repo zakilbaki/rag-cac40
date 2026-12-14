@@ -55,6 +55,12 @@ def test_formatting():
     assert ui.md("1 $ et 2 $ | *x*") == r"1 \$ et 2 \$ \| \*x\*"
 
 
+def test_excerpts_are_plain_text():
+    # Un extrait de PDF ne doit pas devenir un titre Markdown (ligne suivie de « --- ») ni du HTML.
+    assert ui.esc("Marge en hausse\n---\n<b>10 %</b>  & plus") == "Marge en hausse --- &lt;b&gt;10 %&lt;/b&gt; &amp; plus"
+    assert ui.excerpt_text("|2024|2025|\n|---|---|\n|**Résultat**|**4 119**|") == "|2024|2025| |Résultat|4 119|"
+
+
 def test_compose_question():
     q = "Quel est le résultat net part du Groupe en 2025 ?"
     assert ui.compose_question(q, "LVMH") == "Quel est le résultat net part du Groupe en 2025 pour LVMH ?"
@@ -168,7 +174,8 @@ def test_answer_with_citations_excerpts_and_collapsed_details():
     t = texts(at)
     assert not at.exception
     assert "Réponse vérifiée" in t and "Les ventes de LVMH s'élèvent à 80,8 milliards d'euros." in t
-    assert "S1 · LVMH · p. 35-36" in t and "texte de LVMH-2025-00108" in t
+    assert '<span class="src">S1</span><span class="co">LVMH</span>' in t and "lvmh_2025.pdf · p. 35-36" in t
+    assert "texte de LVMH-2025-00108" in t
     labels = [e.label for e in at.expander]
     assert "Détails techniques" in labels and "Affirmations (1) et extraits justificatifs (1)" in labels
     assert all(not e.proto.expanded for e in at.expander)  # replies par defaut

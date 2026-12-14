@@ -1,10 +1,35 @@
-# Thème de l'interface (ui/app.py) et de l'outil de relecture : sobre, clair.
+# Thème de l'interface (ui/app.py) et de l'outil de relecture. Valeurs : DESIGN.md.
 [theme]
 base = "light"
-primaryColor = "#1f4e79"
+primaryColor = "#1c4a73"
 backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f4f6f9"
-textColor = "#1c2430"
+secondaryBackgroundColor = "#f6f7f9"
+textColor = "#15191e"
+borderColor = "#e3e6ea"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "4px"
+buttonRadius = "4px"
+linkColor = "#1c4a73"
+codeFontSize = "0.8125rem"
+codeBackgroundColor = "#f1f3f5"
+codeTextColor = "#15191e"
+headingFontSizes = ["1.25rem", "0.75rem", "1rem", "0.875rem", "0.875rem", "0.75rem"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+metricValueFontSize = "1rem"
+metricValueFontWeight = 600
+dataframeBorderColor = "#e3e6ea"
+dataframeHeaderBackgroundColor = "#f6f7f9"
+greenColor = "#17703f"
+orangeColor = "#8a5a00"
+redColor = "#a32020"
+blueColor = "#1c4a73"
+grayColor = "#525b67"
+
+[theme.sidebar]
+backgroundColor = "#f6f7f9"
+secondaryBackgroundColor = "#eceef1"
+borderColor = "#e3e6ea"
 
 [client]
 toolbarMode = "minimal"
