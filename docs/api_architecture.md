@@ -4,7 +4,7 @@ Statut :
 - architecture **validée** le 2026-12-14, avec les précisions de l'utilisateur ;
 - **implémentée** dans `src/api.py` et testée avec des faux (`tests/test_api.py`) : aucun modèle, aucun appel à
   Gemini ou à Elasticsearch ;
-- test réel de bout en bout : **à faire**.
+- test réel de bout en bout : **fait** le 2026-12-14 (section 6).
 
 L'API expose `baseline-dev-v5` telle quelle. Elle ne modifie ni le retrieval, ni le graphe, ni les prompts, ni les
 seuils. Aucun résultat du jeu de test n'a servi à ces choix.
@@ -184,11 +184,36 @@ Même corps pour toutes : `{"request_id": "…", "error": {"code", "message", "p
   - déconnexions → le calcul en cours continue, la question en attente est retirée.
 - **OpenAPI** : routes, codes, exemples et schémas.
 
-## 6. Suite
+## 6. Test de bout en bout (2026-12-14)
 
-Test réel de bout en bout en local, avec l'accord de l'utilisateur :
-- démarrage et chargement des modèles ;
-- `/health` ;
-- une question par statut si possible, soit environ 4 à 8 appels Gemini.
+Lancement : `python -m src.api --host 127.0.0.1 --port 8000`, avec Elasticsearch local et la vraie clé.
+Questions tirées du **dev** uniquement.
+
+- **Démarrage**
+  - `/health` répond `503 starting` pendant le chargement, puis `200 ok`.
+  - Modèles prêts en 13,2 s sur `mps:0`.
+  - Elasticsearch `ok`, clé présente, compteur local affiché comme estimation.
+- **Sans coût**
+  - Requête invalide : `422 invalid_request`, avec le `X-Request-ID` fourni.
+  - `/docs` et `/openapi.json` répondent.
+
+| Question (dev) | Mode | Statut | Appels LLM | Durée | Citations |
+|---|---|---|---|---|---|
+| lvmh-04, avec `include_trace` | v5 | `answer` | 1 | 5,6 s | S2, label et chunk cohérents ; trace en 5 nœuds |
+| u-bnp-14 | v5 | `partial` | 1 (+1 essai après un 503) | 10,9 s | S1, S3 ; une affirmation calculée |
+| lvmh-19 | v5 | `abstain` | 1 | 4,8 s | aucune |
+| u-lvmh-02 | v5 | `clarify` | 1 (+3 essais après des 503) | 22,2 s | aucune ; `reason` = question à poser |
+| saf-07, avec `include_excerpts` | v4 | `answer` | 1 | 4,4 s | S1 ; 10 extraits sur 10 avec leur texte |
+
+- **Consommation** : 9 requêtes Gemini, soit 5 réussies et 4 erreurs 503 passagères réessayées par `src/llm.py`. Le
+  compteur local passe de 318 à 327.
+  - `usage.llm_calls` compte les appels logiques du RAG, pas les nouveaux essais.
+- **Journal**
+  - Une ligne JSON par requête, avec le `request_id`. Les nouveaux essais de `src/llm.py` portent le même
+    `request_id`.
+  - Aucune question n'apparaît dans le journal.
+  - Seules les barres de progression du chargement des poids (bibliothèque `transformers`) ne sont pas en JSON.
+- **Non testé en réel**, pour ne pas consommer de quota : saturation de la file et délais dépassés. Ces cas sont
+  couverts par les tests avec des faux.
 
 Hors périmètre : authentification, réponses en flux, Docker, serveur MCP, interface.

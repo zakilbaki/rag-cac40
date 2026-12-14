@@ -19,7 +19,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · Essai A/B : contexte explicatif transmis au générateur ([rapport](results/rag_eval/ctx_ab/report.md)) | fait sur 40 questions : prometteur mais non concluant ; option expérimentale désactivée par défaut |
 | 5 · Query Transformations, retrieval seul : QR, Multi-Query, décomposition, HyDE ([protocole](docs/protocole_query_transformations.md)) | phase 0 faite ([résultats](results/qt_retrieval/phase0.md)) ; essai ciblé reranking + décomposition sur 40 questions ([résultats](results/qt_retrieval/targeted40.md)) ; avec et sans reranker ([résultats](results/qt_retrieval/compare.md)) : QR-ajout à confirmer, reranker gardé |
 | 5 · Évaluation finale sur le jeu de test indépendant ([protocole](docs/protocole_eval_finale.md), [rapport](results/rapport_test_final.md)) | faite : v5 contre v4 sur 100 questions ; relecture humaine du juge à faire |
-| 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite, testée avec des faux ; test de bout en bout à faire |
+| 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite : tests avec des faux, et test de bout en bout local (4 statuts, v4 et v5) |
 | 5 · MCP, Streamlit | à faire |
 | 6 · README final | à faire |
 
