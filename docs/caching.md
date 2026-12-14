@@ -1,7 +1,7 @@
 # Caching applicatif : proposition
 
 Statut :
-- **proposition**, en attente de validation ; aucun code écrit ;
+- **implémenté** le 2026-12-14 (C1 à C7 retenus tels que proposés) ; voir la section 9 ;
 - seule mesure faite pour la rédiger : les durées de la recherche (sans LLM) sur 40 questions de développement ;
 - aucun appel d'API, aucune nouvelle expérimentation RAG ; le jeu de test (`question/`) n'a pas servi.
 
@@ -201,7 +201,7 @@ questions dev (sans LLM). Le taux de succès réel dépend du trafic, que nous n
   mémoire n'a pas ce problème.
 - **Gains non mesurés en conditions réelles** : sans trafic, aucun taux de succès n'est annoncé.
 
-## 8. Décisions à valider
+## 8. Décisions (retenues telles que proposées)
 
 | # | Décision | Proposition |
 |---|---|---|
@@ -212,3 +212,48 @@ questions dev (sans LLM). Le taux de succès réel dépend du trafic, que nous n
 | C5 | Durée de vie | 7 jours, configurable, plus l'invalidation par empreinte. |
 | C6 | File d'attente | Succès servis avant la file ; un seul calcul par clé. |
 | C7 | Contrôle client | `use_cache` (vrai par défaut) et bouton « Recalculer » dans l'interface. |
+
+## 9. Implémentation
+
+| Fichier | Rôle |
+|---|---|
+| `src/cache.py` | `MemoryStore` (TTL + LRU), `SqliteStore` (même interface, JSON, clés SHA-256), `answer_key`, `pipeline_fingerprint`, `CachedRetrieve`. |
+| `src/api.py` | Consultation avant la file (sans session), puis dans le calcul (après la résolution du contexte) ; stockage des seules sorties valides ; `use_cache` ; champ `cache` ; section `cache` de `/health` ; `cache_hit` et `cache_age_s` dans le journal. `Backend.answer` injecte `CachedRetrieve` (v5 : `Deps(retrieve=...)`, v4 : `retrieve_fn`). `Backend.fingerprint()` : fichiers du pipeline, modèles et révisions, prompt, réglages, index et nombre de documents. |
+| `ui/app.py` | « déjà calculée il y a … » dans la ligne de statut ; bouton « Recalculer » (renvoie la question autonome avec `use_cache=false`). |
+| `src/config.py`, `.env.example` | `CACHE_ENABLED`, `CACHE_STORE`, `CACHE_TTL_S`, `CACHE_MAX_ENTRIES`, `RETRIEVAL_CACHE_MAX`. |
+
+**Précisions par rapport à la proposition.**
+- **Un seul calcul par clé.** La file exécute un calcul à la fois. Le cache est donc consulté une seconde fois au
+  début de chaque calcul : une question identique en attente reçoit la réponse de la première, sans relancer le
+  pipeline. Elle occupe toutefois une place dans la file.
+- **Requêtes avec session.** La question autonome n'est connue qu'après la résolution du contexte, faite dans le
+  thread de calcul (le client secondaire n'est pas partagé entre threads). Un succès évite alors le pipeline et le
+  quota, mais passe par la file.
+- **Délai dépassé.** Un calcul qui finit après le délai est quand même stocké. Le bouton « Réessayer » obtient
+  alors la réponse immédiatement.
+- **Empreinte indisponible** (Elasticsearch injoignable) : le cache est ignoré pour la requête, qui suit le chemin
+  normal.
+- **Cache de la recherche** : en mémoire seulement. Il est utilisé dès que `CACHE_ENABLED=true`, y compris avec
+  `use_cache=false`, car la recherche est déterministe : vérifié sur 10 questions, deux appels directs donnent les
+  mêmes extraits dans le même ordre.
+
+**Mesures hors ligne (2026-12-14, 40 questions de développement, sans LLM).**
+
+| Mesure | Résultat |
+|---|---|
+| Recherche sans cache (échec) | 2 684 ms (médiane), 2 802 ms (p90) |
+| Recherche en cache (succès) | 0,05 ms (médiane) |
+| Résultats identiques entre échec et succès | 40 / 40 |
+
+Un succès du cache des réponses évite toute la chaîne (environ 4,7 s en médiane pour v5, et 1 à 3 appels LLM).
+
+**Tests** : `tests/test_cache.py` et les sections cache de `tests/test_api.py` et `tests/test_ui.py`. Ils couvrent :
+- les magasins, les clés et l'empreinte ;
+- l'injection dans les pipelines, sans modifier leur code ;
+- les erreurs et sorties incohérentes, jamais stockées ;
+- un succès servi alors que la file est pleine, et les doublons calculés une seule fois ;
+- les sessions, le journal sans texte, `/health` et l'interface ;
+- la cohérence entre `.env.example` et le code.
+
+Les baselines sont inchangées : `git diff baseline-dev-v5` est vide sur `src/graph.py`, `src/rag.py` et
+`src/search.py`.

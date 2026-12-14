@@ -81,10 +81,13 @@ class ApiClient:
         except httpx.HTTPError:
             pass
 
-    def ask(self, question: str, mode: str, include_trace: bool = False, session_id: str | None = None) -> dict:
+    def ask(self, question: str, mode: str, include_trace: bool = False, session_id: str | None = None,
+            use_cache: bool = True) -> dict:
         """{"response": {...}} ou {"error": {"code", "message", "phase", "retry_after", "http_status", "request_id"}}."""
         rid = uuid.uuid4().hex
         body = {"question": question, "mode": mode, "include_excerpts": True, "include_trace": include_trace}
+        if not use_cache:
+            body["use_cache"] = False
         if session_id:
             body["session_id"] = session_id
         try:
@@ -366,8 +369,9 @@ def main() -> None:
     ss.setdefault("messages", [])
     client: ApiClient = ss.client
 
-    def ask_later(question: str) -> None:
+    def ask_later(question: str, use_cache: bool = True) -> None:
         ss.pending = question
+        ss.nocache = not use_cache
 
     @st.dialog("Document source", width="large")
     def page_dialog() -> None:
@@ -471,6 +475,7 @@ def main() -> None:
     question = (prompt or ss.pop("pending", None) or "").strip()
     if question:
         mode = ss.get("mode") or "v5"
+        use_cache = not ss.pop("nocache", False)
         ss.messages.append({"role": "user", "content": question, "mode": mode})
         with st.chat_message("user", avatar=":material/person:"):
             st.markdown(f'<div class="question">{esc(question)}</div>', unsafe_allow_html=True)
@@ -480,10 +485,11 @@ def main() -> None:
                 if ss.get("ctx", True):
                     sid = ss.get("session_id") or client.create_session()
                     ss.session_id = sid
-                result = client.ask(question, mode, bool(ss.get("trace")), session_id=sid)
+                result = client.ask(question, mode, bool(ss.get("trace")), session_id=sid, use_cache=use_cache)
                 if sid and result.get("error", {}).get("code") == "session_not_found":  # session expiree cote API
                     ss.session_id = client.create_session()
-                    result = client.ask(question, mode, bool(ss.get("trace")), session_id=ss.session_id)
+                    result = client.ask(question, mode, bool(ss.get("trace")), session_id=ss.session_id,
+                                        use_cache=use_cache)
         ss.messages.append({"role": "assistant", "question": question, "mode": mode} | result)
         st.rerun()
 
@@ -499,11 +505,17 @@ def render_response(st, ss, m: dict, i: int, last: bool, ask_later, page_dialog)
     cited = [s for s in r["sources"] if s["cited"]]
     t, u, system = r["timings_ms"], r["usage"], r["system"]
     n = len(cited)
+    cache = r.get("cache") or {}
     if line := interpretation(r.get("context")):
         st.markdown(line, unsafe_allow_html=True)
+    hit = f' · déjà calculée il y a {duration(max(1, cache["age_s"] or 0))}' if cache.get("hit") else ""
     st.markdown(f'<div class="verdict"><span class="state {tone}"><span class="sq"></span>{label}</span>'
                 f'<span>{MODES[system["mode"]]} · {fmt_ms(t["total_ms"])} · '
-                f'{n} source{"s" if n > 1 else ""} citée{"s" if n > 1 else ""}</span></div>', unsafe_allow_html=True)
+                f'{n} source{"s" if n > 1 else ""} citée{"s" if n > 1 else ""}{hit}</span></div>', unsafe_allow_html=True)
+    if cache.get("hit") and last:  # question autonome : un nouveau calcul ne depend pas de l'etat de la session
+        st.button("Recalculer", key=f"recompute_{i}", icon=":material/refresh:", on_click=ask_later,
+                  args=((r.get("context") or {}).get("question") or m["question"], False),
+                  help="Réponse reprise du cache : relance la recherche et la génération.")
     if r["status"] in ("answer", "partial"):
         st.markdown(md(r["answer"]))
     if r["status"] == "partial" and r["reason"]:

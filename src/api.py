@@ -71,6 +71,7 @@ class AskRequest(BaseModel):
     session_id: Annotated[str, StringConstraints(pattern=SESSION_ID)] | None = Field(
         None, description="Session créée par POST /sessions : le message est interprété dans le contexte de la "
                           "conversation avant le RAG. Sans session : question traitée seule (baseline).")
+    use_cache: bool = Field(True, description="Faux : recalcul complet de la réponse, qui remplace l'entrée du cache.")
 
 
 class Citation(BaseModel):
@@ -114,6 +115,23 @@ class SystemInfo(BaseModel):
     baseline: str
     model: str
     prompt: str = Field(description="Empreinte du prompt système du générateur.")
+
+
+class CacheInfo(BaseModel):
+    hit: bool = Field(description="Vrai : réponse déjà calculée pour la même question autonome, le même mode et le "
+                                  "même pipeline ; aucun appel LLM.")
+    age_s: int | None = Field(None, description="Âge de l'entrée, en secondes (si hit).")
+
+
+class CacheHealth(BaseModel):
+    enabled: bool
+    store: str | None = None
+    entries: int = 0
+    max_entries: int | None = None
+    ttl_s: int | None = None
+    fingerprint: str | None = Field(None, description="Empreinte courte du pipeline (code, modèles, réglages, index).")
+    answers: dict = Field(default_factory=dict, description="Succès, échecs, stockages, refus, évictions, expirations.")
+    retrieval: dict | None = None
 
 
 class TaskUsage(BaseModel):
@@ -162,6 +180,8 @@ class AskResponse(BaseModel):
     trace: dict | None = Field(None, description="Si include_trace : étapes du graphe (steps) et budget (adaptive).")
     context: ContextInfo | None = Field(None, description="Interprétation du message dans la session (si session_id). "
                                                           "usage ne compte que le RAG ; le client secondaire est dans context.llm.")
+    cache: CacheInfo | None = Field(None, description="Cache des réponses (absent s'il est désactivé). Sur un succès, "
+                                                      "usage est à 0 et timings_ms donne la durée réelle.")
 
 
 class SessionCreated(BaseModel):
@@ -234,6 +254,7 @@ class HealthResponse(BaseModel):
     llm: LLMState
     queue: QueueState
     context: ContextHealth | None = None
+    cache: CacheHealth | None = None
 
 
 # ---------- documentation OpenAPI ----------
@@ -381,7 +402,7 @@ def error_response(e: ApiError) -> JSONResponse:
 # ---------- conversion de la sortie du RAG ----------
 
 def to_response(out: dict, req: AskRequest, request_id: str, system: dict, excerpts: dict | None,
-                queue_ms: float, total_ms: float, context: dict | None = None) -> AskResponse:
+                queue_ms: float, total_ms: float, context: dict | None = None, cache: dict | None = None) -> AskResponse:
     """Leve ApiError(500, inconsistent_output) si une citation ne correspond pas, label ET chunk, a un extrait."""
     from .rag import DOCUMENTS
 
@@ -421,7 +442,7 @@ def to_response(out: dict, req: AskRequest, request_id: str, system: dict, excer
                            llm_ms=round(timings.get("llm", 0.0), 1), total_ms=round(total_ms, 1)),
         system=SystemInfo(mode=req.mode, baseline=BASELINE, model=out.get("model") or system["model"], prompt=system["prompt"]),
         trace={"steps": out.get("trace", []), "adaptive": adaptive} if req.include_trace else None,
-        context=ContextInfo(**context) if context else None)
+        context=ContextInfo(**context) if context else None, cache=CacheInfo(**cache) if cache else None)
 
 
 # ---------- pages des PDF ----------
@@ -450,6 +471,11 @@ class Backend:
         self.llm = None
         self.ctx_llm = None
         self.pdf_lock = threading.Lock()  # PyMuPDF n'est pas fait pour plusieurs threads
+        from .cache import MemoryStore
+        from .config import CACHE_ENABLED, CACHE_TTL_S, RETRIEVAL_CACHE_MAX
+
+        self.retrieval_store = MemoryStore(RETRIEVAL_CACHE_MAX, CACHE_TTL_S) if CACHE_ENABLED else None
+        self._fingerprint = None
 
     def load(self) -> dict:
         """Chargement unique et prechauffage (appele une fois, dans le thread de calcul)."""
@@ -469,11 +495,41 @@ class Backend:
 
         if self.llm is None:  # une seule instance : le limiteur garde ses compteurs entre les requetes
             self.llm = get_llm("gemini", GEMINI_MODEL)
+        retrieve = None
+        if self.retrieval_store is not None:  # injection par les points d'entree existants : pipelines inchanges
+            from . import search
+            from .cache import CachedRetrieve
+
+            retrieve = CachedRetrieve(search.retrieve, self.retrieval_store, self.fingerprint())
         if mode == "v4":
             from .rag import answer
-        else:
-            from .graph import answer
-        return answer(question, llm=self.llm)
+
+            return answer(question, llm=self.llm, retrieve_fn=retrieve)
+        from .graph import Deps, answer
+
+        return answer(question, llm=self.llm, deps=Deps(retrieve=retrieve) if retrieve else None)
+
+    def fingerprint(self) -> str:
+        """Empreinte du pipeline : code, modeles, prompt, reglages et index (nombre de documents). Calculee une fois."""
+        if self._fingerprint is None:
+            from . import config as c
+            from .cache import pipeline_fingerprint
+            from .search import _client, index_name
+
+            es = _client()
+            names = {"bgem3": index_name("bgem3"), "tables": index_name("tables")}
+            settings = {k: getattr(c, k) for k in (
+                "GEMINI_MODEL", "BGEM3_MODEL", "BGEM3_REVISION", "RERANK_MODEL", "RERANK_REVISION", "RERANK_MAX_LEN",
+                "RERANK_ENABLED", "RERANK_DEPTH", "RETRIEVAL_CANDIDATES", "RRF_K", "TABLE_RETRIEVER", "TABLE_QUOTA",
+                "RAG_TOP_K", "RAG_MAX_OUTPUT_TOKENS", "RAG_WEAK_RERANK_SCORE", "NUMERIC_CHECK", "RAG_PROMPT",
+                "RAG_ADAPTIVE")} | {"system": self.system(), "indexes": {
+                    k: {"name": n, "count": es.count(index=n)["count"]} for k, n in names.items()}}
+            self._fingerprint = pipeline_fingerprint(settings)
+        return self._fingerprint
+
+    def retrieval_cache_state(self) -> dict | None:
+        s = self.retrieval_store
+        return None if s is None else {"entries": s.count(), "max_entries": s.max_entries} | dict(s.stats)
 
     def excerpts(self, ids: list[str]) -> dict[str, str]:
         """Texte exact transmis au generateur (champ "chunk", comme eval.rag_eval.fetch_chunks)."""
@@ -622,12 +678,32 @@ def context_info(sess, res: dict, turn: int) -> dict:
 
 
 def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MAX_WAITING, preload: bool = PRELOAD,
-               sessions=None) -> FastAPI:
+               sessions=None, answer_cache="config") -> FastAPI:
+    """answer_cache : "config" = selon CACHE_ENABLED et CACHE_STORE ; None = desactive ; ou un magasin (tests)."""
+    from . import cache as kc
     from . import conversation as cv
+    from . import config as cfg
     from .config import CONTEXT_HISTORY_TOKENS
     from .sessions import SessionStore
 
     backend = backend or Backend()
+    if answer_cache == "config":
+        answer_cache = (kc.make_store(cfg.CACHE_STORE, cfg.CACHE_PATH, cfg.CACHE_MAX_ENTRIES, cfg.CACHE_TTL_S)
+                        if cfg.CACHE_ENABLED else None)
+    fingerprint_fn = getattr(backend, "fingerprint", lambda: "sans-empreinte")
+    retrieval_state = getattr(backend, "retrieval_cache_state", lambda: None)
+    fp_box: dict = {}
+
+    def fingerprint() -> str | None:
+        """None si l'empreinte ne peut pas etre calculee (ex. Elasticsearch injoignable) : cache ignore."""
+        if "fp" not in fp_box:
+            try:
+                fp_box["fp"] = fingerprint_fn()
+            except Exception as e:
+                log.warning("empreinte du pipeline indisponible : cache ignoré", extra={"fields": {"error": type(e).__name__}})
+                return None
+        return fp_box["fp"]
+
     sessions = sessions or SessionStore()
     ctx_llm = getattr(backend, "context_llm", lambda: None)  # les faux RAG des tests n'ont pas de client secondaire
     ctx_cues = getattr(backend, "cues", None)
@@ -724,6 +800,42 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
             raise ApiError(503, "not_ready", why, retry_after=5)
         system.update(system or backend.system())
         ticket = {"abandoned": False}
+        fp = fingerprint() if answer_cache is not None else None
+        info["cache_hit"] = False
+
+        def lookup(question: str):
+            if fp is None or not req.use_cache:
+                return None
+            return answer_cache.get(kc.answer_key(req.mode, question, fp))
+
+        def store(question: str, out: dict) -> None:
+            """Seules les sorties du pipeline valides (citations coherentes) sont stockees ; jamais une erreur."""
+            if fp is None or out.get("status") not in kc.CACHEABLE_STATUSES:
+                return
+            try:
+                all_excerpts = backend.excerpts([s["chunk_id"] for s in out.get("retrieved", [])])
+                to_response(out, req, "", system, all_excerpts, 0.0, 0.0)
+                answer_cache.set(kc.answer_key(req.mode, question, fp), {"out": out, "excerpts": all_excerpts})
+            except Exception:
+                answer_cache.stats["skipped"] += 1
+
+        def cached_response(got, queue_ms: float = 0.0, ctx: dict | None = None) -> AskResponse:
+            entry, age = got
+            excerpts = entry["excerpts"] if req.include_excerpts else None
+            resp = to_response(entry["out"], req, request_id_var.get(), system, excerpts, queue_ms,
+                               (time.perf_counter() - t0) * 1000, context=ctx, cache={"hit": True, "age_s": int(age)})
+            resp.usage = Usage(llm_calls=0, input_tokens=0, output_tokens=0)
+            resp.timings_ms.retrieval_ms = resp.timings_ms.llm_ms = 0.0
+            info.update(cache_hit=True, cache_age_s=int(age))
+            return resp
+
+        if req.session_id is None and (got := lookup(req.question)) is not None:  # avant la file, sans quota
+            try:
+                resp = cached_response(got)
+            except Exception as e:
+                raise map_error(e) from None
+            info |= {"rag_status": resp.status, "llm_calls": 0, "sources": len(resp.sources), "claims": len(resp.claims)}
+            return resp
         sess = None
         if req.session_id:
             sess = sessions.get(req.session_id)
@@ -741,11 +853,18 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
                     res = cv.resolve(sess.conv, req.question, llm=ctx_llm(), cues=ctx_cues)
                     question = res["question"]
                     count(res["llm"])
+                got = None
                 if res is not None and res["route"] == "clarification":
                     out = cv.clarify_output(res)
+                elif (got := lookup(question)) is not None:  # meme question deja calculee (ex. doublon en file)
+                    out = got[0]["out"]
                 else:
                     out = backend.answer(question, req.mode)
-                excerpts = backend.excerpts([s["chunk_id"] for s in out.get("retrieved", [])]) if req.include_excerpts else None
+                    store(question, out)
+                if got is not None:
+                    excerpts = got[0]["excerpts"] if req.include_excerpts else None
+                else:
+                    excerpts = backend.excerpts([s["chunk_id"] for s in out.get("retrieved", [])]) if req.include_excerpts else None
                 ctx = None
                 if sess is not None and not ticket["abandoned"]:  # l'etat n'avance que si la reponse est rendue
                     turn = cv.record(sess.conv, req.question, res, out)
@@ -754,7 +873,7 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
                 if ticket["abandoned"]:
                     log.info("calcul abandonné terminé", extra={"fields": {
                         "rag_status": out.get("status"), "run_ms": round((time.perf_counter() - started) * 1000, 1)}})
-                return out, excerpts, (started - t0) * 1000, ctx
+                return out, excerpts, (started - t0) * 1000, ctx, got
             finally:
                 if sess is not None:
                     sess.lock.release()
@@ -786,9 +905,13 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
             raise ApiError(504, "timeout", f"délai de {delay} dépassé pendant le calcul : il se termine sans être renvoyé",
                            phase="calcul")
         try:
-            out, excerpts, queue_ms, ctx = fut.result()
-            resp = to_response(out, req, request_id_var.get(), system, excerpts, queue_ms, (time.perf_counter() - t0) * 1000,
-                               context=ctx)
+            out, excerpts, queue_ms, ctx, got = fut.result()
+            if got is not None:
+                resp = cached_response(got, queue_ms, ctx)
+            else:
+                resp = to_response(out, req, request_id_var.get(), system, excerpts, queue_ms,
+                                   (time.perf_counter() - t0) * 1000, context=ctx,
+                                   cache={"hit": False} if fp is not None else None)
         except Exception as e:
             raise map_error(e) from None
         info |= {"rag_status": resp.status, "queue_ms": resp.timings_ms.queue_ms, "llm_calls": resp.usage.llm_calls,
@@ -852,6 +975,14 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
             raise ApiError(404, "page_not_found", f"page {page} absente de {document}") from None
         return Response(png, media_type="image/png", headers={"X-Page-Count": str(count), "Cache-Control": "private, max-age=3600"})
 
+    def cache_health() -> CacheHealth:
+        if answer_cache is None:
+            return CacheHealth(enabled=False, retrieval=retrieval_state())
+        fp = fp_box.get("fp")  # pas de calcul ici : /health reste rapide
+        return CacheHealth(enabled=True, store=answer_cache.kind, entries=answer_cache.count(),
+                           max_entries=answer_cache.max_entries, ttl_s=int(answer_cache.ttl_s),
+                           fingerprint=fp[:12] if fp else None, answers=dict(answer_cache.stats), retrieval=retrieval_state())
+
     @app.get("/health", response_model=HealthResponse, responses={503: {"model": HealthResponse}}, tags=["Service"],
              summary="État du service", description="Serveur, modèles, Elasticsearch, clé et compteur local. Aucun appel à Gemini.")
     def health():
@@ -864,7 +995,8 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
                            queue=QueueState(**runner.state()),
                            context=ContextHealth(sessions=sessions.count(), store="memory",
                                                  history_budget_tokens=CONTEXT_HISTORY_TOKENS, client=ctx_state(),
-                                                 tasks={k: dict(v) for k, v in ctx_stats.items()}))
+                                                 tasks={k: dict(v) for k, v in ctx_stats.items()}),
+                           cache=cache_health())
         return JSONResponse(h.model_dump(), status_code=200 if status == "ok" else 503)
 
     return app

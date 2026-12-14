@@ -326,3 +326,12 @@ def test_interpretation_line():
     assert ui.interpretation(None) == "" and ui.interpretation({"route": "autonome", "question": "q", "changes": []}) == ""
     line = ui.interpretation({"route": "llm", "question": "Pourquoi <b>?", "changes": ["reformulée par le modèle"]})
     assert "Pourquoi &lt;b&gt;?" in line and "reformulée par le modèle" in line
+
+
+def test_cached_answer_is_marked_and_can_be_recomputed():
+    fake = SessionFake()
+    at = ask(run_app(api_client(fake)))
+    at = ask(at)
+    assert len(fake.questions) == 1 and "déjà calculée" in texts(at)
+    at.button(key="recompute_3").click().run()
+    assert len(fake.questions) == 2 and at.session_state["messages"][-1]["response"]["cache"]["hit"] is False

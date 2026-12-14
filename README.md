@@ -22,7 +22,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite : tests avec des faux, et test de bout en bout local (4 statuts, v4 et v5) |
 | 5 · Interface Streamlit (`ui/app.py`), via l'API uniquement | faite : tests avec une API à RAG factice |
 | 5 · Context engineering : conversations multi-tours (`src/conversation.py`, [conception](docs/context_engineering.md), [évaluation hors ligne](results/conversation_dev.md)) | fait : sessions en mémoire, règles, reformulation et compression par client Gemini secondaire (`CONTEXT_API_KEY`), tests avec clients factices ; mesures avec le LLM à faire |
-| 6 · Caching applicatif ([proposition](docs/caching.md)) | proposition à valider (cache exact des réponses et de la recherche, sans cache sémantique), pas de code |
+| 6 · Caching applicatif (`src/cache.py`, [conception](docs/caching.md)) | fait : cache exact des réponses (API, avant la file, invalidé par l'empreinte du pipeline) et de la recherche (2,7 s → 0,05 ms), sans cache sémantique ; tests hors ligne |
 | 5 · MCP | à faire |
 | 6 · README final | à faire |
 
@@ -118,7 +118,7 @@ Airbus faisait partie de la sélection d'origine, mais ne publie plus de documen
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env    # puis renseigner ANTHROPIC_API_KEY
+cp .env.example .env    # puis renseigner GEMINI_API_KEY (générateur) et CONTEXT_API_KEY (contexte conversationnel)
 ```
 
 Placer les cinq PDF dans `data/pdfs/`, puis :
@@ -154,6 +154,8 @@ curl -s localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": 
 `POST /ask` renvoie le statut (`answer`, `partial`, `abstain`, `clarify`), la réponse, les affirmations avec leurs citations et les extraits (`mode` : `v5` par défaut ou `v4` ; options `include_excerpts`, `include_trace`). Une question calculée à la fois, 4 en attente, délai de 90 s (`API_TIMEOUT_S`, attente comprise). `GET /documents/{document}/pages/{page}` renvoie une page d'un DEU en PNG (avec `highlight` pour surligner un passage). Contrats et choix : [`docs/api_architecture.md`](docs/api_architecture.md).
 
 **Conversations** : `POST /sessions` ouvre une session (en mémoire, 2 h d'inactivité). Avec `session_id` dans `/ask`, une question de suite (« Et pour LVMH ? ») est réécrite en question autonome avant la recherche : règles déterministes d'abord, client Gemini secondaire (`CONTEXT_API_KEY`, `CONTEXT_MODEL`) sinon. La réponse indique la question envoyée et la route dans `context`. Les anciennes réponses ne servent jamais de preuve ; au-delà de 4 000 tokens d'historique (`CONTEXT_HISTORY_TOKENS`), les tours anciens sont résumés. Conception : [`docs/context_engineering.md`](docs/context_engineering.md).
+
+**Cache** : une question autonome déjà calculée (même mode, même pipeline) est servie sans appel LLM, même si la file est pleine ; `use_cache: false` force le recalcul. Toute modification du code, des modèles, des réglages ou des index invalide le cache. Conception : [`docs/caching.md`](docs/caching.md).
 
 ## Interface
 

@@ -92,6 +92,7 @@ class Fake:
 
 
 def client(fake=None, **kw):
+    kw.setdefault("answer_cache", None)  # cache teste a part (section cache)
     return TestClient(api.create_app(fake or Fake(), preload=kw.pop("preload", False), **kw))
 
 
@@ -359,7 +360,7 @@ def test_health_reports_load_failure():
 
 def test_one_computation_at_a_time():
     fake = Fake(delay=0.05)
-    app = api.create_app(fake, preload=False)
+    app = api.create_app(fake, preload=False, answer_cache=None)
 
     async def main():
         async with async_client(app) as c:
@@ -374,7 +375,7 @@ def test_one_computation_at_a_time():
 def test_full_queue_gives_503_busy():
     gate = threading.Event()
     fake = Fake(gate=gate)
-    app = api.create_app(fake, preload=False, max_waiting=4)
+    app = api.create_app(fake, preload=False, max_waiting=4, answer_cache=None)
     runner = app.state.runner
 
     async def main():
@@ -395,7 +396,7 @@ def test_full_queue_gives_503_busy():
 def test_timeout_during_computation_keeps_the_slot(logs):
     gate = threading.Event()
     fake = Fake(gate=gate)
-    app = api.create_app(fake, preload=False, timeout_s=0.3)
+    app = api.create_app(fake, preload=False, timeout_s=0.3, answer_cache=None)
     runner = app.state.runner
 
     async def main():
@@ -423,7 +424,7 @@ def test_timeout_during_computation_keeps_the_slot(logs):
 def test_timeout_in_queue_never_computes():
     gate = threading.Event()
     fake = Fake(gate=gate)
-    app = api.create_app(fake, preload=False, timeout_s=0.3)
+    app = api.create_app(fake, preload=False, timeout_s=0.3, answer_cache=None)
 
     async def main():
         async with async_client(app) as c:
@@ -439,7 +440,7 @@ def test_timeout_in_queue_never_computes():
 def test_client_disconnect_keeps_running_computation_and_drops_waiting_one():
     gate = threading.Event()
     fake = Fake(gate=gate)
-    app = api.create_app(fake, preload=False)
+    app = api.create_app(fake, preload=False, answer_cache=None)
     runner = app.state.runner
 
     async def main():
@@ -511,7 +512,7 @@ def test_openapi_documents_contracts():
     assert set(ask_op["responses"]["503"]["content"]["application/json"]["examples"]) == {
         "busy", "not_ready", "llm_unavailable", "search_unavailable"}
     props = spec["components"]["schemas"]["AskRequest"]["properties"]
-    assert set(props) == {"question", "mode", "include_excerpts", "include_trace", "session_id"}
+    assert set(props) == {"question", "mode", "include_excerpts", "include_trace", "session_id", "use_cache"}
     assert {"/sessions", "/sessions/{session_id}"} <= set(spec["paths"])
     assert "get" in spec["paths"]["/health"] and "HealthResponse" in spec["components"]["schemas"]
     assert "image/png" in spec["paths"]["/documents/{document}/pages/{page}"]["get"]["responses"]["200"]["content"]
@@ -622,3 +623,128 @@ def test_health_reports_context_without_calls():
     h = c.get("/health").json()["context"]
     assert h["sessions"] == 1 and h["store"] == "memory" and h["history_budget_tokens"] == 4000
     assert h["client"]["key_configured"] is False and h["tasks"]["rewrite"]["calls"] == 0
+
+
+# ---------- cache des reponses ----------
+
+def cached_client(fake=None, store=None, **kw):
+    fake = fake or Fake()
+    return fake, client(fake, answer_cache=store if store is not None else api_cache(), **kw)
+
+
+def api_cache():
+    from src.cache import MemoryStore
+    return MemoryStore()
+
+
+def test_cache_hit_returns_the_same_answer_without_rag_call():
+    fake, c = cached_client()
+    r1 = ask(c, include_excerpts=True).json()
+    r2 = ask(c, "  Quel est le montant des ventes de LVMH en 2025 ? ", include_excerpts=True).json()
+    assert len(fake.calls) == 1 and r1["cache"] == {"hit": False, "age_s": None} and r2["cache"]["hit"] is True
+    assert {k: r2[k] for k in ("status", "answer", "claims", "sources", "companies")} == \
+        {k: r1[k] for k in ("status", "answer", "claims", "sources", "companies")}
+    assert r2["usage"] == {"llm_calls": 0, "input_tokens": 0, "output_tokens": 0}
+    assert r2["timings_ms"]["llm_ms"] == 0 and r2["request_id"] != r1["request_id"]
+    assert ask(c).json()["sources"][0]["excerpt"] is None  # options de la requete, pas de l'entree
+
+
+def test_cache_key_mode_question_and_bypass():
+    fake, c = cached_client()
+    ask(c)
+    assert ask(c, mode="v4").json()["cache"]["hit"] is False
+    assert ask(c, "Quel est le montant des ventes de LVMH en 2024 ?").json()["cache"]["hit"] is False
+    assert ask(c, use_cache=False).json()["cache"]["hit"] is False
+    assert len(fake.calls) == 4 and ask(c).json()["cache"]["hit"] is True
+
+
+def test_errors_and_inconsistent_outputs_are_never_stored():
+    def boom():
+        raise QuotaExceeded("plein")
+    fake, c = cached_client()
+    fake.raise_fn = boom
+    assert ask(c).status_code == 429
+    fake.raise_fn = None
+    bad = rag_out()
+    bad["claims"][0]["sources"] = [{"label": "S3", "chunk_id": "x"}]
+    fake.out = bad
+    assert ask(c).status_code == 500 and ask(c).status_code == 500
+    fake.out = rag_out()
+    assert ask(c).json()["cache"]["hit"] is False and len(fake.calls) == 4
+
+
+@pytest.mark.parametrize("status", ["partial", "abstain", "clarify"])
+def test_pipeline_statuses_are_stored(status):
+    fake, c = cached_client(Fake(rag_out(status)))
+    ask(c)
+    assert ask(c).json()["cache"]["hit"] is True and len(fake.calls) == 1
+
+
+def test_fingerprint_change_invalidates():
+    store = api_cache()
+
+    class Fp(Fake):
+        def __init__(self, fp):
+            super().__init__()
+            self.fp = fp
+
+        def fingerprint(self):
+            return self.fp
+    a, b = Fp("v1"), Fp("v2")
+    ask(client(a, answer_cache=store))
+    assert ask(client(b, answer_cache=store)).json()["cache"]["hit"] is False
+    assert ask(client(Fp("v1"), answer_cache=store)).json()["cache"]["hit"] is True
+
+
+def test_fingerprint_failure_disables_the_cache_for_the_request():
+    class Broken(Fake):
+        def fingerprint(self):
+            raise ConnectionError("es")
+    fake, c = cached_client(Broken())
+    assert ask(c).json()["cache"] is None and ask(c).json()["cache"] is None and len(fake.calls) == 2
+
+
+def test_hit_is_served_while_the_queue_is_full_and_duplicates_compute_once():
+    gate = threading.Event()
+    fake = Fake(gate=gate)
+    store = api_cache()
+    app = api.create_app(fake, preload=False, max_waiting=2, answer_cache=store)
+    runner = app.state.runner
+
+    async def main():
+        async with async_client(app) as c:
+            gate.set()
+            await c.post("/ask", json={"question": "Quelle est la dette de Safran ?"})
+            gate.clear()
+            first = [asyncio.create_task(c.post("/ask", json=Q)) for _ in range(3)]  # 3 identiques : 1 calcul
+            await await_until(lambda: runner.state() == {"running": 1, "waiting": 2, "max_waiting": 2})
+            busy = await c.post("/ask", json={"question": "Autre question sur LVMH ?"})
+            hit = await c.post("/ask", json={"question": "Quelle est la dette de Safran ?"})
+            gate.set()
+            return busy, hit, await asyncio.gather(*first)
+    busy, hit, rs = asyncio.run(main())
+    assert busy.status_code == 503 and hit.status_code == 200 and hit.json()["cache"]["hit"] is True
+    assert [r.status_code for r in rs] == [200] * 3 and sorted(r.json()["cache"]["hit"] for r in rs) == [False, True, True]
+    assert len(fake.calls) == 2
+
+
+def test_session_follow_up_hits_the_cache_and_records_the_turn():
+    fake, c = cached_client()
+    ask(c, "Quelle est la marge opérationnelle de LVMH en 2025 ?")
+    sid = new_session(c)
+    ask(c, "Quelle est la marge opérationnelle de Safran en 2025 ?", session_id=sid)
+    r = ask(c, "Et pour LVMH ?", session_id=sid).json()
+    assert r["cache"]["hit"] is True and r["context"]["turn"] == 2 and len(fake.calls) == 2
+    assert c.get(f"/sessions/{sid}").json()["state"]["companies"] == ["LVMH"]
+
+
+def test_cache_logs_and_health(logs):
+    fake, c = cached_client()
+    ask(c)
+    ask(c)
+    line = [x for x in logs() if x.get("path") == "/ask"][-1]
+    assert line["cache_hit"] is True and "cache_age_s" in line and "LVMH" not in json.dumps(logs(), ensure_ascii=False)
+    h = c.get("/health").json()["cache"]
+    assert h["enabled"] and h["store"] == "memory" and h["entries"] == 1
+    assert h["answers"]["hits"] == 1 and h["answers"]["stores"] == 1 and h["fingerprint"]
+    assert client().get("/health").json()["cache"]["enabled"] is False

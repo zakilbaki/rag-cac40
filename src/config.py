@@ -16,7 +16,7 @@ RESULTS_DIR = ROOT / "results"
 ANSWER_MODEL = os.getenv("ANSWER_MODEL", "claude-sonnet-5-5")
 
 # Generation (etape 5) : fournisseur interchangeable, voir src/llm.py.
-# Les cles (GEMINI_API_KEY, ANTHROPIC_API_KEY) restent dans .env, lues par src/llm.py seulement.
+# Les cles (GEMINI_API_KEY, CONTEXT_API_KEY ; ANTHROPIC_API_KEY pour le fournisseur historique) restent dans .env, lues par src/llm.py seulement.
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini")  # gemini | claude
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")  # generation
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", "gemini-3.1-flash-lite")  # juge de l'evaluation
@@ -45,6 +45,15 @@ CONTEXT_RAW_MAX_TURNS = int(os.getenv("CONTEXT_RAW_MAX_TURNS", "50"))  # histori
 CONTEXT_RAW_MAX_CHARS = int(os.getenv("CONTEXT_RAW_MAX_CHARS", "200000"))
 SESSION_TTL_S = int(os.getenv("SESSION_TTL_S", "7200"))  # sessions en memoire, sans persistance
 SESSION_MAX = int(os.getenv("SESSION_MAX", "500"))
+
+# Caching applicatif (docs/caching.md, src/cache.py) : caches exacts des reponses (API) et de la recherche, invalides
+# par l'empreinte du pipeline. Jamais utilise par les evaluations.
+CACHE_ENABLED = os.getenv("CACHE_ENABLED", "true").lower() in ("1", "true", "yes")
+CACHE_STORE = os.getenv("CACHE_STORE", "memory")  # memory | sqlite
+CACHE_PATH = ROOT / ".cache" / "app" / "answers.sqlite"  # hors git, si CACHE_STORE=sqlite
+CACHE_TTL_S = int(os.getenv("CACHE_TTL_S", str(7 * 86400)))
+CACHE_MAX_ENTRIES = int(os.getenv("CACHE_MAX_ENTRIES", "1000"))
+RETRIEVAL_CACHE_MAX = int(os.getenv("RETRIEVAL_CACHE_MAX", "256"))
 
 # Tarifs Haiku 5.5, en dollars par million de tokens, pour un prompt
 # d'au plus 100 000 tokens. Au-dela, l'entree passe a 0,50 et la sortie a
