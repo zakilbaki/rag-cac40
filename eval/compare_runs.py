@@ -106,6 +106,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run_a")
     ap.add_argument("run_b")
+    ap.add_argument("--note", default="Mêmes générations et mêmes contextes (cache) ; seuls le prompt du juge et "
+                    "l'annotation u-sch-19 changent.", help="ce qui differe entre les deux runs")
     args = ap.parse_args()
     ra = json.loads((ev.OUT / args.run_a / "metrics.json").read_text(encoding="utf-8"))
     rb = json.loads((ev.OUT / args.run_b / "metrics.json").read_text(encoding="utf-8"))
@@ -113,8 +115,7 @@ def main() -> None:
         if "by_level" not in r:
             r["by_level"] = by_level(name)
     L = [f"# Comparaison `{args.run_a}` / `{args.run_b}`", "",
-         "Mêmes générations et mêmes contextes (cache) ; seuls le prompt du juge et l'annotation u-sch-19 changent. "
-         "Métriques indicatives : pas de validation humaine.", "", "## Global", ""]
+         f"{args.note} Métriques indicatives : pas de validation humaine.", "", "## Global", ""]
     L += table(ra["metrics"], rb["metrics"], args.run_a, args.run_b)
     for s in ev.SETS:
         if s in ra.get("by_set", {}) and s in rb.get("by_set", {}):

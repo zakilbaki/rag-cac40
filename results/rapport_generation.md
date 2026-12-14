@@ -102,3 +102,38 @@ Détail : `results/rag_eval/gen_tables/report.md`, colonne Q2_v2.
 
 Prochaine étape proposée : Q2 + v2 sur les 178 questions (appels API), pour vérifier l'absence de régression
 (abstention sur les 22 questions sans réponse, clarifications, Faithfulness) avant d'activer v2 par défaut.
+
+## 5. Contrôle sur les 200 questions de développement : Q2 + v2 contre full_v3
+
+Run `results/rag_eval/q2_v2/` : `TABLE_RETRIEVER=true`, `RAG_PROMPT=v2`, `NUMERIC_CHECK=v2`, juge v3, oracle non relancé.
+Les 40 générations Q2_v2 et leurs jugements sont repris (`eval/reuse_gens.py`) : retrieval en direct strictement
+identique (mêmes 10 chunks, même ordre, mêmes sociétés) et même configuration de génération, 40 / 40.
+Détail : `paired_full_v3_q2_v2.md` (écarts appariés) et `comparison_full_v3_q2_v2.md` (par jeu et catégorie).
+
+| Métrique (200 questions) | full_v3 | q2_v2 | écart [IC 95 %] |
+|---|---|---|---|
+| Correctness (faits) | 95 % | 98 % | +3 pts [−0 ; +7] |
+| Correctness (questions) | 94 % | 96 % | +2 pts [−1 ; +6] |
+| Completeness (A) | 68 % | 75 % | +6 pts [−0 ; +13] |
+| Faithfulness | 99 % | 99 % | −1 pt [−3 ; +1] |
+| Citation Recall / Precision | 99 % / 86 % | 100 % / 90 % | +1 / +3 pts |
+| Abstention Recall (U) | 100 % (22 / 22) | 95 % (21 / 22) | −5 pts [−15 ; +0] |
+| Abstention Precision | 65 % | 77 % | +12 pts [−2 ; +28] |
+| Abstentions à tort (A) | 12 | 6 | |
+| Clarifications justifiées / injustifiées | 21 / 7 | 24 / 8 | |
+| Latence retrieval + LLM, médiane | 3,7 s | 4,7 s | retrieval +0,5 s (index tableaux), LLM +0,2 s |
+| Tokens d'entrée / sortie, moyenne | 5 437 / 227 | 5 700 / 233 | +263 / +6 |
+
+- 15 questions progressent et 6 reculent. Les gains portent sur les abstentions et les omissions visées.
+- Question sans réponse à laquelle le système répond : **tte-17**, en partial. La réponse cite un plafond de prix
+  « essence » à 1,99 €/l et précise que le prix du SP95 n'est pas donné. Ce n'est pas une invention, mais la
+  question demandait une abstention.
+- **Régression identifiée sur 3 questions (sch-02, u-saf-13, u-bnp-06).** La question ne cite aucune société,
+  et les 2 candidats de `cac40_tables` ajoutent une autre société aux extraits. Le modèle répond correctement
+  pour une seule société, mais la règle de clarification du code transforme la réponse en clarification.
+  C'est un effet du retrieval Q2, pas du prompt v2. Deux autres reculs sont des clarifications ou abstentions
+  du modèle (u-sch-07, u-saf-10, u-sch-18) et sont du même ordre que le bruit de génération.
+- Correction possible, ciblée et vérifiable sans API : quand la question ne cite aucune société, ne retenir
+  que les candidats tableaux des sociétés déjà présentes dans le top général.
+- Latence : +1 s en médiane, surtout le retrieval tableaux. La moyenne LLM (+1,1 s) inclut des nouveaux
+  essais après des erreurs 429.
