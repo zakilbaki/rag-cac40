@@ -92,12 +92,21 @@ par un autre LLM n'est pas une validation humaine.
 
 1. Création des questions et des pages de référence (qui écrit : décision ouverte, section 7).
 2. Annotation des faits clés, puis relecture et validation humaine de 100 % des lignes.
-3. Gel du jeu : empreinte, commit et tag `test-set-v1`. Adaptation des outils d'évaluation, sans toucher au
-   système évalué :
-   - option `--annotations` dans `eval/rag_eval.py`, `eval/compare_paired.py` et `eval/compare_runs.py`, qui lisent
-     aujourd'hui `eval/rag_annotations.jsonl` en dur ;
-   - accepter `validated: true` (aujourd'hui seul `"dev_reference"` passe) ;
-   - contrôle de structure sur les identifiants du test (aujourd'hui ceux du dev sont imposés).
+3. Gel du jeu : empreinte, commit et tag `test-set-v1`. Les outils d'évaluation sont prêts (2026-12-14), sans
+   changement du système évalué ni des sorties du dev :
+   - `--annotations question/test_annotations.jsonl` pour `eval/rag_eval.py`, `eval/compare_paired.py` et
+     `eval/compare_runs.py` ;
+   - l'évaluation n'accepte que `validated: "dev_reference"` (dev) ou `validated: true` (validation humaine) ;
+     tout autre valeur, y compris une vérification par un LLM, est refusée ;
+   - `python -m eval.check_rag_annotations --test` contrôle la structure et les preuves sur les identifiants du test ;
+   - les questions `t-` forment leur propre jeu dans les rapports (« jeu de test indépendant ») ;
+   - relecture du juge : la feuille `judge_review.md` tire 30 jugements par strates (graine fixe), pas un tirage
+     simple.
+
+   Commandes prévues (après validation et gel) :
+   `RAG_ADAPTIVE=false python -m eval.rag_eval --run test_v4 --all --annotations question/test_annotations.jsonl`,
+   puis la même avec `--run test_v5` sans `RAG_ADAPTIVE=false`, puis
+   `python -m eval.compare_paired test_v4 test_v5 --annotations question/test_annotations.jsonl`.
 4. Génération v4, puis v5, en direct : `results/rag_eval/test_v4/` et `test_v5/`.
 5. Jugement par le juge v3, avec les mêmes prompts. Un jugement n'est repris entre v4 et v5 que si la réponse
    est identique sur tout ce que lit le juge.

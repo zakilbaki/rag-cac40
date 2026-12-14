@@ -331,3 +331,35 @@ def test_ab_fixed_scope_uses_same_questions_for_all_configs():
     common, all_a = specs[0][1], specs[1][1]
     assert [s["id"] for s in scores["A"] if common(s)] == ["q1"]
     assert [s["id"] for s in scores["B"] if all_a(s)] == ["q1", "q2"]
+
+
+def _run_main(monkeypatch, tmp_path, validated):
+    import sys
+
+    import pytest
+    path = tmp_path / "test_annotations.jsonl"
+    path.write_text(json.dumps({**ann("t-sch-01"), "validated": validated}, ensure_ascii=False) + "\n", encoding="utf-8")
+    monkeypatch.setattr(ev, "OUT", tmp_path / "out")
+    monkeypatch.setattr(ev, "generate", lambda *a, **k: pytest.fail("generation lancee"))
+    monkeypatch.setattr(sys, "argv", ["rag_eval", "--run", "x", "--all", "--annotations", str(path), "--phases", "generate"])
+    return ev.main
+
+
+def test_eval_refuses_test_annotations_not_human_validated(monkeypatch, tmp_path):
+    import pytest
+    for v in (False, "inter_llm", "true"):  # seuls True (humain) et "dev_reference" passent
+        main = _run_main(monkeypatch, tmp_path, v)
+        with pytest.raises(SystemExit, match="non validees"):
+            main()
+
+
+def test_eval_accepts_human_validated_test_annotations(monkeypatch, tmp_path):
+    import pytest
+    main = _run_main(monkeypatch, tmp_path, True)
+    with pytest.raises(pytest.fail.Exception, match="generation lancee"):  # le controle est passe
+        main()
+
+
+def test_test_questions_have_their_own_set():
+    assert ev.question_set("t-bnp-01") == "test" and ev.question_set("u-bnp-01") == "user"
+    assert ev.question_set("bnp-01") == "claude"

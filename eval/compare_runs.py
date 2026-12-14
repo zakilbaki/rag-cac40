@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 
 from eval import rag_eval as ev
 
@@ -51,10 +52,10 @@ def failures(res: dict) -> dict:
     return out
 
 
-def by_level(run: str) -> dict:
+def by_level(run: str, annotations=ev.ANNOTATIONS) -> dict:
     """Metriques par categorie recalculees depuis le cache d'un run (runs anterieurs a cette section)."""
     d = ev.OUT / run
-    anns = {a["id"]: a for a in ev.load_annotations()}
+    anns = {a["id"]: a for a in ev.load_annotations(Path(annotations))}
     gens = {r["id"]: r for r in ev.read_jsonl(d / "generations.jsonl").values()}
     juds = {r["id"]: r for r in ev.read_jsonl(d / "judgments.jsonl").values()}
     return {lvl: ev.compute_metrics({i: a for i, a in anns.items() if ev.question_level(a) == lvl}, gens, juds,
@@ -108,12 +109,13 @@ def main() -> None:
     ap.add_argument("run_b")
     ap.add_argument("--note", default="Mêmes générations et mêmes contextes (cache) ; seuls le prompt du juge et "
                     "l'annotation u-sch-19 changent.", help="ce qui differe entre les deux runs")
+    ap.add_argument("--annotations", default=str(ev.ANNOTATIONS), help="jeu de test : question/test_annotations.jsonl")
     args = ap.parse_args()
     ra = json.loads((ev.OUT / args.run_a / "metrics.json").read_text(encoding="utf-8"))
     rb = json.loads((ev.OUT / args.run_b / "metrics.json").read_text(encoding="utf-8"))
     for r, name in ((ra, args.run_a), (rb, args.run_b)):
         if "by_level" not in r:
-            r["by_level"] = by_level(name)
+            r["by_level"] = by_level(name, args.annotations)
     L = [f"# Comparaison `{args.run_a}` / `{args.run_b}`", "",
          f"{args.note} Métriques indicatives : pas de validation humaine.", "", "## Global", ""]
     L += table(ra["metrics"], rb["metrics"], args.run_a, args.run_b)

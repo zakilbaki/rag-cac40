@@ -33,7 +33,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel
 
-from eval.check_rag_annotations import _found, fact_values, load as load_annotations, load_pages
+from eval.check_rag_annotations import ANNOTATIONS, VALIDATED, _found, fact_values, load as load_annotations, load_pages
 from src.config import GEMINI_MODEL, JUDGE_MODEL, RAG_TOP_K
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -550,7 +550,7 @@ def fmt_boot(b: dict) -> str:
     return f"{b['value']:.0%}{ci} (n = {b['n']})"
 
 
-SETS = {"claude": "questions Claude", "user": "questions utilisateur"}
+SETS = {"claude": "questions Claude", "user": "questions utilisateur", "test": "jeu de test indépendant"}
 
 
 def legacy_pages() -> dict[str, list[int]]:
@@ -564,7 +564,7 @@ def legacy_pages() -> dict[str, list[int]]:
 
 
 def question_set(qid: str) -> str:
-    return "user" if qid.startswith("u-") else "claude"
+    return "test" if qid.startswith("t-") else "user" if qid.startswith("u-") else "claude"
 
 
 LEVELS = ["factuel", "tableau", "contexte", "multi-hop", "non classées"]
@@ -881,6 +881,8 @@ def main() -> None:
     ap.add_argument("--phases", nargs="+", default=["generate", "judge", "oracle", "metrics"],
                     help="generate judge oracle metrics ; agreement = accord humain lu dans judge_review.md")
     ap.add_argument("--oracle-successes", type=int, default=15)
+    ap.add_argument("--annotations", default=str(ANNOTATIONS),
+                    help="fichier d'annotations (jeu de test : question/test_annotations.jsonl)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(name)s : %(message)s")
     for noisy in ("httpx", "httpcore", "google_genai", "elastic_transport", "sentence_transformers"):
@@ -888,8 +890,8 @@ def main() -> None:
 
     from dotenv import load_dotenv
     load_dotenv(ROOT / ".env")
-    all_anns = {a["id"]: a for a in load_annotations()}
-    if any(a["validated"] != "dev_reference" for a in all_anns.values()):
+    all_anns = {a["id"]: a for a in load_annotations(Path(args.annotations))}
+    if any(a["validated"] not in VALIDATED for a in all_anns.values()):
         raise SystemExit("annotations non validees : evaluation refusee")
     ids = PILOT if args.pilot else list(all_anns) if args.all else args.ids
     anns = {i: all_anns[i] for i in ids}

@@ -32,6 +32,12 @@ from src.rag import evaluate, numbers
 ROOT = Path(__file__).resolve().parent.parent
 ANNOTATIONS = ROOT / "eval/rag_annotations.jsonl"
 QUESTIONS = [ROOT / "eval/questions_claude.jsonl", ROOT / "eval/questions_user.jsonl"]
+# jeu de test independant (docs/protocole_eval_finale.md) : relu, jamais utilise pour developper
+TEST_ANNOTATIONS = ROOT / "question/test_annotations.jsonl"
+TEST_QUESTIONS = [ROOT / "question/test_questions.jsonl"]
+# valeurs de "validated" qui autorisent une evaluation : reference de developpement, ou validation humaine (test).
+# Une verification par un autre LLM n'est jamais une validation humaine.
+VALIDATED = ("dev_reference", True)
 EXTRACTED = {"BNP Paribas": "bnpparibas", "LVMH": "lvmh", "Safran": "safran", "Schneider Electric": "schneider",
              "TotalEnergies": "totalenergies"}
 # valeurs coupees, collees ou ecrites en lettres dans le PDF, verifiees a la main (voir les notes)
@@ -81,7 +87,7 @@ def check_structure(rows: list[dict], question_ids: list[str]) -> list[str]:
     errors = []
     ids = [r["id"] for r in rows]
     if sorted(ids) != sorted(question_ids) or len(set(ids)) != len(ids):
-        errors.append("ids differents des questions de developpement")
+        errors.append("ids differents de ceux du fichier de questions")
     for r in rows:
         missing = FIELDS - set(r)
         if missing:
@@ -199,19 +205,22 @@ def report(rows: list[dict]) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--test", action="store_true", help="jeu de test independant (question/) au lieu du dev")
     args = ap.parse_args()
-    rows = load()
-    qids = [json.loads(line)["id"] for path in QUESTIONS for line in path.open(encoding="utf-8")]
+    rows = load(TEST_ANNOTATIONS if args.test else ANNOTATIONS)
+    qids = [json.loads(line)["id"] for path in (TEST_QUESTIONS if args.test else QUESTIONS)
+            for line in path.open(encoding="utf-8")]
     errors = check_structure(rows, qids)
     ev = check_evidence(rows)
     errors += ev or []
     facts = [f for r in rows for f in r["key_facts"]]
     kinds = {t: sum(f["type"] == t for f in facts) for t in BY_TYPE}
     print(f"{len(rows)} questions, {len(facts)} faits {kinds}, {sum(r['ambiguous'] for r in rows)} ambigues, "
-          f"{sum(r['validated'] == 'dev_reference' for r in rows)} validees comme reference de developpement ; "
+          f"{sum(r['validated'] == 'dev_reference' for r in rows)} validees comme reference de developpement, "
+          f"{sum(r['validated'] is True for r in rows)} validees par un humain ; "
           f"preuves {'non verifiees (data/extracted absent)' if ev is None else 'verifiees'}")
     print("\n".join(errors) if errors else "aucun probleme")
-    if args.report:
+    if args.report and not args.test:
         out = ROOT / "docs/annotations_rag_relecture.md"
         out.write_text(report(rows), encoding="utf-8")
         print(f"-> {out.relative_to(ROOT)}")

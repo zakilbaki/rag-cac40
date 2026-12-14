@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from pathlib import Path
 from collections import Counter
 
 from eval import context_ab as ab
@@ -27,8 +28,8 @@ def verdict(s: dict) -> str:
     return f"{s['status']}, {ok}, {s['req_correct']}/{s['n_required']} requis"
 
 
-def report(a: str, b: str) -> str:
-    anns = {x["id"]: x for x in ev.load_annotations()}
+def report(a: str, b: str, annotations=ev.ANNOTATIONS) -> str:
+    anns = {x["id"]: x for x in ev.load_annotations(Path(annotations))}
     (ga, ja), (gb, jb) = load(a), load(b)
     ids = [i for i in anns if i in ga and i in gb]
     sa = [ev.question_scores(anns[i], ga[i], ja.get(i)) for i in ids]
@@ -100,9 +101,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run_a")
     ap.add_argument("run_b")
+    ap.add_argument("--annotations", default=str(ev.ANNOTATIONS), help="jeu de test : question/test_annotations.jsonl")
     args = ap.parse_args()
     out = ev.OUT / args.run_b / f"paired_{args.run_a}_{args.run_b}.md"
-    out.write_text(report(args.run_a, args.run_b), encoding="utf-8")
+    out.write_text(report(args.run_a, args.run_b, args.annotations), encoding="utf-8")
     print(f"-> {out.relative_to(ev.ROOT)}")
 
 

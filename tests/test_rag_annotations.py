@@ -52,3 +52,11 @@ def test_wrong_formula_is_detected():
          "required": True, "unit": "M€", "formula": "a - b", "expected": "10", "tolerance": {"abs": 0.5, "rel": 0.01},
          "operands": [{"name": "a", "value": "30"}, {"name": "b", "value": "15"}]}
     assert any("attendu 10" in e for e in c.check_fact("x", f))
+
+
+def test_structure_checked_against_given_question_ids():
+    from eval import check_rag_annotations as c
+    row = {**c.load()[0], "id": "t-x-01"}
+    row["key_facts"] = [{**f, "id": f"t-x-01#{k}"} for k, f in enumerate(row["key_facts"], 1)]
+    assert c.check_structure([row], ["t-x-01"]) == []
+    assert c.check_structure([row], ["saf-01"]) == ["ids differents de ceux du fichier de questions"]
