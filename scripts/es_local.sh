@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Lance Elasticsearch 8.19.6 sans Docker, depuis le tarball officiel Elastic.
-# A utiliser seulement si Docker n'est pas dispo ; sinon : docker compose up -d
+# Mode natif macOS (recommande : PyTorch garde l'acceleration MPS) ; Docker : voir docs/docker.md.
+# Snapshots (scripts/es_snapshot.sh) dans ES_HOME/snapshots, partages avec le conteneur Elasticsearch.
 #
 #   scripts/es_local.sh start | stop | status
 #
@@ -13,6 +14,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ES_HOME="${ES_HOME:-$ROOT/.es}"
 DIR="$ES_HOME/elasticsearch-$VERSION"
 PIDFILE="$ES_HOME/es.pid"
+SNAPSHOTS="$ES_HOME/snapshots"
 
 case "$(uname -m)" in
   arm64) ARCH=aarch64 ;;
@@ -30,13 +32,15 @@ start() {
     rm "$ES_HOME/es.tar.gz"
   fi
 
+  mkdir -p "$SNAPSHOTS"
   # Memes reglages que docker-compose.yml : noeud unique, securite coupee,
   # 2 Go de heap. Poste de dev, pas de donnees sensibles.
   ES_JAVA_OPTS="-Xms2g -Xmx2g" "$DIR/bin/elasticsearch" -d -p "$PIDFILE" \
     -E discovery.type=single-node \
     -E xpack.security.enabled=false \
     -E xpack.security.enrollment.enabled=false \
-    -E xpack.ml.enabled=false
+    -E xpack.ml.enabled=false \
+    -E path.repo="$SNAPSHOTS"
 
   echo -n "demarrage"
   for _ in $(seq 60); do

@@ -1,0 +1,10 @@
+# Liste blanche : seul ce qui est necessaire aux images entre dans le contexte de construction.
+# Jamais : .env (cles), data/ (PDF, chunks : montes au demarrage), question/ (jeu de test), .cache, .es, .venv.
+*
+!requirements.txt
+!docker/constraints.txt
+!src/
+!ui/
+!.streamlit/
+**/__pycache__
+**/*.pyc

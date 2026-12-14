@@ -9,7 +9,7 @@ pytesseract>=0.3.10
 
 # Etape 1 : Elasticsearch 8.x + vecteurs
 elasticsearch>=8.14,<9
-sentence-transformers>=3.0,<6
+sentence-transformers>=3.0,<7
 
 # Etape 5 : reponses (src/llm.py, Gemini ou Claude)
 google-genai>=3.9,<4

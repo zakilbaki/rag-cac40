@@ -131,7 +131,7 @@ python -m src.chunk      # chunks ~400 tokens -> data/chunks.jsonl
 Lancer Elasticsearch, puis indexer :
 
 ```bash
-docker compose up -d                 # Elasticsearch 8.19.6 sur localhost:9200
+docker compose up -d elasticsearch   # Elasticsearch 8.19.6 sur localhost:9200
 python -m src.index --recreate       # BM25 + vecteurs e5 -> index cac40_raw
 ```
 
@@ -156,6 +156,17 @@ curl -s localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": 
 **Conversations** : `POST /sessions` ouvre une session (en mémoire, 2 h d'inactivité). Avec `session_id` dans `/ask`, une question de suite (« Et pour LVMH ? ») est réécrite en question autonome avant la recherche : règles déterministes d'abord, client secondaire de contextualisation sinon. La réponse indique la question envoyée et la route dans `context`. Les anciennes réponses ne servent jamais de preuve ; au-delà de 16 000 tokens d'historique (`CONTEXT_HISTORY_TOKENS`), les tours anciens sont résumés (`CONTEXT_HISTORY_STRATEGY`, défaut `rolling_summary`). Conception : [`docs/context_engineering.md`](docs/context_engineering.md).
 
 **Cache** : une question autonome déjà calculée (même mode, même pipeline) est servie sans appel LLM, même si la file est pleine ; `use_cache: false` force le recalcul. Toute modification du code, des modèles, des réglages ou des index invalide le cache. Conception : [`docs/caching.md`](docs/caching.md).
+
+## Exécution : Docker ou natif
+
+Deux modes, mêmes API, interface et index ([`docs/docker.md`](docs/docker.md)) :
+
+```bash
+make up && make restore      # Docker : ES, API, interface ; index restaurés depuis .es/snapshots (sans recalcul)
+make down                    # arrêt (index, modèles et caches conservés) ; make rebuild pour reconstruire
+```
+
+Sur Mac, le mode natif (`make native-es`, `make native-api`, `make native-ui`) reste recommandé : PyTorch y utilise MPS, alors que Docker sur macOS calcule sur CPU. Les clés restent dans `.env`, jamais dans les images.
 
 ## Interface
 
@@ -218,7 +229,7 @@ Essai sur le rapport Safran (`python -m src.extract --only safran --ocr`, Tesser
 - **Un seul document par chunk** pour les deux méthodes : le champ `text` (analyseur `french` intégré d'Elasticsearch, donc racines, mots vides et élision) et le champ `vector` (`dense_vector`, 384 dims, similarité cosinus) vivent côte à côte. BM25 et la recherche vectorielle tapent le même index, et RRF n'a qu'à fusionner deux listes d'identifiants.
 - **Préfixes e5 respectés** : `passage: ` à l'indexation, `query: ` à la recherche. C'est dans la carte du modèle, et l'oublier coûte du rappel.
 - **Vecteurs normés**, donc le cosinus est un simple produit scalaire.
-- **Nœud unique, sécurité et ML coupés, 2 Go de heap.** Index local sur un poste de développement, sans donnée sensible. Même réglage dans `docker-compose.yml` et dans `scripts/es_local.sh`.
+- **Nœud unique, sécurité et ML coupés.** Index local sur un poste de développement, sans donnée sensible. Même réglage dans `docker-compose.yml` (1 Go de heap par défaut, `ES_HEAP`) et dans `scripts/es_local.sh` (2 Go).
 - **Deux champs non indexés**, `chunk` et `context` : l'étape 2 indexe contexte + chunk dans `text`, mais les sources affichées à l'utilisateur doivent rester le chunk d'origine.
 - **Mapping unique** pour `cac40_raw` et `cac40_ctx`, pour que la comparaison de l'étape 4 ne porte que sur le contenu indexé.
 
@@ -232,7 +243,7 @@ Sur un MacBook Air M-series, les vecteurs sont calculés sur CPU, par lots de 12
 
 Versions testées : Elasticsearch 8.19.6, client `elasticsearch` 8.19.3, `sentence-transformers` 6.3.0, `torch` 2.15.0.
 
-Docker Desktop n'était pas installé sur la machine de développement, donc `docker-compose.yml` n'a pas été exécuté ; c'est `scripts/es_local.sh` qui a servi, avec les mêmes réglages de nœud.
+Le développement et les évaluations ont utilisé `scripts/es_local.sh` (mode natif). La pile Docker complète (ES, API, interface) est décrite dans [`docs/docker.md`](docs/docker.md).
 
 ## Licence
 

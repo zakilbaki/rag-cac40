@@ -1,22 +1,66 @@
+# Pile complete : Elasticsearch, API FastAPI, interface Streamlit (docs/docker.md).
+#
+#   make up        # construit si besoin et demarre (ES -> API -> UI, chacun attend que le precedent soit sain)
+#   make restore   # restaure les index depuis .es/snapshots (sans recalculer les embeddings)
+#   make down      # arrete (les volumes sont conserves)
+#
+# Elasticsearch seul (mode natif sur Mac) : docker compose up -d elasticsearch
+# Cles API : uniquement dans .env (jamais dans les images), injectees dans l'API au demarrage.
+name: rag-cac40
+
 services:
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.19.6
     container_name: cac40-es
     environment:
       - discovery.type=single-node
-      # Securite coupee : index local sur un poste de dev, pas de donnees sensibles.
+      # Securite coupee : index local, reseau Docker prive, ports lies a 127.0.0.1, pas de donnees sensibles.
       - xpack.security.enabled=false
       - xpack.ml.enabled=false
-      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+      - ES_JAVA_OPTS=-Xms${ES_HEAP:-1g} -Xmx${ES_HEAP:-1g}
+      - path.repo=/usr/share/elasticsearch/snapshots
     ports:
-      - "9200:9200"
+      - "127.0.0.1:${ES_PORT:-9200}:9200"
     volumes:
       - es-data:/usr/share/elasticsearch/data
+      - ./.es/snapshots:/usr/share/elasticsearch/snapshots   # partage avec l'ES natif (scripts/es_snapshot.sh)
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      test: ["CMD-SHELL", "curl -sf 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' || exit 1"]
       interval: 10s
-      timeout: 5s
+      timeout: 10s
       retries: 30
+
+  api:
+    build: {context: ., dockerfile: docker/api.Dockerfile}
+    image: rag-cac40-api
+    container_name: cac40-api
+    env_file:
+      - path: .env
+        required: false     # sans cle : regles et repli seulement, /health en "degraded"
+    environment:
+      - ES_URL=http://elasticsearch:9200
+      - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}   # 0 au premier demarrage sur une machine sans les modeles
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data:ro                                         # chunks, contextes, PDF (pages citees)
+      - ${HF_CACHE:-${HOME}/.cache/huggingface}:/models/huggingface # BGE-M3 et reranker, deja telecharges
+      # compteurs d'usage LLM et cache applicatif partages avec le mode natif : un seul decompte par cle
+      - ./.cache/llm:/app/.cache/llm
+      - ./.cache/app:/app/.cache/app
+
+  ui:
+    build: {context: ., dockerfile: docker/ui.Dockerfile}
+    image: rag-cac40-ui
+    container_name: cac40-ui
+    environment:
+      - RAG_API_URL=http://api:8000
+    depends_on:
+      api: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:${UI_PORT:-8501}:8501"
 
 volumes:
   es-data:
