@@ -8,7 +8,10 @@ Une question dont les 10 chunks transmis sont ceux de BASE, dans le meme ordre, 
 jugement de BASE (meme prompt, meme contexte) ; les autres sont generees puis jugees.
 Reference de bruit : ctx_ab (A2 − A, meme contexte regenere).
 
-    python -m eval.gen_tables --phases retrieve generate judge report
+    python -m eval.gen_tables --phases retrieve generate judge report --configs Q0 Q2
+    NUMERIC_CHECK=v2 RAG_PROMPT=v2 python -m eval.gen_tables --phases generate judge report --configs Q2_v2
+
+Seules les configs de --configs sont generees et jugees ; les autres sont relues dans leur cache.
 """
 
 from __future__ import annotations
@@ -26,7 +29,8 @@ from src import table_repr as tr
 
 BASE = ev.OUT / "full_v3"
 OUT = ev.OUT / "gen_tables"
-CONFIGS = {"Q0": 0, "Q2": 2}
+CONFIGS = {"Q0": 0, "Q2": 2, "Q2_v2": 2}  # Q2_v2 : contexte Q2, RAG_PROMPT=v2 et NUMERIC_CHECK=v2
+PAIRS = [("Q0", "BASE"), ("Q2", "BASE"), ("Q2", "Q0"), ("Q2_v2", "Q2")]
 log = logging.getLogger("gen_tables")
 
 
@@ -75,7 +79,7 @@ def generate(name: str, anns: dict, base: dict, hits: dict, llm=None) -> dict:
     cache = ev.read_jsonl(path)
     for i, a in anns.items():
         ids = [h["id"] for h in hits[i]]
-        if ids == [r["chunk_id"] for r in base[i]["retrieved"]]:
+        if ids == [r["chunk_id"] for r in base[i]["retrieved"]] and cfg == base[i]["config"]:
             out[i] = base[i]  # meme contexte que BASE : generation reprise
             continue
         key = ev.digest([i, a["question"], cfg, ids])
@@ -107,19 +111,24 @@ def report(anns: dict, runs: dict, same: dict) -> str:
          "- Contexte identique à BASE (mêmes 10 chunks, même ordre) : " + " ; ".join(f"{c} {n} / {len(anns)}" for c, n in same.items()) + ".",
          "- Bruit de génération (ctx_ab, même contexte regénéré, 40 autres questions) : voir "
          "`results/rag_eval/ctx_ab/report.md`, ligne A2 − A.", ""]
+    pairs = [(x, y) for x, y in PAIRS if x in runs and y in runs]
+    if "Q2_v2" in runs:
+        L += ["- Q2_v2 = contexte Q2, prompt v2 (`RAG_PROMPT=v2`) et contrôle numérique v2 (`NUMERIC_CHECK=v2`) ; "
+              "Q2_v2 − Q2 mesure l'intervention sur la génération, à contexte identique.", ""]
     for lev in [None, "tableau", "multi-hop"]:
         ids = [i for i in anns if lev is None or ev.question_level(anns[i]) == lev]
         sub = [x for x in sample if x["id"] in ids]
         res = ab.compare(sub, {i: anns[i] for i in ids}, runs)
         L += [f"## {lev or 'Les 40 questions'} ({len(ids)})", "",
-              "| Métrique | BASE | Q0 | Q2 | Q0 − BASE | Q2 − BASE | Q2 − Q0 |", "|---|---|---|---|---|---|---|"]
+              "| Métrique | " + " | ".join(runs) + " | " + " | ".join(f"{x} − {y}" for x, y in pairs) + " |",
+              "|---" * (1 + len(runs) + len(pairs)) + "|"]
         for lab, k, n, d in ab.METRICS:
             if lab.startswith("Abstention"):
                 continue  # 40 questions a reponse attendue : pas de question sans reponse
             rows = {c: res["scores"][c] for c in runs}
             v = {c: ev.ratio(sum(float(n(s)) for s in rows[c] if k(s)), sum(float(d(s)) for s in rows[c] if k(s)))
                  for c in runs}
-            diffs = [ab.fmt_diff(ab.paired_boot(rows[y], rows[x], k, n, d)) for x, y in (("Q0", "BASE"), ("Q2", "BASE"), ("Q2", "Q0"))]
+            diffs = [ab.fmt_diff(ab.paired_boot(rows[y], rows[x], k, n, d)) for x, y in pairs]
             L.append(f"| {lab} | " + " | ".join(ev.fmt(v[c]) for c in runs) + " | " + " | ".join(diffs) + " |")
         st = {c: {} for c in runs}
         for c in runs:
@@ -128,10 +137,10 @@ def report(anns: dict, runs: dict, same: dict) -> str:
         L += ["", "Statuts : " + " ; ".join(f"{c} " + ", ".join(f"{k} {v}" for k, v in sorted(st[c].items())) for c in runs), ""]
     full = ab.compare(sample, anns, runs)["scores"]
     L += ["## Questions qui changent (correcte = toutes les affirmations justes et faits requis présents)", ""]
-    for c in ("Q0", "Q2"):
-        L.append(f"### {c} contre BASE")
+    for c, ref in [(x, y) for x, y in pairs if y != "Q0"]:
+        L.append(f"### {c} contre {ref}")
         L.append("")
-        for sb, sc in zip(full["BASE"], full[c]):
+        for sb, sc in zip(full[ref], full[c]):
             if (sb["question_correct"], sb["req_correct"], sb["status"]) != (sc["question_correct"], sc["req_correct"], sc["status"]):
                 L.append(f"- {sb['id']} ({ev.question_level(anns[sb['id']])}) : {ab_verdict(sb)} → {ab_verdict(sc)}")
         L.append("")
@@ -145,6 +154,7 @@ def ab_verdict(s: dict) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--phases", nargs="+", default=["retrieve", "generate", "judge", "report"])
+    ap.add_argument("--configs", nargs="+", default=["Q0", "Q2"], choices=list(CONFIGS), help="configs a generer")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(name)s : %(message)s")
     for noisy in ("httpx", "httpcore", "elastic_transport", "sentence_transformers", "qt_retrieval"):
@@ -159,16 +169,23 @@ def main() -> None:
         hits_path.write_text(json.dumps(hits, ensure_ascii=False), encoding="utf-8")
     hits = json.loads(hits_path.read_text(encoding="utf-8"))
     runs, same = {"BASE": (base, base_j)}, {}
-    for c in CONFIGS:
-        if "generate" in args.phases:
-            gens = generate(c, anns, base, hits[c])
+    from src.config import NUMERIC_CHECK, RAG_PROMPT
+
+    for c in args.configs:  # chaque variante tourne avec ses propres options
+        want = "v2" if c.endswith("_v2") else "v1"
+        if (RAG_PROMPT, NUMERIC_CHECK) != (want, want):
+            raise SystemExit(f"{c} : lancer avec RAG_PROMPT={want} NUMERIC_CHECK={want}")
+    for c in [x for x in CONFIGS if x in args.configs or (OUT / x / "generations.jsonl").exists()]:
+        run = c in args.configs
+        if "generate" in args.phases and run:
+            gens = generate(c, anns, base, hits[c.split("_")[0]])  # Q2_v2 : contextes de Q2
         else:  # relecture : contexte identique a BASE -> generation de BASE
             cached = {r["id"]: r for r in ev.read_jsonl(OUT / c / "generations.jsonl").values()}
             gens = {i: cached.get(i, base[i]) for i in anns}
         reused = {i for i in anns if gens.get(i, {}).get("key") == base[i]["key"]}
         same[c] = len(reused)
         new = {i: g for i, g in gens.items() if i not in reused}
-        juds = ev.judge([anns[i] for i in new], new, OUT / c) if "judge" in args.phases else \
+        juds = ev.judge([anns[i] for i in new], new, OUT / c) if "judge" in args.phases and run else \
             {r["id"]: r for r in ev.read_jsonl(OUT / c / "judgments.jsonl").values()}
         runs[c] = (gens, {**{i: base_j[i] for i in reused}, **juds})
     if "report" in args.phases:

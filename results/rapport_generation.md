@@ -75,7 +75,30 @@ devient un calcul vérifié (au lieu d'être interdite) :
 
 Le contrôle du code est inchangé : la Faithfulness reste garantie par la vérification des nombres et des citations.
 
-Mesure proposée (prochaine étape, appels API) : Q2 + `NUMERIC_CHECK=v2` + `RAG_PROMPT=v2` sur les mêmes 40
-questions, comparée à Q2 actuel, avec un tirage de bruit. Coût : environ 40 générations et 80 appels au juge.
-Ensuite, contrôle sur les 178 questions pour vérifier l'absence de régression (abstention sur les questions
-sans réponse, Faithfulness).
+## 4. Mesure : Q2 + prompt v2 + contrôle numérique v2 (40 questions)
+
+Même contexte que Q2 (`hits.json`), seule la génération change : 40 générations et 80 appels au juge.
+Détail : `results/rag_eval/gen_tables/report.md`, colonne Q2_v2.
+
+| Métrique | Q2 | Q2_v2 | Q2_v2 − Q2 [IC 95 %] | Bruit A2 − A (ctx_ab) |
+|---|---|---|---|---|
+| Correctness (faits) | 96 % | 97 % | +0 pt [−3 ; +4] | −1 pt [−11 ; +6] |
+| Correctness (questions) | 79 % | 88 % | **+9 pts [+0 ; +22]** | −1 pt [−16 ; +12] |
+| Completeness (A) | 58 % | 66 % | **+8 pts [+1 ; +16]** | −3 pts [−15 ; +8] |
+| Completeness, questions tableau | 50 % | 69 % | **+19 pts [+3 ; +39]** | |
+| Faithfulness | 99 % | 100 % | +1 pt [+0 ; +3] | +0 pt |
+| Citation Recall / Precision | 99 % / 79 % | 100 % / 86 % | +1 / +7 pts | |
+| Abstentions | 3 | 2 | | |
+
+- Le gain va dans le bon sens partout, sans perte de Faithfulness ni de citations. Seule exception : Correctness
+  (faits) sur les questions tableau, −2 pts [−15 ; +5], non significatif.
+- Faits requis, hors clarifications : 85 corrects (Q2 : 75), 2 faux (3), 39 dans le contexte mais absents
+  de la réponse (43). Les omissions restent la première cause d'échec.
+- 7 questions changent : 5 gagnent des faits ou deviennent correctes ; u-tte-16 perd 1 fait sur 3, ce qui reste
+  dans le bruit ; u-saf-07 passe de abstain à clarify, sans fait trouvé dans les deux cas.
+- u-tte-08 (annotée ambiguë) passe de clarify à answer, avec une réponse correcte sur TotalEnergies. Le prompt v2
+  incite donc à répondre là où une clarification était justifiée. À surveiller sur les 178 questions.
+- Un seul tirage par config, 40 questions : l'effet dépasse le bruit mesuré (ctx_ab), mais il reste à confirmer.
+
+Prochaine étape proposée : Q2 + v2 sur les 178 questions (appels API), pour vérifier l'absence de régression
+(abstention sur les 22 questions sans réponse, clarifications, Faithfulness) avant d'activer v2 par défaut.
