@@ -1,7 +1,8 @@
 # Protocole d'évaluation finale sur le jeu de test indépendant
 
-Statut : **proposé, non validé, non lancé.** Le jeu de test n'existe pas encore : ni question, ni annotation,
-ni fichier. Rien ne sera lancé avant votre validation de ce protocole puis des annotations.
+Statut : **validé le 2026-12-14, non lancé.** Le jeu de test n'existe pas encore : ni question, ni annotation.
+Pages de départ tirées au hasard : `docs/test_pages_tirage.md` (`eval/draw_test_pages.py`). Rien ne sera lancé
+avant la validation des annotations.
 
 Le protocole est fixé avant tout calcul. Après les résultats, aucun réglage n'est modifié et aucun
 résultat n'est recalculé avec un autre réglage.
@@ -117,11 +118,9 @@ permet de reprendre après une coupure.
 - Aucune comparaison avec v3.
 - Un seul tirage par système. D'après le dev, régénérer un même contexte change environ 6 verdicts sur 40.
 
-## 7. Décisions à prendre avant le lancement
+## 7. Décisions (validées le 2026-12-14)
 
-1. **Auteur des questions.** Proposition : vous écrivez les questions à partir de pages tirées au hasard. Je
-   peux ensuite proposer les faits clés à partir de ces pages, que vous validez. Si c'est moi qui écris les
-   questions, le jeu est moins indépendant : je connais les forces et les faiblesses du système.
-2. **Taille** : 100 questions (proposé), ou moins si l'annotation est trop longue.
-3. **Relecture humaine du juge** : 30 questions tirées au hasard, pour mesurer l'accord avec le juge (proposé),
-   ou aucune.
+1. **Auteur des questions : vous**, à partir des pages tirées au hasard. Je propose ensuite les faits clés à
+   partir de ces pages ; vous les validez. Je n'écris aucune question.
+2. **Taille** : 100 questions.
+3. **Relecture humaine du juge** : 30 questions tirées au hasard, pour mesurer l'accord avec le juge.
