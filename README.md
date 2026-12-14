@@ -22,6 +22,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite : tests avec des faux, et test de bout en bout local (4 statuts, v4 et v5) |
 | 5 · Interface Streamlit (`ui/app.py`), via l'API uniquement | faite : tests avec une API à RAG factice |
 | 5 · Context engineering : conversations multi-tours (`src/conversation.py`, [conception](docs/context_engineering.md), [évaluation hors ligne](results/conversation_dev.md)) | fait : sessions en mémoire, règles, reformulation et compression par client Gemini secondaire (`CONTEXT_API_KEY`), tests avec clients factices ; mesures avec le LLM à faire |
+| 6 · Caching applicatif ([proposition](docs/caching.md)) | proposition à valider (cache exact des réponses et de la recherche, sans cache sémantique), pas de code |
 | 5 · MCP | à faire |
 | 6 · README final | à faire |
 
