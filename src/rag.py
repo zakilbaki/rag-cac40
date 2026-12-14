@@ -37,7 +37,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from . import numeric
-from .config import CONTEXTS_PATH, NUMERIC_CHECK, RAG_MAX_OUTPUT_TOKENS, RAG_PROMPT, RAG_TOP_K, RAG_WEAK_RERANK_SCORE, REPORTS
+from .config import CONTEXTS_PATH, NUMERIC_CHECK, RAG_ADAPTIVE, RAG_MAX_OUTPUT_TOKENS, RAG_PROMPT, RAG_TOP_K, RAG_WEAK_RERANK_SCORE, REPORTS
 
 DOCUMENTS = {r["company"]: r["file"] for r in REPORTS}
 
@@ -209,9 +209,12 @@ def check_calculation(calculation: str, cited: set[str], allowed: set[str], vers
     return result[0].lstrip("-"), None
 
 
-def check(out: RAGOutput, hits: list[dict], companies: list[str], question: str = "", version: str | None = None) -> dict:
+def check(out: RAGOutput, hits: list[dict], companies: list[str], question: str = "", version: str | None = None,
+          keep_verified: bool = False) -> dict:
     """Valide la sortie du LLM contre les extraits transmis et fixe le statut final.
-    version : normalisation numerique, "v1" (reference) ou "v2" (src/numeric.py) ; par defaut NUMERIC_CHECK."""
+    version : normalisation numerique, "v1" (reference) ou "v2" (src/numeric.py) ; par defaut NUMERIC_CHECK.
+    keep_verified : ajoute "verified_claims", les affirmations verifiees meme si le statut final les retire
+    (clarification, abstention) ; utilise par le graphe adaptatif, absent de la sortie par defaut."""
     version = version or NUMERIC_CHECK
     numbers = numeric.numbers if version == "v2" else _numbers_v1
     by_label = {label(i): h for i, h in enumerate(hits, 1)}
@@ -274,9 +277,10 @@ def check(out: RAGOutput, hits: list[dict], companies: list[str], question: str 
     if status in ("answer", "partial") and top is not None and top < RAG_WEAK_RERANK_SCORE:
         warnings.append(f"preuves faibles : meilleur score du reranker {top:.2f}")
     keep = status in ("answer", "partial")
-    return {"status": status, "answer": text if keep else "", "claims": claims if keep else [],
-            "rejected_claims": rejected, "reason": reason, "model_status": out.status, "model_answer": out.answer,
-            "errors": errors, "warnings": warnings}
+    res = {"status": status, "answer": text if keep else "", "claims": claims if keep else [],
+           "rejected_claims": rejected, "reason": reason, "model_status": out.status, "model_answer": out.answer,
+           "errors": errors, "warnings": warnings}
+    return res | ({"verified_claims": claims} if keep_verified else {})
 
 
 # ---------- pipeline ----------
@@ -292,21 +296,33 @@ def answer(question: str, k: int = RAG_TOP_K, llm=None, retrieve_fn=None, with_c
     r = (retrieve_fn or retrieve)(question, size=k, **retrieve_kw)
     t_ret = (time.perf_counter() - t0) * 1000
     hits = r["hits"][:k]
-    retrieved = [{"label": label(i), "chunk_id": h["id"], "company": h["company"], "pages": h.get("pages") or [h["page"]],
-                  "score": round(float(h["score"]), 4)} for i, h in enumerate(hits, 1)]
-    base = {"question": question, "companies": r["companies"], "retrieved": retrieved}
     if not hits:
-        return base | {"status": "abstain", "answer": "", "claims": [], "rejected_claims": [], "reason": "aucun extrait trouvé", "errors": [],
-                       "warnings": [], "timings_ms": {"retrieval": t_ret, "llm": 0.0}, "tokens": {"input": 0, "output": 0}}
+        return {"question": question, "companies": r["companies"], "retrieved": []} | {
+            "status": "abstain", "answer": "", "claims": [], "rejected_claims": [], "reason": "aucun extrait trouvé", "errors": [],
+            "warnings": [], "timings_ms": {"retrieval": t_ret, "llm": 0.0}, "tokens": {"input": 0, "output": 0}}
+    res = generate(question, hits, r["companies"], llm, with_context)
+    res["timings_ms"] = {"retrieval": t_ret, "llm": res["timings_ms"]["llm"], **r.get("timings_ms", {})}
+    return res
+
+
+def retrieved_of(hits: list[dict]) -> list[dict]:
+    return [{"label": label(i), "chunk_id": h["id"], "company": h["company"], "pages": h.get("pages") or [h["page"]],
+             "score": round(float(h["score"]), 4)} for i, h in enumerate(hits, 1)]
+
+
+def generate(question: str, hits: list[dict], companies: list[str], llm, with_context: bool = False,
+             keep_verified: bool = False) -> dict:
+    """Generation seule, sur des extraits deja choisis : un appel LLM puis le controle du code (check).
+    Meme sortie que answer, sans le temps de retrieval ; keep_verified : voir check."""
     if with_context and any("context" not in h for h in hits):
         ctx = load_contexts({h["id"] for h in hits})
         hits = [h if "context" in h else {**h, "context": ctx.get(h["id"], "")} for h in hits]
-    resp = llm.generate(build_prompt(question, hits, r["companies"], with_context), system=system_prompt(with_context),
+    resp = llm.generate(build_prompt(question, hits, companies, with_context), system=system_prompt(with_context),
                         max_tokens=RAG_MAX_OUTPUT_TOKENS, schema=RAGOutput, tag="rag")
-    res = check(resp.parsed, hits, r["companies"], question)
-    return base | res | {"timings_ms": {"retrieval": t_ret, "llm": resp.latency_ms, **r.get("timings_ms", {})},
-                         "tokens": {"input": resp.input_tokens, "output": resp.output_tokens},
-                         "model": f"{resp.provider}/{resp.model}"}
+    res = check(resp.parsed, hits, companies, question, keep_verified=keep_verified)
+    return {"question": question, "companies": companies, "retrieved": retrieved_of(hits)} | res | {
+        "timings_ms": {"llm": resp.latency_ms}, "tokens": {"input": resp.input_tokens, "output": resp.output_tokens},
+        "model": f"{resp.provider}/{resp.model}"}
 
 
 def show(r: dict) -> str:
@@ -335,8 +351,14 @@ def main() -> None:
     ap.add_argument("--k", type=int, default=RAG_TOP_K, help="chunks transmis au LLM")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--with-context", action="store_true", help="transmet le contexte explicatif de chaque extrait")
+    ap.add_argument("--adaptive", action="store_true", default=RAG_ADAPTIVE, help="RAG adaptatif (src/graph.py)")
     args = ap.parse_args()
-    r = answer(args.question, k=args.k, with_context=args.with_context)
+    if args.adaptive:
+        from .graph import answer as adaptive_answer
+
+        r = adaptive_answer(args.question)
+    else:
+        r = answer(args.question, k=args.k, with_context=args.with_context)
     print(json.dumps(r, ensure_ascii=False, indent=1) if args.json else show(r))
 
 

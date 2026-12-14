@@ -1,6 +1,6 @@
 # RAG adaptatif avec LangGraph : architecture proposée
 
-Statut : conception, rien n'est implémenté. Point de départ : `baseline-dev-v4` (`results/baseline_dev_v4.md`).
+Statut : étapes 1 à 3 implémentées (`src/graph.py`, option `RAG_ADAPTIVE`, désactivée par défaut), pas encore évalué. Point de départ : `baseline-dev-v4` (`results/baseline_dev_v4.md`).
 LangGraph ne sert qu'à l'orchestration. Retrieval, reranking, génération, contrôles et évaluation restent ceux du
 projet. Pas de LangChain (ni chaînes, ni retrievers, ni wrappers LLM) : chaque nœud appelle nos fonctions.
 
@@ -14,7 +14,7 @@ projet. Pas de LangChain (ni chaînes, ni retrievers, ni wrappers LLM) : chaque 
 | DEC : sous-questions fidèles (0 écartée), 8 / 40 restent simples. DEC-global ≈ BASE avec reranker ; DEC-quota perd des faits ; DEC-route prometteur mais choisi après coup et sans reranker (`targeted40.md`, `compare.md`) | décomposition seulement si le générateur signale plusieurs éléments manquants, et reranking toujours avec la question d'origine (comme DEC-global) |
 | MQ : Contexte complet −8 pts ; QR-remplace : 4 contextes perdus | écartés |
 | Tableaux : Q2 retenu, +20 pts de Contexte complet en tableau ; les candidats tableaux d'autres sociétés provoquent 3 clarifications à tort (`baseline_dev_v4.md`) | Q2 dans `retrieve` ; la clarification est décidée par un nœud dédié, plus par une règle aveugle |
-| Clarifications : 7 à tort en v3, 8 en v4. La répartition des sociétés dans les extraits ne sépare pas les justifiées des autres | décision sur les affirmations vérifiées, pas sur les extraits (§ 4) |
+| Clarifications : 7 à tort en v3, 8 en v4. La répartition des sociétés dans les extraits ne sépare pas les justifiées des autres | seuls les indices de la question lèvent l'ambiguïté, croisés avec les affirmations vérifiées ; les sociétés du contexte ne font qu'informer la demande de précision (§ 4) |
 | Bruit de génération : environ 6 verdicts sur 40 changent d'un tirage à l'autre (`ctx_ab`) | garde « ne jamais dégrader » : la seconde réponse ne remplace la première que si elle prouve plus |
 | tte-17 : la consigne « partial plutôt qu'abstain » fait répondre à une question sans réponse | le second passage ne doit pas transformer une abstention en réponse sans nouvelle preuve ; Abstention Recall à surveiller |
 
@@ -64,6 +64,9 @@ flowchart TD
 `evaluer` décide dans cet ordre :
 
 1. **fin** si `status == "answer"` et aucune affirmation rejetée. C'est le cas d'environ 63 % des questions en v4.
+   **« answer » ne garantit pas la complétude** : le générateur peut omettre un fait présent dans les extraits
+   (en v4, d'après le juge, 19 faits requis présents dans le contexte manquent dans 11 des 125 réponses « answer »). Cette première
+   version n'ajoute pas de juge LLM de suffisance : ces omissions ne sont pas rattrapées.
 2. **clarifier** si la route est « ambigu » et que le générateur (ou la règle du code) demande une clarification.
 3. **rechercher** si `status` est « partial » ou « abstain » (ou « answer » avec des affirmations rejetées) et
    `attempt < MAX_ATTEMPTS`. Choix de la requête dans `reformuler` :
@@ -71,27 +74,53 @@ flowchart TD
    - sinon : QR-ajout sur la question.
 4. **fin** sinon (budget épuisé).
 
-`clarifier` (aucune société dans la question) :
+`clarifier` : les indices de la question et les sociétés retrouvées dans le contexte sont distincts.
+Seule la question peut lever l'ambiguïté ; le contexte ne sert qu'à informer la demande de précision.
 
-- les affirmations vérifiées portent sur **une seule** société et sont tirées d'extraits de cette société :
-  réponse cadrée, « Réponse pour X, seule société pour laquelle les documents répondent », avec la proposition
-  de préciser. C'est ce qui corrige sch-02, u-saf-13 et u-bnp-06 sans retirer Q2 ;
-- des affirmations vérifiées sur **plusieurs** sociétés, ou aucune affirmation vérifiée : demande de précision
-  qui liste les sociétés trouvées dans les extraits ;
-- si une société est citée dans la question, jamais de clarification (cas bnp-06 en v3).
+- **Société citée dans la question** : jamais de clarification. Les affirmations vérifiées donnent une réponse
+  partial ; s'il n'y en a pas, abstention.
+- **Aucune société citée**, indices de la question (`src/cues.py`) : un terme de la question est un indice pour une
+  société s'il apparaît dans au moins 5 chunks de son document et dans aucun autre document (ex. « Global Banking »,
+  « moteurs LEAP »). Vocabulaire tiré de tout le corpus, indépendant du retrieval.
+  - un seul indice, **et** toutes les affirmations vérifiées portent sur cette société : réponse cadrée,
+    « Réponse pour X (indice dans la question : « … ») », avec la proposition de préciser ;
+  - sinon, même si les affirmations ne portent que sur une société : demande de précision, qui cite les
+    sociétés où des éléments ont été trouvés.
+- Mesure sur les 53 questions sans société citée (`results/rag_eval/q2_v2/graph_replay.md`) :
+  - bonne société pour 22 des 25 questions non ambiguës, jamais la mauvaise ;
+  - mais un indice unique pour 8 des 28 questions ambiguës, d'où le croisement obligatoire avec les affirmations.
+  - Le seuil est mesuré sur les questions de développement, il n'est pas validé ailleurs.
 
-Cette politique est la seule hypothèse nouvelle du graphe. Elle doit se mesurer sur les 53 questions sans société
-citée (clarifications justifiées, injustifiées, réponses sur la mauvaise société).
+**Choix de la réponse au 2e passage** (`select_best`) : c'est une heuristique, pas une garantie de non-régression.
 
-**Garde « ne jamais dégrader »** (dans `generer` au 2e passage) : la nouvelle réponse remplace `best` seulement
-si elle a plus d'affirmations vérifiées, ou un meilleur statut (abstain < partial < answer) sans perdre
-d'affirmation. Une abstention ne devient une réponse que si au moins une affirmation cite un extrait nouveau,
-absent du premier contexte (protection pour tte-17 et les 22 questions sans réponse).
+- Les faits vérifiés du 1er passage sont gardés.
+- Un fait du 2e passage est classé « même fait », « contradiction » ou « nouveau ». La comparaison est lexicale :
+  mots communs, et nombres hors années.
+- La nouvelle réponse est prise entière si elle couvre tous les faits précédents sans contradiction. Sinon,
+  fusion : faits précédents + faits nouveaux compatibles. Les doublons et les contradictions sont écartés, et le
+  fait déjà vérifié l'emporte.
+- Une abstention ou une clarification ne devient une réponse que si une affirmation cite un extrait absent du
+  1er contexte (protection pour tte-17 et les questions sans réponse).
+- Limites : deux formulations d'un même fait peuvent passer pour deux faits, et une contradiction exprimée sans
+  nombre n'est pas vue.
 
 ## 5. Bornes, coûts et traçabilité
 
-- Au plus 2 passages retrieval + génération et 1 appel de reformulation : au maximum 3 appels LLM par question.
-  Le graphe est acyclique hors de la boucle unique, qui est bornée par `attempt`, et `recursion_limit` est fixé bas.
+- Bornes imposées par le code (`spend` lève une erreur au-delà) :
+  - 3 appels LLM au plus : génération, reformulation, génération. Un échec de DEC (exception, ou moins de 2
+    sous-questions) compte comme un appel et ne déclenche pas QR : la requête de repli est construite sans LLM
+    (question + éléments manquants nommés par le générateur) ;
+  - recherches : 1 au 1er passage + 3 au plus au 2e. Au 2e passage, RRF seule, sans reranking ;
+  - 2 rerankings au plus : celui du 1er passage et un seul pour la fusion ;
+  - `recursion_limit` = 12, alors que le chemin le plus long visite 10 nœuds.
+- Fusion (`rechercher_plus`) :
+  - la question d'origine sert au reranking et à la génération ; les requêtes reformulées ne servent qu'à chercher ;
+  - les extraits du 1er passage cités par une affirmation vérifiée restent dans le contexte, les autres restent candidats ;
+  - chaque extrait garde sa provenance (« passe 1 », « passe 2 : requête ») ;
+  - contraintes : la société est garantie par le même filtre de recherche. Les nombres de la question (années,
+    périodes) sont ajoutés à une requête qui les perd. `check_subs` écarte une requête qui ajoute un nombre ou une
+    société. L'unité et le périmètre sont gardés par la génération, faite avec la question d'origine et contrôlée
+    par le code.
 - Coût attendu, estimé avec les statuts v4 sur les 200 questions :
   - 1er passage pour toutes les questions : comme v4, 4,7 s en médiane ;
   - second passage pour environ 43 questions (16 partial, 6 abstentions à tort, 21 abstentions sur des
@@ -112,15 +141,31 @@ absent du premier contexte (protection pour tte-17 et les 22 questions sans rép
 - Critère de passage : Completeness en hausse, Faithfulness et Abstention Recall sans baisse, clarifications
   injustifiées en baisse, surcoût limité aux questions relancées.
 
-## 7. Mise en œuvre prévue (petites étapes, chacune testée et commitée)
+## 7. Mise en œuvre (étapes 1 à 3 faites)
 
-1. Sortir de `src.rag.answer` une fonction `generate(question, hits, companies, llm)` qui garde les affirmations
-   vérifiées d'une clarification. `answer` garde son comportement : la baseline v4 ne change pas.
-2. `src/graph.py` (environ 150 lignes) : état, 8 nœuds, `StateGraph` et arêtes conditionnelles. Installer
-   `langgraph` (déjà dans `requirements.txt`, absent du venv).
-3. Tests sans API : LLM et `retrieve` factices. On vérifie les chemins (fin directe, seconde recherche, budget
-   épuisé, clarification cadrée ou demandée, garde), la borne d'itérations et la trace.
-4. Évaluation du § 6.
+1. `src.rag.generate(question, hits, companies, llm, keep_verified=False)` : la génération seule. `answer` l'appelle ;
+   sa sortie est figée par `tests/data/rag_answer_v4.json` (7 scénarios, identique avant et après l'extraction).
+   `keep_verified=True` ajoute `verified_claims` pour le graphe ; la sortie par défaut est inchangée.
+2. `src/graph.py` : état, 8 nœuds, `StateGraph`, arêtes conditionnelles. `src/cues.py` : indices de la question.
+   Activation : `RAG_ADAPTIVE=true`, `python -m src.rag --adaptive "…"` ou `python -m src.graph "…"`.
+   La baseline v4 reste le défaut. Sortie : celle de `answer`, plus `adaptive` (budget, passages, requêtes,
+   provenance) et `trace`.
+3. `tests/test_graph.py` (15 tests, sans réseau) :
+   - premier passage identique à v4 ;
+   - seconde recherche et fusion, extrait cité gardé ;
+   - échec de DEC et exception sans 4e appel ;
+   - budget ;
+   - protection des abstentions ;
+   - doublons et contradictions ;
+   - contraintes de nombres ;
+   - les 4 cas de clarification ;
+   - indices.
+   Un essai de bout en bout, avec le vrai retrieval, le reranker et les tableaux mais un LLM factice, passe.
+4. Cache (`eval/graph_replay.py`) : la sortie v4 est le 1er passage du graphe.
+   - 125 questions finissent au 1er passage : on reprend la sortie v4 ;
+   - 43 demandent une seconde recherche : 2 appels chacune ;
+   - 32 clarifications ne sont pas rejouables, car leurs affirmations n'ont pas été gardées : elles sont à régénérer,
+     sans reconstruction artificielle.
 
 ## 8. Hors périmètre volontaire
 

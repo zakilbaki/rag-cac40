@@ -218,3 +218,33 @@ def test_prompt_v1_kept_and_v2_targets_omissions():
     v2 = rag.system_prompt(version="v2")
     assert "Pas de conversion d'unité" not in v2 and "découpe la question" in v2
     assert rag.system_prompt(True, version="v2").endswith(rag.CONTEXT_RULES)
+
+
+def test_answer_output_frozen_baseline_v4():
+    """Sortie de answer figee avant l'extraction de generate (tests/data/rag_answer_v4.json)."""
+    from pathlib import Path
+
+    cases = {
+        "answer": (out(), [hit(1), hit(2)], ("Safran",)),
+        "rejet": (out(claims=(("CA 99 999 M€", ["S1"]),)), [hit(1)], ("Safran",)),
+        "clarify_code": (out(), [hit(1), hit(2, company="LVMH")], ()),
+        "partial": (out(status="partial", reason="manque X"), [hit(1)], ("Safran",)),
+        "abstain": (out(status="abstain", claims=(), reason="rien"), [hit(1)], ("Safran",)),
+        "computed": ({"status": "answer", "answer": "x", "reason": "", "claims": [
+            {"statement": "Ecart 31329-31000=329", "sources": ["S1"], "kind": "computed", "calculation": "31329-31000=329"}]},
+            [hit(1)], ("Safran",)),
+        "nohits": (out(), [], ("Safran",)),
+    }
+    frozen = json.loads((Path(__file__).parent / "data" / "rag_answer_v4.json").read_text(encoding="utf-8"))
+    for name, (payload, hits, comps) in cases.items():
+        r = dict(run(payload, hits, comps)[0])
+        r["timings_ms"] = sorted(r["timings_ms"])
+        assert json.loads(json.dumps(r, ensure_ascii=False)) == frozen[name], name
+
+
+def test_generate_keeps_verified_claims_of_a_clarification():
+    p = FakeProvider(out())
+    llm = LLM(p, usage_path=__import__("pathlib").Path("/dev/null"), sleep=lambda s: None)
+    r = rag.generate("Quel est le CA ?", [hit(1), hit(2, company="LVMH")], [], llm, keep_verified=True)
+    assert r["status"] == "clarify" and r["claims"] == [] and len(r["verified_claims"]) == 1
+    assert "verified_claims" not in rag.generate("Quel est le CA ?", [hit(1)], ["Safran"], llm)
