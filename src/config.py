@@ -34,9 +34,22 @@ LLM_USAGE_PATH = ROOT / ".cache" / "llm" / "usage.jsonl"  # hors git
 # Contexte conversationnel (docs/context_engineering.md) : client Gemini secondaire, cle CONTEXT_API_KEY dans .env,
 # quota et journal d'usage propres. Deux taches : reformulation des questions de suite et compression de l'historique.
 CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "gemini-3.5-flash-lite")
-CONTEXT_RPM = int(os.getenv("CONTEXT_RPM", "15"))
-CONTEXT_TPM = int(os.getenv("CONTEXT_TPM", "250000"))
-CONTEXT_RPD = int(os.getenv("CONTEXT_RPD", "500"))
+CONTEXT_LIMITS = {  # modele -> (requetes/min, tokens/min, requetes/jour), offre gratuite AI Studio du projet
+    "gemini-3.5-flash-lite": (15, 250000, 500),
+    "gemma-4-26b-a4b-it": (30, 16000, 14400),
+    "gemma-4-31b-it": (30, 16000, 14400),
+}
+
+
+def context_limits(model: str = CONTEXT_MODEL) -> tuple[int, int, int]:
+    """Limites du modele ; CONTEXT_RPM/TPM/RPD dans .env les remplacent pour le modele par defaut seulement."""
+    rpm, tpm, rpd = CONTEXT_LIMITS.get(model, CONTEXT_LIMITS["gemini-3.5-flash-lite"])
+    if model != CONTEXT_MODEL:
+        return rpm, tpm, rpd
+    return (int(os.getenv("CONTEXT_RPM", rpm)), int(os.getenv("CONTEXT_TPM", tpm)), int(os.getenv("CONTEXT_RPD", rpd)))
+
+
+CONTEXT_RPM, CONTEXT_TPM, CONTEXT_RPD = context_limits()
 CONTEXT_USAGE_PATH = ROOT / ".cache" / "llm" / "usage_context.jsonl"  # hors git
 # Strategie d'historique (src/conversation.py) : sliding_window | rolling_summary | window_state
 CONTEXT_HISTORY_STRATEGY = os.getenv("CONTEXT_HISTORY_STRATEGY", "rolling_summary")

@@ -32,7 +32,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from src.config import (ANSWER_MODEL, CONTEXT_MODEL, CONTEXT_RPD, CONTEXT_RPM, CONTEXT_TPM, CONTEXT_USAGE_PATH,
+from src.config import (ANSWER_MODEL, CONTEXT_MODEL, CONTEXT_USAGE_PATH, context_limits,
                         GEMINI_LIMITS, GEMINI_MODEL, GEMINI_RPD, GEMINI_RPM, GEMINI_TPM, LLM_PROVIDER, LLM_USAGE_PATH)
 
 PACIFIC = ZoneInfo("America/Los_Angeles")  # le quota journalier Gemini repart a minuit, heure du Pacifique
@@ -166,6 +166,10 @@ class GeminiProvider:
         from google.genai import errors
 
         json_out = {"response_mime_type": "application/json", "response_schema": schema} if schema else {}
+        if self.model.startswith("gemma"):  # ni consigne systeme ni JSON contraint : tout passe dans le message
+            prompt = "\n\n".join(x for x in (system, json_instruction(schema) if schema else None, prompt) if x)
+            system, json_out = None, {}
+            max_tokens += GEMMA_OUTPUT_RESERVE  # sorties tronquees au plafond lors de la validation (253/256, 1597/1600)
         cfg = self._types.GenerateContentConfig(system_instruction=system, max_output_tokens=max_tokens,
                                                 temperature=temperature, **json_out)
         try:
@@ -188,6 +192,15 @@ def gemini_retry_delay(details) -> float | None:
     return float(m.group(1) or m.group(2)) if m else None
 
 
+GEMMA_OUTPUT_RESERVE = int(os.getenv("GEMMA_OUTPUT_RESERVE", "2048"))  # tokens de sortie en plus pour Gemma
+
+
+def json_instruction(schema) -> str:
+    """Sortie JSON demandee par consigne (modeles sans JSON contraint), validee ensuite par parse_json."""
+    return ("Réponds uniquement par un objet JSON conforme à ce schéma, sans texte autour :\n"
+            + json.dumps(schema.model_json_schema(), ensure_ascii=False))
+
+
 class ClaudeProvider:
     name = "claude"
 
@@ -207,8 +220,7 @@ class ClaudeProvider:
         import anthropic
 
         if schema:  # sortie JSON demandee par consigne, validee ensuite par LLM.generate
-            system = (system or "") + ("\n\nRéponds uniquement par un objet JSON conforme à ce schéma, sans texte autour :\n"
-                                       + json.dumps(schema.model_json_schema(), ensure_ascii=False))
+            system = (system or "") + "\n\n" + json_instruction(schema)
         kw = {"system": system} if system else {}
         try:
             r = self._client.messages.create(model=self.model, max_tokens=max_tokens, temperature=temperature,
@@ -231,7 +243,8 @@ class LLM:
     def generate(self, prompt: str, system: str | None = None, max_tokens: int = 1024, temperature: float = 0.0,
                  tag: str = "", schema=None) -> LLMResponse:
         """schema : classe pydantic ; la reponse est alors du JSON valide, lu dans LLMResponse.parsed."""
-        est = estimate_tokens(prompt + (system or "")) + max_tokens
+        reserve = GEMMA_OUTPUT_RESERVE if self.provider.model.startswith("gemma") else 0
+        est = estimate_tokens(prompt + (system or "")) + max_tokens + reserve
         t0 = time.perf_counter()
         for attempt in range(1, MAX_ATTEMPTS + 1):
             if self.limiter:
@@ -285,13 +298,15 @@ def get_llm(provider: str = LLM_PROVIDER, model: str | None = None) -> LLM:
     raise ValueError(f"fournisseur inconnu : {provider}")
 
 
-def get_context_llm() -> LLM:
-    """Client secondaire du contexte conversationnel (reformulation, compression) : cle CONTEXT_API_KEY, modele
-    CONTEXT_MODEL, quota et journal d'usage propres (CONTEXT_USAGE_PATH). Le client de la generation ne change pas."""
-    if not CONTEXT_MODEL.startswith("gemini"):
-        raise RuntimeError(f"CONTEXT_MODEL doit etre un modele Gemini, pas {CONTEXT_MODEL!r} (voir .env.example)")
-    limiter = RateLimiter(CONTEXT_RPM, CONTEXT_TPM, CONTEXT_RPD, CONTEXT_USAGE_PATH, model=CONTEXT_MODEL)
-    return LLM(GeminiProvider(CONTEXT_MODEL, key_env="CONTEXT_API_KEY"), limiter, usage_path=CONTEXT_USAGE_PATH)
+def get_context_llm(model: str | None = None) -> LLM:
+    """Client secondaire du contexte conversationnel (reformulation, compression, etat) : cle CONTEXT_API_KEY, modele
+    CONTEXT_MODEL (ou model : Gemini ou Gemma de l'API Gemini Developer), limites propres au modele (context_limits),
+    journal d'usage propre (CONTEXT_USAGE_PATH, compte par modele). Le client de la generation ne change pas."""
+    model = model or CONTEXT_MODEL
+    if not model.startswith(("gemini", "gemma")):
+        raise RuntimeError(f"le client secondaire doit etre un modele Gemini ou Gemma, pas {model!r} (voir .env.example)")
+    limiter = RateLimiter(*context_limits(model), CONTEXT_USAGE_PATH, model=model)
+    return LLM(GeminiProvider(model, key_env="CONTEXT_API_KEY"), limiter, usage_path=CONTEXT_USAGE_PATH)
 
 
 def usage_today(path: Path = LLM_USAGE_PATH) -> dict:

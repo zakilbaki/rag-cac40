@@ -10,6 +10,9 @@ Aucun cache n'intervient. Seule la partie construction est utilisee ; le tiers d
 
     python -m eval.compare_strategies --dry
     python -m eval.compare_strategies --llm --budgets 16000 800 --summary-tokens 250 500
+    python -m eval.compare_strategies --llm --model gemma-4-26b-a4b-it --budgets 800 --summary-tokens 500
+
+Resultats : un dossier par modele (results/history_strategies/<modele>/) ; quota compte pour ce modele seulement.
 """
 from __future__ import annotations
 
@@ -69,6 +72,7 @@ def main() -> None:
     mode.add_argument("--llm", action="store_true")
     ap.add_argument("--budgets", type=int, nargs="+", default=BUDGETS)
     ap.add_argument("--summary-tokens", type=int, nargs="+", default=SUMMARY_TOKENS)
+    ap.add_argument("--model", default=None, help="modele du client secondaire (defaut : CONTEXT_MODEL)")
     ap.add_argument("--strategies", nargs="+", choices=cv.STRATEGIES, default=list(cv.STRATEGIES))
     args = ap.parse_args()
     digest = ce.check_frozen("long")
@@ -84,22 +88,25 @@ def main() -> None:
             calls = sum(dry.calls.values())
             total += calls
             print(f"{s:16s} {b:7d} {n:7d} {calls:7d} {r['summary']['recalls']['ok']:28.3f}")
-        from src.config import CONTEXT_RPD
-        print(f"total : {total} appels ; quota local du client secondaire : {CONTEXT_RPD} par jour")
+        from src.config import CONTEXT_MODEL, context_limits
+        rpd = context_limits(args.model or CONTEXT_MODEL)[2]
+        print(f"total : {total} appels ; quota local de {args.model or CONTEXT_MODEL} : {rpd} par jour")
         return
 
-    from src.config import CONTEXT_RPD, CONTEXT_USAGE_PATH
+    from src.config import CONTEXT_USAGE_PATH
     from src.llm import get_context_llm, usage_today
 
-    llm = get_context_llm()
-    OUT.mkdir(parents=True, exist_ok=True)
+    llm = get_context_llm(args.model)
+    model = llm.provider.model
+    out = OUT / model
+    out.mkdir(parents=True, exist_ok=True)
     for s, b, n in configs:
-        path = OUT / f"{s}_b{b}_s{n}.json"
+        path = out / f"{s}_b{b}_s{n}.json"
         if path.exists():
             print(f"deja mesure : {path.name}")
             continue
         need = estimate(s, b, n)
-        left = CONTEXT_RPD - usage_today(CONTEXT_USAGE_PATH)["requests"]
+        left = llm.limiter.rpd - usage_today(CONTEXT_USAGE_PATH)["requests_by_model"].get(model, 0)
         if need > left:
             print(f"arret : {path.name} demande environ {need} appels, il en reste {left} aujourd'hui")
             break

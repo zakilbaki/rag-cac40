@@ -150,6 +150,33 @@ def test_context_client_uses_its_own_key_and_quota(tmp_path, monkeypatch):
     monkeypatch.setenv("CONTEXT_API_KEY", FAKE_KEY)
     c = L.get_context_llm()
     assert c.usage_path == L.CONTEXT_USAGE_PATH != L.LLM_USAGE_PATH and c.limiter.path == L.CONTEXT_USAGE_PATH
+    g = L.get_context_llm("gemma-4-26b-a4b-it")  # meme cle, meme journal, limites du modele
+    assert (g.limiter.rpm, g.limiter.tpm, g.limiter.rpd, g.limiter.model) == (30, 16000, 14400, "gemma-4-26b-a4b-it")
+    assert g.limiter.path == c.limiter.path and c.limiter.model == L.CONTEXT_MODEL
     monkeypatch.setattr(L, "CONTEXT_MODEL", "claude-haiku-5-5")
-    with pytest.raises(RuntimeError, match="modele Gemini"):
+    with pytest.raises(RuntimeError, match="Gemini ou Gemma"):
         L.get_context_llm()
+
+
+def test_gemma_gets_instructions_and_schema_in_the_message():
+    """Gemma sur l'API Gemini : pas de consigne systeme ni de JSON contraint ; le schema passe par le message."""
+    from src.conversation import RewriteOut, Summary
+    from src.llm import GeminiProvider, LLM, parse_json
+
+    seen = {}
+
+    class Models:
+        def generate_content(self, model, contents, config):
+            seen.update(model=model, contents=contents, config=config)
+            return type("R", (), {"text": '```json\n{"question": "Q ?"}\n```', "usage_metadata": None})()
+
+    for model, system_ok in (("gemma-4-26b-a4b-it", False), ("gemini-3.5-flash-lite", True)):
+        p = GeminiProvider.__new__(GeminiProvider)
+        from google.genai import types
+        p._types, p.model, p._client = types, model, type("C", (), {"models": Models()})()
+        r = LLM(p, usage_path=Path("/dev/null")).generate("Nouveau message", system="Consigne", schema=RewriteOut)
+        assert r.parsed.question == "Q ?" and (seen["config"].system_instruction == "Consigne") == system_ok
+        assert (seen["config"].response_schema is None) != system_ok
+        assert ("Consigne" in seen["contents"] and '"question"' in seen["contents"]) != system_ok
+        assert seen["config"].max_output_tokens == 1024 + (0 if system_ok else 2048)
+    assert parse_json('{"companies": ["Safran"]}', Summary).companies == ["Safran"]

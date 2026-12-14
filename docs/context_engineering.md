@@ -894,7 +894,46 @@ python -m eval.compare_strategies --llm --budgets 16000 800 --summary-tokens 500
 python -m eval.compare_strategies --llm --budgets 800 --summary-tokens 250 1000
 ```
 - Les commandes `compare_strategies` reprennent là où elles se sont arrêtées : les configurations déjà mesurées
-  dans `results/history_strategies/` sont sautées, et le script s'arrête avant de dépasser le quota.
+  dans `results/history_strategies/<modele>/` sont sautées, et le script s'arrête avant de dépasser le quota.
 - Toujours avec `PYTHONPATH=.`.
 - Aucun cache n'intervient dans ces évaluations.
 - Le tiers de contrôle n'est à lancer qu'une fois la stratégie et la taille du résumé fixées.
+
+## 14. Gemma 4 26B A4B comme client secondaire : validation inachevée (2026-12-14)
+
+**Modèle**
+- `gemma-4-26b-a4b-it`, appelé avec la même clé `CONTEXT_API_KEY`, via l'API Gemini Developer.
+- Limites de l'offre gratuite, d'après AI Studio : 30 requêtes/min, 16 000 tokens/min, 14 400 requêtes/jour.
+
+**Adaptations**
+- Les limites sont propres à chaque modèle (`CONTEXT_LIMITS` dans `src/config.py`). `CONTEXT_RPM/TPM/RPD` ne
+  s'appliquent qu'au modèle par défaut.
+- Le journal d'usage reste commun aux modèles, mais le quota est compté séparément pour chacun.
+- Gemma ne reçoit ni consigne système ni JSON contraint : les consignes et le schéma Pydantic passent dans le
+  message, puis `parse_json` valide la réponse contre le même schéma.
+- La reformulation, la compression et l'état gardent leurs schémas, ainsi que tous les garde-fous du code.
+- Gemma a 2 048 tokens de sortie en plus (`GEMMA_OUTPUT_RESERVE`), comptés dans le limiteur.
+- `--model` choisit le modèle dans `conversation_eval` et `compare_strategies`.
+- Les résultats sont rangés par modèle :
+  - `results/conversation_dev/<modele>/` (le passage Gemini y a été déplacé) ;
+  - `results/history_strategies/<modele>/`.
+
+**Validation, 3 appels**
+
+| Tâche | Résultat |
+|---|---|
+| Reformulation | statut 200, mais 253 tokens de sortie pour un plafond de 256 : JSON tronqué, repli déterministe |
+| État structuré | statut 200, mais 1 597 tokens pour un plafond de 1 600 : JSON tronqué, repli déterministe |
+| Diagnostic (reformulation, plafond de 4 096) | 503, modèle surchargé |
+| Compression | non testée : le scénario n'avait rien à compresser |
+
+**Conclusion provisoire**
+- La clé et l'API acceptent Gemma.
+- Les sorties de Gemma sont bien plus longues que celles de Gemini à tâche égale. Cause probable : un
+  raisonnement interne compté dans la sortie, ou une réponse bavarde. Ce n'est pas vérifié.
+- La réserve de sortie est une hypothèse qui reste à tester.
+- Avec 16 000 tokens/min, la réserve limite le débit réel à quelques appels par minute.
+
+**Reprendre la validation**
+- Rejouer les trois tâches avec la réserve, toujours en trois appels.
+- Au premier succès, regarder si la sortie contient un raisonnement.

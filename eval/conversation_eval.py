@@ -22,6 +22,9 @@ Aucun cache n'intervient (le cache applicatif ne vit que dans l'API).
     python -m eval.conversation_eval --split construction
     python -m eval.conversation_eval --split construction --llm
     python -m eval.conversation_eval --data long --strategy window_state --budget 800 --llm
+    python -m eval.conversation_eval --split construction --llm --model gemma-4-26b-a4b-it
+
+Resultats avec client reel : un dossier par modele (results/conversation_dev/<modele>/), jamais melanges.
 """
 
 from __future__ import annotations
@@ -177,6 +180,7 @@ def main() -> None:
     ap.add_argument("--no-cues", action="store_true", help="sans indices de societe (data/chunks.jsonl absent)")
     ap.add_argument("--show", action="store_true", help="affiche les tours en echec")
     ap.add_argument("--llm", action="store_true", help="client Gemini secondaire reel (CONTEXT_API_KEY ; consomme son quota)")
+    ap.add_argument("--model", default=None, help="modele du client secondaire (defaut : CONTEXT_MODEL)")
     ap.add_argument("--data", choices=sorted(DATASETS), default="court", help="court : 4 tours ; long : 27 a 29 tours")
     ap.add_argument("--strategy", choices=cv.STRATEGIES, default=cv.CONTEXT_HISTORY_STRATEGY)
     ap.add_argument("--budget", type=int, default=cv.CONTEXT_HISTORY_TOKENS, help="budget de la vue d'historique (tokens)")
@@ -192,7 +196,7 @@ def main() -> None:
     llm = None
     if args.llm:
         from src.llm import get_context_llm
-        llm = get_context_llm()
+        llm = get_context_llm(args.model)
     out = run(args.split, cues, llm=llm, data=args.data, strategy=args.strategy, budget=args.budget,
               summary_tokens=args.summary_tokens)
     out["summary"]["data_sha256"] = digest
@@ -201,7 +205,9 @@ def main() -> None:
         "court", cv.CONTEXT_HISTORY_STRATEGY, cv.CONTEXT_HISTORY_TOKENS, cv.CONTEXT_SUMMARY_TOKENS)
     name = args.split + ("_llm" if args.llm else "") + ("" if default else
                                                        f"_{args.data}_{args.strategy}_b{args.budget}_s{args.summary_tokens}")
-    (OUT / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    out_dir = OUT / llm.provider.model if args.llm else OUT  # un dossier par modele reel
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(out["summary"], ensure_ascii=False, indent=1))
     if args.show:
         for r in out["rows"]:
