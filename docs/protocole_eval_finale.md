@@ -1,8 +1,8 @@
 # Protocole d'évaluation finale sur le jeu de test indépendant
 
-Statut : **validé le 2026-12-14, non lancé.** Le jeu de test n'existe pas encore : ni question, ni annotation.
-Pages de départ tirées au hasard : `docs/test_pages_tirage.md` (`eval/draw_test_pages.py`). Rien ne sera lancé
-avant la validation des annotations.
+Statut : **validé le 2026-12-14, non lancé.** Jeu de test construit (100 questions, 243 faits clés) dans
+`question/`, **non validé par un humain** (`validated: false` partout), non figé. Pages de départ tirées au hasard :
+`docs/test_pages_tirage.md` (`eval/draw_test_pages.py`). Rien ne sera lancé avant la validation des annotations.
 
 Le protocole est fixé avant tout calcul. Après les résultats, aucun réglage n'est modifié et aucun
 résultat n'est recalculé avec un autre réglage.
@@ -57,7 +57,33 @@ Même format que `eval/rag_annotations.jsonl` :
 - `ambiguous` ;
 - sociétés acceptées.
 
-Fichiers prévus, non créés : `eval/test_questions.jsonl` et `eval/test_annotations.jsonl`.
+Fichiers : `question/test_questions.jsonl` et `question/test_annotations.jsonl` (relecture :
+`question/test_set_review.md`, rapport : `question/test_set_quality_report.md`, sources : `question/test_set_build/`).
+
+### Construction effective (2026-12-14)
+
+Les questions et les annotations ont été **générées par un agent Codex dans une session séparée**, indépendante
+de celle qui a développé le système. C'est un écart à la décision 1 (section 7) : les questions ne sont pas
+écrites par un humain.
+- **Codex n'a pas consulté** : les chunks, les index, les sorties du RAG ni les résultats.
+- **Codex a lu** : les PDF, le tirage, ce protocole, le format des annotations et des utilitaires d'évaluation.
+- **Questions du dev** : Codex ne les a ouvertes qu'après avoir rédigé les 100 questions. 11 questions écartées
+  ont ensuite été remplacées en connaissant le dev, pour s'en éloigner.
+- **Pages de départ** : 3 ont été remplacées par une page de réserve (t-lvmh-10, t-lvmh-16, t-tte-16). Celle de
+  t-tte-16 sort de la règle écrite : la page tirée n'était pas vide, mais ne se prêtait pas à une question ambiguë.
+- **Vérification par la session de développement** (sans exécuter le RAG ni l'évaluation) :
+  - la répartition est conforme ;
+  - chaque page tirée sert une fois, en dehors des 3 remplacements ;
+  - la structure est conforme et les valeurs chiffrées sont retrouvées sur leurs pages de preuve
+    (`eval/check_rag_annotations`) ;
+  - aucun doublon ni paraphrase des questions du dev ;
+  - pour les 20 questions sans réponse, une recherche textuelle sur les thèmes n'a trouvé aucune réponse.
+
+  Cette vérification **n'est pas une validation humaine**. Les 108 faits textuels ne sont pas vérifiables
+  automatiquement.
+- **Questions ambiguës** : le schéma des annotations est celui du dev (`expected: answer`, `ambiguous` et
+  `accept_clarify: true`, faits de la société de la page tirée). Une demande de précision et une réponse sur la
+  société de référence sont toutes deux acceptées. Le taux de demandes de précision est rapporté à part.
 
 L'évaluation ne démarre qu'avec 100 % des lignes à `validated: true`, validées par vous. Une vérification
 par un autre LLM n'est pas une validation humaine.
@@ -66,8 +92,12 @@ par un autre LLM n'est pas une validation humaine.
 
 1. Création des questions et des pages de référence (qui écrit : décision ouverte, section 7).
 2. Annotation des faits clés, puis relecture et validation humaine de 100 % des lignes.
-3. Gel du jeu : empreinte, commit et tag `test-set-v1`. Option `--annotations` ajoutée à `eval/rag_eval.py`
-   (seul changement de code ; il ne touche pas le système évalué).
+3. Gel du jeu : empreinte, commit et tag `test-set-v1`. Adaptation des outils d'évaluation, sans toucher au
+   système évalué :
+   - option `--annotations` dans `eval/rag_eval.py`, `eval/compare_paired.py` et `eval/compare_runs.py`, qui lisent
+     aujourd'hui `eval/rag_annotations.jsonl` en dur ;
+   - accepter `validated: true` (aujourd'hui seul `"dev_reference"` passe) ;
+   - contrôle de structure sur les identifiants du test (aujourd'hui ceux du dev sont imposés).
 4. Génération v4, puis v5, en direct : `results/rag_eval/test_v4/` et `test_v5/`.
 5. Jugement par le juge v3, avec les mêmes prompts. Un jugement n'est repris entre v4 et v5 que si la réponse
    est identique sur tout ce que lit le juge.
@@ -120,7 +150,7 @@ permet de reprendre après une coupure.
 
 ## 7. Décisions (validées le 2026-12-14)
 
-1. **Auteur des questions : vous**, à partir des pages tirées au hasard. Je propose ensuite les faits clés à
-   partir de ces pages ; vous les validez. Je n'écris aucune question.
+1. **Auteur des questions** : décidé « vous », puis remplacé par un agent Codex dans une session séparée
+   (section 2, « Construction effective »). Validation humaine des 100 lignes toujours requise avant le run.
 2. **Taille** : 100 questions.
 3. **Relecture humaine du juge** : 30 questions tirées au hasard, pour mesurer l'accord avec le juge.
