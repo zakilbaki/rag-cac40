@@ -82,9 +82,9 @@ def build() -> list[dict]:
             first = seg["turns"][0]
             assert first["category"] == "initial" and first["gold"]["companies"], seg["conv"]
             firsts.append(first)
-            answer = answers.get(first["gold"]["dev_id"], "")
-            for t in seg["turns"]:
-                turns.append(t | {"segment": k, "source": seg["conv"], "sim_answer": answer if t["rag_status"] in ("answer", "partial") else ""})
+            for t in seg["turns"]:  # reponse v5 deja generee pour la question du tour lui-meme, sinon aucune
+                ans = answers.get(t["gold"].get("dev_id"), "") if t["rag_status"] in ("answer", "partial") else ""
+                turns.append(t | {"segment": k, "source": seg["conv"], "sim_answer": ans})
             labelled = [j for j, f in enumerate(firsts) if label(f["message"])]
             n = len(group)
             if k == 3:  # rappel du tout premier tour, autre societe
@@ -109,7 +109,7 @@ def build() -> list[dict]:
                                     [c], cv.years(f["message"]) or None, f["gold"]["contains"], j + 1) | {"segment": k})
         for x in turns:  # reponse simulee d'un rappel : celle de la question rappelee
             if "recall_of" in x:
-                x["sim_answer"] = answers.get(firsts[x["recall_of"] - 1]["gold"]["dev_id"], "")
+                x["sim_answer"] = ""  # aucune reponse generee pour cette nouvelle question
         # annotations d'origine valables dans le contexte long : resolution identique, tour par tour (sans LLM)
         long_res = resolve_alone(turns)
         for seg in group:

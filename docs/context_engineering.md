@@ -821,3 +821,33 @@ tiers de contrôle, plus tard, mesurera leur généralisation.
 **Nouvelles mesures** de `conversation_eval` :
 - `cumulative` : tokens et latence cumulés de toutes les tâches du client secondaire ;
 - `propagation` : échecs au tour qui suit un échec, et plus longue série d'échecs consécutifs.
+
+## 12. Première comparaison des stratégies : passage non retenu (2026-12-14)
+
+**Configurations** (conversations longues, client secondaire réel, 381 appels) :
+- `sliding_window` à 16 000 tokens ;
+- les trois stratégies à 800 tokens ;
+- `rolling_summary` avec un résumé de 250, 500 et 1 000 tokens.
+
+Ce passage a révélé **trois défauts du banc**. Ses chiffres ne sont donc pas retenus pour comparer les stratégies :
+1. **Réponses simulées.** Chaque relance reprenait la réponse de la question d'origine : « Et pour LVMH ? » affichait
+   une réponse sur Safran. Désormais, seul un tour dont la question a sa propre réponse v5 la reçoit (46 tours sur
+   112), les autres une réponse neutre. Les annotations ne changent pas ; le jeu est regelé.
+2. **Plafond de sortie.** Le résumé et l'état étaient limités à 900 tokens. Le JSON tronqué était refusé :
+   26 états sur 112 et 7 à 9 compressions tombaient en repli déterministe, d'autant plus que le résumé visé était
+   grand. Le plafond vaut maintenant 2 × la taille visée + 600 ; `trim_summary` impose ensuite la taille.
+3. **Taille visée absente du prompt.** Le résumé et l'état l'indiquent maintenant, avec ce qu'il faut garder en
+   priorité.
+
+**Tendances, sous réserve du nouveau passage :**
+- les rappels de la question du début réussissent quand l'historique la contient encore : 4/4 avec la fenêtre
+  complète, 0/4 avec la fenêtre à 800 tokens ;
+- « reprends la première question pour 2024 » et « même sujet, autre société » échouent souvent, même avec tout
+  l'historique : le modèle choisit une autre question ou perd la période d'origine ;
+- `window_state` coûte environ 4 fois plus d'appels et 2,3 fois plus de tokens que `rolling_summary`.
+
+**À relancer avec le quota du jour suivant** (844 appels pour la grille complète, donc en deux jours ; le script
+s'arrête de lui-même avant de dépasser le quota et reprend où il s'est arrêté) :
+
+    python -m eval.compare_strategies --llm --budgets 16000 800 --summary-tokens 500
+    python -m eval.compare_strategies --llm --budgets 800 --summary-tokens 250 1000

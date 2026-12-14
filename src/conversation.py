@@ -596,9 +596,9 @@ def compact(conv: dict, llm, usage: dict, keep_recent: int | None = None) -> boo
     if llm is not None:
         body = "\n\n".join(turn_text(t, VIEW_ANSWER_CHARS[0]) for t in fold)
         prompt = (f"Résumé précédent : {json.dumps(prev, ensure_ascii=False) if prev else 'aucun'}\n\n"
-                  f"Tours à intégrer :\n\n{body}")
+                  f"Tours à intégrer :\n\n{body}\n\n{size_hint(conv)}")
         try:
-            parsed = _call(llm, prompt, COMPACT_SYSTEM, Summary, "ctx-compact", 900, usage)
+            parsed = _call(llm, prompt, COMPACT_SYSTEM, Summary, "ctx-compact", output_cap(conv), usage)
             content, violations, added = guard_summary(parsed.model_dump(), fold, prev, conv)
             usage["guard"] += violations + [f"ajouté : {a}" for a in added]
             if len(violations) > 3:  # resume peu fiable : recalcule sans LLM, depuis les tours bruts si possible
@@ -683,6 +683,16 @@ def prepare(conv: dict, llm, usage: dict, budget: int) -> None:
         compact(conv, llm, usage)
 
 
+def size_hint(conv: dict) -> str:
+    return (f"Taille maximale : environ {params(conv)['summary_tokens']} tokens. Si besoin, garde en priorité les "
+            "sociétés, périodes et indicateurs de chaque question posée, dans l'ordre, et raccourcis le reste.")
+
+
+def output_cap(conv: dict) -> int:
+    """Plafond de sortie avec marge : un JSON tronque est invalide ; la taille est imposee ensuite par trim_summary."""
+    return 2 * params(conv)["summary_tokens"] + 600
+
+
 def update_state(conv: dict, turn: dict, llm, usage: dict) -> None:
     """window_state, apres chaque tour : l'etat structure integre le dernier tour (LLM, garde-fous du code ;
     sans client ou en cas d'echec, mise a jour deterministe)."""
@@ -690,9 +700,9 @@ def update_state(conv: dict, turn: dict, llm, usage: dict) -> None:
     content = None
     if llm is not None:
         prompt = (f"État précédent : {json.dumps(prev, ensure_ascii=False) if prev else 'aucun'}\n\n"
-                  f"Dernier tour :\n\n{turn_text(turn, VIEW_ANSWER_CHARS[0])}")
+                  f"Dernier tour :\n\n{turn_text(turn, VIEW_ANSWER_CHARS[0])}\n\n{size_hint(conv)}")
         try:
-            parsed = _call(llm, prompt, STATE_SYSTEM, Summary, "ctx-state", 900, usage)
+            parsed = _call(llm, prompt, STATE_SYSTEM, Summary, "ctx-state", output_cap(conv), usage)
             content, violations, added = guard_summary(parsed.model_dump(), [turn], prev, conv)
             usage["guard"] += violations + [f"ajouté : {a}" for a in added]
             if len(violations) > 3:
