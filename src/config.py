@@ -74,11 +74,12 @@ RERANK_REVISION = "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
 RERANK_MAX_LEN = 512
 RERANK_BATCH = 32
 
-# Table Retriever (Q2, results/rapport_table_retriever.md), desactive par defaut : la pipeline ci-dessus reste
-# la reference. Active : le reranker lit la representation C des chunks avec tableau (src/table_repr.py) et
+# Baseline de developpement v4 (tag baseline-dev-v4, results/baseline_dev_v4.md) : TABLE_RETRIEVER=true,
+# NUMERIC_CHECK=v2, RAG_PROMPT=v2. Reproduire la baseline v3 (full_v3) : TABLE_RETRIEVER=false NUMERIC_CHECK=v1 RAG_PROMPT=v1.
+# Table Retriever (Q2, results/rapport_table_retriever.md), actif par defaut depuis v4 : le reranker lit la representation C des chunks avec tableau (src/table_repr.py) et
 # TABLE_QUOTA nouveaux candidats de cac40_tables remplacent les derniers des RERANK_DEPTH candidats.
 ES_INDEX_TABLES = os.getenv("ES_INDEX_TABLES", "cac40_tables")
-TABLE_RETRIEVER = os.getenv("TABLE_RETRIEVER", "false").lower() in ("1", "true", "yes")
+TABLE_RETRIEVER = os.getenv("TABLE_RETRIEVER", "true").lower() in ("1", "true", "yes")
 TABLE_QUOTA = int(os.getenv("TABLE_QUOTA", "2"))
 
 # RAG standard (src/rag.py)
@@ -86,12 +87,12 @@ RAG_TOP_K = int(os.getenv("RAG_TOP_K", "10"))  # chunks transmis au LLM
 RAG_MAX_OUTPUT_TOKENS = int(os.getenv("RAG_MAX_OUTPUT_TOKENS", "2048"))
 # Signal faible seulement (avertissement), jamais seul critere d'abstention.
 RAG_WEAK_RERANK_SCORE = float(os.getenv("RAG_WEAK_RERANK_SCORE", "0.2"))
-# Controle des nombres (src/rag.check) : v1 = reference (baseline full_v3) ; v2 = src/numeric.py (blancs
+# Controle des nombres (src/rag.check) : v1 = baseline v3 (full_v3) ; v2 = baseline v4, src/numeric.py (blancs
 # multiples dans les nombres, ecriture anglaise, conversions d'echelle, pourcentage d'une fraction calculee).
-NUMERIC_CHECK = os.getenv("NUMERIC_CHECK", "v1")
-# Prompt du generateur (src/rag.system_prompt) : v1 = reference (baseline full_v3) ; v2 = consignes contre les
+NUMERIC_CHECK = os.getenv("NUMERIC_CHECK", "v2")
+# Prompt du generateur (src/rag.system_prompt) : v1 = baseline v3 (full_v3) ; v2 = baseline v4, consignes contre les
 # omissions et abstentions a tort (decoupage de la question, tableaux, explications, conversions en calcul).
-RAG_PROMPT = os.getenv("RAG_PROMPT", "v1")
+RAG_PROMPT = os.getenv("RAG_PROMPT", "v2")
 
 # Taille de chunk : 400 tokens au lieu des 600 demandes, parce que
 # multilingual-e5-small tronque silencieusement au-dela de 512 tokens

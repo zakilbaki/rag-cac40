@@ -186,7 +186,7 @@ def run_ctx(payload, hits, companies=("Safran",)):
 def test_default_prompt_unchanged_without_context():
     _, p = run(out(), [dict(hit(1), context="Tableau du compte de résultat")])
     system, prompt = p.prompts[0]
-    assert system == rag.SYSTEM and "Contexte explicatif" not in prompt and "Tableau du compte" not in prompt
+    assert system == rag.system_prompt() and "Contexte explicatif" not in prompt and "Tableau du compte" not in prompt
 
 
 def test_context_prompt_separates_metadata_context_and_original():
@@ -213,8 +213,8 @@ def test_load_contexts_reads_only_requested_ids(tmp_path):
     assert rag.load_contexts({"a", "c"}, path=f) == {"a": "ctx a", "c": "ctx c"}
 
 
-def test_prompt_v1_is_default_and_v2_targets_omissions():
-    assert rag.system_prompt() == rag.SYSTEM  # reference full_v3 inchangee
+def test_prompt_v1_kept_and_v2_targets_omissions():
+    assert rag.system_prompt(version="v1") == rag.SYSTEM  # baseline v3 (full_v3) inchangee
     v2 = rag.system_prompt(version="v2")
     assert "Pas de conversion d'unité" not in v2 and "découpe la question" in v2
     assert rag.system_prompt(True, version="v2").endswith(rag.CONTEXT_RULES)

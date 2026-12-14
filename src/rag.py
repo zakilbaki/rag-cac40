@@ -72,7 +72,7 @@ CONTEXT_RULES = """8. Chaque extrait a trois parties : les métadonnées, un con
 - En cas de contradiction entre le contexte explicatif et le contenu original, suis le contenu original."""
 
 
-# Option « prompt v2 », desactivee par defaut (RAG_PROMPT=v1) : vise les omissions et abstentions a tort observees
+# Prompt v2, par defaut depuis la baseline v4 (RAG_PROMPT=v1 : baseline v3) : vise les omissions et abstentions a tort observees
 # sur full_v3 et gen_tables (faits presents dans les extraits mais absents de la reponse). Le controle du code est
 # inchange ; avec v2, utiliser NUMERIC_CHECK=v2 (les conversions d'unite sont alors verifiables).
 SYSTEM_V2 = SYSTEM.replace(

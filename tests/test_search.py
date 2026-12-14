@@ -137,7 +137,7 @@ def call_companies(es):
 
 def run(q, **kw):
     es = CompanyES()
-    r = search.retrieve(q, size=10, query_vector=[0.0] * 1024, scorer=by_length, es=es, **kw)
+    r = search.retrieve(q, size=10, query_vector=[0.0] * 1024, scorer=by_length, es=es, **{"use_tables": False, **kw})
     return r, es
 
 
@@ -168,7 +168,7 @@ def test_retrieve_comparison_reranks_each_company_at_depth():
         return by_length(q, texts)
 
     es = CompanyES()
-    r = search.retrieve("Safran ou LVMH ?", size=10, depth=5, query_vector=[0.0] * 1024, scorer=scorer, es=es)
+    r = search.retrieve("Safran ou LVMH ?", size=10, depth=5, query_vector=[0.0] * 1024, scorer=scorer, es=es, use_tables=False)
     assert seen == [10]  # 5 par societe, en un seul appel au modele
     assert {h["company"] for h in r["hits"]} == {"Safran", "LVMH"} and len(r["hits"]) == 10
 
@@ -191,8 +191,8 @@ def test_retrieve_rerank_depth_and_toggle():
         return by_length(q, texts)
 
     es = CompanyES()
-    search.retrieve("q", size=10, depth=20, query_vector=[0.0] * 1024, scorer=scorer, es=es)
-    search.retrieve("q", size=10, use_rerank=False, query_vector=[0.0] * 1024, scorer=scorer, es=es)
+    search.retrieve("q", size=10, depth=20, query_vector=[0.0] * 1024, scorer=scorer, es=es, use_tables=False)
+    search.retrieve("q", size=10, use_rerank=False, query_vector=[0.0] * 1024, scorer=scorer, es=es, use_tables=False)
     assert seen == [20]
 
 
@@ -210,7 +210,7 @@ def test_retrieve_size_larger_than_depth_keeps_rrf_tail():
         return [-float(len(t)) for t in texts]
 
     es = CompanyES()
-    r = search.retrieve("LVMH", size=15, depth=5, query_vector=[0.0] * 1024, scorer=scorer, es=es)
+    r = search.retrieve("LVMH", size=15, depth=5, query_vector=[0.0] * 1024, scorer=scorer, es=es, use_tables=False)
     ids = [h["id"] for h in r["hits"]]
     assert seen == [5] and len(ids) == 15 and len(set(ids)) == 15
     assert set(ids[:5]) == {f"lv{i}" for i in range(5)}  # top 5 reclasse
