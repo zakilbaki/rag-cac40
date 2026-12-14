@@ -131,7 +131,7 @@ Détail : `paired_full_v3_q2_v2.md` (écarts appariés) et `comparison_full_v3_q
 - **Régression identifiée sur 3 questions (sch-02, u-saf-13, u-bnp-06).** La question ne cite aucune société,
   et les 2 candidats de `cac40_tables` ajoutent une autre société aux extraits. Le modèle répond correctement
   pour une seule société, mais la règle de clarification du code transforme la réponse en clarification.
-  C'est un effet du retrieval Q2, pas du prompt v2. Deux autres reculs sont des clarifications ou abstentions
+  C'est un effet du retrieval Q2, pas du prompt v2. Les trois autres reculs sont des clarifications ou abstentions
   du modèle (u-sch-07, u-saf-10, u-sch-18) et sont du même ordre que le bruit de génération.
 - Correction possible, ciblée et vérifiable sans API : quand la question ne cite aucune société, ne retenir
   que les candidats tableaux des sociétés déjà présentes dans le top général.
