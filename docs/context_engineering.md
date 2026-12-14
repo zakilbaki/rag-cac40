@@ -1,7 +1,8 @@
 # Context engineering : conversations multi-tours
 
 Statut :
-- **proposition**, en attente de validation ; aucun code écrit ;
+- proposition **validée** le 2026-12-14 avec des ajustements (section 8), puis **implémentée** (section 9) ;
+- évaluée hors ligne, sans appel LLM : `results/conversation_dev.md` ;
 - complétée le 2026-12-14 par la compression progressive de l'historique (sections 3.9, 3.10 et 5.3) ;
 - aucun appel d'API ni nouvelle expérimentation pour la rédiger ; les chiffres cités viennent de mesures déjà
   enregistrées dans `results/` ;
@@ -669,7 +670,17 @@ Ce qui ne change pas :
 - **Données conservées.** L'historique brut garde aussi les réponses affichées : mêmes règles de durée et de
   suppression que les questions.
 
-## 8. Décisions à valider
+## 8. Décisions (validées le 2026-12-14)
+
+Ajustements demandés à la validation :
+- **D1 et D2** : aucun héritage forcé en cas d'ambiguïté.
+- **D3** : sessions en mémoire uniquement ; SQLite reporté.
+- **D5** : tiers de contrôle figé avant l'écriture des règles.
+- **D7** : budget d'historique configurable de 4 000 tokens. Pas de limite fixe de trois échanges : l'historique
+  complet est gardé tant qu'il tient dans le budget, puis les échanges anciens sont compressés en gardant les
+  derniers tours pertinents.
+
+Tableau proposé à la validation :
 
 | # | Question | Proposition | Alternative |
 |---|---|---|---|
@@ -681,3 +692,47 @@ Ce qui ne change pas :
 | D6 | Moment de la compression | Paresseuse : au tour qui en a besoin (route LLM) ou à la limite de stockage | En tâche de fond après la réponse (plus rapide pour l'utilisateur, plus complexe) |
 | D7 | Budgets par défaut | Historique 1 500 tokens, résumé 350, 3 derniers tours gardés, 50 tours et 200 000 caractères stockés | Autres valeurs, à régler sur la partie construction |
 | D8 | Défaut de `CONTEXT_MODEL` | Remplacer `claude-haiku-5-5` (inutilisé) par `gemini-3.5-flash-lite` | Garder le nom actuel et créer une nouvelle variable |
+
+## 9. Implémentation
+
+**Fichiers.**
+
+| Fichier | Rôle |
+|---|---|
+| `src/conversation.py` | État, extraction sans LLM, règles, route LLM et garde-fous, repli, historique brut, vue budgétée, compression, limites de stockage. |
+| `src/sessions.py` | Sessions en mémoire : durée de vie, éviction, un tour à la fois. |
+| `src/llm.py` | `GeminiProvider(model, key_env)`, dont le défaut reste `GEMINI_API_KEY`. `get_context_llm()` crée le client secondaire avec sa clé, son quota et son journal d'usage (`.cache/llm/usage_context.jsonl`). |
+| `src/api.py` | `session_id` facultatif dans `/ask`, routes `/sessions`, champ `context`, erreurs 404 `session_not_found` et 409 `session_busy`, section `context` de `/health`, journaux sans texte. |
+| `ui/app.py` | Une session par onglet, bascule « Contexte conversationnel », ligne « Interprétée comme », usage par tâche dans les détails techniques. |
+| `eval/conversations_dev.jsonl`, `eval/conversation_eval.py` | Jeu figé et évaluation hors ligne (niveau 1). |
+
+**Non modifiés** : `src/graph.py`, `src/rag.py`, `src/search.py`, les prompts et les seuils des baselines. `git diff
+baseline-dev-v5` est vide sur ces fichiers.
+
+**Écarts et précisions par rapport à la proposition.**
+- **Question de base.** C'est la dernière question autonome envoyée au RAG. Les règles n'y changent que la société
+  et la période. Avec un indicateur nouveau, la question est construite à partir du message lui-même.
+- **D1.** La société n'est reprise que si une seule société est active, et si aucun indice de la question
+  (`src/cues.py`) ne désigne une autre société. Sinon, le message part tel quel et la baseline décide.
+- **D2.** Le repli dépend du nombre de sociétés actives :
+  - une seule : enrichissement signalé (société, et période si le message ne nomme pas de société) ;
+  - aucune : message tel quel ;
+  - plusieurs : demande de précision.
+- **Cas envoyés au LLM.** Les compléments prépositionnels (« Et par les salariés ? ») et les démonstratifs
+  (« cette activité », « celui du deuxième ») sont envoyés à la route LLM, jamais traités par gabarit. Un possessif
+  va aussi au LLM si la question précédente porte sur une partie de la société (activité, division, dirigeant…).
+- **Compression paresseuse (D6).** Elle n'a lieu qu'au tour qui appelle le LLM. Les tours gardés intacts sont les
+  3 derniers et ceux qui ont posé la société, l'indicateur ou la précision en cours.
+- **Garde-fous du résumé.** Les numéros de tour sont acceptés comme nombres.
+- **Atomicité.** L'état d'une session n'avance que si la réponse est rendue au client (ni erreur, ni délai dépassé).
+  Une compression déjà faite reste acquise : elle ne porte que sur les tours passés.
+- **`CONTEXT_MODEL`.** Le défaut passe à `gemini-3.5-flash-lite` (D8), dans `src/config.py` et `.env.example`. La
+  ligne correspondante du `.env` local a été mise à jour ; `CONTEXT_API_KEY` reste à renseigner.
+
+**Limites connues.**
+- **Insertion de la société dans un groupe nominal.** Elle se fait juste après le mot de l'indicateur, parfois au
+  milieu d'un groupe nominal (relevé sur le tiers de contrôle, voir `results/conversation_dev.md`). À corriger avec
+  un nouvel exemple de construction.
+- **Lexique.** Il est construit sur le dev ; les semestres et les trimestres ne sont pas des emplacements de période.
+- **Mesures restantes.** Les niveaux 2 (recherche) et 3 (client secondaire réel) ne sont pas encore mesurés.
+- **SQLite** est reporté.

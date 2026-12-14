@@ -21,7 +21,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · Évaluation finale sur le jeu de test indépendant ([protocole](docs/protocole_eval_finale.md), [rapport](results/rapport_test_final.md)) | faite : v5 contre v4 sur 100 questions ; relecture humaine du juge à faire |
 | 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite : tests avec des faux, et test de bout en bout local (4 statuts, v4 et v5) |
 | 5 · Interface Streamlit (`ui/app.py`), via l'API uniquement | faite : tests avec une API à RAG factice |
-| 5 · Context engineering : conversations multi-tours ([proposition](docs/context_engineering.md)) | proposition à valider (reformulation et compression de l’historique), pas de code |
+| 5 · Context engineering : conversations multi-tours (`src/conversation.py`, [conception](docs/context_engineering.md), [évaluation hors ligne](results/conversation_dev.md)) | fait : sessions en mémoire, règles, reformulation et compression par client Gemini secondaire (`CONTEXT_API_KEY`), tests avec clients factices ; mesures avec le LLM à faire |
 | 5 · MCP | à faire |
 | 6 · README final | à faire |
 
@@ -152,6 +152,8 @@ curl -s localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": 
 
 `POST /ask` renvoie le statut (`answer`, `partial`, `abstain`, `clarify`), la réponse, les affirmations avec leurs citations et les extraits (`mode` : `v5` par défaut ou `v4` ; options `include_excerpts`, `include_trace`). Une question calculée à la fois, 4 en attente, délai de 90 s (`API_TIMEOUT_S`, attente comprise). `GET /documents/{document}/pages/{page}` renvoie une page d'un DEU en PNG (avec `highlight` pour surligner un passage). Contrats et choix : [`docs/api_architecture.md`](docs/api_architecture.md).
 
+**Conversations** : `POST /sessions` ouvre une session (en mémoire, 2 h d'inactivité). Avec `session_id` dans `/ask`, une question de suite (« Et pour LVMH ? ») est réécrite en question autonome avant la recherche : règles déterministes d'abord, client Gemini secondaire (`CONTEXT_API_KEY`, `CONTEXT_MODEL`) sinon. La réponse indique la question envoyée et la route dans `context`. Les anciennes réponses ne servent jamais de preuve ; au-delà de 4 000 tokens d'historique (`CONTEXT_HISTORY_TOKENS`), les tours anciens sont résumés. Conception : [`docs/context_engineering.md`](docs/context_engineering.md).
+
 ## Interface
 
 ```bash
@@ -161,7 +163,7 @@ streamlit run ui/app.py           # 2. l'interface sur http://localhost:8501
 
 L'interface (`ui/app.py`) passe uniquement par l'API, en HTTP ; elle n'importe aucun composant du RAG. L'adresse de l'API se règle avec `RAG_API_URL` (défaut `http://127.0.0.1:8000`).
 
-- **Conversation** : chaque question est envoyée seule, l'API ne garde pas de mémoire ; l'historique reste dans la session du navigateur.
+- **Conversation** : avec « Contexte conversationnel » (par défaut), chaque onglet a sa session côté API et les questions de suite sont interprétées ; la question réellement cherchée s'affiche (« Interprétée comme »). Désactivé, chaque question est envoyée seule.
 - **Moteur** : v5 (adaptatif, par défaut) ou v4.
 - **Statuts** : un badge par statut. Une réponse partielle indique ce qui manque. Une demande de précision propose de choisir la société, puis d'envoyer la question complétée, modifiable avant l'envoi.
 - **Justification** : sources citées sous la réponse ; affirmations, extraits et pages du PDF (passage surligné) dans un volet replié.
