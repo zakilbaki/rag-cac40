@@ -771,6 +771,9 @@ def _rewrite(conv: dict, message: str, a: dict, llm, usage: dict, budget: int) -
         else:
             usage["fallback"] = f"erreur : {type(e).__name__}"
         return _fallback(conv, message, a, usage["fallback"])
+    if out.needs_clarification and len(st["companies"]) == 1 and st.get("narrowed"):
+        usage["fallback"] = "clarification après précision"  # l'utilisateur vient de trancher : pas de seconde question
+        return _fallback(conv, message, a, usage["fallback"])
     if out.needs_clarification:
         opts = st["companies"] if len(st["companies"]) > 1 else COMPANIES
         return _clarify(message, opts, "référent ambigu (modèle)")
@@ -781,8 +784,16 @@ def _rewrite(conv: dict, message: str, a: dict, llm, usage: dict, budget: int) -
         return _fallback(conv, message, a, "garde-fous : " + "; ".join(violations))
     q_comp = detect_companies(out.question)
     inherited = {"companies": [c for c in q_comp if c not in a["companies"]]} if not a["companies"] else {}
-    return _result("llm", out.question.strip(), inherited={k: v for k, v in inherited.items() if v},
-                   changes=["reformulée par le modèle"])
+    q, changes = out.question.strip(), ["reformulée par le modèle"]
+    # periode active oubliee par le modele (« Et au premier trimestre ? », « par rapport a 2024 ») : reprise par le
+    # code, comme au repli, si le message ne nomme pas de societe et ne remplace pas la periode
+    lost = [p for p in st["periods"] if p not in years(q)]
+    keeps = not a["periods"] or bool(COMPARE.search(normalize(message)))
+    if lost and keeps and not a["companies"]:
+        q = append(q, period_phrase(st["periods"]))
+        inherited["periods"] = st["periods"]
+        changes.append(f"période reprise par le code : {', '.join(st['periods'])}")
+    return _result("llm", q, inherited={k: v for k, v in inherited.items() if v}, changes=changes)
 
 
 def _rules(conv: dict, message: str, a: dict) -> dict | None:
@@ -851,7 +862,7 @@ def resolve(conv: dict, message: str, llm=None, cues: Callable[[str], dict] | No
 
 
 def _resolve(conv: dict, message: str, llm, cues, budget: int, usage: dict, narrowed: list[str] | None = None) -> dict:
-    st = conv["state"] if narrowed is None else conv["state"] | {"companies": narrowed, "pending": None}
+    st = conv["state"] if narrowed is None else conv["state"] | {"companies": narrowed, "pending": None, "narrowed": True}
     view_conv = conv if narrowed is None else conv | {"state": st}
     if m := RESET.match(message):
         rest = message[m.end():].strip()
@@ -897,6 +908,9 @@ def _resolve(conv: dict, message: str, llm, cues, budget: int, usage: dict, narr
 
     if (res := _rules(view_conv, message, a)) is not None:
         return res
+    singular = bool(set(normalize(message).split()) & {"il", "elle", "son", "sa", "ses"})
+    if len(st["companies"]) > 1 and singular and not (a["both"] or a["plural_possessive"]):  # D1 : pas de choix a la
+        return _clarify(message, st["companies"], "référent ambigu : plusieurs sociétés actives")  # place de l'utilisateur
     if llm is None:
         usage["rewrite"]["fallback"] = "client absent"
         return _fallback(view_conv, message, a, "client secondaire absent")

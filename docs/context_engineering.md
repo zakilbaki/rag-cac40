@@ -786,3 +786,38 @@ simulée par un budget de 800 tokens.
 - avant chaque configuration, le script vérifie que le quota restant suffit, sinon il s'arrête ; les
   configurations déjà mesurées sont sautées ;
 - aucun cache n'intervient : les évaluations n'importent pas `src/cache.py`, ce qui est testé.
+
+## 11. Reformulation réelle par le client secondaire, partie construction (2026-12-14)
+
+Client : `gemini-3.5-flash-lite` via `CONTEXT_API_KEY` (API Gemini Developer). Aucun cache. Tiers de contrôle non lu.
+Le LLM n'intervient que sur les 24 tours que les règles ne savent pas traiter (27 % des relances).
+
+| Tours LLM (24) | Repli déterministe | LLM, 1er passage | LLM + 2 garde-fous |
+|---|---|---|---|
+| justes | 14 | 19 | **24** |
+| fuites | 0 | 0 | 0 |
+| tous tours (119) | 0,888 | 0,944 | **1,0** |
+
+**Erreurs du 1er passage :**
+- dans 4 cas sur 5, le modèle **oublie la période active** sur une relance qui n'en nomme pas :
+  « Et au premier trimestre ? » et « par rapport à 2024 » perdent 2025 ;
+- dans 1 cas sur 5, il **tranche lui-même un référent ambigu** : « Pourquoi a-t-il baissé ? » avec LVMH et Safran
+  actifs, au lieu de demander laquelle (décision D1).
+
+**Garde-fous ajoutés, appliqués par le code après le modèle :**
+- période active reprise si la réécriture l'a perdue, et si le message ne nomme ni société ni nouvelle période,
+  hors comparaison ;
+- pronom singulier avec plusieurs sociétés actives : clarification directe, sans appel au modèle ;
+- après une précision de l'utilisateur, le modèle ne peut pas redemander : repli déterministe.
+
+Ces corrections ont été mises au point sur la partie construction : le score de 1,0 est optimiste. Seul le
+tiers de contrôle, plus tard, mesurera leur généralisation.
+
+**Coût :**
+- 24 appels, environ 14 800 tokens ;
+- latence médiane de 2,4 s par appel ;
+- maximum de 27 s, dû à des 503 du service avec nouvel essai.
+
+**Nouvelles mesures** de `conversation_eval` :
+- `cumulative` : tokens et latence cumulés de toutes les tâches du client secondaire ;
+- `propagation` : échecs au tour qui suit un échec, et plus longue série d'échecs consécutifs.

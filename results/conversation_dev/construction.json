@@ -10,7 +10,7 @@
    "autonome": 15,
    "clarification": 2
   },
-  "f_needs_llm": 0.281,
+  "f_needs_llm": 0.27,
   "ok_all": 0.888,
   "ok_without_llm_turns": 1.0,
   "rules_turns": 63,
@@ -35,11 +35,10 @@
    "societe": "12/12"
   },
   "llm_turns": {
-   "n": 25,
-   "ok": 0.6,
+   "n": 24,
+   "ok": 0.583,
    "routes": {
-    "repli": 24,
-    "clarification": 1
+    "repli": 24
    },
    "leaks": 0
   },
@@ -58,7 +57,7 @@
     "ms_max": null,
     "errors": 0,
     "fallbacks": {
-     "client absent": 25
+     "client absent": 24
     },
     "guard_events": 0
    },
@@ -82,6 +81,17 @@
     "fallbacks": {},
     "guard_events": 0
    }
+  },
+  "cumulative": {
+   "tokens": 0,
+   "tokens_per_conversation": 0,
+   "ms_total": 0,
+   "ms_per_llm_turn_median": null
+  },
+  "propagation": {
+   "errors": 10,
+   "failed_after_error": "2/9",
+   "max_consecutive": 2
   },
   "compactions": 0,
   "config": {
@@ -5204,9 +5214,9 @@
    "message": "Pourquoi a-t-il baissé ?",
    "question": "",
    "route": "clarification",
-   "needs_llm": true,
+   "needs_llm": false,
    "changes": [
-    "repli (client secondaire absent) : plusieurs sociétés actives"
+    "référent ambigu : plusieurs sociétés actives"
    ],
    "llm": {
     "rewrite": {
@@ -5215,7 +5225,7 @@
      "output_tokens": 0,
      "ms": 0.0,
      "attempts": 0,
-     "fallback": "client absent",
+     "fallback": null,
      "error": null,
      "guard": []
     },

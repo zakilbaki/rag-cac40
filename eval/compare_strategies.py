@@ -45,7 +45,7 @@ def full_view_tokens() -> int:
     return ce.run("construction", data="long", strategy="sliding_window", budget=10 ** 9)["summary"]["view_tokens_max"]
 
 
-def grid(budgets: list[int], sizes: list[int]) -> list[tuple[str, int, int]]:
+def grid(budgets: list[int], sizes: list[int], strategies=cv.STRATEGIES) -> list[tuple[str, int, int]]:
     """La taille du resume ne varie que si le budget met l'historique sous pression ; sinon une seule valeur."""
     full = full_view_tokens()
     out = []
@@ -53,7 +53,7 @@ def grid(budgets: list[int], sizes: list[int]) -> list[tuple[str, int, int]]:
         ns = sizes if b < full else [sorted(sizes)[len(sizes) // 2]]
         out.append(("sliding_window", b, ns[0] if len(ns) == 1 else sorted(sizes)[len(sizes) // 2]))
         out += [(s, b, n) for s in ("rolling_summary", "window_state") for n in ns]
-    return out
+    return [x for x in out if x[0] in strategies]
 
 
 def estimate(strategy: str, budget: int, size: int) -> int:
@@ -69,11 +69,12 @@ def main() -> None:
     mode.add_argument("--llm", action="store_true")
     ap.add_argument("--budgets", type=int, nargs="+", default=BUDGETS)
     ap.add_argument("--summary-tokens", type=int, nargs="+", default=SUMMARY_TOKENS)
+    ap.add_argument("--strategies", nargs="+", choices=cv.STRATEGIES, default=list(cv.STRATEGIES))
     args = ap.parse_args()
     digest = ce.check_frozen("long")
     from src.cues import question_cues
 
-    configs = grid(args.budgets, args.summary_tokens)
+    configs = grid(args.budgets, args.summary_tokens, args.strategies)
     if args.dry:
         total = 0
         print(f"{'strategie':16s} {'budget':>7s} {'resume':>7s} {'appels':>7s} {'rappels ok (sans LLM reel)':>28s}")
@@ -107,7 +108,7 @@ def main() -> None:
         path.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         m = r["summary"]
         print(f"{path.name} : rappels {m['recalls']['ok']}, tous tours {m['ok_all']}, fuites {m['leaks_all']}, "
-              f"appels {sum(u['calls'] for u in m['llm_usage'].values())}")
+              f"appels {sum(u['calls'] for u in m['llm_usage'].values())}, tokens {m['cumulative']['tokens']}", flush=True)
 
 
 if __name__ == "__main__":

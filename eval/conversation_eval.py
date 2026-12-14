@@ -145,6 +145,26 @@ def run(split: str, cues=None, llm=None, data: str = "court", strategy: str = cv
                        "fallbacks": dict(Counter(u["fallback"] for u in us if u["fallback"])),
                        "guard_events": sum(len(u["guard"]) for u in us)}
     summary["llm_usage"] = tasks
+    # cumul par conversation : tokens et latence de toutes les taches du client secondaire
+    per_turn = [(sum(u["input_tokens"] + u["output_tokens"] for u in r["llm"].values()),
+                 sum(u["ms"] for u in r["llm"].values())) for r in rows]
+    ms_turns = sorted(m for _, m in per_turn if m)
+    summary["cumulative"] = {"tokens": sum(k for k, _ in per_turn),
+                             "tokens_per_conversation": round(sum(k for k, _ in per_turn) / max(1, summary["conversations"])),
+                             "ms_total": round(sum(ms_turns)),
+                             "ms_per_llm_turn_median": round(ms_turns[len(ms_turns) // 2]) if ms_turns else None}
+    # propagation : un tour rate entraine-t-il des echecs aux tours suivants de la meme conversation ?
+    after, run_len, max_run = [], 0, 0
+    for prev, r in zip(rows, rows[1:]):
+        if r["category"] == "initial":
+            run_len = 0
+            continue
+        if prev["conv"] == r["conv"] and not prev["ok"] and prev["category"] != "initial":
+            after.append(r["ok"])
+        run_len = run_len + 1 if not r["ok"] else 0
+        max_run = max(max_run, run_len)
+    summary["propagation"] = {"errors": sum(not r["ok"] for r in follow),
+                              "failed_after_error": f"{sum(not x for x in after)}/{len(after)}", "max_consecutive": max_run}
     summary["compactions"] = sum(r["compacted"] for r in rows)
     summary["config"] = {"llm": getattr(getattr(llm, "provider", None), "model", None) if llm else None,
                          "data": data, "strategy": strategy, "budget": budget, "summary_tokens": summary_tokens}

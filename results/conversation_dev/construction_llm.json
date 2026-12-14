@@ -1,0 +1,6655 @@
+{
+ "summary": {
+  "split": "construction",
+  "conversations": 30,
+  "turns": 119,
+  "follow_up": 89,
+  "routes": {
+   "regles": 48,
+   "llm": 23,
+   "autonome": 15,
+   "clarification": 2,
+   "repli": 1
+  },
+  "f_needs_llm": 0.27,
+  "ok_all": 1.0,
+  "ok_without_llm_turns": 1.0,
+  "rules_turns": 63,
+  "rules_ok": 1.0,
+  "company_ok_rules": 1.0,
+  "period_ok_rules": 1.0,
+  "leaks_negative_controls": 0,
+  "leaks_all": 0,
+  "omissions_all": 0,
+  "ambiguous_clarified": "2/2",
+  "unjustified_clarifications": 0,
+  "by_category": {
+   "ambigu": "2/2",
+   "anaphore": "15/15",
+   "comparaison": "5/5",
+   "controle_negatif": "12/12",
+   "d1_sans_societe": "11/11",
+   "indicateur": "12/12",
+   "periode": "11/11",
+   "precision": "5/5",
+   "reference_reponse": "4/4",
+   "societe": "12/12"
+  },
+  "llm_turns": {
+   "n": 24,
+   "ok": 1.0,
+   "routes": {
+    "llm": 23,
+    "repli": 1
+   },
+   "leaks": 0
+  },
+  "recalls": {
+   "n": 0,
+   "ok": 0.0,
+   "by_category": {}
+  },
+  "view_tokens_max": 326,
+  "llm_usage": {
+   "rewrite": {
+    "calls": 24,
+    "input_tokens": 13864,
+    "output_tokens": 945,
+    "ms_median": 2424.9,
+    "ms_max": 26726.6,
+    "errors": 0,
+    "fallbacks": {
+     "clarification après précision": 1
+    },
+    "guard_events": 0
+   },
+   "compaction": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "ms_median": null,
+    "ms_max": null,
+    "errors": 0,
+    "fallbacks": {},
+    "guard_events": 0
+   },
+   "state": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "ms_median": null,
+    "ms_max": null,
+    "errors": 0,
+    "fallbacks": {},
+    "guard_events": 0
+   }
+  },
+  "compactions": 0,
+  "config": {
+   "llm": "gemini-3.5-flash-lite",
+   "data": "court",
+   "strategy": "rolling_summary",
+   "budget": 16000,
+   "summary_tokens": 500
+  },
+  "data_sha256": "d08a7382f68b17b6105a66e1f454b5e59cdfe863aa3b20c0d4961c08a74bfa68"
+ },
+ "rows": [
+  {
+   "conv": "c01",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quelle est la marge opérationnelle de Safran en 2025 ?",
+   "question": "Quelle est la marge opérationnelle de Safran en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 60,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c01",
+   "turn": 2,
+   "category": "societe",
+   "message": "Et pour LVMH ?",
+   "question": "Quelle est la marge opérationnelle de LVMH en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : Safran -> LVMH"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 110,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c01",
+   "turn": 3,
+   "category": "periode",
+   "message": "Et en 2024 ?",
+   "question": "Quelle est la marge opérationnelle de LVMH en 2024 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "période : 2025 -> 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 159,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c01",
+   "turn": 4,
+   "category": "indicateur",
+   "message": "Et son résultat net part du Groupe ?",
+   "question": "Quel est le résultat net part du Groupe de LVMH en 2024 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : marge opérationnelle -> résultat net part du Groupe",
+    "société reprise : LVMH",
+    "période reprise : 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 215,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c02",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le montant des ventes de LVMH en 2025 ?",
+   "question": "Quel est le montant des ventes de LVMH en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 57,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c02",
+   "turn": 2,
+   "category": "societe",
+   "message": "Et chez Safran ?",
+   "question": "Quel est le montant des ventes de Safran en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : LVMH -> Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 107,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c02",
+   "turn": 3,
+   "category": "indicateur",
+   "message": "Combien de collaborateurs compte-t-il dans le monde ?",
+   "question": "Combien de collaborateurs de Safran compte-t-il dans le monde en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : ventes -> effectifs",
+    "société reprise : Safran",
+    "période reprise : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 171,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c04",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le résultat net ajusté part TotalEnergies en 2025 ?",
+   "question": "Quel est le résultat net ajusté part TotalEnergies en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 63,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c04",
+   "turn": 2,
+   "category": "periode",
+   "message": "Et l'année précédente ?",
+   "question": "Quel est le résultat net ajusté part TotalEnergies en 2024 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "période : 2025 -> 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 117,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c04",
+   "turn": 3,
+   "category": "anaphore",
+   "message": "Pourquoi a-t-il évolué ainsi ?",
+   "question": "Pourquoi le résultat net ajusté part TotalEnergies a-t-il évolué ainsi entre 2025 et 2024 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 570,
+     "output_tokens": 43,
+     "ms": 2439.9,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 180,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c04",
+   "turn": 4,
+   "category": "d1_sans_societe",
+   "message": "Quel est le point mort cash organique avant dividende en 2025 ?",
+   "question": "Quel est le point mort cash organique avant dividende en 2025 pour TotalEnergies ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société reprise : TotalEnergies"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 249,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c05",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le résultat net part du Groupe en 2025 ?",
+   "question": "Quel est le résultat net part du Groupe en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 59,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c05",
+   "turn": 2,
+   "category": "precision",
+   "message": "LVMH",
+   "question": "Quel est le résultat net part du Groupe en 2025 pour LVMH ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "précision : LVMH"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 108,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c05",
+   "turn": 3,
+   "category": "societe",
+   "message": "Et pour Safran ?",
+   "question": "Quel est le résultat net part du Groupe en 2025 pour Safran ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : LVMH -> Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 160,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c05",
+   "turn": 4,
+   "category": "indicateur",
+   "message": "Et sa charge d'impôt ?",
+   "question": "Quelle est la charge d'impôt de Safran en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : résultat net part du Groupe -> charge d'impôt",
+    "société reprise : Safran",
+    "période reprise : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 211,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c07",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quels sont les chiffres d'affaires et les résultats opérationnels courants ajustés des trois divisions de Safran en 2024 et en 2025 ?",
+   "question": "Quels sont les chiffres d'affaires et les résultats opérationnels courants ajustés des trois divisions de Safran en 2024 et en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 100,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c07",
+   "turn": 2,
+   "category": "anaphore",
+   "message": "Quelle division a enregistré la plus forte augmentation de son cash-flow libre ?",
+   "question": "Quelle division de Safran a enregistré la plus forte augmentation de son cash-flow libre entre 2024 et 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle",
+    "période reprise par le code : 2024, 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 566,
+     "output_tokens": 35,
+     "ms": 555.4,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 180,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c07",
+   "turn": 3,
+   "category": "reference_reponse",
+   "message": "Et cette division, quelle est sa part dans la R&D autofinancée ?",
+   "question": "Quelle est la part dans la R&D autofinancée de la division de Safran qui a enregistré la plus forte augmentation de son cash-flow libre entre 2024 et 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 645,
+     "output_tokens": 62,
+     "ms": 3423.8,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 268,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c07",
+   "turn": 4,
+   "category": "controle_negatif",
+   "message": "Quel est le montant du programme NeuCP de Safran ?",
+   "question": "Quel est le montant du programme NeuCP de Safran ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 326,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c08",
+   "turn": 1,
+   "category": "initial",
+   "message": "Comment la marge opérationnelle de l'activité Vins et Spiritueux de LVMH a-t-elle évolué entre 2023 et 2025 ?",
+   "question": "Comment la marge opérationnelle de l'activité Vins et Spiritueux de LVMH a-t-elle évolué entre 2023 et 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 88,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c08",
+   "turn": 2,
+   "category": "anaphore",
+   "message": "Et ses ventes ?",
+   "question": "Comment les ventes de l'activité Vins et Spiritueux de LVMH ont-elles évolué entre 2023 et 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 566,
+     "output_tokens": 52,
+     "ms": 4506.7,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 149,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c08",
+   "turn": 3,
+   "category": "reference_reponse",
+   "message": "Quelles difficultés sont anticipées pour cette activité en 2026 ?",
+   "question": "Quelles difficultés sont anticipées pour l'activité Vins et Spiritueux de LVMH en 2026 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 647,
+     "output_tokens": 38,
+     "ms": 3213.8,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 220,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c08",
+   "turn": 4,
+   "category": "controle_negatif",
+   "message": "Combien de boutiques LVMH compte-t-il dans le monde fin 2025 ?",
+   "question": "Combien de boutiques LVMH compte-t-il dans le monde fin 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 284,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c10",
+   "turn": 1,
+   "category": "initial",
+   "message": "Comment a évolué le chiffre d'affaires consolidé de TotalEnergies entre 2023 et 2025 ?",
+   "question": "Comment a évolué le chiffre d'affaires consolidé de TotalEnergies entre 2023 et 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 76,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c10",
+   "turn": 2,
+   "category": "indicateur",
+   "message": "Et le résultat net ajusté ?",
+   "question": "Quel est le résultat net ajusté de TotalEnergies entre 2023 et 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : chiffre d'affaires -> résultat net ajusté",
+    "société reprise : TotalEnergies",
+    "période reprise : 2023, 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 133,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c10",
+   "turn": 3,
+   "category": "d1_sans_societe",
+   "message": "Quel est le solde du dividende au titre de 2025 ?",
+   "question": "Quel est le solde du dividende au titre de 2025 pour TotalEnergies ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société reprise : TotalEnergies"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 195,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c10",
+   "turn": 4,
+   "category": "societe",
+   "message": "Et pour Schneider Electric ?",
+   "question": "Quel est le solde du dividende au titre de 2025 pour Schneider Electric ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : TotalEnergies -> Schneider Electric"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 254,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c11",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le résultat avant impôt de Global Banking en 2025 ?",
+   "question": "Quel est le résultat avant impôt de Global Banking en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 63,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c11",
+   "turn": 2,
+   "category": "anaphore",
+   "message": "Et son évolution par rapport à 2024 ?",
+   "question": "Quelle est l'évolution du résultat avant impôt de Global Banking par rapport à 2024 en 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle",
+    "période reprise par le code : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 502,
+     "output_tokens": 34,
+     "ms": 834.2,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 129,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c11",
+   "turn": 3,
+   "category": "d1_sans_societe",
+   "message": "Quel est le ratio de levier du Groupe au 31 décembre 2025 ?",
+   "question": "Quel est le ratio de levier du Groupe au 31 décembre 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 191,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c13",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le total des capitaux propres de LVMH fin 2025 ?",
+   "question": "Quel est le total des capitaux propres de LVMH fin 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 62,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c13",
+   "turn": 2,
+   "category": "d1_sans_societe",
+   "message": "Quel est le montant des lignes de crédit confirmées non tirées ?",
+   "question": "Quel est le montant des lignes de crédit confirmées non tirées pour LVMH ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société reprise : LVMH"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 129,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c13",
+   "turn": 3,
+   "category": "periode",
+   "message": "Et en 2024 ?",
+   "question": "Quel est le montant des lignes de crédit confirmées non tirées pour LVMH en 2024 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "période : — -> 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 186,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c13",
+   "turn": 4,
+   "category": "d1_sans_societe",
+   "message": "Comment la dette financière nette a-t-elle évolué entre 2024 et 2025 ?",
+   "question": "Comment la dette financière nette de LVMH a-t-elle évolué entre 2024 et 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : lignes de crédit -> dette financière nette",
+    "société reprise : LVMH"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 256,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c14",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quelle part de femmes compte le G70 de TotalEnergies ?",
+   "question": "Quelle part de femmes compte le G70 de TotalEnergies ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 60,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c14",
+   "turn": 2,
+   "category": "anaphore",
+   "message": "Et au comité exécutif de Safran ?",
+   "question": "Quelle est la part de femmes au comité exécutif de Safran ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 485,
+     "output_tokens": 25,
+     "ms": 2032.9,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 116,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c14",
+   "turn": 3,
+   "category": "anaphore",
+   "message": "Depuis quand ?",
+   "question": "Depuis quand y a-t-il cette part de femmes au comité exécutif de Safran ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 538,
+     "output_tokens": 37,
+     "ms": 733.5,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 171,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c14",
+   "turn": 4,
+   "category": "controle_negatif",
+   "message": "Quel est le montant des provisions pour retraites de TotalEnergies SE au 31 décembre 2025 ?",
+   "question": "Quel est le montant des provisions pour retraites de TotalEnergies SE au 31 décembre 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 249,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c16",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quelle est la marge opérationnelle de Safran en 2025 ?",
+   "question": "Quelle est la marge opérationnelle de Safran en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 60,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c16",
+   "turn": 2,
+   "category": "comparaison",
+   "message": "Compare avec Schneider Electric",
+   "question": "Quelle est la marge opérationnelle de Safran et Schneider Electric en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "comparaison : ajout de Schneider Electric"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 120,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c16",
+   "turn": 3,
+   "category": "indicateur",
+   "message": "Et le chiffre d'affaires des deux ?",
+   "question": "Quel est le chiffre d'affaires de Safran et de Schneider Electric en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : marge opérationnelle -> chiffre d'affaires",
+    "société reprise : Safran et Schneider Electric",
+    "période reprise : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 180,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c16",
+   "turn": 4,
+   "category": "periode",
+   "message": "Et en 2024 ?",
+   "question": "Quel est le chiffre d'affaires de Safran et de Schneider Electric en 2024 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "période : 2025 -> 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 235,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c17",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le montant du dividende par action proposé au titre de l'exercice 2025 ?",
+   "question": "Quel est le montant du dividende par action proposé au titre de l'exercice 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 75,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c17",
+   "turn": 2,
+   "category": "precision",
+   "message": "chez TotalEnergies",
+   "question": "Quel est le montant du dividende par action proposé au titre de l'exercice 2025 pour TotalEnergies ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "précision : TotalEnergies"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 138,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c17",
+   "turn": 3,
+   "category": "societe",
+   "message": "Et pour Safran ?",
+   "question": "Quel est le montant du dividende par action proposé au titre de l'exercice 2025 pour Safran ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : TotalEnergies -> Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 198,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c17",
+   "turn": 4,
+   "category": "anaphore",
+   "message": "Quelle est sa date de mise en paiement prévue ?",
+   "question": "Quelle est la date de mise en paiement prévue du dividende pour Safran en 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle",
+    "période reprise par le code : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 655,
+     "output_tokens": 33,
+     "ms": 4654.0,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 263,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c19",
+   "turn": 1,
+   "category": "initial",
+   "message": "Combien d'avions Safran a-t-il construits et livrés en 2025 ?",
+   "question": "Combien d'avions Safran a-t-il construits et livrés en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 46,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c19",
+   "turn": 2,
+   "category": "anaphore",
+   "message": "Et combien de moteurs LEAP a-t-il livrés ?",
+   "question": "Combien de moteurs LEAP Safran a-t-il livrés en 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 498,
+     "output_tokens": 39,
+     "ms": 693.4,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 103,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c19",
+   "turn": 3,
+   "category": "d1_sans_societe",
+   "message": "Quel est le carnet de commandes de moteurs LEAP de CFM International fin 2025 ?",
+   "question": "Quel est le carnet de commandes de moteurs LEAP de CFM International fin 2025 pour Safran ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société reprise : Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 179,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c19",
+   "turn": 4,
+   "category": "anaphore",
+   "message": "Et le prix unitaire d'un moteur LEAP ?",
+   "question": "Quel est le prix unitaire d'un moteur LEAP pour Safran en 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 656,
+     "output_tokens": 39,
+     "ms": 2989.9,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 237,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c20",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le chiffre d'affaires de LVMH en 2025 et quelle est son évolution par rapport à 2024 ?",
+   "question": "Quel est le chiffre d'affaires de LVMH en 2025 et quelle est son évolution par rapport à 2024 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 81,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c20",
+   "turn": 2,
+   "category": "controle_negatif",
+   "message": "Combien de Maisons compte le groupe LVMH ?",
+   "question": "Combien de Maisons compte le groupe LVMH ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 135,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c20",
+   "turn": 3,
+   "category": "controle_negatif",
+   "message": "Quelle participation Diageo détient-il dans Moët Hennessy ?",
+   "question": "Quelle participation Diageo détient-il dans Moët Hennessy ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 197,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c20",
+   "turn": 4,
+   "category": "controle_negatif",
+   "message": "Combien d'abonnés Instagram compte la Maison Dior ?",
+   "question": "Combien d'abonnés Instagram compte la Maison Dior ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 256,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c22",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le chiffre d'affaires de Schneider Electric en 2025 et quelle est sa croissance organique par rapport à 2024 ?",
+   "question": "Quel est le chiffre d'affaires de Schneider Electric en 2025 et quelle est sa croissance organique par rapport à 2024 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 93,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c22",
+   "turn": 2,
+   "category": "indicateur",
+   "message": "Et l'EBITA ajusté ?",
+   "question": "Quel est l'EBITA ajusté de Schneider Electric entre 2024 et 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : chiffre d'affaires -> EBITA",
+    "société reprise : Schneider Electric",
+    "période reprise : 2025, 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 147,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c22",
+   "turn": 3,
+   "category": "indicateur",
+   "message": "Et pour 2026, quels sont les objectifs financiers ?",
+   "question": "Quels sont les objectifs financiers de Schneider Electric pour 2026 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 620,
+     "output_tokens": 34,
+     "ms": 2548.5,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 210,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c22",
+   "turn": 4,
+   "category": "controle_negatif",
+   "message": "Combien d'actions auto-détenues Schneider Electric détient-il au 31 décembre 2025 ?",
+   "question": "Combien d'actions auto-détenues Schneider Electric détient-il au 31 décembre 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 284,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c23",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quelle est la charge d'impôt de Safran en 2025 ?",
+   "question": "Quelle est la charge d'impôt de Safran en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 57,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c23",
+   "turn": 2,
+   "category": "d1_sans_societe",
+   "message": "Quel est le résultat avant impôt de Global Banking en 2025 ?",
+   "question": "Quel est le résultat avant impôt de Global Banking en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [
+    "société non reprise : indice d'une autre société"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 120,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c23",
+   "turn": 3,
+   "category": "indicateur",
+   "message": "Et le résultat net consolidé part du Groupe de Safran ?",
+   "question": "Quel est le résultat net consolidé part du Groupe de Safran en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : résultat avant impôt -> résultat net part du Groupe",
+    "période reprise : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 184,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c23",
+   "turn": 4,
+   "category": "indicateur",
+   "message": "Et sa contribution exceptionnelle à l'impôt sur les sociétés ?",
+   "question": "Quelle est la contribution exceptionnelle à l'impôt sur les sociétés de Safran en 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 652,
+     "output_tokens": 34,
+     "ms": 1029.8,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 255,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c25",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel secteur d'activité présente le résultat opérationnel net ajusté le plus élevé en 2025 pour TotalEnergies ?",
+   "question": "Quel secteur d'activité présente le résultat opérationnel net ajusté le plus élevé en 2025 pour TotalEnergies ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 89,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c25",
+   "turn": 2,
+   "category": "reference_reponse",
+   "message": "Comment ce secteur a-t-il évolué depuis 2024 ?",
+   "question": "Comment le secteur d'activité présentant le résultat opérationnel net ajusté le plus élevé en 2025 pour TotalEnergies a-t-il évolué depuis 2024 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 543,
+     "output_tokens": 59,
+     "ms": 2424.9,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 169,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c25",
+   "turn": 3,
+   "category": "anaphore",
+   "message": "Et le secteur Integrated Power ?",
+   "question": "Comment le secteur Integrated Power a-t-il évolué depuis 2024 pour TotalEnergies entre 2024 et 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle",
+    "période reprise par le code : 2025, 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 649,
+     "output_tokens": 41,
+     "ms": 2802.9,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 236,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c25",
+   "turn": 4,
+   "category": "controle_negatif",
+   "message": "Quelles sont les capacités brutes installées de génération électrique renouvelable de TotalEnergies à fin 2025 ?",
+   "question": "Quelles sont les capacités brutes installées de génération électrique renouvelable de TotalEnergies à fin 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 325,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c26",
+   "turn": 1,
+   "category": "initial",
+   "message": "Combien d'actions BNP Paribas SA a-t-elle rachetées au deuxième trimestre 2025 ?",
+   "question": "Combien d'actions BNP Paribas SA a-t-elle rachetées au deuxième trimestre 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 73,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c26",
+   "turn": 2,
+   "category": "periode",
+   "message": "Et au premier trimestre ?",
+   "question": "Combien d'actions BNP Paribas SA a-t-elle rachetées au premier trimestre 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 514,
+     "output_tokens": 43,
+     "ms": 26726.6,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 132,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c26",
+   "turn": 3,
+   "category": "periode",
+   "message": "Et sur l'ensemble de l'exercice ?",
+   "question": "Combien d'actions BNP Paribas SA a-t-elle rachetées sur l'ensemble de l'exercice 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 587,
+     "output_tokens": 42,
+     "ms": 1634.8,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 195,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c26",
+   "turn": 4,
+   "category": "controle_negatif",
+   "message": "Quel est le ratio MREL subordonné de BNP Paribas ?",
+   "question": "Quel est le ratio MREL subordonné de BNP Paribas ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 253,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c28",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le montant du programme de rachat d'actions de Safran sur 2025-2028 ?",
+   "question": "Quel est le montant du programme de rachat d'actions de Safran sur 2025-2028 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 72,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c28",
+   "turn": 2,
+   "category": "indicateur",
+   "message": "Et chez Schneider Electric, quel est le prix maximum d'achat prévu ?",
+   "question": "Quel est le prix maximum d'achat prévu du programme de rachat d'actions chez Schneider Electric ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 541,
+     "output_tokens": 39,
+     "ms": 743.1,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 146,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c28",
+   "turn": 3,
+   "category": "comparaison",
+   "message": "Compare avec Safran",
+   "question": "Quel est le prix maximum d'achat prévu du programme de rachat d'actions chez Schneider Electric et Safran ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "comparaison : ajout de Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 211,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c28",
+   "turn": 4,
+   "category": "periode",
+   "message": "Et en 2025 ?",
+   "question": "Quel est le prix maximum d'achat prévu du programme de rachat d'actions chez Schneider Electric et Safran en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "période : — -> 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 276,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c29",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le chiffre d'affaires de Safran en 2025 ?",
+   "question": "Quel est le chiffre d'affaires de Safran en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 58,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c29",
+   "turn": 2,
+   "category": "societe",
+   "message": "Et celui de LVMH ?",
+   "question": "Quel est le chiffre d'affaires de LVMH en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : Safran -> LVMH"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 108,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c29",
+   "turn": 3,
+   "category": "comparaison",
+   "message": "Compare avec Safran",
+   "question": "Quel est le chiffre d'affaires de LVMH et Safran en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "comparaison : ajout de Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 160,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c29",
+   "turn": 4,
+   "category": "d1_sans_societe",
+   "message": "Quel est le montant des dépenses de recherche et développement en 2025 ?",
+   "question": "Quel est le montant des dépenses de recherche et développement en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [
+    "société non reprise : plusieurs sociétés actives"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 229,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c31",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le montant des garanties de TotalEnergies SE pour le financement de Yamal LNG ?",
+   "question": "Quel est le montant des garanties de TotalEnergies SE pour le financement de Yamal LNG ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 77,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c31",
+   "turn": 2,
+   "category": "anaphore",
+   "message": "Et pour le projet Amiral ?",
+   "question": "Quel est le montant des garanties de TotalEnergies SE pour le financement du projet Amiral ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 498,
+     "output_tokens": 38,
+     "ms": 2926.5,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 140,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c31",
+   "turn": 3,
+   "category": "d1_sans_societe",
+   "message": "Quel taux d'actualisation est retenu pour les provisions pour restitution des sites en 2025 ?",
+   "question": "Quel taux d'actualisation est retenu pour les provisions pour restitution des sites en 2025 pour TotalEnergies ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société reprise : TotalEnergies"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 224,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c31",
+   "turn": 4,
+   "category": "periode",
+   "message": "Et en 2024 ?",
+   "question": "Quel taux d'actualisation est retenu pour les provisions pour restitution des sites en 2024 pour TotalEnergies ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "période : 2025 -> 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 288,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c32",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quels sont les trois comités constitués au sein du Conseil d'administration ?",
+   "question": "Quels sont les trois comités constitués au sein du Conseil d'administration ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 73,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c32",
+   "turn": 2,
+   "category": "precision",
+   "message": "Pour LVMH",
+   "question": "Quels sont les trois comités constitués au sein du Conseil d'administration pour LVMH ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "précision : LVMH"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 130,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c32",
+   "turn": 3,
+   "category": "societe",
+   "message": "Et chez Schneider Electric ?",
+   "question": "Quels sont les trois comités constitués au sein du Conseil d'administration pour Schneider Electric ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : LVMH -> Schneider Electric"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 196,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c32",
+   "turn": 4,
+   "category": "d1_sans_societe",
+   "message": "Quel est le niveau d'engagement des collaborateurs en 2025 ?",
+   "question": "Quel est le niveau d'engagement des collaborateurs en 2025 pour Schneider Electric ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société reprise : Schneider Electric"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 265,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c34",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quelle part du capital de Safran est détenue par l'État au 31 décembre 2025 ?",
+   "question": "Quelle part du capital de Safran est détenue par l'État au 31 décembre 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 72,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c34",
+   "turn": 2,
+   "category": "anaphore",
+   "message": "Et par les salariés ?",
+   "question": "Quelle part du capital de Safran est détenue par les salariés en 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle",
+    "période reprise par le code : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 512,
+     "output_tokens": 31,
+     "ms": 5852.5,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 128,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c34",
+   "turn": 3,
+   "category": "societe",
+   "message": "Et chez Schneider Electric ?",
+   "question": "Quelle part du capital de Schneider Electric est détenue par les salariés en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : Safran -> Schneider Electric"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 188,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c34",
+   "turn": 4,
+   "category": "controle_negatif",
+   "message": "Quel dividende Schneider Electric SE a-t-il reçu de Schneider Electric Industries SAS ?",
+   "question": "Quel dividende Schneider Electric SE a-t-il reçu de Schneider Electric Industries SAS ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 265,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c35",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le résultat net part du Groupe de LVMH en 2025 ?",
+   "question": "Quel est le résultat net part du Groupe de LVMH en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 62,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c35",
+   "turn": 2,
+   "category": "comparaison",
+   "message": "Et par rapport à Safran ?",
+   "question": "Quel est le résultat net part du Groupe de LVMH et Safran en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "comparaison : ajout de Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 118,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c35",
+   "turn": 3,
+   "category": "ambigu",
+   "message": "Pourquoi a-t-il baissé ?",
+   "question": "",
+   "route": "clarification",
+   "needs_llm": false,
+   "changes": [
+    "référent ambigu : plusieurs sociétés actives"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 185,
+   "expect_ok": true,
+   "got": "clarify",
+   "ok": true
+  },
+  {
+   "conv": "c35",
+   "turn": 4,
+   "category": "precision",
+   "message": "LVMH",
+   "question": "Pourquoi a-t-il baissé pour LVMH en 2025 ?",
+   "route": "repli",
+   "needs_llm": true,
+   "changes": [
+    "précision : LVMH",
+    "repli : clarification après précision",
+    "société reprise : LVMH",
+    "période reprise : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 654,
+     "output_tokens": 27,
+     "ms": 1895.8,
+     "attempts": 1,
+     "fallback": "clarification après précision",
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 230,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c37",
+   "turn": 1,
+   "category": "initial",
+   "message": "Combien de collaborateurs LVMH compte-t-il dans le monde fin 2025 ?",
+   "question": "Combien de collaborateurs LVMH compte-t-il dans le monde fin 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 67,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c37",
+   "turn": 2,
+   "category": "societe",
+   "message": "Et Safran ?",
+   "question": "Combien de collaborateurs Safran compte-t-il dans le monde fin 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : LVMH -> Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 120,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c37",
+   "turn": 3,
+   "category": "societe",
+   "message": "Et TotalEnergies ?",
+   "question": "Combien de collaborateurs TotalEnergies compte-t-il dans le monde fin 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : Safran -> TotalEnergies"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 176,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c37",
+   "turn": 4,
+   "category": "periode",
+   "message": "Et en 2024 ?",
+   "question": "Combien de collaborateurs TotalEnergies compte-t-il dans le monde fin 2024 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "période : 2025 -> 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 231,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c37",
+   "turn": 5,
+   "category": "anaphore",
+   "message": "Quelle part de femmes compte son comité exécutif ?",
+   "question": "Quelle part de femmes de TotalEnergies compte le comité exécutif en 2024 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : effectifs -> part de femmes",
+    "société reprise : TotalEnergies",
+    "période reprise : 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 295,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c38",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le coût du risque de BNP Paribas en 2025 ?",
+   "question": "Quel est le coût du risque de BNP Paribas en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 59,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c38",
+   "turn": 2,
+   "category": "societe",
+   "message": "Safran",
+   "question": "Quel est le coût du risque de Safran en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : BNP Paribas -> Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 105,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c38",
+   "turn": 3,
+   "category": "controle_negatif",
+   "message": "Quel est le résultat net consolidé part du Groupe de Safran en 2025 ?",
+   "question": "Quel est le résultat net consolidé part du Groupe de Safran en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 172,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c38",
+   "turn": 4,
+   "category": "periode",
+   "message": "Et sur 2024 ?",
+   "question": "Quel est le résultat net consolidé part du Groupe de Safran en 2024 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "période : 2025 -> 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 226,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c40",
+   "turn": 1,
+   "category": "initial",
+   "message": "Comment se répartissent les dépenses de R&D autofinancées entre les divisions de Safran en 2025 ?",
+   "question": "Comment se répartissent les dépenses de R&D autofinancées entre les divisions de Safran en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 82,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c40",
+   "turn": 2,
+   "category": "anaphore",
+   "message": "Et leur évolution par rapport à 2024 ?",
+   "question": "Quelle est l'évolution des dépenses de R&D autofinancées par rapport à 2024 pour les divisions de Safran en 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle",
+    "période reprise par le code : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 530,
+     "output_tokens": 41,
+     "ms": 2222.7,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 153,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c40",
+   "turn": 3,
+   "category": "d1_sans_societe",
+   "message": "Quelle division a le plus fort cash-flow libre ?",
+   "question": "Quelle division a le plus fort cash-flow libre pour Safran ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société reprise : Safran"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 213,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c40",
+   "turn": 4,
+   "category": "societe",
+   "message": "Et chez LVMH ?",
+   "question": "Quelle division a le plus fort cash-flow libre pour LVMH ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "société : Safran -> LVMH"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 264,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c41",
+   "turn": 1,
+   "category": "initial",
+   "message": "Compare le chiffre d'affaires de LVMH et de Safran en 2025",
+   "question": "Compare le chiffre d'affaires de LVMH et de Safran en 2025",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 62,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c41",
+   "turn": 2,
+   "category": "ambigu",
+   "message": "Et son résultat net ?",
+   "question": "",
+   "route": "clarification",
+   "needs_llm": false,
+   "changes": [
+    "référent ambigu : plusieurs sociétés actives"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 128,
+   "expect_ok": true,
+   "got": "clarify",
+   "ok": true
+  },
+  {
+   "conv": "c41",
+   "turn": 3,
+   "category": "precision",
+   "message": "Safran",
+   "question": "Quel est le résultat net de Safran en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "précision : Safran",
+    "indicateur : chiffre d'affaires -> résultat net",
+    "société reprise : Safran",
+    "période reprise : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 174,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c41",
+   "turn": 4,
+   "category": "periode",
+   "message": "Et en 2024 ?",
+   "question": "Quel est le résultat net de Safran en 2024 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "période : 2025 -> 2024"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 221,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c43",
+   "turn": 1,
+   "category": "initial",
+   "message": "Quel est le résultat net part du Groupe de TotalEnergies en 2025 ?",
+   "question": "Quel est le résultat net part du Groupe de TotalEnergies en 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 66,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c43",
+   "turn": 2,
+   "category": "comparaison",
+   "message": "Compare avec BNP Paribas",
+   "question": "Quel est le résultat net part du Groupe de TotalEnergies et BNP Paribas en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "comparaison : ajout de BNP Paribas"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 125,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c43",
+   "turn": 3,
+   "category": "indicateur",
+   "message": "Et leurs effectifs ?",
+   "question": "Quels sont les effectifs de TotalEnergies et de BNP Paribas en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : résultat net part du Groupe -> effectifs",
+    "société reprise : TotalEnergies et BNP Paribas",
+    "période reprise : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 181,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c43",
+   "turn": 4,
+   "category": "reference_reponse",
+   "message": "Lequel a le plus augmenté ?",
+   "question": "Lequel de TotalEnergies ou de BNP Paribas a le plus augmenté ses effectifs en 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 639,
+     "output_tokens": 43,
+     "ms": 832.9,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 241,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "ok": true
+  },
+  {
+   "conv": "c44",
+   "turn": 1,
+   "category": "initial",
+   "message": "De combien ont progressé les revenus récurrents annualisés (ARR) d'AVEVA au 31 décembre 2025 ?",
+   "question": "De combien ont progressé les revenus récurrents annualisés (ARR) d'AVEVA au 31 décembre 2025 ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 80,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c44",
+   "turn": 2,
+   "category": "indicateur",
+   "message": "Et le chiffre d'affaires total de Schneider Electric ?",
+   "question": "Quel est le chiffre d'affaires total de Schneider Electric en 2025 ?",
+   "route": "regles",
+   "needs_llm": false,
+   "changes": [
+    "indicateur : — -> chiffre d'affaires",
+    "période reprise : 2025"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 144,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c44",
+   "turn": 3,
+   "category": "anaphore",
+   "message": "Et sa part réalisée aux États-Unis ?",
+   "question": "Quelle est la part du chiffre d'affaires réalisée aux États-Unis par Schneider Electric en 2025 ?",
+   "route": "llm",
+   "needs_llm": true,
+   "changes": [
+    "reformulée par le modèle"
+   ],
+   "llm": {
+    "rewrite": {
+     "calls": 1,
+     "input_tokens": 597,
+     "output_tokens": 36,
+     "ms": 2187.3,
+     "attempts": 1,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 210,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  },
+  {
+   "conv": "c44",
+   "turn": 4,
+   "category": "controle_negatif",
+   "message": "Combien d'actions Schneider Electric un administrateur doit-il détenir au minimum ?",
+   "question": "Combien d'actions Schneider Electric un administrateur doit-il détenir au minimum ?",
+   "route": "autonome",
+   "needs_llm": false,
+   "changes": [],
+   "llm": {
+    "rewrite": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "compaction": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
+    }
+   },
+   "compacted": false,
+   "view_tokens": 284,
+   "expect_ok": true,
+   "got": "question",
+   "companies_ok": true,
+   "leak_companies": [],
+   "miss_companies": [],
+   "contains_ok": true,
+   "periods_ok": true,
+   "leak_periods": [],
+   "miss_periods": [],
+   "ok": true
+  }
+ ]
+}

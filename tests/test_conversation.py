@@ -486,3 +486,17 @@ def test_strategy_grid_varies_summary_size_only_under_pressure():
     assert [x for x in g if x[1] == 16000] == [("sliding_window", 16000, 500), ("rolling_summary", 16000, 500),
                                                ("window_state", 16000, 500)]
     assert len([x for x in g if x[1] == 800]) == 7
+
+
+def test_llm_rewrite_keeps_the_active_period_and_never_asks_twice():
+    conv, _ = convo("Combien d'actions BNP Paribas a-t-elle rachetées au deuxième trimestre 2025 ?")
+    llm = FakeLLM(rewrite=lambda p: {"question": "Combien d'actions BNP Paribas a-t-elle rachetées au premier trimestre ?"})
+    res = cv.resolve(conv, "Et au premier trimestre ?", llm=llm)
+    assert res["route"] == "llm" and "2025" in res["question"] and res["inherited"]["periods"] == ["2025"]
+    conv, _ = convo("Quel est le résultat net part du Groupe de LVMH en 2025 ?", "Et par rapport à Safran ?")
+    asks = FakeLLM(rewrite=lambda p: {"question": "", "needs_clarification": True})
+    res = cv.resolve(conv, "Pourquoi a-t-il baissé ?", llm=asks)
+    assert res["route"] == "clarification" and asks.tags() == []  # D1 : tranche par le code, sans appel
+    cv.record(conv, "Pourquoi a-t-il baissé ?", res, cv.clarify_output(res))
+    res = cv.resolve(conv, "LVMH", llm=asks)
+    assert res["route"] != "clarification" and "LVMH" in res["question"] and "Safran" not in res["question"]
