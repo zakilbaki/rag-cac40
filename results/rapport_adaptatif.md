@@ -99,3 +99,9 @@ Code : `select_best` et `weak_first_pass` (`src/graph.py`), clé de cache `adapt
 Métriques v2 contre v4 : identiques à v1 (mêmes jugements), sauf le statut de tte-17. Correctness 98 %,
 Completeness 78 % (+4 pts [−1 ; +8]), Faithfulness 99 %, clarifications injustifiées 2 (v4 : 8), 15 questions
 gagnées pour 1 perdue. Le statut « answer » à une question sans réponse disparaît (v4 : 0 ; v1 : 1 ; v2 : 0).
+
+Corrections avant le gel (baseline-dev-v5) : quand la garde maintient « partial », le motif est celui de la réponse
+précédente et la trace indique le statut retenu (`statut_retenu`) ; le rejeu recalcule aussi la décision du nœud
+`evaluer` (budget atteint) et utilise les mêmes clés de budget que le graphe. Citations vérifiées sur les 200 sorties :
+chaque source pointe vers un extrait du contexte, avec le même label et la même société ; chaque extrait cité après
+une seconde recherche a sa provenance. Régressions et limites : `results/baseline_dev_v5.md`.

@@ -114,7 +114,8 @@ def select_best(prev: dict, new: dict, first_ids: set[str]) -> tuple[dict, dict]
         info = {"choix": "nouvelle", "motif": "couvre tous les faits precedents", "faits_nouveaux": rel.count("new")}
         if RANK[new["status"]] > RANK[prev["status"]] and not any(
                 s["chunk_id"] not in first_ids for c in add for s in c["sources"]):
-            return new | {"status": prev["status"]}, info | {"statut_garde": prev["status"]}
+            # statut et motif de la reponse precedente : un partial garde explique ce qui manque
+            return new | {"status": prev["status"], "reason": prev.get("reason", "")}, info | {"statut_garde": prev["status"]}
         return new, info
     extra = [c for c, r in zip(add, rel) if r == "new"]
     if not extra:
@@ -208,7 +209,8 @@ def build(deps: Deps):
                 "tokens": tok(s, res["tokens"]["input"], res["tokens"]["output"]),
                 "trace": log(s, "generer", t0, passage=attempt, cache=bool(res.get("from_cache")), statut=res["status"],
                              statut_modele=res["model_status"],
-                             verifiees=len(res["verified_claims"]), rejetees=len(res["rejected_claims"]), **info)}
+                             verifiees=len(res["verified_claims"]), rejetees=len(res["rejected_claims"]),
+                             statut_retenu=best["status"], **info)}
 
     def evaluer(s: State) -> State:
         """Suffisance sans juge LLM : statut, affirmations rejetees, budget. « answer » sans rejet ne garantit pas

@@ -93,9 +93,9 @@ NUMERIC_CHECK = os.getenv("NUMERIC_CHECK", "v2")
 # Prompt du generateur (src/rag.system_prompt) : v1 = baseline v3 (full_v3) ; v2 = baseline v4, consignes contre les
 # omissions et abstentions a tort (decoupage de la question, tableaux, explications, conversions en calcul).
 RAG_PROMPT = os.getenv("RAG_PROMPT", "v2")
-# RAG adaptatif reactif (src/graph.py, LangGraph, docs/rag_adaptatif.md) : desactive par defaut, la baseline v4
-# (src.rag.answer) reste la reference. Active : python -m src.rag --adaptive, ou RAG_ADAPTIVE=true.
-RAG_ADAPTIVE = os.getenv("RAG_ADAPTIVE", "false").lower() in ("1", "true", "yes")
+# RAG adaptatif reactif (src/graph.py, LangGraph, docs/rag_adaptatif.md) : active par defaut depuis la baseline v5
+# (1er passage = pipeline v4, puis intervention conditionnelle). Revenir a v4 : RAG_ADAPTIVE=false.
+RAG_ADAPTIVE = os.getenv("RAG_ADAPTIVE", "true").lower() in ("1", "true", "yes")
 
 # Taille de chunk : 400 tokens au lieu des 600 demandes, parce que
 # multilingual-e5-small tronque silencieusement au-dela de 512 tokens

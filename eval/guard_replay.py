@@ -50,7 +50,7 @@ def main() -> None:
             if top is not None:
                 trace = g["trace"][:4] + [{**g["trace"][3], "decision": "fin",
                                            "motif": f"abstention, contexte faible (score {top:.2f}) : pas de relance"}]
-                row = {**b, "adaptive": {**g["adaptive"], "passages": 1, "budget": {"llm": 1, "recherches": 1,
+                row = {**b, "adaptive": {**g["adaptive"], "passages": 1, "budget": {"llm": 1, "searches": 1,
                                                                                    "reranks": 1}, "requetes": []},
                        "trace": trace[:3] + trace[4:] + [g["trace"][-1]]}
                 j = base_j.get(i)
@@ -60,8 +60,11 @@ def main() -> None:
                 prev = {**b, "claims": b["claims"]}
                 best, info = graph.select_best(prev, g, {r["chunk_id"] for r in b["retrieved"]})
                 if best["status"] != g["status"]:
-                    row = {**g, "status": best["status"], "trace": [
-                        {**t, **info} if t is choice else t for t in g["trace"]]}
+                    # meme regle que le noeud evaluer : passage 2, statut non « answer » -> fin, budget atteint
+                    last = {**g["trace"][-2], "decision": "fin", "motif": "budget atteint"}
+                    row = {**g, "status": best["status"], "reason": best["reason"], "trace": [
+                        {**t, **info, "statut_retenu": best["status"]} if t is choice else t
+                        for t in g["trace"][:-2]] + [last, g["trace"][-1]]}
                     stats["statut garde"] += 1
                     changed.append(f"{i} : {g['status']} -> {best['status']} (aucun extrait nouveau cité)")
         if row is g:

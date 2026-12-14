@@ -1,6 +1,6 @@
 # RAG adaptatif avec LangGraph : architecture proposée
 
-Statut : étapes 1 à 3 implémentées (`src/graph.py`, option `RAG_ADAPTIVE`, désactivée par défaut), pas encore évalué. Point de départ : `baseline-dev-v4` (`results/baseline_dev_v4.md`).
+Statut : implémenté (`src/graph.py`), évalué (`results/rapport_adaptatif.md`) et retenu : version v2 active par défaut (`RAG_ADAPTIVE=true`) depuis `baseline-dev-v5` (`results/baseline_dev_v5.md`). Revenir à v4 : `RAG_ADAPTIVE=false`.
 LangGraph ne sert qu'à l'orchestration. Retrieval, reranking, génération, contrôles et évaluation restent ceux du
 projet. Pas de LangChain (ni chaînes, ni retrievers, ni wrappers LLM) : chaque nœud appelle nos fonctions.
 

@@ -247,10 +247,16 @@ def gen_config() -> dict:
 def generate(anns: list[dict], run: Path, llm=None, answer_fn=None, oracle: bool = False, contexts=None) -> dict:
     """Genere (ou relit en cache) une reponse par question. contexts : id -> hits imposes (oracle)."""
     from src.companies import detect_companies
+    from src.config import RAG_ADAPTIVE
     from src.rag import answer
 
     path = run / ("oracle.jsonl" if oracle else "generations.jsonl")
     cache, cfg, out = read_jsonl(path), gen_config(), {}
+    if answer_fn is None and RAG_ADAPTIVE:  # meme chemin que la cle de cache (gen_config : "adaptive")
+        if oracle:
+            raise SystemExit("oracle : contexte impose, lancer avec RAG_ADAPTIVE=false")
+        from src import graph
+        answer_fn = lambda q, llm=None, retrieve_fn=None: graph.answer(q, llm=llm)
     answer_fn = answer_fn or answer
     for ann in anns:
         hits = contexts[ann["id"]] if oracle else None

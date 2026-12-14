@@ -248,3 +248,27 @@ def test_no_relaunch_of_abstention_on_weak_first_context():
     r, p, _ = run("Quel est le CA de Safran en 2025 ?", gen("abstain", claims=()), {"query": "CA Safran 2025"},
                   gen("abstain", claims=()))
     assert "reformuler" in nodes(r)
+
+
+def test_partial_guard_keeps_status_reason_and_trace_consistent():
+    # 2e passage « answer » sur le seul extrait du 1er contexte (S-1, cite en S1 ou relabellise) : partial garde
+    r, p, c = run("Quel est le chiffre d'affaires de Safran ?", gen("partial", reason="ventilation absente"),
+                  {"query": "chiffre d'affaires Safran"}, gen())
+    g2 = [t for t in r["trace"] if t["noeud"] == "generer"][1]
+    ev = [t for t in r["trace"] if t["noeud"] == "evaluer"][1]
+    assert r["status"] == "partial" and r["reason"] == "ventilation absente"
+    assert g2["statut"] == "answer" and g2["statut_garde"] == g2["statut_retenu"] == "partial"
+    assert ev["decision"] == "fin" and ev["motif"] == "budget atteint"
+
+
+def test_citations_consistent_after_fusion():
+    # fusion : fait ancien (S-1) garde, fait nouveau (S-9) ajoute ; chaque label pointe vers son extrait
+    # 2e contexte : S1 = S-1 (cite au 1er passage, garde en tete), S2 = S-9 (nouveau)
+    second = gen(claims=(("Le résultat net s'élève à 4 410 M€ en 2025.", ["S2"]),))
+    r, _, _ = run("Quel est le résultat net de Safran ?", gen("partial"), {"query": "résultat net"}, second)
+    assert [t for t in r["trace"] if t["noeud"] == "generer"][1]["choix"] == "fusion"
+    labels = {x["label"]: x["chunk_id"] for x in r["retrieved"]}
+    assert len(labels) == len(r["retrieved"]) and len(r["claims"]) == 2
+    for c in r["claims"]:
+        for s in c["sources"]:
+            assert labels[s["label"]] == s["chunk_id"] and s["chunk_id"] in r["adaptive"]["provenance"]
