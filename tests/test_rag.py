@@ -211,3 +211,10 @@ def test_load_contexts_reads_only_requested_ids(tmp_path):
     f.write_text("\n".join(json.dumps({"id": i, "context": f"ctx {i}", "text": "x"}) for i in ("a", "b", "c")),
                  encoding="utf-8")
     assert rag.load_contexts({"a", "c"}, path=f) == {"a": "ctx a", "c": "ctx c"}
+
+
+def test_prompt_v1_is_default_and_v2_targets_omissions():
+    assert rag.system_prompt() == rag.SYSTEM  # reference full_v3 inchangee
+    v2 = rag.system_prompt(version="v2")
+    assert "Pas de conversion d'unité" not in v2 and "découpe la question" in v2
+    assert rag.system_prompt(True, version="v2").endswith(rag.CONTEXT_RULES)

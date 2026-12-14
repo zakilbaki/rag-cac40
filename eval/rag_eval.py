@@ -232,7 +232,12 @@ class Timed:
 def gen_config() -> dict:
     from src import rag
 
-    return {"model": GEMINI_MODEL, "top_k": RAG_TOP_K, "system": digest(rag.SYSTEM)}
+    from src.config import NUMERIC_CHECK, RAG_PROMPT
+
+    cfg = {"model": GEMINI_MODEL, "top_k": RAG_TOP_K, "system": digest(rag.system_prompt())}
+    if NUMERIC_CHECK != "v1":  # cle inchangee pour la reference v1 (caches de full_v3 conserves)
+        cfg["numeric"] = NUMERIC_CHECK
+    return cfg
 
 
 def generate(anns: list[dict], run: Path, llm=None, answer_fn=None, oracle: bool = False, contexts=None) -> dict:

@@ -36,7 +36,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from .config import CONTEXTS_PATH, RAG_MAX_OUTPUT_TOKENS, RAG_TOP_K, RAG_WEAK_RERANK_SCORE, REPORTS
+from . import numeric
+from .config import CONTEXTS_PATH, NUMERIC_CHECK, RAG_MAX_OUTPUT_TOKENS, RAG_PROMPT, RAG_TOP_K, RAG_WEAK_RERANK_SCORE, REPORTS
 
 DOCUMENTS = {r["company"]: r["file"] for r in REPORTS}
 
@@ -71,8 +72,28 @@ CONTEXT_RULES = """8. Chaque extrait a trois parties : les métadonnées, un con
 - En cas de contradiction entre le contexte explicatif et le contenu original, suis le contenu original."""
 
 
-def system_prompt(with_context: bool = False) -> str:
-    return SYSTEM + ("\n" + CONTEXT_RULES if with_context else "")
+# Option « prompt v2 », desactivee par defaut (RAG_PROMPT=v1) : vise les omissions et abstentions a tort observees
+# sur full_v3 et gen_tables (faits presents dans les extraits mais absents de la reponse). Le controle du code est
+# inchange ; avec v2, utiliser NUMERIC_CHECK=v2 (les conversions d'unite sont alors verifiables).
+SYSTEM_V2 = SYSTEM.replace(
+    "Pas de conversion d'unité.",
+    "Une conversion d'unité (millions en euros, fraction en pourcentage) est un calcul : kind = \"computed\", "
+    "avec l'opération écrite dans calculation.") + """
+8. Avant de répondre, découpe la question en ses parties (chaque entité, indicateur, période, explication demandée). \
+Pour chaque partie, relis tous les extraits, y compris les tableaux, et mets dans claims tout ce qui y répond. \
+Une question qui demande une liste ou une décomposition attend tous les éléments présents dans les extraits.
+9. Tableaux : une ligne « intitulé : colonne = valeur » ou une cellule de tableau est une preuve au même titre qu'une phrase ; \
+l'en-tête de colonne donne la période ou l'entité. Un chiffre lu dans un tableau suffit, même sans phrase qui le commente.
+10. Une explication (« pourquoi », « comment expliquer ») se construit à partir des facteurs cités dans les extraits, \
+même s'ils ne sont pas présentés comme une explication complète : réponds avec ces facteurs (status = "partial" si \
+d'autres manquent) plutôt que de t'abstenir.
+11. status = "abstain" seulement si aucune partie de la question n'est couverte. Dans reason, nomme précisément \
+chaque élément manquant."""
+
+
+def system_prompt(with_context: bool = False, version: str | None = None) -> str:
+    base = SYSTEM_V2 if (version or RAG_PROMPT) == "v2" else SYSTEM
+    return base + ("\n" + CONTEXT_RULES if with_context else "")
 
 
 def load_contexts(ids: set[str], path=CONTEXTS_PATH) -> dict[str, str]:
@@ -129,11 +150,16 @@ _MONTHS = "janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septe
 _DAY_OF_MONTH = re.compile(rf"\b\d{{1,2}}(?:er)?\s+(?={_MONTHS})", re.I)
 
 
-def numbers(text: str) -> set[str]:
+def _numbers_v1(text: str) -> set[str]:
     """Nombres d'un texte, normalises : '7 177' -> '7177', '0,85' -> '0.85'.
     Le jour d'une date ('31 décembre') est ignore : c'est un repere, pas un chiffre a prouver."""
     t = _SPACE_IN_NUMBER.sub("", _DAY_OF_MONTH.sub("", text))
     return {n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", t)}
+
+
+def numbers(text: str) -> set[str]:
+    """Nombres d'un texte selon NUMERIC_CHECK (v1 : reference ; v2 : src/numeric.py)."""
+    return numeric.numbers(text) if NUMERIC_CHECK == "v2" else _numbers_v1(text)
 
 
 def evaluate(expression: str) -> float:
@@ -155,10 +181,12 @@ def evaluate(expression: str) -> float:
     return ev(ast.parse(expression, mode="eval").body)
 
 
-def check_calculation(calculation: str, cited: set[str], allowed: set[str]) -> tuple[str | None, str | None]:
+def check_calculation(calculation: str, cited: set[str], allowed: set[str], version: str = "v1") -> tuple[str | None, str | None]:
     """Calcul 'a-b=c' : operandes dans les extraits (ou la question), resultat refait par le code.
-    Renvoie (resultat normalise, None) si valide, sinon (None, motif)."""
-    t = _SPACE_IN_NUMBER.sub("", calculation).replace(",", ".").replace("%", "").replace("×", "*").replace("÷", "/")
+    Renvoie (resultat normalise, None) si valide, sinon (None, motif).
+    version v2 : blancs multiples dans les nombres, operandes compares sous forme canonique (src/numeric.py)."""
+    space = numeric._SPACE_IN_NUMBER if version == "v2" else _SPACE_IN_NUMBER
+    t = space.sub("", calculation).replace(",", ".").replace("%", "").replace("×", "*").replace("÷", "/")
     if t.count("=") != 1:
         return None, "calcul sans '=' unique"
     left, right = t.split("=")
@@ -166,6 +194,8 @@ def check_calculation(calculation: str, cited: set[str], allowed: set[str]) -> t
     if len(result) != 1:
         return None, "resultat du calcul illisible"
     operands = set(re.findall(r"\d+(?:\.\d+)?", left))
+    if version == "v2":
+        operands = {numeric.canon(float(x)) for x in operands}
     missing = sorted(operands - cited - allowed)
     if missing:
         return None, f"operande(s) {missing} absent(s) des extraits cites"
@@ -179,8 +209,11 @@ def check_calculation(calculation: str, cited: set[str], allowed: set[str]) -> t
     return result[0].lstrip("-"), None
 
 
-def check(out: RAGOutput, hits: list[dict], companies: list[str], question: str = "") -> dict:
-    """Valide la sortie du LLM contre les extraits transmis et fixe le statut final."""
+def check(out: RAGOutput, hits: list[dict], companies: list[str], question: str = "", version: str | None = None) -> dict:
+    """Valide la sortie du LLM contre les extraits transmis et fixe le statut final.
+    version : normalisation numerique, "v1" (reference) ou "v2" (src/numeric.py) ; par defaut NUMERIC_CHECK."""
+    version = version or NUMERIC_CHECK
+    numbers = numeric.numbers if version == "v2" else _numbers_v1
     by_label = {label(i): h for i, h in enumerate(hits, 1)}
     allowed = numbers(question)  # les nombres de la question (annee...) ne sont pas des faits nouveaux
     errors, warnings, claims, rejected = [], [], [], []
@@ -190,13 +223,17 @@ def check(out: RAGOutput, hits: list[dict], companies: list[str], question: str 
         if bad:
             errors.append(f"source inconnue {bad} pour : {c.statement[:80]}")
         cited = set().union(*(numbers(by_label[s]["chunk"]) for s in valid)) if valid else set()
+        if version == "v2" and any(numeric.has_scale(by_label[s]["chunk"]) for s in valid):
+            cited = cited | numeric.scaled(cited)  # meme montant a une autre echelle (millions, milliards...)
         why, ok_numbers = None, cited | allowed
         if not valid:
             why = "aucune source valide"
         elif c.kind == "computed":
-            result, why = check_calculation(c.calculation, cited, allowed)
+            result, why = check_calculation(c.calculation, cited, allowed, version)
             if result:
                 ok_numbers = ok_numbers | {result} | numbers(c.calculation)
+                if version == "v2":  # resultat canonique et fraction calculee ecrite en pourcentage
+                    ok_numbers = ok_numbers | {numeric.canon(float(result)), numeric.percent(result)}
         if not why:
             missing = sorted(numbers(c.statement) - ok_numbers)
             if missing:

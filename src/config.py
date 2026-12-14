@@ -86,6 +86,12 @@ RAG_TOP_K = int(os.getenv("RAG_TOP_K", "10"))  # chunks transmis au LLM
 RAG_MAX_OUTPUT_TOKENS = int(os.getenv("RAG_MAX_OUTPUT_TOKENS", "2048"))
 # Signal faible seulement (avertissement), jamais seul critere d'abstention.
 RAG_WEAK_RERANK_SCORE = float(os.getenv("RAG_WEAK_RERANK_SCORE", "0.2"))
+# Controle des nombres (src/rag.check) : v1 = reference (baseline full_v3) ; v2 = src/numeric.py (blancs
+# multiples dans les nombres, ecriture anglaise, conversions d'echelle, pourcentage d'une fraction calculee).
+NUMERIC_CHECK = os.getenv("NUMERIC_CHECK", "v1")
+# Prompt du generateur (src/rag.system_prompt) : v1 = reference (baseline full_v3) ; v2 = consignes contre les
+# omissions et abstentions a tort (decoupage de la question, tableaux, explications, conversions en calcul).
+RAG_PROMPT = os.getenv("RAG_PROMPT", "v1")
 
 # Taille de chunk : 400 tokens au lieu des 600 demandes, parce que
 # multilingual-e5-small tronque silencieusement au-dela de 512 tokens
