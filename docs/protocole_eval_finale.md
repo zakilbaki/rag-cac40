@@ -103,14 +103,12 @@ par un autre LLM n'est pas une validation humaine.
    - relecture du juge : la feuille `judge_review.md` tire 30 jugements par strates (graine fixe), pas un tirage
      simple.
 
-   Commandes prévues (après validation et gel) :
-   `RAG_ADAPTIVE=false python -m eval.rag_eval --run test_v4 --all --annotations question/test_annotations.jsonl`,
-   puis la même avec `--run test_v5` sans `RAG_ADAPTIVE=false`, puis
-   `python -m eval.compare_paired test_v4 test_v5 --annotations question/test_annotations.jsonl`.
+   Commandes : section 8.
 4. Génération v4, puis v5, en direct : `results/rag_eval/test_v4/` et `test_v5/`.
-5. Jugement par le juge v3, avec les mêmes prompts. Un jugement n'est repris entre v4 et v5 que si la réponse
-   est identique sur tout ce que lit le juge.
-6. Métriques et comparaison appariée v5 − v4 (`eval/compare_paired`).
+5. Jugement par le juge v3, avec les mêmes prompts. Chaque run est jugé séparément : aucun jugement n'est repris
+   d'un run à l'autre.
+6. Métriques et comparaison appariée v5 − v4 (`eval/compare_paired --complete`) : elle porte sur les 100
+   questions des deux runs, et elle est refusée s'il manque une génération ou un jugement requis dans l'un d'eux.
 7. Relecture humaine d'un échantillon de verdicts du juge (décision ouverte, section 7).
 8. Rapport final, avec toutes les questions en échec listées. Aucune correction n'est faite après coup.
 
@@ -144,7 +142,7 @@ Les métriques et leur calcul sont ceux du développement. Écarts appariés ave
 |---|---|
 | v4 : génération | 100 |
 | v5 : génération et reformulation (≈ 1,4 appel par question, d'après le dev) | ≈ 145, borné à 300 |
-| Juge : faits et fidélité, par système | ≈ 2 × 100 par système, moins les jugements repris |
+| Juge : faits et fidélité, par système | au plus 2 × 100 par système |
 
 En tout : environ 250 appels au générateur et 300 à 400 au juge. Cela tient en un jour avec le quota de
 500 requêtes par jour et par modèle, si rien d'autre ne tourne ce jour-là. Sinon, sur deux jours. Le cache
@@ -163,3 +161,80 @@ permet de reprendre après une coupure.
    (section 2, « Construction effective »). Validation humaine des 100 lignes toujours requise avant le run.
 2. **Taille** : 100 questions.
 3. **Relecture humaine du juge** : 30 questions tirées au hasard, pour mesurer l'accord avec le juge.
+
+## 8. Commandes finales (à lancer seulement dans cet ordre, après la validation)
+
+Depuis la racine du dépôt. Préfixe commun : `PYTHONPATH=. HF_HUB_OFFLINE=1`. L'oracle n'est jamais lancé :
+toutes les commandes d'évaluation donnent `--phases` explicitement.
+
+### A. Validation (vous)
+
+1. Relire `question/test_set_review.md`. Corriger une question dans `question/test_set_build/q_<société>.py`, puis
+   régénérer tant qu'aucune ligne n'est validée :
+
+   ```bash
+   .venv/bin/python question/test_set_build/build.py
+   ```
+
+2. Passer `validated` à `true` dans `question/test_annotations.jsonl`, ligne par ligne, seulement après relecture.
+3. Contrôle : le résultat doit être « 100 validées par un humain ; preuves vérifiées » et « aucun problème ».
+
+   ```bash
+   PYTHONPATH=. .venv/bin/python -m eval.check_rag_annotations --test
+   ```
+
+### B. Gel du jeu
+
+```bash
+shasum -a 256 question/test_questions.jsonl question/test_annotations.jsonl > question/SHA256SUMS
+```
+
+```bash
+git add question && git commit -m "data: freeze independent test set (test-set-v1)"
+```
+
+```bash
+git tag -a test-set-v1 -m "Jeu de test indépendant figé" && git push && git push origin test-set-v1
+```
+
+### C. Évaluation
+
+Contrôles avant le premier appel : l'arbre de travail est propre, les empreintes correspondent et la
+configuration est celle de `baseline-dev-v5`.
+
+```bash
+git status --short -- src eval question && shasum -c question/SHA256SUMS && git diff --stat baseline-dev-v5 -- src
+```
+
+v4 (`RAG_ADAPTIVE=false`), puis v5 (valeurs par défaut), en direct :
+
+```bash
+RAG_ADAPTIVE=false PYTHONPATH=. HF_HUB_OFFLINE=1 .venv/bin/python -m eval.rag_eval --run test_v4 --all --annotations question/test_annotations.jsonl --phases generate judge metrics
+```
+
+```bash
+PYTHONPATH=. HF_HUB_OFFLINE=1 .venv/bin/python -m eval.rag_eval --run test_v5 --all --annotations question/test_annotations.jsonl --phases generate judge metrics
+```
+
+Si le quota du jour est atteint, la commande s'arrête. Relancée telle quelle, elle reprend depuis le cache.
+
+Comparaison appariée sur les 100 questions :
+
+```bash
+PYTHONPATH=. .venv/bin/python -m eval.compare_paired test_v4 test_v5 --annotations question/test_annotations.jsonl --complete
+```
+
+### D. Relecture humaine du juge (30 jugements de v5)
+
+Remplir `results/rag_eval/test_v5/judge_review.md` (oui / non), puis :
+
+```bash
+PYTHONPATH=. .venv/bin/python -m eval.rag_eval --run test_v5 --all --annotations question/test_annotations.jsonl --phases agreement
+```
+
+### Sorties attendues
+
+- `results/rag_eval/test_v4/` et `results/rag_eval/test_v5/` : `report.md`, `metrics.json`, `judge_review.md`.
+- `results/rag_eval/test_v5/paired_test_v4_test_v5.md`.
+
+Le rapport final est rédigé ensuite, sans modifier le système ni les annotations.

@@ -2,6 +2,9 @@
 apparie, questions sans reponse, clarifications, changements de statut et de verdict, latence et tokens.
 
     python -m eval.compare_paired full_v3 q2_v2   # ecrit results/rag_eval/q2_v2/paired_full_v3_q2_v2.md
+
+--complete : refuse la comparaison si une question annotee manque dans un run (generation, ou jugement requis),
+au lieu de comparer l'intersection. Obligatoire pour l'evaluation finale.
 """
 
 from __future__ import annotations
@@ -21,6 +24,14 @@ def load(run: str) -> tuple[dict, dict]:
     return g, j
 
 
+def incomplete(anns: dict, run: str, g: dict, j: dict) -> list[str]:
+    """Questions annotees sans generation, ou sans jugement alors qu'il en faut un (reponse attendue ou donnee)."""
+    out = [f"{run} : {i} sans generation" for i in anns if i not in g]
+    out += [f"{run} : {i} sans jugement" for i, a in anns.items()
+            if i in g and i not in j and (a["expected"] == "answer" or g[i]["status"] in ("answer", "partial"))]
+    return out
+
+
 def verdict(s: dict) -> str:
     if s["expected"] == "abstain":
         return s["status"]
@@ -28,9 +39,11 @@ def verdict(s: dict) -> str:
     return f"{s['status']}, {ok}, {s['req_correct']}/{s['n_required']} requis"
 
 
-def report(a: str, b: str, annotations=ev.ANNOTATIONS) -> str:
+def report(a: str, b: str, annotations=ev.ANNOTATIONS, complete: bool = False) -> str:
     anns = {x["id"]: x for x in ev.load_annotations(Path(annotations))}
     (ga, ja), (gb, jb) = load(a), load(b)
+    if complete and (missing := incomplete(anns, a, ga, ja) + incomplete(anns, b, gb, jb)):
+        raise SystemExit("comparaison refusee, runs incomplets :\n" + "\n".join(missing))
     ids = [i for i in anns if i in ga and i in gb]
     sa = [ev.question_scores(anns[i], ga[i], ja.get(i)) for i in ids]
     sb = [ev.question_scores(anns[i], gb[i], jb.get(i)) for i in ids]
@@ -102,9 +115,10 @@ def main() -> None:
     ap.add_argument("run_a")
     ap.add_argument("run_b")
     ap.add_argument("--annotations", default=str(ev.ANNOTATIONS), help="jeu de test : question/test_annotations.jsonl")
+    ap.add_argument("--complete", action="store_true", help="toutes les questions annotees dans les deux runs")
     args = ap.parse_args()
     out = ev.OUT / args.run_b / f"paired_{args.run_a}_{args.run_b}.md"
-    out.write_text(report(args.run_a, args.run_b, args.annotations), encoding="utf-8")
+    out.write_text(report(args.run_a, args.run_b, args.annotations, args.complete), encoding="utf-8")
     print(f"-> {out.relative_to(ev.ROOT)}")
 
 

@@ -363,3 +363,22 @@ def test_eval_accepts_human_validated_test_annotations(monkeypatch, tmp_path):
 def test_test_questions_have_their_own_set():
     assert ev.question_set("t-bnp-01") == "test" and ev.question_set("u-bnp-01") == "user"
     assert ev.question_set("bnp-01") == "claude"
+
+
+def test_paired_comparison_refuses_incomplete_runs(monkeypatch, tmp_path):
+    import pytest
+
+    from eval import compare_paired as cp
+    path = tmp_path / "a.jsonl"
+    rows = [{**ann("t-sch-01"), "validated": True}, {**ann("t-sch-02", expected="abstain"), "validated": True}]
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    monkeypatch.setattr(ev, "OUT", tmp_path)
+    for run, ids in (("a", ["t-sch-01", "t-sch-02"]), ("b", ["t-sch-01"])):  # b : une generation manque
+        (tmp_path / run).mkdir()
+        (tmp_path / run / "generations.jsonl").write_text(
+            "".join(json.dumps({**gen(i, status="abstain"), "key": i}) + "\n" for i in ids), encoding="utf-8")
+    with pytest.raises(SystemExit, match="b : t-sch-02 sans generation"):
+        cp.report("a", "b", path, complete=True)
+    # t-sch-01 attend une reponse : son jugement manque dans les deux runs
+    assert cp.incomplete({r["id"]: r for r in rows}, "a", {"t-sch-01": {"status": "abstain"}, "t-sch-02": {"status": "abstain"}}, {}) == \
+        ["a : t-sch-01 sans jugement"]
