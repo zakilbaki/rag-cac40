@@ -988,3 +988,38 @@ résultats sont rangés dans `results/context_models/<fournisseur>/<modele>.json
 python -m eval.context_models --table                        # tableau, sans appel
 python -m eval.context_models --model openai/gpt-oss-20b --force
 ```
+
+## 16. Modèle de contextualisation adopté provisoirement (2026-12-15)
+
+**Configuration**
+- `CONTEXT_MODEL=openai/gpt-oss-20b`, via Groq avec la clé `GROQ_API_KEY`.
+- Alternative : `gemini-3.5-flash-lite`, avec la clé `CONTEXT_API_KEY`.
+- Les cinq modèles testés restent dans `CONTEXT_MODELS`. Chaque modèle a ses propres limites ; `CONTEXT_RPM`,
+  `CONTEXT_TPM` et `CONTEXT_RPD` ne sont plus lus.
+- Le générateur RAG reste Gemini.
+
+**Intégration dans l'API**
+- `Backend.context_llm()` choisit la clé selon le fournisseur.
+- Clé absente ou modèle inconnu : aucun client, donc règles et repli déterministe seulement.
+- `/health` expose `context.client` : modèle, fournisseur, variable de clé, limites, compteur local du jour en
+  requêtes et en tokens.
+- `GROQ_API_KEY` est masquée dans les journaux.
+
+**Intégration dans l'interface** : la colonne Service affiche le modèle, le fournisseur et le compteur.
+
+**Test réel, trois tours** (API puis interface) :
+
+| Tour | Message | Route | Résultat |
+|---|---|---|---|
+| 1 | « Quelle est la marge opérationnelle de Safran en 2025 ? » | `autonome` | |
+| 2 | « Et pour LVMH ? » | `regles` | aucun appel |
+| 3 | « Pourquoi a-t-elle évolué ainsi par rapport à 2024 ? » | `llm` | « Pourquoi la marge opérationnelle de LVMH en 2025 a-t-elle évolué ainsi par rapport à 2024 ? » |
+
+- Coût du tour 3 : 1 appel Groq, 332 ms, 818 tokens en entrée et 118 en sortie.
+- Le compteur local passe de 7 à 8 dans `/health`, puis à 9 après le même parcours dans l'interface.
+- Les réponses du RAG viennent de Gemini, puis du cache lors du parcours dans l'interface.
+
+**Erreur réelle testée** : avec une clé Groq invalide, le résultat est un repli déterministe (`erreur : RuntimeError`).
+La question reste exploitable, et aucune clé n'apparaît dans les journaux.
+
+**Démarrer et changer de modèle** : voir le README, section Interface.

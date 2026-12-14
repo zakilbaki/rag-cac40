@@ -49,7 +49,7 @@ TIMEOUT_S = float(os.getenv("API_TIMEOUT_S", "90"))
 MAX_WAITING = int(os.getenv("API_MAX_WAITING", "4"))
 PRELOAD = os.getenv("API_PRELOAD", "true").lower() in ("1", "true", "yes")
 REQUEST_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
-SECRET_ENV = ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "CONTEXT_API_KEY")
+SECRET_ENV = ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "CONTEXT_API_KEY", "GROQ_API_KEY")
 SESSION_ID = r"^[A-Za-z0-9_-]{16,64}$"
 
 log = logging.getLogger("src.api")
@@ -571,11 +571,18 @@ class Backend:
                                   "réel est géré par Google et peut différer"}}
 
     def context_llm(self):
-        """Client secondaire (CONTEXT_API_KEY) ; None si la cle est absente : les regles et le repli suffisent."""
-        if self.ctx_llm is None and os.environ.get("CONTEXT_API_KEY", "").strip():
-            from .llm import get_context_llm
+        """Client secondaire (CONTEXT_MODEL, cle selon le fournisseur) ; None si la cle est absente ou le modele
+        inconnu : les regles et le repli deterministe suffisent alors."""
+        from .config import CONTEXT_MODEL, context_key_env
 
-            self.ctx_llm = get_context_llm()
+        if self.ctx_llm is None:
+            try:
+                if os.environ.get(context_key_env(CONTEXT_MODEL), "").strip():
+                    from .llm import get_context_llm
+
+                    self.ctx_llm = get_context_llm(CONTEXT_MODEL)
+            except (ValueError, RuntimeError) as e:
+                log.warning("client secondaire indisponible : %s", e)
         return self.ctx_llm
 
     def cues(self, question: str) -> dict:
@@ -584,12 +591,20 @@ class Backend:
         return question_cues(question)
 
     def context_state(self) -> dict:
-        from .config import CONTEXT_MODEL, CONTEXT_RPD, CONTEXT_USAGE_PATH
-        from .llm import usage_today
+        from .config import CONTEXT_MODEL, CONTEXT_USAGE_PATH, context_key_env, context_limits, context_provider
+        from .llm import RateLimiter
 
-        u = usage_today(CONTEXT_USAGE_PATH)
-        return {"model": CONTEXT_MODEL, "key_configured": bool(os.environ.get("CONTEXT_API_KEY", "").strip()),
-                "local_counter": {"day": u["day"], "requests": u["requests"], "limit": CONTEXT_RPD}}
+        try:
+            provider, key_env = context_provider(CONTEXT_MODEL), context_key_env(CONTEXT_MODEL)
+        except ValueError:
+            return {"model": CONTEXT_MODEL, "provider": None, "key_configured": False, "local_counter": None}
+        rpm, tpm, rpd, tpd = context_limits(CONTEXT_MODEL)
+        lim = RateLimiter(rpm, tpm, rpd, CONTEXT_USAGE_PATH, provider=provider, model=CONTEXT_MODEL, tpd=tpd)
+        return {"model": CONTEXT_MODEL, "provider": provider, "key_env": key_env,
+                "key_configured": bool(os.environ.get(key_env, "").strip()),
+                "limits": {"rpm": rpm, "tpm": tpm, "rpd": rpd, "tpd": tpd},
+                "local_counter": {"day": lim.day, "requests": lim.today, "limit": rpd, "tokens": lim.tokens_today,
+                                  "tokens_limit": tpd, "note": "compteur local de ce poste, pour ce modèle (estimation)"}}
 
     def system(self) -> dict:
         from . import rag

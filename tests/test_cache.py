@@ -138,6 +138,6 @@ def test_env_example_matches_the_code():
     assert active <= read, active - read
     assert read <= documented, read - documented
     assert re.search(r"^GEMINI_MODEL=gemini-3\.5-flash-lite$", example, re.M)
-    assert re.search(r"^CONTEXT_MODEL=gemini-3\.5-flash-lite$", example, re.M)
+    assert re.search(r"^CONTEXT_MODEL=openai/gpt-oss-20b$", example, re.M)
     assert re.search(r"^LLM_PROVIDER=gemini$", example, re.M) and not re.search(r"^ANTHROPIC", example, re.M)
     assert "bge-m3" in example and "bge-reranker-v2-m3" in example and "ES_INDEX_BGEM3=cac40_bgem3" in example

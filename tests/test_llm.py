@@ -145,14 +145,14 @@ def test_context_client_uses_its_own_key_and_quota(tmp_path, monkeypatch):
     monkeypatch.delenv("CONTEXT_API_KEY", raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", FAKE_KEY)
     with pytest.raises(RuntimeError, match="CONTEXT_API_KEY absente"):
-        L.get_context_llm()
-    GeminiProvider("gemini-3.5-flash-lite")  # defaut inchange : GEMINI_API_KEY
+        L.get_context_llm("gemini-3.5-flash-lite")
+    GeminiProvider("gemini-3.5-flash-lite")  # generateur inchange : GEMINI_API_KEY
     monkeypatch.setenv("CONTEXT_API_KEY", FAKE_KEY)
-    c = L.get_context_llm()
+    c = L.get_context_llm("gemini-3.5-flash-lite")
     assert c.usage_path == L.CONTEXT_USAGE_PATH != L.LLM_USAGE_PATH and c.limiter.path == L.CONTEXT_USAGE_PATH
     g = L.get_context_llm("gemma-4-26b-a4b-it")  # meme cle, meme journal, limites du modele
     assert (g.limiter.rpm, g.limiter.tpm, g.limiter.rpd, g.limiter.model) == (30, 16000, 14400, "gemma-4-26b-a4b-it")
-    assert g.limiter.path == c.limiter.path and c.limiter.model == L.CONTEXT_MODEL
+    assert g.limiter.path == c.limiter.path and c.limiter.model == "gemini-3.5-flash-lite"
     monkeypatch.setattr(L, "CONTEXT_MODEL", "claude-haiku-5-5")
     with pytest.raises(RuntimeError, match="modele inconnu"):
         L.get_context_llm()

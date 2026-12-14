@@ -222,6 +222,17 @@ def interpretation(ctx: dict | None) -> str:
             f'<span class="meta">{esc(" · ".join(notes))}</span></div>')
 
 
+def context_client_line(c: dict | None) -> str:
+    """Client secondaire du contexte, dans la colonne Service : modele, fournisseur, compteur local du jour."""
+    if not c or not c.get("model"):
+        return ""
+    if not c.get("key_configured"):
+        return f"Contexte : {c['model']} — clé absente, règles et repli seulement."
+    n = c.get("local_counter") or {}
+    return (f"Contexte : {c['model']} ({c.get('provider')}) · {n.get('requests', 0)} / {n.get('limit', '?')} requêtes "
+            "aujourd'hui (compteur local).")
+
+
 def context_rows(ctx: dict) -> list[dict]:
     """Usage du client secondaire, par tâche."""
     names = {"rewrite": "Reformulation", "compaction": "Compression", "state": "État structuré"}
@@ -433,6 +444,8 @@ def main() -> None:
         if counter := health.get("llm", {}).get("local_counter"):
             st.caption(f"Compteur local : {counter['requests']} / {counter['limit']} requêtes aujourd'hui "
                        "(estimation ; le quota réel est géré par Google).")
+        if line := context_client_line((health.get("context") or {}).get("client")):
+            st.caption(line)
         st.caption(f"API : `{client.base_url}`")
         st.button("Actualiser l'état", icon=":material/refresh:", type="tertiary")
 

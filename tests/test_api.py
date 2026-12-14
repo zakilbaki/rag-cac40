@@ -748,3 +748,28 @@ def test_cache_logs_and_health(logs):
     assert h["enabled"] and h["store"] == "memory" and h["entries"] == 1
     assert h["answers"]["hits"] == 1 and h["answers"]["stores"] == 1 and h["fingerprint"]
     assert client().get("/health").json()["cache"]["enabled"] is False
+
+
+def test_context_client_follows_the_configured_model(monkeypatch):
+    """Groq par defaut, Gemini en alternative : cle, limites et compteur suivent CONTEXT_MODEL ; cle absente -> None."""
+    from src import api, config
+    from src.api import Backend
+
+    b = Backend.__new__(Backend)
+    b.ctx_llm = None
+    monkeypatch.setattr(config, "CONTEXT_MODEL", "openai/gpt-oss-20b")
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    assert b.context_llm() is None and b.context_state()["key_configured"] is False
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_fake")
+    s = b.context_state()
+    assert (s["provider"], s["key_env"], s["limits"]["rpd"], s["limits"]["tpd"]) == ("groq", "GROQ_API_KEY", 100, 200000)
+    assert b.context_llm().provider.name == "groq" and "GROQ_API_KEY" in api.SECRET_ENV
+    b.ctx_llm = None
+    monkeypatch.setattr(config, "CONTEXT_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("CONTEXT_API_KEY", "AQ.fake")
+    s = b.context_state()
+    assert (s["provider"], s["key_env"], s["limits"]["rpd"]) == ("gemini", "CONTEXT_API_KEY", 500)
+    assert b.context_llm().provider.model == "gemini-3.5-flash-lite"
+    b.ctx_llm = None
+    monkeypatch.setattr(config, "CONTEXT_MODEL", "inconnu-1b")
+    assert b.context_llm() is None and b.context_state()["provider"] is None

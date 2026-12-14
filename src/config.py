@@ -31,9 +31,10 @@ GEMINI_LIMITS = {  # modele -> (requetes/min, tokens/min, requetes/jour)
 }
 LLM_USAGE_PATH = ROOT / ".cache" / "llm" / "usage.jsonl"  # hors git
 
-# Contexte conversationnel (docs/context_engineering.md) : client Gemini secondaire, cle CONTEXT_API_KEY dans .env,
-# quota et journal d'usage propres. Deux taches : reformulation des questions de suite et compression de l'historique.
-CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "gemini-3.5-flash-lite")
+# Contexte conversationnel (docs/context_engineering.md) : client secondaire (reformulation, compression, etat),
+# journal d'usage propre. Provisoire : gpt-oss-20b via Groq (GROQ_API_KEY) ; alternative : gemini-3.5-flash-lite
+# (CONTEXT_API_KEY). Modeles disponibles et limites : CONTEXT_MODELS. Le generateur RAG reste sur Gemini.
+CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "openai/gpt-oss-20b")
 # modele -> (fournisseur, requetes/min, tokens/min, requetes/jour, tokens/jour ou None), offres gratuites du projet
 CONTEXT_MODELS = {
     "gemini-3.5-flash-lite": ("gemini", 15, 250000, 500, None),
@@ -56,14 +57,15 @@ def context_provider(model: str) -> str:
 
 
 def context_limits(model: str = CONTEXT_MODEL) -> tuple[int, int, int, int | None]:
-    """(rpm, tpm, rpd, tpd) du modele ; CONTEXT_RPM/TPM/RPD dans .env ne valent que pour le modele par defaut."""
+    """(rpm, tpm, rpd, tpd) du modele, d'apres CONTEXT_MODELS (une seule source : changer de modele change les limites)."""
     _, rpm, tpm, rpd, tpd = CONTEXT_MODELS.get(model, CONTEXT_MODELS["gemini-3.5-flash-lite"])
-    if model != CONTEXT_MODEL:
-        return rpm, tpm, rpd, tpd
-    return (int(os.getenv("CONTEXT_RPM", rpm)), int(os.getenv("CONTEXT_TPM", tpm)), int(os.getenv("CONTEXT_RPD", rpd)), tpd)
+    return rpm, tpm, rpd, tpd
 
 
-CONTEXT_RPM, CONTEXT_TPM, CONTEXT_RPD, _ = context_limits()
+def context_key_env(model: str = CONTEXT_MODEL) -> str:
+    """Variable de .env qui porte la cle du modele : CONTEXT_API_KEY (Gemini, Gemma) ou celle du fournisseur."""
+    p = context_provider(model)
+    return "CONTEXT_API_KEY" if p == "gemini" else OPENAI_COMPAT[p]["key_env"]
 CONTEXT_USAGE_PATH = ROOT / ".cache" / "llm" / "usage_context.jsonl"  # hors git
 # Strategie d'historique (src/conversation.py) : sliding_window | rolling_summary | window_state
 CONTEXT_HISTORY_STRATEGY = os.getenv("CONTEXT_HISTORY_STRATEGY", "rolling_summary")

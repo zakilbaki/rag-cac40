@@ -153,7 +153,7 @@ curl -s localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": 
 
 `POST /ask` renvoie le statut (`answer`, `partial`, `abstain`, `clarify`), la réponse, les affirmations avec leurs citations et les extraits (`mode` : `v5` par défaut ou `v4` ; options `include_excerpts`, `include_trace`). Une question calculée à la fois, 4 en attente, délai de 90 s (`API_TIMEOUT_S`, attente comprise). `GET /documents/{document}/pages/{page}` renvoie une page d'un DEU en PNG (avec `highlight` pour surligner un passage). Contrats et choix : [`docs/api_architecture.md`](docs/api_architecture.md).
 
-**Conversations** : `POST /sessions` ouvre une session (en mémoire, 2 h d'inactivité). Avec `session_id` dans `/ask`, une question de suite (« Et pour LVMH ? ») est réécrite en question autonome avant la recherche : règles déterministes d'abord, client Gemini secondaire (`CONTEXT_API_KEY`, `CONTEXT_MODEL`) sinon. La réponse indique la question envoyée et la route dans `context`. Les anciennes réponses ne servent jamais de preuve ; au-delà de 4 000 tokens d'historique (`CONTEXT_HISTORY_TOKENS`), les tours anciens sont résumés. Conception : [`docs/context_engineering.md`](docs/context_engineering.md).
+**Conversations** : `POST /sessions` ouvre une session (en mémoire, 2 h d'inactivité). Avec `session_id` dans `/ask`, une question de suite (« Et pour LVMH ? ») est réécrite en question autonome avant la recherche : règles déterministes d'abord, client secondaire de contextualisation sinon. La réponse indique la question envoyée et la route dans `context`. Les anciennes réponses ne servent jamais de preuve ; au-delà de 16 000 tokens d'historique (`CONTEXT_HISTORY_TOKENS`), les tours anciens sont résumés (`CONTEXT_HISTORY_STRATEGY`, défaut `rolling_summary`). Conception : [`docs/context_engineering.md`](docs/context_engineering.md).
 
 **Cache** : une question autonome déjà calculée (même mode, même pipeline) est servie sans appel LLM, même si la file est pleine ; `use_cache: false` force le recalcul. Toute modification du code, des modèles, des réglages ou des index invalide le cache. Conception : [`docs/caching.md`](docs/caching.md).
 
@@ -163,6 +163,19 @@ curl -s localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": 
 python -m src.api                 # 1. l'API (chargement des modèles : environ 15 s)
 streamlit run ui/app.py           # 2. l'interface sur http://localhost:8501
 ```
+
+**Modèle de contextualisation** (`CONTEXT_MODEL` dans `.env`, lu au démarrage de l'API) ; le générateur reste Gemini (`GEMINI_MODEL`) :
+
+| `CONTEXT_MODEL` | Fournisseur | Clé dans `.env` |
+|---|---|---|
+| `openai/gpt-oss-20b` (défaut provisoire), `openai/gpt-oss-120b`, `qwen/qwen3.8-27b` | Groq | `GROQ_API_KEY` |
+| `gemini-3.5-flash-lite` (alternative), `gemma-4-26b-a4b-it`, `gemma-4-31b-it` | Google AI Studio | `CONTEXT_API_KEY` |
+
+```bash
+CONTEXT_MODEL=gemini-3.5-flash-lite python -m src.api   # changer de modèle pour une session de l'API
+```
+
+Limites par modèle (requêtes et tokens par minute et par jour) : `CONTEXT_MODELS` dans `src/config.py`. Sans la clé du modèle choisi, l'API fonctionne avec les règles et le repli déterministe. `/health` (`context.client`) et la colonne Service de l'interface indiquent le modèle, le fournisseur et le compteur local du jour.
 
 L'interface (`ui/app.py`) passe uniquement par l'API, en HTTP ; elle n'importe aucun composant du RAG. L'adresse de l'API se règle avec `RAG_API_URL` (défaut `http://127.0.0.1:8000`).
 

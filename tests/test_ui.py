@@ -335,3 +335,12 @@ def test_cached_answer_is_marked_and_can_be_recomputed():
     assert len(fake.questions) == 1 and "déjà calculée" in texts(at)
     at.button(key="recompute_3").click().run()
     assert len(fake.questions) == 2 and at.session_state["messages"][-1]["response"]["cache"]["hit"] is False
+
+
+def test_ui_shows_the_context_client():
+    from ui.app import context_client_line
+
+    assert "gpt-oss-20b (groq) · 3 / 100" in context_client_line(
+        {"model": "openai/gpt-oss-20b", "provider": "groq", "key_configured": True, "local_counter": {"requests": 3, "limit": 100}})
+    assert "clé absente" in context_client_line({"model": "openai/gpt-oss-20b", "key_configured": False})
+    assert context_client_line(None) == ""
