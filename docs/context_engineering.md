@@ -851,3 +851,50 @@ s'arrête de lui-même avant de dépasser le quota et reprend où il s'est arrê
 
     python -m eval.compare_strategies --llm --budgets 16000 800 --summary-tokens 500
     python -m eval.compare_strategies --llm --budgets 800 --summary-tokens 250 1000
+
+## 13. État au 2026-12-14 : expériences suspendues
+
+**Conservé**
+- Les trois stratégies interchangeables : `sliding_window`, `rolling_summary` et `window_state`.
+- **`rolling_summary` reste la stratégie par défaut, à titre provisoire** : aucune comparaison valide ne la départage
+  encore des deux autres.
+- Le budget d'historique de 16 000 tokens, configurable.
+- La taille du résumé, 500 tokens par défaut, n'est pas encore fixée par l'expérience.
+
+**Résultats exploitables**
+- Reformulation réelle sur la partie construction (section 11) :
+  - le LLM traite 27 % des relances, celles que les règles ne savent pas résoudre ;
+  - il en réussit 19 sur 24 seul, contre 14 pour le repli déterministe, et 24 avec les garde-fous du code ;
+  - aucune fuite ;
+  - latence médiane de 2,4 s par appel.
+- Les erreurs du modèle, toutes corrigées par le code :
+  - période active oubliée ;
+  - référent ambigu tranché à la place de l'utilisateur.
+
+**Limites**
+- Les garde-fous ont été réglés sur la partie construction : le score de 24/24 est optimiste et le tiers de
+  contrôle n'a pas été lu.
+- Comparaison des stratégies (section 12) :
+  - le premier passage est biaisé par trois défauts du banc, depuis corrigés ;
+  - les tendances observées restent des indices, pas des résultats ;
+  - aucun passage n'a encore été fait avec le banc corrigé.
+- Conversations longues :
+  - 4 conversations seulement, construites à partir de la partie construction ;
+  - 16 rappels annotés ;
+  - réponses simulées, aucune génération réelle.
+- À 16 000 tokens, ces conversations tiennent entières (environ 2 300 tokens au plus). Seul un budget réduit,
+  800 tokens, met les stratégies sous pression.
+- Le quota local du client secondaire est de 500 requêtes par jour. La grille complète en demande 844.
+
+**Reprendre**
+```bash
+python -m eval.conversation_eval --split construction --llm              # reformulation reelle, ~24 appels
+python -m eval.compare_strategies --dry                                   # cout exact de la grille, sans reseau
+python -m eval.compare_strategies --llm --budgets 16000 800 --summary-tokens 500
+python -m eval.compare_strategies --llm --budgets 800 --summary-tokens 250 1000
+```
+- Les commandes `compare_strategies` reprennent là où elles se sont arrêtées : les configurations déjà mesurées
+  dans `results/history_strategies/` sont sautées, et le script s'arrête avant de dépasser le quota.
+- Toujours avec `PYTHONPATH=.`.
+- Aucun cache n'intervient dans ces évaluations.
+- Le tiers de contrôle n'est à lancer qu'une fois la stratégie et la taille du résumé fixées.
