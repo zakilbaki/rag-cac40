@@ -20,7 +20,8 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · Query Transformations, retrieval seul : QR, Multi-Query, décomposition, HyDE ([protocole](docs/protocole_query_transformations.md)) | phase 0 faite ([résultats](results/qt_retrieval/phase0.md)) ; essai ciblé reranking + décomposition sur 40 questions ([résultats](results/qt_retrieval/targeted40.md)) ; avec et sans reranker ([résultats](results/qt_retrieval/compare.md)) : QR-ajout à confirmer, reranker gardé |
 | 5 · Évaluation finale sur le jeu de test indépendant ([protocole](docs/protocole_eval_finale.md), [rapport](results/rapport_test_final.md)) | faite : v5 contre v4 sur 100 questions ; relecture humaine du juge à faire |
 | 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite : tests avec des faux, et test de bout en bout local (4 statuts, v4 et v5) |
-| 5 · MCP, Streamlit | à faire |
+| 5 · Interface Streamlit (`ui/app.py`), via l'API uniquement | faite : tests avec une API à RAG factice |
+| 5 · MCP | à faire |
 | 6 · README final | à faire |
 
 ## Migration BGE-M3
@@ -148,7 +149,24 @@ curl -s localhost:8000/health
 curl -s localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": "Quel est le montant des ventes de LVMH en 2025 ?"}'
 ```
 
-`POST /ask` renvoie le statut (`answer`, `partial`, `abstain`, `clarify`), la réponse, les affirmations avec leurs citations et les extraits (`mode` : `v5` par défaut ou `v4` ; options `include_excerpts`, `include_trace`). Une question calculée à la fois, 4 en attente, délai de 90 s (`API_TIMEOUT_S`, attente comprise). Contrats et choix : [`docs/api_architecture.md`](docs/api_architecture.md).
+`POST /ask` renvoie le statut (`answer`, `partial`, `abstain`, `clarify`), la réponse, les affirmations avec leurs citations et les extraits (`mode` : `v5` par défaut ou `v4` ; options `include_excerpts`, `include_trace`). Une question calculée à la fois, 4 en attente, délai de 90 s (`API_TIMEOUT_S`, attente comprise). `GET /documents/{document}/pages/{page}` renvoie une page d'un DEU en PNG (avec `highlight` pour surligner un passage). Contrats et choix : [`docs/api_architecture.md`](docs/api_architecture.md).
+
+## Interface
+
+```bash
+python -m src.api                 # 1. l'API (chargement des modèles : environ 15 s)
+streamlit run ui/app.py           # 2. l'interface sur http://localhost:8501
+```
+
+L'interface (`ui/app.py`) passe uniquement par l'API, en HTTP ; elle n'importe aucun composant du RAG. L'adresse de l'API se règle avec `RAG_API_URL` (défaut `http://127.0.0.1:8000`).
+
+- **Conversation** : chaque question est envoyée seule, l'API ne garde pas de mémoire ; l'historique reste dans la session du navigateur.
+- **Moteur** : v5 (adaptatif, par défaut) ou v4.
+- **Statuts** : un badge par statut. Une réponse partielle indique ce qui manque. Une demande de précision propose de choisir la société, puis d'envoyer la question complétée, modifiable avant l'envoi.
+- **Justification** : sources citées sous la réponse ; affirmations, extraits et pages du PDF (passage surligné) dans un volet replié.
+- **Détails techniques** (repliés) : durées, tokens, appels LLM, scores des extraits et, en option, trace LangGraph.
+- **État et erreurs** : état de l'API dans la barre latérale. Messages dédiés pour l'API injoignable, le service occupé ou en démarrage, le quota, les délais dépassés et les indisponibilités, avec un bouton « Réessayer » quand c'est utile.
+- **Exemples** : six questions tirées du jeu de développement, aucune du jeu de test.
 
 ## Choix de l'étape 0
 

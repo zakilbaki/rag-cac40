@@ -96,6 +96,18 @@ Autres champs :
 - `pages` sont les pages physiques du PDF ;
 - `warnings` regroupe les affirmations rejetées par le contrôle du code.
 
+### `GET /documents/{document}/pages/{page}`
+
+Ajoutée pour l'interface, qui ne lit aucun fichier elle-même. La route rend une page physique d'un DEU du corpus
+(à partir de 1) en PNG, sans appel au RAG.
+
+- `document` doit être l'un des cinq fichiers du corpus.
+- `highlight` (300 caractères au plus) surligne ce texte s'il est trouvé sur la page.
+- `zoom` va de 0,5 à 3 (1,5 par défaut).
+- En-tête `X-Page-Count` : nombre de pages du document.
+- Erreurs : `404 document_not_found` ou `page_not_found`, `422` pour un paramètre invalide.
+- Le rendu (PyMuPDF) passe par un verrou et un cache de 64 pages, hors du thread de calcul du RAG.
+
 ### `GET /health`
 
 Aucun appel à Gemini. Réponse `200` si `status` vaut `ok`, `503` sinon.
@@ -160,7 +172,7 @@ Même corps pour toutes : `{"request_id": "…", "error": {"code", "message", "p
   - Exemples de réponse 200 pour les 4 statuts, tirés de générations du dev.
   - Exemples pour chaque code d'erreur.
 
-## 5. Tests (`tests/test_api.py`, 41 tests, faux RAG)
+## 5. Tests (`tests/test_api.py`, 48 tests, faux RAG)
 
 - **Statuts** : les 4 statuts (schéma, `reason`, `cited`) ; choix v4 ou v5 ; v4 sans extrait ; options
   `include_excerpts` et `include_trace` ; question nettoyée ; 6 requêtes invalides.
@@ -182,6 +194,8 @@ Même corps pour toutes : `{"request_id": "…", "error": {"code", "message", "p
   - délai dépassé pendant le calcul → 504, créneau gardé, la requête suivante commence après la fin réelle ;
   - délai dépassé dans la file → jamais calculée ;
   - déconnexions → le calcul en cours continue, la question en attente est retirée.
+- **Pages PDF** : PNG et nombre de pages ; document inconnu, page absente, paramètres invalides ; rendu réel sur un
+  petit PDF généré.
 - **OpenAPI** : routes, codes, exemples et schémas.
 
 ## 6. Test de bout en bout (2026-12-14)

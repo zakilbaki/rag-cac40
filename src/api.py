@@ -1,4 +1,5 @@
-"""API HTTP du RAG adaptatif (FastAPI) : POST /ask et GET /health. Choix : docs/api_architecture.md.
+"""API HTTP du RAG adaptatif (FastAPI) : POST /ask, GET /health et GET /documents/{document}/pages/{page}.
+Choix : docs/api_architecture.md.
 
 Lancement (un seul processus : modeles et compteur de quota vivent dans le processus) :
     .venv/bin/python -m src.api --host 127.0.0.1 --port 8000
@@ -29,11 +30,13 @@ import time
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
+from pathlib import Path as FilePath
 from typing import Annotated, Literal
 
-from fastapi import Body, FastAPI, Request
+from fastapi import Body, FastAPI, Path, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.exceptions import HTTPException
 
@@ -361,6 +364,23 @@ def to_response(out: dict, req: AskRequest, request_id: str, system: dict, excer
         trace={"steps": out.get("trace", []), "adaptive": adaptive} if req.include_trace else None)
 
 
+# ---------- pages des PDF ----------
+
+@lru_cache(maxsize=64)
+def render_page(path: FilePath, page: int, highlight: str | None = None, zoom: float = 1.5) -> tuple[bytes, int]:
+    """Page (numerotee a partir de 1) en PNG et nombre de pages ; highlight : texte surligne s'il est trouve.
+    IndexError si la page n'existe pas."""
+    import pymupdf
+
+    with pymupdf.open(path) as doc:
+        if not 1 <= page <= doc.page_count:
+            raise IndexError(page)
+        p = doc[page - 1]
+        for rect in p.search_for(highlight)[:5] if highlight else []:
+            p.add_highlight_annot(rect)
+        return p.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), annots=True).tobytes("png"), doc.page_count
+
+
 # ---------- acces au RAG reel ----------
 
 class Backend:
@@ -368,6 +388,7 @@ class Backend:
 
     def __init__(self):
         self.llm = None
+        self.pdf_lock = threading.Lock()  # PyMuPDF n'est pas fait pour plusieurs threads
 
     def load(self) -> dict:
         """Chargement unique et prechauffage (appele une fois, dans le thread de calcul)."""
@@ -399,6 +420,16 @@ class Backend:
 
         resp = _client().mget(index=index_name("bgem3"), ids=list(dict.fromkeys(ids)), source=["chunk"])
         return {d["_id"]: d["_source"]["chunk"] for d in resp["docs"] if d.get("found")}
+
+    def page(self, document: str, page: int, highlight: str | None, zoom: float) -> tuple[bytes, int]:
+        """PNG d'une page d'un DEU du corpus. KeyError : document inconnu ou absent ; IndexError : page hors du PDF."""
+        from .config import PDF_DIR, REPORTS
+
+        path = PDF_DIR / document
+        if document not in {r["file"] for r in REPORTS} or not path.exists():
+            raise KeyError(document)
+        with self.pdf_lock:
+            return render_page(path, page, highlight, zoom)
 
     def search_ok(self) -> bool:
         from .search import _client
@@ -621,6 +652,24 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
                  "input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens,
                  "sources": len(resp.sources), "claims": len(resp.claims)}
         return resp
+
+    @app.get("/documents/{document}/pages/{page}", response_class=Response, tags=["Documents"],
+             summary="Page d'un DEU en image", responses={
+                 200: {"content": {"image/png": {}}, "description": "Image PNG ; en-tête X-Page-Count : nombre de pages."},
+                 404: {"model": ErrorResponse, "description": "Document ou page introuvable."},
+                 422: {"model": ErrorResponse, "description": "Paramètre invalide."}},
+             description="Rend une page du PDF original (pages physiques, à partir de 1), sans appel au RAG. "
+                         "`highlight` : texte à surligner s'il est trouvé sur la page (début d'un extrait cité).")
+    def document_page(document: str, page: Annotated[int, Path(ge=1)],
+                      highlight: Annotated[str | None, Query(max_length=300)] = None,
+                      zoom: Annotated[float, Query(ge=0.5, le=3.0)] = 1.5):
+        try:
+            png, count = backend.page(document, page, highlight or None, zoom)
+        except KeyError:
+            raise ApiError(404, "document_not_found", f"document inconnu : {document}") from None
+        except IndexError:
+            raise ApiError(404, "page_not_found", f"page {page} absente de {document}") from None
+        return Response(png, media_type="image/png", headers={"X-Page-Count": str(count), "Cache-Control": "private, max-age=3600"})
 
     @app.get("/health", response_model=HealthResponse, responses={503: {"model": HealthResponse}}, tags=["Service"],
              summary="État du service", description="Serveur, modèles, Elasticsearch, clé et compteur local. Aucun appel à Gemini.")

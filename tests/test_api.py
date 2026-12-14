@@ -69,6 +69,14 @@ class Fake:
                 self.active -= 1
                 self.ends.append(time.perf_counter())
 
+    def page(self, document, page, highlight, zoom):
+        if document != "lvmh_2025.pdf":
+            raise KeyError(document)
+        if page > 3:
+            raise IndexError(page)
+        self.pages = getattr(self, "pages", []) + [(document, page, highlight, zoom)]
+        return b"\x89PNG-" + str(page).encode(), 3
+
     def excerpts(self, ids):
         return {i: f"texte de {i}" for i in ids}
 
@@ -456,6 +464,43 @@ def test_client_disconnect_keeps_running_computation_and_drops_waiting_one():
     assert fake.max_active == 1
 
 
+# ---------- pages PDF ----------
+
+def test_document_page_returns_png():
+    fake = Fake()
+    r = client(fake).get("/documents/lvmh_2025.pdf/pages/2", params={"highlight": "Les ventes du groupe", "zoom": 2})
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png" and r.headers["x-page-count"] == "3"
+    assert r.content == b"\x89PNG-2" and fake.pages == [("lvmh_2025.pdf", 2, "Les ventes du groupe", 2.0)]
+    assert fake.calls == []  # aucun appel au RAG
+
+
+@pytest.mark.parametrize("url, status, code", [
+    ("/documents/inconnu.pdf/pages/1", 404, "document_not_found"),
+    ("/documents/lvmh_2025.pdf/pages/9", 404, "page_not_found"),
+    ("/documents/lvmh_2025.pdf/pages/0", 422, "invalid_request"),
+    ("/documents/lvmh_2025.pdf/pages/1?zoom=9", 422, "invalid_request"),
+])
+def test_document_page_errors(url, status, code):
+    r = client().get(url)
+    assert r.status_code == status and r.json()["error"]["code"] == code
+
+
+def test_render_page_with_real_pdf(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    doc = pymupdf.open()
+    doc.new_page().insert_text((72, 72), "Chiffre d'affaires du groupe")
+    doc.save(tmp_path / "x.pdf")
+    png, count = api.render_page(tmp_path / "x.pdf", 1, "Chiffre d'affaires", 1.0)
+    assert png.startswith(b"\x89PNG") and count == 1
+    with pytest.raises(IndexError):
+        api.render_page(tmp_path / "x.pdf", 2)
+
+
+def test_real_backend_refuses_unknown_documents():
+    with pytest.raises(KeyError):
+        api.Backend().page("../../.env", 1, None, 1.0)
+
+
 # ---------- OpenAPI ----------
 
 def test_openapi_documents_contracts():
@@ -468,4 +513,5 @@ def test_openapi_documents_contracts():
     props = spec["components"]["schemas"]["AskRequest"]["properties"]
     assert set(props) == {"question", "mode", "include_excerpts", "include_trace"}
     assert "get" in spec["paths"]["/health"] and "HealthResponse" in spec["components"]["schemas"]
+    assert "image/png" in spec["paths"]["/documents/{document}/pages/{page}"]["get"]["responses"]["200"]["content"]
     assert client().get("/docs").status_code == 200
