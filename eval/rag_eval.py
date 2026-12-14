@@ -232,13 +232,15 @@ class Timed:
 def gen_config() -> dict:
     from src import rag
 
-    from src.config import NUMERIC_CHECK, RAG_PROMPT, TABLE_QUOTA, TABLE_RETRIEVER
+    from src.config import NUMERIC_CHECK, RAG_ADAPTIVE, RAG_PROMPT, TABLE_QUOTA, TABLE_RETRIEVER
 
     cfg = {"model": GEMINI_MODEL, "top_k": RAG_TOP_K, "system": digest(rag.system_prompt())}
     if NUMERIC_CHECK != "v1":  # cle inchangee pour la reference v1 (caches de full_v3 conserves)
         cfg["numeric"] = NUMERIC_CHECK
     if TABLE_RETRIEVER:  # retrieval Q2 (cac40_tables) : cle distincte
         cfg["tables"] = TABLE_QUOTA
+    if RAG_ADAPTIVE:  # graphe adaptatif (src/graph.py)
+        cfg["adaptive"] = "v1"
     return cfg
 
 

@@ -201,3 +201,25 @@ def test_question_cues_from_corpus_vocabulary():
     assert question_cues("Combien de Maisons ?", df) == {}       # present dans deux documents
     assert question_cues("Revenus d'AVEVA ?", df) == {}          # trop rare (3 chunks < 5)
     assert question_cues("Revenus d'AVEVA ?", df, min_df=3) == {"Schneider Electric": ["aveva"]}
+
+
+def test_seed_reuses_v4_first_pass_only_for_identical_context():
+    q = "Quel est le CA de Safran en 2025 ?"
+    v4, _, _ = run(q, gen())
+    cached = {**{k: v for k, v in v4.items() if k not in ("adaptive", "trace")}, "key": "k4", "config": {"x": 1},
+              "timings_ms": {"llm": 900.0}}
+    p, c = Seq(), Calls()
+    deps = graph.Deps(llm=LLM(p, usage_path=Path("/dev/null"), sleep=lambda s: None), retrieve=c.retrieve,
+                      rerank_scores=c.rerank, read=lambda h: h["text"], cues=lambda q: {}, seed={q: cached})
+    r = graph.answer(q, deps=deps)
+    assert p.prompts == [] and r["trace"][2]["cache"] is True and r["claims"] == v4["claims"]
+    assert "key" not in r and "config" not in r and r["adaptive"]["budget"]["llm"] == 1
+    # contexte different : pas de reprise, generation reelle
+    p2 = Seq(gen())
+    deps.llm, deps.seed = LLM(p2, usage_path=Path("/dev/null"), sleep=lambda s: None), {q: {**cached, "retrieved": []}}
+    assert graph.answer(q, deps=deps)["trace"][2]["cache"] is False and len(p2.prompts) == 1
+    # clarification en cache : regeneree
+    p3 = Seq(gen())
+    deps.llm, deps.seed = LLM(p3, usage_path=Path("/dev/null"), sleep=lambda s: None), {q: {**cached, "status": "clarify"}}
+    graph.answer(q, deps=deps)
+    assert len(p3.prompts) == 1

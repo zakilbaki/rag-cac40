@@ -36,6 +36,7 @@ MAX_RERANKS = 2    # premier passage + fusion
 MAX_NEW = 20       # nouveaux candidats au plus dans la fusion
 RANK = {"abstain": 0, "clarify": 0, "partial": 1, "answer": 2}
 YEAR = re.compile(r"(19|20)\d\d")
+RUN_FIELDS = {"key", "id", "config", "limiter_wait_ms", "wall_ms", "reused_from"}  # champs du run, pas de la reponse
 MULTI_PART = re.compile(r"\bet\b|\bpuis\b|\bainsi que\b|;", re.I)
 
 
@@ -66,6 +67,7 @@ class Deps:
     rewrite: Callable = qt.rewrite
     cues: Callable = question_cues
     k: int = RAG_TOP_K
+    seed: dict | None = None  # question -> sortie v4 en cache, reprise comme 1er passage si le contexte est identique
 
 
 # ---------- heuristiques ----------
@@ -177,7 +179,14 @@ def build(deps: Deps):
                    "tokens": {"input": 0, "output": 0}}
             budget = s["budget"]
         else:
-            res = rag.generate(s["question"], s["hits"], s["companies"], deps.llm, keep_verified=True)
+            cached = (deps.seed or {}).get(s["question"]) if s["attempt"] == 0 else None
+            if cached and [r["chunk_id"] for r in cached["retrieved"]] == [h["id"] for h in s["hits"]] \
+                    and cached["status"] != "clarify":  # clarification : affirmations non conservees, on regenere
+                res = {k: v for k, v in cached.items() if k not in RUN_FIELDS} | {
+                    "verified_claims": cached["claims"], "from_cache": True}
+                t0 -= cached["timings_ms"]["llm"] / 1000  # latence de l'appel d'origine
+            else:
+                res = rag.generate(s["question"], s["hits"], s["companies"], deps.llm, keep_verified=True)
             budget = spend(s, llm=1)
         attempt = s["attempt"] + 1
         if attempt == 1:
@@ -186,7 +195,8 @@ def build(deps: Deps):
             best, info = select_best(s["best"], res, {h["id"] for h in s["first_hits"]})
         return {"result": res, "best": best, "attempt": attempt, "budget": budget,
                 "tokens": tok(s, res["tokens"]["input"], res["tokens"]["output"]),
-                "trace": log(s, "generer", t0, passage=attempt, statut=res["status"], statut_modele=res["model_status"],
+                "trace": log(s, "generer", t0, passage=attempt, cache=bool(res.get("from_cache")), statut=res["status"],
+                             statut_modele=res["model_status"],
                              verifiees=len(res["verified_claims"]), rejetees=len(res["rejected_claims"]), **info)}
 
     def evaluer(s: State) -> State:
@@ -320,7 +330,7 @@ def answer(question: str, llm=None, deps: Deps | None = None) -> dict:
     t0 = time.perf_counter()
     s = build(deps).invoke({"question": question}, {"recursion_limit": RECURSION_LIMIT})
     total = (time.perf_counter() - t0) * 1000
-    out = {k: v for k, v in s["best"].items() if k != "verified_claims"}
+    out = {k: v for k, v in s["best"].items() if k not in ("verified_claims", "from_cache")}
     ms = lambda names: round(sum(t["ms"] for t in s["trace"] if t["noeud"] in names), 1)
     out["timings_ms"] = {"retrieval": ms({"rechercher", "rechercher_plus"}), "llm": ms({"generer", "reformuler"}),
                          "total": round(total, 1)}
