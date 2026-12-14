@@ -361,3 +361,16 @@ def test_record_after_clarify_output_keeps_the_state():
     st = conv["state"]
     assert st["companies"] == ["LVMH", "Safran"] and st["pending"]["kind"] == "ambigu"
     assert st["base_question"] == "Compare le chiffre d'affaires de LVMH et de Safran en 2025"
+
+
+def test_conversation_eval_runs_with_a_fake_secondary_client():
+    """Le script du niveau 3 tourne de bout en bout avec un client factice (aucun appel reel)."""
+    from eval import conversation_eval as ce
+
+    echo = FakeLLM(rewrite=lambda p: {"question": re.search(r"Nouveau message : (.*)", p).group(1)})
+    out = ce.run("construction", llm=echo, chain=True, budget=600)
+    s = out["summary"]
+    assert s["llm_usage"]["rewrite"]["calls"] == s["llm_turns"]["n"] > 0 and s["compactions"] > 0
+    assert s["llm_usage"]["compaction"]["calls"] > 0 and s["config"] == {"llm": None, "chain": True, "budget": 600}
+    base = ce.run("construction")["summary"]
+    assert base["llm_usage"]["rewrite"]["calls"] == 0 and "llm" not in base["llm_turns"]["routes"]  # niveau 1 : aucun appel

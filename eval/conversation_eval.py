@@ -12,7 +12,13 @@ annote du tour) -> record. Aucune recherche, aucun generateur : on mesure la que
 
 Partage : --split construction pour regler les regles ; --split controle une seule fois, a la fin.
 
+Niveau 3 (--llm) : client Gemini secondaire reel (CONTEXT_API_KEY, quota et journal propres) pour la reformulation
+et la compression ; usage par tache (appels, tokens, latence, replis, garde-fous). --chain rejoue toutes les
+conversations du partage dans une seule session (historique long) ; --budget force la compression.
+
     python -m eval.conversation_eval --split construction
+    python -m eval.conversation_eval --split construction --llm
+    python -m eval.conversation_eval --split construction --llm --chain --budget 1500
 """
 
 from __future__ import annotations
@@ -71,19 +77,23 @@ def score(turn: dict, res: dict) -> dict:
     return r
 
 
-def run(split: str, cues=None) -> dict:
+def run(split: str, cues=None, llm=None, chain: bool = False, budget: int = cv.CONTEXT_HISTORY_TOKENS) -> dict:
+    """llm : client secondaire (None : repli deterministe). chain : une seule session pour tout le partage."""
     rows = []
+    conv = cv.new_conversation()
     for conv_row in load(split):
-        conv = cv.new_conversation()
+        if not chain:
+            conv = cv.new_conversation()
         for i, turn in enumerate(conv_row["turns"]):
-            res = cv.resolve(conv, turn["message"], llm=None, cues=cues)
+            res = cv.resolve(conv, turn["message"], llm=llm, cues=cues, budget=budget)
             out = cv.clarify_output(res) if res["route"] == "clarification" else simulated_rag(turn)
             cv.record(conv, turn["message"], res, out)
             s = score(turn, res)
-            needs_llm = res["llm"]["rewrite"]["fallback"] == "client absent"
+            u = res["llm"]
+            needs_llm = u["rewrite"]["fallback"] == "client absent" or u["rewrite"]["calls"] > 0
             rows.append({"conv": conv_row["conv"], "turn": i + 1, "category": turn["category"], "message": turn["message"],
                          "question": res["question"], "route": res["route"], "needs_llm": needs_llm,
-                         "changes": res["changes"]} | s)
+                         "changes": res["changes"], "llm": u, "compacted": res["compacted"]} | s)
     follow = [r for r in rows if r["category"] != "initial"]
     by_cat: dict[str, Counter] = defaultdict(Counter)
     for r in follow:
@@ -109,6 +119,25 @@ def run(split: str, cues=None) -> dict:
         "unjustified_clarifications": sum(r["got"] == "clarify" and r["category"] != "ambigu" for r in follow),
         "by_category": {k: f"{v['ok']}/{v['n']}" for k, v in sorted(by_cat.items())},
     }
+    llm_turns = [r for r in follow if r["needs_llm"]]
+    summary["llm_turns"] = {"n": len(llm_turns), "ok": round(sum(r["ok"] for r in llm_turns) / max(1, len(llm_turns)), 3),
+                            "routes": dict(Counter(r["route"] for r in llm_turns)),
+                            "leaks": sum(bool(r.get("leak_companies") or r.get("leak_periods")) for r in llm_turns)}
+    tasks = {}
+    for task in ("rewrite", "compaction"):
+        us = [r["llm"][task] for r in rows]
+        calls = [u for u in us if u["calls"]]
+        ms = sorted(u["ms"] for u in calls)
+        tasks[task] = {"calls": sum(u["calls"] for u in us), "input_tokens": sum(u["input_tokens"] for u in us),
+                       "output_tokens": sum(u["output_tokens"] for u in us),
+                       "ms_median": ms[len(ms) // 2] if ms else None, "ms_max": ms[-1] if ms else None,
+                       "errors": sum(bool(u["error"]) for u in us),
+                       "fallbacks": dict(Counter(u["fallback"] for u in us if u["fallback"])),
+                       "guard_events": sum(len(u["guard"]) for u in us)}
+    summary["llm_usage"] = tasks
+    summary["compactions"] = sum(r["compacted"] for r in rows)
+    summary["config"] = {"llm": getattr(getattr(llm, "provider", None), "model", None) if llm else None,
+                         "chain": chain, "budget": budget}
     return {"summary": summary, "rows": rows}
 
 
@@ -117,16 +146,25 @@ def main() -> None:
     ap.add_argument("--split", choices=["construction", "controle", "tout"], default="construction")
     ap.add_argument("--no-cues", action="store_true", help="sans indices de societe (data/chunks.jsonl absent)")
     ap.add_argument("--show", action="store_true", help="affiche les tours en echec")
+    ap.add_argument("--llm", action="store_true", help="client Gemini secondaire reel (CONTEXT_API_KEY ; consomme son quota)")
+    ap.add_argument("--chain", action="store_true", help="une seule session pour toutes les conversations du partage")
+    ap.add_argument("--budget", type=int, default=cv.CONTEXT_HISTORY_TOKENS, help="budget de la vue d'historique (tokens)")
     args = ap.parse_args()
     digest = check_frozen()
     cues = None
     if not args.no_cues:
         from src.cues import question_cues
         cues = question_cues
-    out = run(args.split, cues)
+    llm = None
+    if args.llm:
+        from src.llm import get_context_llm
+        llm = get_context_llm()
+    out = run(args.split, cues, llm=llm, chain=args.chain, budget=args.budget)
     out["summary"]["data_sha256"] = digest
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{args.split}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    name = args.split + ("_llm" if args.llm else "") + ("_chain" if args.chain else "") + \
+        (f"_b{args.budget}" if args.budget != cv.CONTEXT_HISTORY_TOKENS else "")
+    (OUT / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(out["summary"], ensure_ascii=False, indent=1))
     if args.show:
         for r in out["rows"]:
