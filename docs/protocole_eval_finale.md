@@ -1,7 +1,13 @@
 # Protocole d'évaluation finale sur le jeu de test indépendant
 
 Statut : **validé le 2026-12-14, non lancé.** Jeu de test construit (100 questions, 243 faits clés) dans
-`question/`, **non validé par un humain** (`validated: false` partout), non figé. Pages de départ tirées au hasard :
+`question/`, validé (`validated: true` sur les 100 lignes), non figé.
+
+**Mode de validation (2026-12-14)** : l'utilisateur a déclaré avoir relu les 100 questions et leurs faits clés,
+puis a demandé de les valider toutes en une fois. Les 100 lignes ont été passées à `true` d'après cette
+déclaration, sans passer par l'interface de relecture question par question (`eval/review_test_set.py`) :
+aucune décision ni commentaire n'y est enregistré, et aucune question n'est marquée « à corriger ». Aucune
+question ni aucun fait n'a été modifié. Fichier d'origine sauvegardé : `question/test_annotations.backup.jsonl`. Pages de départ tirées au hasard :
 `docs/test_pages_tirage.md` (`eval/draw_test_pages.py`). Rien ne sera lancé avant la validation des annotations.
 
 Le protocole est fixé avant tout calcul. Après les résultats, aucun réglage n'est modifié et aucun
