@@ -1,183 +1,194 @@
-# API FastAPI du RAG adaptatif : proposition d'architecture
+# API FastAPI du RAG adaptatif
 
-Statut : **proposition, non validée, non implémentée.** Aucun code, aucun modèle chargé, aucun appel Gemini.
-L'API expose `baseline-dev-v5` telle quelle. Elle ne modifie ni le retrieval, ni le graphe, ni les prompts, ni
-les seuils. Aucun résultat du jeu de test n'a servi à ces choix.
+Statut :
+- architecture **validée** le 2026-12-14, avec les précisions de l'utilisateur ;
+- **implémentée** dans `src/api.py` et testée avec des faux (`tests/test_api.py`) : aucun modèle, aucun appel à
+  Gemini ou à Elasticsearch ;
+- test réel de bout en bout : **à faire**.
+
+L'API expose `baseline-dev-v5` telle quelle. Elle ne modifie ni le retrieval, ni le graphe, ni les prompts, ni les
+seuils. Aucun résultat du jeu de test n'a servi à ces choix.
 
 ## 1. Existant (analyse)
 
 | Élément | Où | Ce qui compte pour l'API |
 |---|---|---|
-| Point d'entrée | `src.graph.answer(question, llm)` (v5) ; `src.rag.answer(question, llm=...)` (v4) | Fonctions synchrones. Elles renvoient un dict : statut, réponse, affirmations, extraits, durées, tokens, trace. |
-| Contrat de sortie du modèle | `src.rag.RAGOutput`, `Claim` (pydantic) | Statuts `answer`, `partial`, `abstain` et `clarify`. Une affirmation cite des labels `S1`, `S2`… |
-| Modèles lourds | `src.embed.bgem3()` et `src.search._reranker()` (`lru_cache`, MPS en fp16 si disponible) ; `_page_tables()` | Chargés à la demande, une fois par processus. |
-| Elasticsearch | `src.search._client()` (`lru_cache`, timeout 120 s) | Index `cac40_bgem3` et `cac40_tables`. |
-| LLM | `src.llm.get_llm()` : limiteur par minute et par jour, jusqu'à 5 essais avec attente plafonnée à 60 s | `QuotaExceeded` (quota du jour) ; `RuntimeError` (clé absente, erreur 4xx). Le limiteur n'est pas protégé pour plusieurs threads. Le compteur du jour est lu une seule fois, au démarrage du processus. |
-| Suivi | `src.llm.usage_today()` lit `.cache/llm/usage.jsonl` | Permet d'afficher l'état du quota sans appeler Gemini. |
-| Dépendances | `requirements.txt` liste déjà `fastapi` et `uvicorn`, non installés dans le `.venv` ; `httpx` et `pydantic` sont présents | **Aucune dépendance nouvelle** : seulement installer celles déjà déclarées. |
+| Point d'entrée | `src.graph.answer(question, llm)` (v5) ; `src.rag.answer(question, llm=...)` (v4) | Mêmes appels que `eval/rag_eval.py`. Fonctions synchrones qui renvoient un dict : statut, réponse, affirmations, extraits, durées, tokens, trace. |
+| Contrat de sortie | `src.rag.RAGOutput`, `Claim`, puis `src.rag.check` | Statuts `answer`, `partial`, `abstain` et `clarify`. Une affirmation cite des labels `S1`, `S2`… ; les labels inconnus sont rejetés par `check`. |
+| Modèles lourds | `src.embed.bgem3()`, `src.search._reranker()` (MPS en fp16), `_page_tables()` | `lru_cache` : un seul chargement par processus. |
+| LLM | `src.llm.get_llm()` : limiteur par minute et par jour, jusqu'à 5 essais | `QuotaExceeded` si le compteur local du jour est plein. Après le dernier essai : `RuntimeError`, avec l'erreur passagère dans `__context__`. Le limiteur n'est pas protégé pour plusieurs threads. |
+| Suivi | `src.llm.usage_today()` lit `.cache/llm/usage.jsonl` | Affiche l'état du quota sans appeler Gemini. |
+| Dépendances | `fastapi` et `uvicorn` déjà dans `requirements.txt` ; `httpx` vient avec `google-genai` | Aucune dépendance nouvelle. La CI ajoute `fastapi`. |
 
 ## 2. Architecture
 
 ```
-client ──HTTP──> uvicorn (1 processus, 1 worker)
-                   └─ src/api.py : FastAPI
-                        ├─ lifespan : chargement unique (ES, BGE-M3, reranker, tableaux, LLM) + préchauffage
-                        ├─ middleware : request_id, journal JSON, durée
-                        ├─ POST /ask ──> file d'attente bornée ──> thread ──> graph.answer | rag.answer
-                        │                (1 requête en cours)               (code inchangé)
-                        └─ GET /health ──> ES (ping), modèles chargés, clé présente, quota du jour (fichier)
+client ──HTTP──> uvicorn (1 processus)
+                   └─ src/api.py : create_app(backend)
+                        ├─ lifespan : chargement unique + préchauffage, dans le thread de calcul
+                        ├─ middleware : X-Request-ID, une ligne de journal JSON par requête
+                        ├─ POST /ask ──> Runner (1 thread de calcul, 4 en attente) ──> graph.answer | rag.answer
+                        └─ GET /health ──> serveur, modèles, ES (ping 2 s), clé, compteur local, file
 ```
 
-- **Un seul fichier de code** : `src/api.py` (schémas, conversion de la sortie, routes, erreurs), et ses tests
-  `tests/test_api.py`.
-- **Fabrique `create_app(answer_fn=None, preload=True)`** : les tests injectent un faux `answer_fn` et ne chargent
-  aucun modèle.
-- **Lancement** (local, après les évaluations) :
-  `.venv/bin/uvicorn src.api:app --host 127.0.0.1 --port 8000 --workers 1`.
+- **Fichiers** : `src/api.py` (schémas, conversion, file d'exécution, routes, journal) et `tests/test_api.py`.
+- **`create_app(backend=None, timeout_s, max_waiting, preload)`** :
+  - `Backend` donne accès au RAG réel ;
+  - les tests passent un faux qui a les mêmes méthodes : `load`, `answer`, `excerpts`, `search_ok`, `llm_state` et
+    `system`.
+- **Lancement** : `python -m src.api --host 127.0.0.1 --port 8000`.
+  - Un seul processus est garanti, car uvicorn reçoit une instance et non un chemin d'import.
+  - Le journal d'accès d'uvicorn est coupé ; le service écrit sa propre ligne JSON par requête.
+- **Variables d'environnement** :
+  - `API_TIMEOUT_S` (90) ;
+  - `API_MAX_WAITING` (4) ;
+  - `API_PRELOAD` (`true`).
 
 ## 3. Contrats d'API
 
 ### `POST /ask`
 
-Requête :
-
-```json
-{"question": "Quel est le chiffre d'affaires de Safran en 2025 ?", "mode": "v5", "include_trace": false}
-```
-
 | Champ | Type | Règle |
 |---|---|---|
 | `question` | str | 3 à 1 000 caractères, espaces retirés aux bords |
-| `mode` | `"v5"` \| `"v4"` | défaut `v5` (graphe adaptatif) ; `v4` = `RAG_ADAPTIVE=false`, même code que l'évaluation |
-| `include_trace` | bool | défaut `false` ; ajoute la trace des nœuds et la provenance (diagnostic) |
+| `mode` | `"v5"` \| `"v4"` | `v5` par défaut (graphe adaptatif) ; `v4` = premier passage seul |
+| `include_excerpts` | bool | `false` ; ajoute `sources[].excerpt`, le texte exact transmis au générateur (champ `chunk` de `cac40_bgem3`) |
+| `include_trace` | bool | `false` ; ajoute `trace.steps` (nœuds du graphe) et `trace.adaptive` (passages, budget, provenance) |
 
-Réponse `200`, pour les quatre statuts. Une demande de précision ou une abstention n'est pas une erreur HTTP.
+Un champ inconnu donne une erreur 422.
+
+Réponse `200` pour les quatre statuts :
 
 ```json
 {
-  "request_id": "7f3c…",
+  "request_id": "4f1c…",
   "status": "answer",
-  "answer": "Le chiffre d'affaires de Safran atteint 31 329 M€ en 2025 [S1].",
+  "answer": "Les ventes de LVMH s'élèvent à 80,8 milliards d'euros au 31 décembre 2025.",
   "reason": "",
-  "claims": [{"statement": "…", "kind": "extracted", "calculation": "", "sources": ["S1"]}],
-  "sources": [{"label": "S1", "chunk_id": "Safran-2025-00123", "company": "Safran", "document": "safran_2025.pdf",
-               "pages": [12], "rerank_score": 0.98, "cited": true}],
-  "companies": ["Safran"],
+  "claims": [{"statement": "…", "kind": "extracted", "calculation": "",
+              "sources": [{"label": "S1", "chunk_id": "LVMH-2025-00108"}]}],
+  "sources": [{"label": "S1", "chunk_id": "LVMH-2025-00108", "company": "LVMH", "document": "lvmh_2025.pdf",
+               "pages": [35, 36], "score": 0.9978, "cited": true, "excerpt": null}],
+  "companies": ["LVMH"],
   "warnings": [],
-  "usage": {"llm_calls": 1, "input_tokens": 5700, "output_tokens": 160},
-  "timings_ms": {"retrieval": 2900, "llm": 1500, "total": 4700},
-  "system": {"mode": "v5", "baseline": "baseline-dev-v5", "model": "gemini-3.5-flash-lite", "prompt": "e6859530d7039bdc"},
+  "usage": {"llm_calls": 1, "input_tokens": 5600, "output_tokens": 240},
+  "timings_ms": {"queue_ms": 0.4, "retrieval_ms": 2900.0, "llm_ms": 1600.0, "total_ms": 4520.0},
+  "system": {"mode": "v5", "baseline": "baseline-dev-v5", "model": "gemini/gemini-3.5-flash-lite", "prompt": "e6859530d7039bdc"},
   "trace": null
 }
 ```
 
-Sens des statuts :
-
 | `status` | `answer` | `claims` | `reason` |
 |---|---|---|---|
-| `answer` | texte reconstruit à partir des affirmations vérifiées | ≥ 1 | vide |
+| `answer` | texte vérifié | ≥ 1 | vide, ou remarque du modèle |
 | `partial` | partie vérifiée | ≥ 1 | ce qui manque |
 | `abstain` | vide | vide | pourquoi les extraits ne suffisent pas |
-| `clarify` | vide | vide | **question à poser à l'utilisateur** (ex. « De quelle entreprise parlez-vous ? ») |
+| `clarify` | vide | vide | **question à poser à l'utilisateur** |
 
-Citations et sources :
-- `sources` = les 10 extraits transmis au générateur, dans l'ordre. `cited` vaut `true` si une affirmation les cite.
-- `claims[].sources` ne contient que des labels présents dans `sources` : c'est garanti par le contrôle existant
-  de `src.rag.check`, et vérifié une seconde fois à la conversion (sinon erreur 500, jamais de citation orpheline).
-- `document` est déduit de la société (`safran_2025.pdf`). `pages` sont les pages physiques du PDF.
-- Pas de texte des extraits dans la réponse : le client affiche les pages. À rediscuter si le client en a besoin.
+**Citations.** Chaque citation donne le label **et** l'identifiant du chunk. Le service vérifie que les deux
+correspondent à un même extrait de `sources`. Si ce n'est pas le cas, il renvoie `500 inconsistent_output` et
+jamais de réponse. Il refuse de la même façon un statut `answer` ou `partial` sans affirmation, et une affirmation
+sans citation.
+
+Autres champs :
+- `cited` vaut vrai si une affirmation cite l'extrait ;
+- `document` est le PDF de la société ;
+- `pages` sont les pages physiques du PDF ;
+- `warnings` regroupe les affirmations rejetées par le contrôle du code.
 
 ### `GET /health`
 
-`200` si le service est prêt, `503` sinon. Aucun appel Gemini.
+Aucun appel à Gemini. Réponse `200` si `status` vaut `ok`, `503` sinon.
 
-```json
-{"status": "ok", "baseline": "baseline-dev-v5", "models_loaded": true, "elasticsearch": "ok",
- "llm": {"provider": "gemini", "model": "gemini-3.5-flash-lite", "key_configured": true,
-         "requests_today": 120, "daily_limit": 500},
- "queue": {"running": 0, "waiting": 0, "max_waiting": 4}}
-```
+| Champ | Sens |
+|---|---|
+| `status` | `ok`. `starting` : serveur démarré, modèles en chargement. `error` : échec du chargement. `degraded` : modèles prêts, mais Elasticsearch injoignable ou clé absente. |
+| `server` | `started_at`, `uptime_s` : le serveur répond. |
+| `models` | `state` : `loading`, `ready`, `failed` ou `lazy` (préchargement désactivé). `load_s`, `device` (mps ou cpu), `error` (type de l'exception). |
+| `elasticsearch` | `ok` ou `unreachable` (ping, 2 s, sans nouvel essai). |
+| `llm` | `key_configured`, `local_counter` : requêtes du jour selon `usage.jsonl`, limite configurée, et une note qui précise qu'il s'agit d'une **estimation locale**. Le quota réel est géré par Google et peut différer. |
+| `queue` | `running`, `waiting`, `max_waiting`. |
 
 ### Erreurs
 
-Même corps pour toutes : `{"request_id": "…", "error": {"code": "…", "message": "…"}}`. Le `request_id` est aussi
-dans l'en-tête `X-Request-ID`.
+Même corps pour toutes : `{"request_id": "…", "error": {"code", "message", "phase"?, "details"?}}`. L'en-tête
+`X-Request-ID` est présent sur toutes les réponses.
 
-| Cas | HTTP | `code` | Détail |
+| Cas | HTTP | `code` | Remarque |
 |---|---|---|---|
-| Question invalide | 422 | `invalid_request` | validation pydantic |
-| File pleine | 503 | `busy` | en-tête `Retry-After: 10` |
-| Quota du jour atteint (`QuotaExceeded`) | 429 | `quota_exceeded` | `Retry-After` jusqu'à minuit (Pacifique) |
-| Gemini indisponible après les essais, ou ES injoignable | 503 | `upstream_unavailable` | |
-| Délai dépassé | 504 | `timeout` | voir § 4 |
-| Clé absente, autre erreur | 500 | `internal_error` | message générique, détail dans le journal seulement |
+| Requête invalide | 422 | `invalid_request` | `details` sans la valeur reçue |
+| Compteur local du jour plein (`QuotaExceeded`) | 429 | `quota_exceeded` | `Retry-After` jusqu'à minuit (Pacifique) ; message « estimation » |
+| Gemini renvoie 429 après tous les essais | 429 | `upstream_rate_limited` | `Retry-After: 60` |
+| Gemini en erreur 5xx après tous les essais | 503 | `llm_unavailable` | `Retry-After: 30` |
+| Elasticsearch injoignable | 503 | `search_unavailable` | `Retry-After: 30` |
+| Modèles en chargement ou en échec, clé absente | 503 | `not_ready` | `Retry-After: 5` |
+| File pleine | 503 | `busy` | `Retry-After: 10` |
+| Délai dépassé | 504 | `timeout` | `phase` : `file` ou `calcul` |
+| Citation incohérente | 500 | `inconsistent_output` | |
+| Autre erreur | 500 | `internal_error` | message générique ; trace dans le journal |
 
 ## 4. Choix techniques
 
-- **Chargement unique au démarrage** (lifespan) :
-  - appel des fonctions `lru_cache` existantes (`bgem3()`, `_reranker()`, `_page_tables()`, `_client()`) ;
-  - un encodage et un reranking factices pour le préchauffage MPS ;
-  - création du LLM une fois.
+- **Chargement unique.** Au démarrage, `load` passe une fois par le thread de calcul : BGE-M3, reranker et tables,
+  avec un encodage et un reranking de préchauffage.
+  - `/health` passe de `starting` à `ok`.
+  - `/ask` renvoie `503 not_ready` tant que le chargement n'est pas fini.
+  - L'instance LLM est créée une seule fois, pour que le limiteur garde ses compteurs.
+- **Concurrence.** `Runner` est un `ThreadPoolExecutor` à un seul thread, avec un compteur protégé par un verrou.
+  - Un seul calcul à la fois, garanti par le thread unique : MPS et limiteur LLM.
+  - Au plus 4 calculs en attente ; au-delà, `503 busy`.
+  - Le contexte du journal (`request_id`) suit le calcul dans son thread.
+- **Délai.** `API_TIMEOUT_S` vaut 90 s et **inclut l'attente dans la file** : il court depuis l'arrivée de la
+  requête.
+  - Expiré dans la file : la question est retirée et **jamais calculée**, donc aucun quota consommé.
+  - Expiré pendant le calcul : `504`, mais le calcul va à son terme et **garde le créneau** jusqu'à sa fin réelle. La
+    requête suivante attend.
+  - Une ligne « calcul abandonné terminé » est écrite à la fin.
+- **Déconnexion du client.** Même règle : la question est retirée si elle attend ; si elle est en cours, le calcul
+  continue et garde le créneau.
+- **Quota.** Le service réutilise le limiteur de `src/llm.py` sans le modifier. Le compteur affiché est local et
+  présenté comme une estimation.
+- **Journal.** Format JSON, bibliothèque standard, loggers `src.api` et `llm`.
+  - Une ligne par requête : `request_id`, route, code HTTP, durée, mode, statut RAG, attente, appels LLM, tokens,
+    nombre de sources et d'affirmations, longueur de la question, code d'erreur.
+  - **Jamais le texte de la question.**
+  - Les clés API et la question en cours sont masquées dans toute ligne, traces d'erreur comprises.
+  - `X-Request-ID` est repris s'il est valide (1 à 64 caractères `[A-Za-z0-9._-]`), sinon c'est un UUID4.
+- **Sécurité.** v1 locale : écoute sur `127.0.0.1`, sans authentification ni CORS.
+- **OpenAPI.** `/docs` et `/openapi.json`, en français.
+  - Exemples de requête : v5, v4 avec extraits, question sans société.
+  - Exemples de réponse 200 pour les 4 statuts, tirés de générations du dev.
+  - Exemples pour chaque code d'erreur.
 
-  Rien n'est rechargé ensuite. `/health` renvoie `503` tant que le chargement n'est pas fini.
-- **Concurrence : une requête à la fois.** Une file d'attente bornée (sémaphore asyncio, 1 requête en cours,
-  4 en attente, `503 busy` au-delà) exécute le pipeline dans un thread. Trois raisons :
-  1. le reranker et BGE-M3 sur MPS ne sont pas faits pour des appels simultanés depuis plusieurs threads ;
-  2. le limiteur Gemini de `src/llm.py` n'est pas protégé pour plusieurs threads, et le modifier toucherait la baseline ;
-  3. le goulot est de toute façon le quota Gemini (15 requêtes par minute, et jusqu'à 3 appels par question en v5).
+## 5. Tests (`tests/test_api.py`, 41 tests, faux RAG)
 
-  Un seul processus, car le compteur du quota du jour vit dans le processus : avec plusieurs workers, chacun
-  compterait de son côté et dépasserait le quota.
-- **Délais** :
-  - `ASK_TIMEOUT_S` = 90 s par défaut, via `asyncio.wait_for` autour du thread ;
-  - un thread Python ne s'interrompt pas : en cas de dépassement, le client reçoit `504`, mais le calcul finit en
-    arrière-plan et garde sa place dans la file. C'est voulu, cela évite de surcharger le MPS et le quota ;
-  - les essais Gemini (jusqu'à 5, avec attente plafonnée à 60 s) restent ceux de `src/llm.py`.
-- **Quotas** : on réutilise le limiteur existant (attente si la minute est pleine, `QuotaExceeded` si le jour est
-  plein). `/health` affiche la consommation du jour, lue dans `usage.jsonl`. Pas de second compteur.
-- **Journal structuré** : bibliothèque standard `logging` avec un formateur JSON (environ 15 lignes, sans dépendance).
-  - Le `request_id` vient de l'en-tête `X-Request-ID` s'il est fourni, sinon c'est un UUID4. Il est propagé par
-    `contextvars`.
-  - Une ligne par requête : `request_id`, route, code HTTP, statut RAG, durée, appels LLM, tokens, chemin du graphe,
-    empreinte et longueur de la question. Le texte de la question n'apparaît qu'au niveau DEBUG.
-  - Jamais la clé API.
-- **Sécurité (v1 locale)** : écoute sur `127.0.0.1`, sans authentification ni CORS. À revoir avant toute exposition
-  réseau.
-- **OpenAPI** : générée par FastAPI (`/docs`, `/openapi.json`).
-  - Descriptions en français.
-  - Exemples de réponse pour les quatre statuts et pour chaque erreur.
-  - Schéma `ErrorResponse` déclaré sur chaque code.
+- **Statuts** : les 4 statuts (schéma, `reason`, `cited`) ; choix v4 ou v5 ; v4 sans extrait ; options
+  `include_excerpts` et `include_trace` ; question nettoyée ; 6 requêtes invalides.
+- **Citations** : label absent, ou label d'un autre chunk → 500 ; `answer` sans affirmation → 500.
+- **Erreurs** :
+  - `QuotaExceeded` → 429 ;
+  - vrai `src.llm.LLM` avec un fournisseur factice en 503, 500 ou 429 → 503 ou 429 ;
+  - Elasticsearch injoignable → 503 ;
+  - erreur interne → 500 sans détail ;
+  - clé absente → 503 ;
+  - route inconnue → 404 au même format.
+- **Journal** : `X-Request-ID` repris ou généré ; une ligne JSON par requête, sans la question ; clé et question
+  masquées dans une trace d'erreur.
+- **`/health`** : `ok` sans appel au RAG ; `degraded` sans Elasticsearch ou sans clé ; `starting` → `ok` au fil du
+  chargement ; `error` après un échec de chargement.
+- **Concurrence** :
+  - 5 requêtes simultanées → un seul calcul à la fois ;
+  - 1 en cours et 4 en attente → la 6e reçoit `503 busy` ;
+  - délai dépassé pendant le calcul → 504, créneau gardé, la requête suivante commence après la fin réelle ;
+  - délai dépassé dans la file → jamais calculée ;
+  - déconnexions → le calcul en cours continue, la question en attente est retirée.
+- **OpenAPI** : routes, codes, exemples et schémas.
 
-## 5. Tests (sans appel réel, sans modèle)
+## 6. Suite
 
-`tests/test_api.py`, avec `fastapi.testclient` (s'appuie sur `httpx`, déjà présent) et un faux `answer_fn` :
+Test réel de bout en bout en local, avec l'accord de l'utilisateur :
+- démarrage et chargement des modèles ;
+- `/health` ;
+- une question par statut si possible, soit environ 4 à 8 appels Gemini.
 
-1. `/ask` pour chacun des 4 statuts : schéma respecté, `reason` rempli pour `clarify` et `abstain`, sources citées
-   marquées `cited`.
-2. Une citation orpheline (label absent des extraits) donne une erreur 500, jamais une réponse.
-3. Correspondance des erreurs : `QuotaExceeded` → 429 avec `Retry-After` ; Gemini indisponible → 503 ;
-   délai → 504 ; file pleine → 503 `busy` ; question vide → 422.
-4. `X-Request-ID` repris s'il est fourni, sinon généré ; présent dans le journal JSON.
-5. `/health` : 503 avant le chargement, 200 après, aucun appel au LLM.
-6. `mode: "v4"` appelle bien `src.rag.answer`, et `v5` appelle `src.graph.answer`.
-7. `/openapi.json` contient `/ask`, `/health` et les exemples.
-
-La CI ajoute `fastapi` (et `httpx`) à la ligne `pip install` existante.
-
-## 6. Plan d'implémentation (après validation)
-
-1. Installer `fastapi` et `uvicorn` (déjà déclarés) ; écrire `src/api.py` et `tests/test_api.py` avec des faux.
-   Aucun modèle chargé, aucun appel Gemini.
-2. Tests, CI, documentation (`README`, section API).
-3. **Après la fin des évaluations, et avec votre accord pour 1 ou 2 appels Gemini** : test de bout en bout local
-   (démarrage, `/health`, une question par statut si possible).
-
-Hors périmètre pour l'instant : authentification, réponses en flux, Docker, serveur MCP, interface de discussion.
-
-## 7. Décisions à valider
-
-1. Une requête à la fois, avec 4 en attente (proposé), ou un parallélisme limité au seul appel LLM (plus complexe,
-   car il faudrait protéger le limiteur).
-2. Exposer `mode: "v4"` (proposé, utile pour comparer), ou v5 seulement.
-3. Ne pas renvoyer le texte des extraits (proposé), ou l'inclure en option.
-4. Délai de 90 s (proposé), et texte des questions absent des journaux sauf au niveau DEBUG.
+Hors périmètre : authentification, réponses en flux, Docker, serveur MCP, interface.

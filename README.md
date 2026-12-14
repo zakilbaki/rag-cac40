@@ -18,7 +18,9 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · Pipeline finale : évaluation des réponses, citations, abstention ([protocole](docs/protocole_eval_rag.md), [annotations](docs/annotations_rag_relecture.md), [baseline v3](results/rag_eval/full_v3/report.md), [v4](results/baseline_dev_v4.md), [v5 adaptative](results/baseline_dev_v5.md)) | baseline de développement finale v5 : graphe LangGraph (`RAG_ADAPTIVE=true`, v4 avec `false`) ; métriques indicatives (juge v3), relecture humaine à faire |
 | 5 · Essai A/B : contexte explicatif transmis au générateur ([rapport](results/rag_eval/ctx_ab/report.md)) | fait sur 40 questions : prometteur mais non concluant ; option expérimentale désactivée par défaut |
 | 5 · Query Transformations, retrieval seul : QR, Multi-Query, décomposition, HyDE ([protocole](docs/protocole_query_transformations.md)) | phase 0 faite ([résultats](results/qt_retrieval/phase0.md)) ; essai ciblé reranking + décomposition sur 40 questions ([résultats](results/qt_retrieval/targeted40.md)) ; avec et sans reranker ([résultats](results/qt_retrieval/compare.md)) : QR-ajout à confirmer, reranker gardé |
-| 5 · Agent LangGraph, API, MCP, Streamlit | à faire |
+| 5 · Évaluation finale sur le jeu de test indépendant ([protocole](docs/protocole_eval_finale.md), [rapport](results/rapport_test_final.md)) | faite : v5 contre v4 sur 100 questions ; relecture humaine du juge à faire |
+| 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite, testée avec des faux ; test de bout en bout à faire |
+| 5 · MCP, Streamlit | à faire |
 | 6 · README final | à faire |
 
 ## Migration BGE-M3
@@ -137,6 +139,16 @@ Installer le contrôle avant commit (secrets, fichiers de plus de 5 Mo) :
 ```bash
 ln -sf ../../scripts/precheck.sh .git/hooks/pre-commit
 ```
+
+## API
+
+```bash
+python -m src.api --host 127.0.0.1 --port 8000   # un seul processus ; documentation sur /docs
+curl -s localhost:8000/health
+curl -s localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": "Quel est le montant des ventes de LVMH en 2025 ?"}'
+```
+
+`POST /ask` renvoie le statut (`answer`, `partial`, `abstain`, `clarify`), la réponse, les affirmations avec leurs citations et les extraits (`mode` : `v5` par défaut ou `v4` ; options `include_excerpts`, `include_trace`). Une question calculée à la fois, 4 en attente, délai de 90 s (`API_TIMEOUT_S`, attente comprise). Contrats et choix : [`docs/api_architecture.md`](docs/api_architecture.md).
 
 ## Choix de l'étape 0
 

@@ -10,6 +10,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Tests unitaires seulement : pas d'Elasticsearch, pas de modele, pas d'API.
-      - run: pip install "elasticsearch>=8.14,<9" "google-genai>=3.9,<4" "langgraph>=0.2" python-dotenv tqdm numpy pytest
+      # Tests unitaires seulement : pas d'Elasticsearch, pas de modele, pas d'API (httpx vient avec google-genai).
+      - run: pip install "elasticsearch>=8.14,<9" "google-genai>=3.9,<4" "langgraph>=0.2" "fastapi>=0.115" python-dotenv tqdm numpy pytest
       - run: pytest -q tests
