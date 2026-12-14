@@ -12,13 +12,16 @@ annote du tour) -> record. Aucune recherche, aucun generateur : on mesure la que
 
 Partage : --split construction pour regler les regles ; --split controle une seule fois, a la fin.
 
-Niveau 3 (--llm) : client Gemini secondaire reel (CONTEXT_API_KEY, quota et journal propres) pour la reformulation
-et la compression ; usage par tache (appels, tokens, latence, replis, garde-fous). --chain rejoue toutes les
-conversations du partage dans une seule session (historique long) ; --budget force la compression.
+Niveau 3 (--llm) : client Gemini secondaire reel (CONTEXT_API_KEY, quota et journal propres) pour la reformulation,
+la compression et l'etat structure ; usage par tache (appels, tokens, latence, replis, garde-fous).
+
+--data long : conversations longues annotees (eval/conversations_long_dev.jsonl, build_long_conversations.py), avec
+des rappels de tours anciens ; --strategy, --budget et --summary-tokens choisissent la gestion de l'historique.
+Aucun cache n'intervient (le cache applicatif ne vit que dans l'API).
 
     python -m eval.conversation_eval --split construction
     python -m eval.conversation_eval --split construction --llm
-    python -m eval.conversation_eval --split construction --llm --chain --budget 1500
+    python -m eval.conversation_eval --data long --strategy window_state --budget 800 --llm
 """
 
 from __future__ import annotations
@@ -33,21 +36,23 @@ from src import conversation as cv
 from src.companies import detect_companies, normalize
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "eval" / "conversations_dev.jsonl"
-SHA = ROOT / "eval" / "conversations_dev.sha256"
+DATASETS = {"court": (ROOT / "eval" / "conversations_dev.jsonl", ROOT / "eval" / "conversations_dev.sha256"),
+            "long": (ROOT / "eval" / "conversations_long_dev.jsonl", ROOT / "eval" / "conversations_long_dev.sha256")}
+DATA, SHA = DATASETS["court"]
 OUT = ROOT / "results" / "conversation_dev"
 
 
-def check_frozen() -> str:
-    digest = hashlib.sha256(DATA.read_bytes()).hexdigest()
-    expected = SHA.read_text().split()[0]
+def check_frozen(data: str = "court") -> str:
+    path, sha = DATASETS[data]
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    expected = sha.read_text().split()[0]
     if digest != expected:
-        raise SystemExit(f"{DATA.name} modifie depuis son gel ({digest[:12]} != {expected[:12]})")
+        raise SystemExit(f"{path.name} modifie depuis son gel ({digest[:12]} != {expected[:12]})")
     return digest
 
 
-def load(split: str) -> list[dict]:
-    rows = [json.loads(x) for x in DATA.read_text(encoding="utf-8").splitlines()]
+def load(split: str, data: str = "court") -> list[dict]:
+    rows = [json.loads(x) for x in DATASETS[data][0].read_text(encoding="utf-8").splitlines()]
     return [r for r in rows if split == "tout" or r["split"] == split]
 
 
@@ -55,7 +60,7 @@ def simulated_rag(turn: dict) -> dict:
     """Sortie du RAG simulee : statut annote, metadonnees des sources ; aucun fait."""
     st = turn["rag_status"]
     comps = turn["gold"]["companies"]
-    return {"status": st, "answer": "Réponse simulée." if st in ("answer", "partial") else "",
+    return {"status": st, "answer": (turn.get("sim_answer") or "Réponse simulée.") if st in ("answer", "partial") else "",
             "reason": "Précisez l'entreprise." if st == "clarify" else "",
             "retrieved": [{"company": c, "pages": [1]} for c in comps]}
 
@@ -77,23 +82,23 @@ def score(turn: dict, res: dict) -> dict:
     return r
 
 
-def run(split: str, cues=None, llm=None, chain: bool = False, budget: int = cv.CONTEXT_HISTORY_TOKENS) -> dict:
-    """llm : client secondaire (None : repli deterministe). chain : une seule session pour tout le partage."""
+def run(split: str, cues=None, llm=None, data: str = "court", strategy: str = cv.CONTEXT_HISTORY_STRATEGY,
+        budget: int = cv.CONTEXT_HISTORY_TOKENS, summary_tokens: int = cv.CONTEXT_SUMMARY_TOKENS) -> dict:
+    """llm : client secondaire (None : repli deterministe). Une session par conversation du jeu."""
     rows = []
-    conv = cv.new_conversation()
-    for conv_row in load(split):
-        if not chain:
-            conv = cv.new_conversation()
+    for conv_row in load(split, data):
+        conv = cv.new_conversation(strategy=strategy, budget=budget, summary_tokens=summary_tokens)
         for i, turn in enumerate(conv_row["turns"]):
-            res = cv.resolve(conv, turn["message"], llm=llm, cues=cues, budget=budget)
+            res = cv.resolve(conv, turn["message"], llm=llm, cues=cues)
             out = cv.clarify_output(res) if res["route"] == "clarification" else simulated_rag(turn)
-            cv.record(conv, turn["message"], res, out)
+            cv.record(conv, turn["message"], res, out, llm=llm)
             s = score(turn, res)
             u = res["llm"]
             needs_llm = u["rewrite"]["fallback"] == "client absent" or u["rewrite"]["calls"] > 0
             rows.append({"conv": conv_row["conv"], "turn": i + 1, "category": turn["category"], "message": turn["message"],
                          "question": res["question"], "route": res["route"], "needs_llm": needs_llm,
-                         "changes": res["changes"], "llm": u, "compacted": res["compacted"]} | s)
+                         "changes": res["changes"], "llm": u, "compacted": res["compacted"],
+                         "view_tokens": cv.view(conv)[1]} | s)
     follow = [r for r in rows if r["category"] != "initial"]
     by_cat: dict[str, Counter] = defaultdict(Counter)
     for r in follow:
@@ -123,8 +128,13 @@ def run(split: str, cues=None, llm=None, chain: bool = False, budget: int = cv.C
     summary["llm_turns"] = {"n": len(llm_turns), "ok": round(sum(r["ok"] for r in llm_turns) / max(1, len(llm_turns)), 3),
                             "routes": dict(Counter(r["route"] for r in llm_turns)),
                             "leaks": sum(bool(r.get("leak_companies") or r.get("leak_periods")) for r in llm_turns)}
+    recalls = [r for r in follow if r["category"].startswith("rappel_")]
+    summary["recalls"] = {"n": len(recalls), "ok": round(sum(r["ok"] for r in recalls) / max(1, len(recalls)), 3),
+                          "by_category": {k: f"{v['ok']}/{v['n']}" for k, v in sorted(by_cat.items())
+                                          if k.startswith("rappel_")}}
+    summary["view_tokens_max"] = max((r["view_tokens"] for r in rows), default=0)
     tasks = {}
-    for task in ("rewrite", "compaction"):
+    for task in cv.TASKS:
         us = [r["llm"][task] for r in rows]
         calls = [u for u in us if u["calls"]]
         ms = sorted(u["ms"] for u in calls)
@@ -137,7 +147,7 @@ def run(split: str, cues=None, llm=None, chain: bool = False, budget: int = cv.C
     summary["llm_usage"] = tasks
     summary["compactions"] = sum(r["compacted"] for r in rows)
     summary["config"] = {"llm": getattr(getattr(llm, "provider", None), "model", None) if llm else None,
-                         "chain": chain, "budget": budget}
+                         "data": data, "strategy": strategy, "budget": budget, "summary_tokens": summary_tokens}
     return {"summary": summary, "rows": rows}
 
 
@@ -147,10 +157,14 @@ def main() -> None:
     ap.add_argument("--no-cues", action="store_true", help="sans indices de societe (data/chunks.jsonl absent)")
     ap.add_argument("--show", action="store_true", help="affiche les tours en echec")
     ap.add_argument("--llm", action="store_true", help="client Gemini secondaire reel (CONTEXT_API_KEY ; consomme son quota)")
-    ap.add_argument("--chain", action="store_true", help="une seule session pour toutes les conversations du partage")
+    ap.add_argument("--data", choices=sorted(DATASETS), default="court", help="court : 4 tours ; long : 27 a 29 tours")
+    ap.add_argument("--strategy", choices=cv.STRATEGIES, default=cv.CONTEXT_HISTORY_STRATEGY)
     ap.add_argument("--budget", type=int, default=cv.CONTEXT_HISTORY_TOKENS, help="budget de la vue d'historique (tokens)")
+    ap.add_argument("--summary-tokens", type=int, default=cv.CONTEXT_SUMMARY_TOKENS, help="taille du resume ou de l'etat")
     args = ap.parse_args()
-    digest = check_frozen()
+    if args.data == "long" and args.split != "construction":
+        raise SystemExit("le jeu long ne contient que la partie construction")
+    digest = check_frozen(args.data)
     cues = None
     if not args.no_cues:
         from src.cues import question_cues
@@ -159,11 +173,14 @@ def main() -> None:
     if args.llm:
         from src.llm import get_context_llm
         llm = get_context_llm()
-    out = run(args.split, cues, llm=llm, chain=args.chain, budget=args.budget)
+    out = run(args.split, cues, llm=llm, data=args.data, strategy=args.strategy, budget=args.budget,
+              summary_tokens=args.summary_tokens)
     out["summary"]["data_sha256"] = digest
     OUT.mkdir(parents=True, exist_ok=True)
-    name = args.split + ("_llm" if args.llm else "") + ("_chain" if args.chain else "") + \
-        (f"_b{args.budget}" if args.budget != cv.CONTEXT_HISTORY_TOKENS else "")
+    default = (args.data, args.strategy, args.budget, args.summary_tokens) == (
+        "court", cv.CONTEXT_HISTORY_STRATEGY, cv.CONTEXT_HISTORY_TOKENS, cv.CONTEXT_SUMMARY_TOKENS)
+    name = args.split + ("_llm" if args.llm else "") + ("" if default else
+                                                       f"_{args.data}_{args.strategy}_b{args.budget}_s{args.summary_tokens}")
     (OUT / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(out["summary"], ensure_ascii=False, indent=1))
     if args.show:

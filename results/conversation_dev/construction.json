@@ -43,6 +43,12 @@
    },
    "leaks": 0
   },
+  "recalls": {
+   "n": 0,
+   "ok": 0.0,
+   "by_category": {}
+  },
+  "view_tokens_max": 310,
   "llm_usage": {
    "rewrite": {
     "calls": 0,
@@ -65,13 +71,25 @@
     "errors": 0,
     "fallbacks": {},
     "guard_events": 0
+   },
+   "state": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "ms_median": null,
+    "ms_max": null,
+    "errors": 0,
+    "fallbacks": {},
+    "guard_events": 0
    }
   },
   "compactions": 0,
   "config": {
    "llm": null,
-   "chain": false,
-   "budget": 4000
+   "data": "court",
+   "strategy": "rolling_summary",
+   "budget": 16000,
+   "summary_tokens": 500
   },
   "data_sha256": "d08a7382f68b17b6105a66e1f454b5e59cdfe863aa3b20c0d4961c08a74bfa68"
  },
@@ -105,9 +123,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 60,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -150,9 +179,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 110,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -195,9 +235,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 159,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -242,9 +293,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 215,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -285,9 +347,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 57,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -330,9 +403,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 107,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -377,9 +461,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 171,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -420,9 +515,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 63,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -465,9 +571,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 117,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -512,9 +629,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 172,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -554,9 +682,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 241,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -597,9 +736,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 59,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -642,9 +792,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 108,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -687,9 +848,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 160,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -734,9 +906,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 211,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -777,9 +960,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 100,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -824,9 +1018,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 180,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -868,9 +1073,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 252,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -908,9 +1124,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 310,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -951,9 +1178,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 88,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -998,9 +1236,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 135,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1044,9 +1293,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 203,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1087,9 +1347,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 267,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1130,9 +1401,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 76,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1177,9 +1459,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 133,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1222,9 +1515,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 195,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1267,9 +1571,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 254,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1310,9 +1625,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 63,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1355,9 +1681,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 114,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1400,9 +1737,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 176,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1443,9 +1791,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 62,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1488,9 +1847,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 129,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1533,9 +1903,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 186,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1579,9 +1960,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 256,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1622,9 +2014,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 60,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1667,9 +2070,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 109,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1713,9 +2127,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 152,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1753,9 +2178,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 230,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1796,9 +2232,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 60,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1841,9 +2288,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 120,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1888,9 +2346,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 180,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1933,9 +2402,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 235,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -1976,9 +2456,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 75,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2021,9 +2512,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 138,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2066,9 +2568,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 198,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2113,9 +2626,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 260,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2153,9 +2677,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 46,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2200,9 +2735,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 105,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2245,9 +2791,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 180,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2292,9 +2849,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 236,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2332,9 +2900,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 81,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2375,9 +2954,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 135,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2418,9 +3008,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 197,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2461,9 +3062,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 256,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2504,9 +3116,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 93,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2551,9 +3174,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 147,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2597,9 +3231,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 211,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2640,9 +3285,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 285,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2683,9 +3339,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 57,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2728,9 +3395,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 120,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2774,9 +3452,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 184,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2821,9 +3510,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 252,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2864,9 +3564,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 89,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2910,9 +3621,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 149,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2954,9 +3676,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 204,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -2994,9 +3727,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 293,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3037,9 +3781,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 73,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3084,9 +3839,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 124,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3131,9 +3897,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 179,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3174,9 +3951,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 237,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3217,9 +4005,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 72,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3262,9 +4061,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 138,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3307,9 +4117,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 195,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3352,9 +4173,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 252,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3395,9 +4227,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 58,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3440,9 +4283,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 108,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3485,9 +4339,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 160,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3530,9 +4395,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 229,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3573,9 +4449,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 77,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3619,9 +4506,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 127,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3664,9 +4562,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 211,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3709,9 +4618,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 275,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3752,9 +4672,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 73,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3797,9 +4728,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 130,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3842,9 +4784,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 196,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3887,9 +4840,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 265,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3930,9 +4894,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 72,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -3977,9 +4952,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 119,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4022,9 +5008,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 172,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4065,9 +5062,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 248,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4108,9 +5116,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 62,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4153,9 +5172,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 118,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4198,9 +5228,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 185,
    "expect_ok": true,
    "got": "clarify",
    "ok": true
@@ -4239,9 +5280,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 230,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4279,9 +5331,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 67,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4324,9 +5387,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 120,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4369,9 +5443,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 176,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4414,9 +5499,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 231,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4461,9 +5557,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 295,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4501,9 +5608,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 59,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4546,9 +5664,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 105,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4589,9 +5718,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 172,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4634,9 +5774,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 226,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4677,9 +5828,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 82,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4723,9 +5885,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 136,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4770,9 +5943,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 196,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4812,9 +5996,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 247,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4852,9 +6047,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 62,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4897,9 +6103,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 128,
    "expect_ok": true,
    "got": "clarify",
    "ok": true
@@ -4938,9 +6155,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 174,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -4983,9 +6211,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 221,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -5026,9 +6265,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 66,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -5071,9 +6321,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 125,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -5118,9 +6379,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 181,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -5165,9 +6437,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 238,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -5205,9 +6488,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 80,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -5251,9 +6545,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 144,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -5298,9 +6603,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 202,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
@@ -5341,9 +6657,20 @@
      "fallback": null,
      "error": null,
      "guard": []
+    },
+    "state": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "ms": 0.0,
+     "attempts": 0,
+     "fallback": null,
+     "error": null,
+     "guard": []
     }
    },
    "compacted": false,
+   "view_tokens": 276,
    "expect_ok": true,
    "got": "question",
    "companies_ok": true,
