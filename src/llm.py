@@ -32,8 +32,8 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from src.config import (ANSWER_MODEL, GEMINI_LIMITS, GEMINI_MODEL, GEMINI_RPD, GEMINI_RPM, GEMINI_TPM, LLM_PROVIDER,
-                        LLM_USAGE_PATH)
+from src.config import (ANSWER_MODEL, CONTEXT_MODEL, CONTEXT_RPD, CONTEXT_RPM, CONTEXT_TPM, CONTEXT_USAGE_PATH,
+                        GEMINI_LIMITS, GEMINI_MODEL, GEMINI_RPD, GEMINI_RPM, GEMINI_TPM, LLM_PROVIDER, LLM_USAGE_PATH)
 
 PACIFIC = ZoneInfo("America/Los_Angeles")  # le quota journalier Gemini repart a minuit, heure du Pacifique
 RETRY_CODES = {429, 500, 502, 503, 504, 529}
@@ -147,13 +147,13 @@ class RateLimiter:
 class GeminiProvider:
     name = "gemini"
 
-    def __init__(self, model: str):
+    def __init__(self, model: str, key_env: str = "GEMINI_API_KEY"):
         from google import genai
         from google.genai import types
 
-        key = os.environ.get("GEMINI_API_KEY", "").strip()
+        key = os.environ.get(key_env, "").strip()
         if not key:
-            raise RuntimeError("GEMINI_API_KEY absente : la renseigner dans .env (voir .env.example)")
+            raise RuntimeError(f"{key_env} absente : la renseigner dans .env (voir .env.example)")
         # retries du SDK coupes : ils sont faits ici, une seule fois, avec le suivi des quotas
         self._client = genai.Client(api_key=key, http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1)))
         self._types = types
@@ -283,6 +283,15 @@ def get_llm(provider: str = LLM_PROVIDER, model: str | None = None) -> LLM:
     if provider == "claude":
         return LLM(ClaudeProvider(ANSWER_MODEL))  # quotas Anthropic geres par l'API (429 + retry-after)
     raise ValueError(f"fournisseur inconnu : {provider}")
+
+
+def get_context_llm() -> LLM:
+    """Client secondaire du contexte conversationnel (reformulation, compression) : cle CONTEXT_API_KEY, modele
+    CONTEXT_MODEL, quota et journal d'usage propres (CONTEXT_USAGE_PATH). Le client de la generation ne change pas."""
+    if not CONTEXT_MODEL.startswith("gemini"):
+        raise RuntimeError(f"CONTEXT_MODEL doit etre un modele Gemini, pas {CONTEXT_MODEL!r} (voir .env.example)")
+    limiter = RateLimiter(CONTEXT_RPM, CONTEXT_TPM, CONTEXT_RPD, CONTEXT_USAGE_PATH, model=CONTEXT_MODEL)
+    return LLM(GeminiProvider(CONTEXT_MODEL, key_env="CONTEXT_API_KEY"), limiter, usage_path=CONTEXT_USAGE_PATH)
 
 
 def usage_today(path: Path = LLM_USAGE_PATH) -> dict:

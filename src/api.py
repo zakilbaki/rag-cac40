@@ -1,5 +1,5 @@
-"""API HTTP du RAG adaptatif (FastAPI) : POST /ask, GET /health et GET /documents/{document}/pages/{page}.
-Choix : docs/api_architecture.md.
+"""API HTTP du RAG adaptatif (FastAPI) : POST /ask, GET /health, GET /documents/{document}/pages/{page} et
+/sessions (contexte conversationnel). Choix : docs/api_architecture.md, docs/context_engineering.md.
 
 Lancement (un seul processus : modeles et compteur de quota vivent dans le processus) :
     .venv/bin/python -m src.api --host 127.0.0.1 --port 8000
@@ -13,6 +13,10 @@ file : la question sort de la file sans etre calculee. Expire pendant le calcul,
 va a son terme et garde le creneau jusque-la ; son resultat n'est pas renvoye.
 
 Journal : une ligne JSON par requete, sans le texte des questions ; cles API et question masquees partout.
+
+Sessions (session_id dans /ask, facultatif) : le message est d'abord transforme en question autonome par
+src.conversation (regles, client Gemini secondaire si CONTEXT_API_KEY) ; le RAG ne recoit que cette question.
+Sans session_id, le comportement est celui de la baseline.
 """
 from __future__ import annotations
 
@@ -45,7 +49,8 @@ TIMEOUT_S = float(os.getenv("API_TIMEOUT_S", "90"))
 MAX_WAITING = int(os.getenv("API_MAX_WAITING", "4"))
 PRELOAD = os.getenv("API_PRELOAD", "true").lower() in ("1", "true", "yes")
 REQUEST_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
-SECRET_ENV = ("GEMINI_API_KEY", "ANTHROPIC_API_KEY")
+SECRET_ENV = ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "CONTEXT_API_KEY")
+SESSION_ID = r"^[A-Za-z0-9_-]{16,64}$"
 
 log = logging.getLogger("src.api")
 request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="-")
@@ -54,6 +59,8 @@ question_var: contextvars.ContextVar[str] = contextvars.ContextVar("question", d
 
 # ---------- schemas ----------
 
+SessionIdPath = Annotated[str, Path(pattern=SESSION_ID)]
+
 class AskRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=1000)] = Field(
@@ -61,6 +68,9 @@ class AskRequest(BaseModel):
     mode: Literal["v5", "v4"] = Field("v5", description="v5 : graphe adaptatif (défaut). v4 : premier passage seul.")
     include_excerpts: bool = Field(False, description="Ajoute le texte de chaque extrait transmis au générateur (sources[].excerpt).")
     include_trace: bool = Field(False, description="Ajoute la trace des décisions du graphe (diagnostic).")
+    session_id: Annotated[str, StringConstraints(pattern=SESSION_ID)] | None = Field(
+        None, description="Session créée par POST /sessions : le message est interprété dans le contexte de la "
+                          "conversation avant le RAG. Sans session : question traitée seule (baseline).")
 
 
 class Citation(BaseModel):
@@ -106,6 +116,35 @@ class SystemInfo(BaseModel):
     prompt: str = Field(description="Empreinte du prompt système du générateur.")
 
 
+class TaskUsage(BaseModel):
+    calls: int
+    input_tokens: int
+    output_tokens: int
+    ms: float
+    attempts: int
+    fallback: str | None = Field(None, description="Repli déterministe et sa raison (client absent, erreur, garde-fous).")
+    error: str | None = None
+    guard: list[str] = Field(description="Violations des garde-fous et ajouts forcés par le code.")
+
+
+class ContextLLM(BaseModel):
+    rewrite: TaskUsage = Field(description="Reformulation conversationnelle (client secondaire).")
+    compaction: TaskUsage = Field(description="Compression de l'historique (client secondaire).")
+
+
+class ContextInfo(BaseModel):
+    session_id: str
+    turn: int
+    question: str = Field(description="Question autonome effectivement envoyée au RAG (vide si clarification).")
+    route: Literal["autonome", "regles", "llm", "repli", "clarification"]
+    inherited: dict = Field(description="Ce qui a été repris du contexte : companies, periods.")
+    changes: list[str]
+    options: list[str] = Field(description="Sociétés proposées quand la route est clarification.")
+    compacted: bool = Field(description="Vrai si l'historique a été compressé pendant ce tour.")
+    history_tokens: int = Field(description="Taille estimée de la vue d'historique après le tour.")
+    llm: ContextLLM
+
+
 class AskResponse(BaseModel):
     request_id: str
     status: Literal["answer", "partial", "abstain", "clarify"] = Field(description=(
@@ -121,6 +160,13 @@ class AskResponse(BaseModel):
     timings_ms: Timings
     system: SystemInfo
     trace: dict | None = Field(None, description="Si include_trace : étapes du graphe (steps) et budget (adaptive).")
+    context: ContextInfo | None = Field(None, description="Interprétation du message dans la session (si session_id). "
+                                                          "usage ne compte que le RAG ; le client secondaire est dans context.llm.")
+
+
+class SessionCreated(BaseModel):
+    session_id: str
+    expires_at: str
 
 
 class ErrorDetail(BaseModel):
@@ -169,6 +215,14 @@ class QueueState(BaseModel):
     max_waiting: int
 
 
+class ContextHealth(BaseModel):
+    sessions: int
+    store: Literal["memory"]
+    history_budget_tokens: int
+    client: dict = Field(description="Client secondaire : modèle, clé présente, compteur local du jour.")
+    tasks: dict = Field(description="Depuis le démarrage, par tâche : appels, erreurs, replis, tokens.")
+
+
 class HealthResponse(BaseModel):
     status: Literal["ok", "starting", "degraded", "error"] = Field(description=(
         "ok : prêt (HTTP 200). starting : serveur démarré, modèles en chargement. degraded : modèles prêts mais "
@@ -179,6 +233,7 @@ class HealthResponse(BaseModel):
     elasticsearch: Literal["ok", "unreachable"]
     llm: LLMState
     queue: QueueState
+    context: ContextHealth | None = None
 
 
 # ---------- documentation OpenAPI ----------
@@ -230,6 +285,10 @@ ASK_RESPONSES = {
                          "une erreur HTTP).", "content": {"application/json": {"examples": STATUS_EXAMPLES}}},
     422: {"model": ErrorResponse, "description": "Requête invalide.", "content": {"application/json": {"examples": {
         "invalid_request": _err("invalid_request", "requête invalide")}}}},
+    404: {"model": ErrorResponse, "description": "Session inconnue ou expirée (session_id).", "content": {
+        "application/json": {"examples": {"session_not_found": _err("session_not_found", "session inconnue ou expirée")}}}},
+    409: {"model": ErrorResponse, "description": "Une question de la même session est déjà en cours.", "content": {
+        "application/json": {"examples": {"session_busy": _err("session_busy", "une question de cette session est déjà en cours")}}}},
     429: {"model": ErrorResponse, "description": "Quota atteint. En-tête Retry-After.", "content": {"application/json": {"examples": {
         "quota_exceeded": _err("quota_exceeded", "quota journalier atteint selon le compteur local du service"),
         "upstream_rate_limited": _err("upstream_rate_limited", "Gemini refuse les requêtes (429) après plusieurs essais")}}}},
@@ -322,7 +381,7 @@ def error_response(e: ApiError) -> JSONResponse:
 # ---------- conversion de la sortie du RAG ----------
 
 def to_response(out: dict, req: AskRequest, request_id: str, system: dict, excerpts: dict | None,
-                queue_ms: float, total_ms: float) -> AskResponse:
+                queue_ms: float, total_ms: float, context: dict | None = None) -> AskResponse:
     """Leve ApiError(500, inconsistent_output) si une citation ne correspond pas, label ET chunk, a un extrait."""
     from .rag import DOCUMENTS
 
@@ -361,7 +420,8 @@ def to_response(out: dict, req: AskRequest, request_id: str, system: dict, excer
         timings_ms=Timings(queue_ms=round(queue_ms, 1), retrieval_ms=round(timings.get("retrieval", 0.0), 1),
                            llm_ms=round(timings.get("llm", 0.0), 1), total_ms=round(total_ms, 1)),
         system=SystemInfo(mode=req.mode, baseline=BASELINE, model=out.get("model") or system["model"], prompt=system["prompt"]),
-        trace={"steps": out.get("trace", []), "adaptive": adaptive} if req.include_trace else None)
+        trace={"steps": out.get("trace", []), "adaptive": adaptive} if req.include_trace else None,
+        context=ContextInfo(**context) if context else None)
 
 
 # ---------- pages des PDF ----------
@@ -388,6 +448,7 @@ class Backend:
 
     def __init__(self):
         self.llm = None
+        self.ctx_llm = None
         self.pdf_lock = threading.Lock()  # PyMuPDF n'est pas fait pour plusieurs threads
 
     def load(self) -> dict:
@@ -450,6 +511,27 @@ class Backend:
                 "local_counter": {"day": u["day"], "requests": u["requests_by_model"].get(GEMINI_MODEL, 0),
                                   "limit": GEMINI_RPD, "note": "compteur local de ce poste (estimation) ; le quota "
                                   "réel est géré par Google et peut différer"}}
+
+    def context_llm(self):
+        """Client secondaire (CONTEXT_API_KEY) ; None si la cle est absente : les regles et le repli suffisent."""
+        if self.ctx_llm is None and os.environ.get("CONTEXT_API_KEY", "").strip():
+            from .llm import get_context_llm
+
+            self.ctx_llm = get_context_llm()
+        return self.ctx_llm
+
+    def cues(self, question: str) -> dict:
+        from .cues import question_cues
+
+        return question_cues(question)
+
+    def context_state(self) -> dict:
+        from .config import CONTEXT_MODEL, CONTEXT_RPD, CONTEXT_USAGE_PATH
+        from .llm import usage_today
+
+        u = usage_today(CONTEXT_USAGE_PATH)
+        return {"model": CONTEXT_MODEL, "key_configured": bool(os.environ.get("CONTEXT_API_KEY", "").strip()),
+                "local_counter": {"day": u["day"], "requests": u["requests"], "limit": CONTEXT_RPD}}
 
     def system(self) -> dict:
         from . import rag
@@ -531,8 +613,38 @@ def setup_logging(level: int = logging.INFO) -> None:
 
 # ---------- application ----------
 
-def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MAX_WAITING, preload: bool = PRELOAD) -> FastAPI:
+def context_info(sess, res: dict, turn: int) -> dict:
+    from .conversation import raw_view_tokens
+
+    return {"session_id": sess.id, "turn": turn, "question": res["question"], "route": res["route"],
+            "inherited": res["inherited"], "changes": res["changes"], "options": res["options"],
+            "compacted": res["compacted"], "history_tokens": raw_view_tokens(sess.conv), "llm": res["llm"]}
+
+
+def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MAX_WAITING, preload: bool = PRELOAD,
+               sessions=None) -> FastAPI:
+    from . import conversation as cv
+    from .config import CONTEXT_HISTORY_TOKENS
+    from .sessions import SessionStore
+
     backend = backend or Backend()
+    sessions = sessions or SessionStore()
+    ctx_llm = getattr(backend, "context_llm", lambda: None)  # les faux RAG des tests n'ont pas de client secondaire
+    ctx_cues = getattr(backend, "cues", None)
+    ctx_state = getattr(backend, "context_state", lambda: {"model": "-", "key_configured": False, "local_counter": None})
+    ctx_stats = {task: {"calls": 0, "errors": 0, "fallbacks": 0, "input_tokens": 0, "output_tokens": 0}
+                 for task in ("rewrite", "compaction")}
+    stats_lock = threading.Lock()
+
+    def count(usage: dict) -> None:
+        with stats_lock:
+            for task, u in usage.items():
+                s = ctx_stats[task]
+                s["calls"] += u["calls"]
+                s["errors"] += bool(u["error"])
+                s["fallbacks"] += bool(u["fallback"]) and u["fallback"] != "client absent"
+                s["input_tokens"] += u["input_tokens"]
+                s["output_tokens"] += u["output_tokens"]
     runner = Runner(max_waiting)
     models = {"state": "loading" if preload else "lazy", "load_s": None, "device": None, "error": None}
     started = datetime.now(timezone.utc)
@@ -555,7 +667,7 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
         runner.pool.shutdown(wait=False, cancel_futures=True)
 
     app = FastAPI(title="RAG CAC 40", version="1.0.0", description=DESCRIPTION, lifespan=lifespan)
-    app.state.runner, app.state.models, app.state.timeout_s = runner, models, timeout_s
+    app.state.runner, app.state.models, app.state.timeout_s, app.state.sessions = runner, models, timeout_s, sessions
     system: dict = {}
 
     @app.middleware("http")
@@ -612,19 +724,46 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
             raise ApiError(503, "not_ready", why, retry_after=5)
         system.update(system or backend.system())
         ticket = {"abandoned": False}
+        sess = None
+        if req.session_id:
+            sess = sessions.get(req.session_id)
+            if sess is None:
+                raise ApiError(404, "session_not_found", "session inconnue ou expirée : en créer une avec POST /sessions")
+            if not sess.lock.acquire(blocking=False):
+                raise ApiError(409, "session_busy", "une question de cette session est déjà en cours", retry_after=5)
+            info["session"] = sess.tag
 
         def work():
             started = time.perf_counter()
-            out = backend.answer(req.question, req.mode)
-            excerpts = backend.excerpts([s["chunk_id"] for s in out.get("retrieved", [])]) if req.include_excerpts else None
-            if ticket["abandoned"]:
-                log.info("calcul abandonné terminé", extra={"fields": {
-                    "rag_status": out.get("status"), "run_ms": round((time.perf_counter() - started) * 1000, 1)}})
-            return out, excerpts, (started - t0) * 1000
+            try:
+                res, question = None, req.question
+                if sess is not None:  # le RAG ne recoit que la question autonome
+                    res = cv.resolve(sess.conv, req.question, llm=ctx_llm(), cues=ctx_cues)
+                    question = res["question"]
+                    count(res["llm"])
+                if res is not None and res["route"] == "clarification":
+                    out = cv.clarify_output(res)
+                else:
+                    out = backend.answer(question, req.mode)
+                excerpts = backend.excerpts([s["chunk_id"] for s in out.get("retrieved", [])]) if req.include_excerpts else None
+                ctx = None
+                if sess is not None and not ticket["abandoned"]:  # l'etat n'avance que si la reponse est rendue
+                    turn = cv.record(sess.conv, req.question, res, out)
+                    sessions.touch(sess)
+                    ctx = context_info(sess, res, turn["n"])
+                if ticket["abandoned"]:
+                    log.info("calcul abandonné terminé", extra={"fields": {
+                        "rag_status": out.get("status"), "run_ms": round((time.perf_counter() - started) * 1000, 1)}})
+                return out, excerpts, (started - t0) * 1000, ctx
+            finally:
+                if sess is not None:
+                    sess.lock.release()
 
         try:
             cf = runner.submit(work)
         except Busy:
+            if sess is not None:
+                sess.lock.release()
             raise ApiError(503, "busy", f"file d'attente pleine (1 calcul en cours, {runner.max_waiting} en attente)",
                            retry_after=10) from None
         fut = asyncio.wrap_future(cf)
@@ -633,25 +772,67 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
             done, _ = await asyncio.wait({fut}, timeout=max(0.0, t0 + app.state.timeout_s - time.perf_counter()))
         except asyncio.CancelledError:  # client deconnecte : retire de la file s'il n'a pas commence
             ticket["abandoned"] = True
-            cf.cancel()
+            if cf.cancel() and sess is not None:
+                sess.lock.release()
             raise
         if not done:
             ticket["abandoned"] = True
             delay = f"{app.state.timeout_s:g} s"
             if cf.cancel():
+                if sess is not None:
+                    sess.lock.release()
                 raise ApiError(504, "timeout", f"délai de {delay} dépassé dans la file d'attente : question non traitée",
                                phase="file")
             raise ApiError(504, "timeout", f"délai de {delay} dépassé pendant le calcul : il se termine sans être renvoyé",
                            phase="calcul")
         try:
-            out, excerpts, queue_ms = fut.result()
-            resp = to_response(out, req, request_id_var.get(), system, excerpts, queue_ms, (time.perf_counter() - t0) * 1000)
+            out, excerpts, queue_ms, ctx = fut.result()
+            resp = to_response(out, req, request_id_var.get(), system, excerpts, queue_ms, (time.perf_counter() - t0) * 1000,
+                               context=ctx)
         except Exception as e:
             raise map_error(e) from None
         info |= {"rag_status": resp.status, "queue_ms": resp.timings_ms.queue_ms, "llm_calls": resp.usage.llm_calls,
                  "input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens,
                  "sources": len(resp.sources), "claims": len(resp.claims)}
+        if ctx:  # sans le texte du message ni de la question autonome
+            u = ctx["llm"]
+            info |= {"turn": ctx["turn"], "route": ctx["route"], "compacted": ctx["compacted"],
+                     "history_tokens": ctx["history_tokens"]}
+            for task in ("rewrite", "compaction"):
+                info |= {f"ctx_{task}_calls": u[task]["calls"], f"ctx_{task}_input_tokens": u[task]["input_tokens"],
+                         f"ctx_{task}_output_tokens": u[task]["output_tokens"], f"ctx_{task}_ms": u[task]["ms"],
+                         f"ctx_{task}_fallback": u[task]["fallback"]}
         return resp
+
+    def session_or_404(session_id: str):
+        sess = sessions.get(session_id)
+        if sess is None:
+            raise ApiError(404, "session_not_found", "session inconnue ou expirée")
+        return sess
+
+    def iso(ts: float) -> str:
+        return datetime.fromtimestamp(ts, timezone.utc).isoformat(timespec="seconds")
+
+    @app.post("/sessions", response_model=SessionCreated, status_code=201, tags=["Sessions"],
+              summary="Créer une conversation", description="Session en mémoire, sans persistance ; expire après "
+              "une période d'inactivité. L'identifiant est un secret : le transmettre dans session_id de /ask.")
+    def create_session() -> SessionCreated:
+        s = sessions.create()
+        return SessionCreated(session_id=s.id, expires_at=iso(sessions.expires_at(s)))
+
+    @app.get("/sessions/{session_id}", tags=["Sessions"], summary="État d'une conversation",
+             responses={404: {"model": ErrorResponse}},
+             description="État structuré, tours (message, question autonome, route, statut) et résumé des tours compressés.")
+    def get_session(session_id: SessionIdPath) -> dict:
+        s = session_or_404(session_id)
+        return {"session_id": s.id, "expires_at": iso(sessions.expires_at(s))} | cv.public_view(s.conv)
+
+    @app.delete("/sessions/{session_id}", status_code=204, response_class=Response, tags=["Sessions"],
+                summary="Supprimer une conversation", responses={404: {"model": ErrorResponse}})
+    def delete_session(session_id: SessionIdPath):
+        if not sessions.delete(session_id):
+            raise ApiError(404, "session_not_found", "session inconnue ou expirée")
+        return Response(status_code=204)
 
     @app.get("/documents/{document}/pages/{page}", response_class=Response, tags=["Documents"],
              summary="Page d'un DEU en image", responses={
@@ -680,7 +861,10 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
         h = HealthResponse(status=status, baseline=BASELINE, models=ModelsState(**models), elasticsearch=es, llm=llm,
                            server=ServerState(started_at=started.isoformat(timespec="seconds"),
                                               uptime_s=round((datetime.now(timezone.utc) - started).total_seconds(), 1)),
-                           queue=QueueState(**runner.state()))
+                           queue=QueueState(**runner.state()),
+                           context=ContextHealth(sessions=sessions.count(), store="memory",
+                                                 history_budget_tokens=CONTEXT_HISTORY_TOKENS, client=ctx_state(),
+                                                 tasks={k: dict(v) for k, v in ctx_stats.items()}))
         return JSONResponse(h.model_dump(), status_code=200 if status == "ok" else 503)
 
     return app

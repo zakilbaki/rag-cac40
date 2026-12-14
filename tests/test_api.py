@@ -511,7 +511,114 @@ def test_openapi_documents_contracts():
     assert set(ask_op["responses"]["503"]["content"]["application/json"]["examples"]) == {
         "busy", "not_ready", "llm_unavailable", "search_unavailable"}
     props = spec["components"]["schemas"]["AskRequest"]["properties"]
-    assert set(props) == {"question", "mode", "include_excerpts", "include_trace"}
+    assert set(props) == {"question", "mode", "include_excerpts", "include_trace", "session_id"}
+    assert {"/sessions", "/sessions/{session_id}"} <= set(spec["paths"])
     assert "get" in spec["paths"]["/health"] and "HealthResponse" in spec["components"]["schemas"]
     assert "image/png" in spec["paths"]["/documents/{document}/pages/{page}"]["get"]["responses"]["200"]["content"]
     assert client().get("/docs").status_code == 200
+
+
+# ---------- sessions et contexte conversationnel ----------
+
+def new_session(c):
+    r = c.post("/sessions")
+    assert r.status_code == 201
+    return r.json()["session_id"]
+
+
+def test_session_follow_ups_send_standalone_questions_to_the_rag():
+    fake = Fake()
+    c = client(fake)
+    sid = new_session(c)
+    r1 = ask(c, "Quelle est la marge opérationnelle de Safran en 2025 ?", session_id=sid)
+    r2 = ask(c, "Et pour LVMH ?", session_id=sid)
+    assert r1.json()["context"]["route"] == "autonome" and r2.status_code == 200
+    ctx = r2.json()["context"]
+    assert ctx | {"route": "regles", "turn": 2, "question": "Quelle est la marge opérationnelle de LVMH en 2025 ?"} == ctx
+    assert [q for q, _, _ in fake.calls] == ["Quelle est la marge opérationnelle de Safran en 2025 ?",
+                                             "Quelle est la marge opérationnelle de LVMH en 2025 ?"]
+    assert ctx["llm"]["rewrite"]["calls"] == 0 and r2.json()["usage"]["llm_calls"] == 3  # usage : le RAG seul
+    view = c.get(f"/sessions/{sid}").json()
+    assert [t["route"] for t in view["turns"]] == ["autonome", "regles"] and view["state"]["companies"] == ["LVMH"]
+    assert "80,8" not in json.dumps(view, ensure_ascii=False)  # reponses non exposees
+
+
+def test_without_session_the_api_is_unchanged():
+    fake = Fake()
+    c = client(fake)
+    r = ask(c, "Et pour LVMH ?")
+    assert r.json()["context"] is None and fake.calls[0][0] == "Et pour LVMH ?"
+
+
+def test_ambiguous_follow_up_is_clarified_without_rag_call():
+    fake = Fake()
+    c = client(fake)
+    sid = new_session(c)
+    ask(c, "Compare le chiffre d'affaires de LVMH et de Safran en 2025", session_id=sid)
+    r = ask(c, "Et son résultat net ?", session_id=sid).json()
+    assert r["status"] == "clarify" and r["sources"] == [] and r["usage"]["llm_calls"] == 0
+    assert r["context"]["options"] == ["LVMH", "Safran"] and len(fake.calls) == 1
+    r = ask(c, "Safran", session_id=sid).json()
+    assert r["context"]["question"] == "Quel est le résultat net de Safran en 2025 ?"
+
+
+def test_unknown_session_and_bad_ids():
+    c = client()
+    assert ask(c, session_id="x" * 22).status_code == 404
+    assert ask(c, session_id="court").status_code == 422
+    assert c.get("/sessions/" + "y" * 22).json()["error"]["code"] == "session_not_found"
+    sid = new_session(c)
+    assert c.delete(f"/sessions/{sid}").status_code == 204 and c.delete(f"/sessions/{sid}").status_code == 404
+
+
+def test_one_turn_at_a_time_per_session():
+    gate = threading.Event()
+    fake = Fake(gate=gate)
+    c = client(fake)
+    sid, other = new_session(c), new_session(c)
+    results = {}
+    t = threading.Thread(target=lambda: results.update(first=ask(c, "Quelle est la marge de Safran ?", session_id=sid)))
+    t.start()
+    wait_until(lambda: fake.active == 1)
+    busy = ask(c, "Et pour LVMH ?", session_id=sid)
+    assert busy.status_code == 409 and busy.json()["error"]["code"] == "session_busy"
+    gate.set()
+    t.join(5)
+    assert results["first"].status_code == 200
+    assert ask(c, "Et pour LVMH ?", session_id=sid).status_code == 200  # verrou rendu
+    assert ask(c, "Quelle est la marge de LVMH ?", session_id=other).status_code == 200
+
+
+def test_failed_turn_leaves_the_session_unchanged():
+    def boom():
+        raise QuotaExceeded("plein")
+    fake = Fake()
+    c = client(fake)
+    sid = new_session(c)
+    ask(c, "Quelle est la marge opérationnelle de Safran en 2025 ?", session_id=sid)
+    fake.raise_fn = boom
+    assert ask(c, "Et pour LVMH ?", session_id=sid).status_code == 429
+    assert c.get(f"/sessions/{sid}").json()["state"]["turn"] == 1
+    fake.raise_fn = None
+    assert ask(c, "Et pour LVMH ?", session_id=sid).json()["context"]["turn"] == 2
+
+
+def test_session_logs_have_route_and_usage_but_no_text(logs):
+    c = client()
+    sid = new_session(c)
+    ask(c, "Quelle est la marge opérationnelle de Safran en 2025 ?", session_id=sid)
+    ask(c, "Et pour LVMH ?", session_id=sid)
+    line = [x for x in logs() if x.get("path") == "/ask"][-1]
+    assert line["route"] == "regles" and line["turn"] == 2 and line["ctx_rewrite_calls"] == 0
+    assert line["session"] != sid and sid not in json.dumps(logs())
+    text = json.dumps(logs(), ensure_ascii=False)
+    assert "LVMH" not in text and "marge" not in text
+
+
+def test_health_reports_context_without_calls():
+    c = client()
+    sid = new_session(c)
+    ask(c, "Quelle est la marge opérationnelle de Safran en 2025 ?", session_id=sid)
+    h = c.get("/health").json()["context"]
+    assert h["sessions"] == 1 and h["store"] == "memory" and h["history_budget_tokens"] == 4000
+    assert h["client"]["key_configured"] is False and h["tasks"]["rewrite"]["calls"] == 0

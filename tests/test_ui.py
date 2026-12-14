@@ -249,6 +249,8 @@ def test_busy_and_timeout_are_retryable():
                                                                                   "phase": "calcul"}})])
 
     def handler(request):
+        if request.url.path == "/sessions":
+            return httpx.Response(201, json={"session_id": "s" * 22, "expires_at": "2026-12-14T20:00:00+00:00"})
         return httpx.Response(200, json=HEALTH_OK) if request.url.path == "/health" else next(answers)
     at = ask(run_app(mock_client(handler)))
     assert "Réessayez dans 10 s" in texts(at)
@@ -280,3 +282,47 @@ def test_page_viewer_fetches_page_through_api():
     assert not at.exception
     assert fake.pages[-1] == ("lvmh_2025.pdf", 35, "Les ventes du groupe LVMH atteignent 80,8 milliards")
     assert "page 35 / 492" in texts(at) and at.image
+
+
+# ---------- contexte conversationnel ----------
+
+class SessionFake(Fake):
+    def __init__(self):
+        super().__init__()
+        self.questions = []
+
+    def answer(self, question, mode):
+        self.questions.append(question)
+        return super().answer(question, mode)
+
+
+def test_follow_up_is_interpreted_in_the_session():
+    fake = SessionFake()
+    at = ask(run_app(api_client(fake)), "Quelle est la marge opérationnelle de Safran en 2025 ?")
+    sid = at.session_state["session_id"]
+    at = ask(at, "Et pour LVMH ?")
+    assert fake.questions[-1] == "Quelle est la marge opérationnelle de LVMH en 2025 ?"
+    assert at.session_state["session_id"] == sid
+    assert "Interprétée comme" in texts(at) and "complétée par le contexte" in texts(at)
+
+
+def test_context_toggle_off_sends_questions_alone():
+    fake = SessionFake()
+    at = run_app(api_client(fake))
+    at.toggle(key="ctx").set_value(False).run()
+    at = ask(at, "Et pour LVMH ?")
+    assert fake.questions == ["Et pour LVMH ?"] and "session_id" not in at.session_state
+
+
+def test_new_conversation_deletes_the_session():
+    at = ask(run_app(api_client(SessionFake())))
+    sid = at.session_state["session_id"]
+    next(b for b in at.button if b.label == "Nouvelle conversation").click().run()
+    assert "session_id" not in at.session_state
+    assert at.session_state["client"].http.get(f"/sessions/{sid}").status_code == 404
+
+
+def test_interpretation_line():
+    assert ui.interpretation(None) == "" and ui.interpretation({"route": "autonome", "question": "q", "changes": []}) == ""
+    line = ui.interpretation({"route": "llm", "question": "Pourquoi <b>?", "changes": ["reformulée par le modèle"]})
+    assert "Pourquoi &lt;b&gt;?" in line and "reformulée par le modèle" in line

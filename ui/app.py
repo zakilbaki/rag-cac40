@@ -1,7 +1,8 @@
 """Interface Streamlit de l'assistant d'analyse documentaire (DEU 2025 de cinq sociétés du CAC 40).
 
-Parle uniquement à l'API FastAPI (src/api.py) en HTTP : aucun import du RAG. Chaque question est envoyée seule
-(l'API ne garde pas de mémoire) ; l'historique n'existe que dans la session du navigateur.
+Parle uniquement à l'API FastAPI (src/api.py) en HTTP : aucun import du RAG. Avec le contexte conversationnel
+(activé par défaut), chaque onglet a sa session côté API : les questions de suite (« Et pour LVMH ? ») y sont
+réécrites en questions autonomes avant la recherche. Désactivé : chaque question est envoyée seule.
 
     .venv/bin/python -m src.api            # API sur http://127.0.0.1:8000
     .venv/bin/streamlit run ui/app.py      # interface sur http://localhost:8501
@@ -45,7 +46,9 @@ HEALTH = {
     "unreachable": ("API injoignable", "error"),
 }
 RETRYABLE = {"unreachable", "client_timeout", "busy", "not_ready", "timeout", "llm_unavailable", "search_unavailable",
-             "upstream_rate_limited"}
+             "upstream_rate_limited", "session_busy"}
+ROUTES = {"autonome": "question complète", "regles": "complétée par le contexte", "llm": "reformulée par le modèle",
+          "repli": "complétée par le contexte (repli)", "clarification": "précision demandée par l'assistant"}
 
 
 # ---------- client de l'API ----------
@@ -64,10 +67,26 @@ class ApiClient:
         except (httpx.HTTPError, ValueError):
             return {"status": "unreachable"}
 
-    def ask(self, question: str, mode: str, include_trace: bool = False) -> dict:
+    def create_session(self) -> str | None:
+        """Nouvelle conversation côté API ; None si l'API ne répond pas."""
+        try:
+            r = self.http.post("/sessions", timeout=5)
+            return r.json()["session_id"] if r.status_code == 201 else None
+        except (httpx.HTTPError, ValueError, KeyError):
+            return None
+
+    def delete_session(self, session_id: str) -> None:
+        try:
+            self.http.delete(f"/sessions/{session_id}", timeout=5)
+        except httpx.HTTPError:
+            pass
+
+    def ask(self, question: str, mode: str, include_trace: bool = False, session_id: str | None = None) -> dict:
         """{"response": {...}} ou {"error": {"code", "message", "phase", "retry_after", "http_status", "request_id"}}."""
         rid = uuid.uuid4().hex
         body = {"question": question, "mode": mode, "include_excerpts": True, "include_trace": include_trace}
+        if session_id:
+            body["session_id"] = session_id
         try:
             r = self.http.post("/ask", json=body, headers={"X-Request-ID": rid})
         except httpx.TimeoutException:
@@ -147,7 +166,10 @@ def compose_question(question: str, company: str) -> str:
 
 
 def clarify_options(response: dict) -> list[str]:
-    """Sociétés proposées : d'abord celles des extraits trouvés, puis les autres."""
+    """Sociétés proposées : celles de la conversation si l'assistant hésite entre elles ; sinon d'abord celles des
+    extraits trouvés, puis les autres."""
+    if options := (response.get("context") or {}).get("options"):
+        return [c for c in options if c in COMPANIES]
     found = list(dict.fromkeys(s["company"] for s in response.get("sources", []) if s["company"] in COMPANIES))
     return found + [c for c in COMPANIES if c not in found]
 
@@ -180,10 +202,29 @@ def error_text(err: dict, api_url: str = API_URL) -> tuple[str, str]:
         "llm_unavailable": ("warning", "Le modèle de langage est momentanément indisponible." + later),
         "search_unavailable": ("error", "Le moteur de recherche documentaire est indisponible." + later),
         "invalid_request": ("error", "Question invalide : elle doit compter de 3 à 1 000 caractères."),
+        "session_busy": ("warning", "Une question de cette conversation est déjà en cours." + later),
+        "session_not_found": ("warning", "La conversation a expiré côté service : une nouvelle a été ouverte."),
         "inconsistent_output": ("error", "Réponse écartée : une citation ne correspondait pas aux extraits." + ref),
         "internal_error": ("error", "Erreur interne du service." + ref),
     }
     return messages.get(code, ("error", f"Réponse inattendue de l'API (HTTP {err.get('http_status', '?')})." + ref))
+
+
+def interpretation(ctx: dict | None) -> str:
+    """Ligne « Interprétée comme » quand la question envoyée au RAG diffère du message ; vide sinon."""
+    if not ctx or ctx["route"] in ("autonome", "clarification") or not ctx["question"]:
+        return ""
+    notes = [ROUTES[ctx["route"]]] + [c for c in ctx["changes"] if not c.startswith(("repli", "reformulée"))]
+    return (f'<div class="interp"><span class="k">Interprétée comme</span> {esc(ctx["question"])}'
+            f'<span class="meta">{esc(" · ".join(notes))}</span></div>')
+
+
+def context_rows(ctx: dict) -> list[dict]:
+    """Usage du client secondaire, par tâche."""
+    names = {"rewrite": "Reformulation", "compaction": "Compression"}
+    return [{"Tâche": names[k], "Appels": u["calls"], "Tokens entrée": u["input_tokens"], "Tokens sortie": u["output_tokens"],
+             "Durée (ms)": u["ms"], "Repli": u["fallback"] or "", "Garde-fous": " ; ".join(u["guard"])}
+            for k, u in ctx["llm"].items()]
 
 
 def trace_rows(steps: list[dict]) -> list[dict]:
@@ -247,6 +288,10 @@ h1 {letter-spacing: -0.01em;}
 .note {border: 1px solid #ecd9a6; background: #fbf5e6; border-radius: 4px; padding: 10px 14px; max-width: 72ch;
        line-height: 1.55;}
 .note b {color: var(--partial); font-weight: 600;}
+.interp {font-size: 0.875rem; color: var(--ink-muted); border-left: 2px solid var(--rule-strong); padding: 2px 0 2px 10px;
+  margin: 0 0 8px; max-width: 72ch;}
+.interp .k {font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-faint); margin-right: 6px;}
+.interp .meta {display: block; font-size: 0.75rem; color: var(--ink-faint);}
 
 /* registre des sources */
 [class*="st-key-ledger_"] {gap: 0;}
@@ -351,16 +396,26 @@ def main() -> None:
     with st.sidebar:
         st.markdown('<div class="brand">Analyse documentaire</div><div class="meta">DEU 2025 · CAC 40</div>',
                     unsafe_allow_html=True)
+        def new_conversation() -> None:
+            ss.messages.clear()
+            if sid := ss.pop("session_id", None):
+                client.delete_session(sid)
+
         st.button("Nouvelle conversation", icon=":material/add:", width="stretch",
-                  on_click=lambda: ss.messages.clear(), disabled=not ss.messages)
+                  on_click=new_conversation, disabled=not ss.messages)
         st.segmented_control("Moteur", list(MODES), format_func=MODES.get, default="v5", required=True, key="mode",
                              help="v5 : graphe adaptatif (relance la recherche si la première réponse est incomplète). "
                                   "v4 : un seul passage, plus rapide.")
         st.toggle("Trace LangGraph", key="trace", help="Ajoute la trace des décisions du graphe aux détails techniques.")
+        st.toggle("Contexte conversationnel", value=True, key="ctx",
+                  help="Les questions de suite (« Et pour LVMH ? », « Et en 2024 ? ») sont réécrites en questions "
+                       "complètes avant la recherche. Les réponses précédentes ne servent jamais de preuve.")
         st.markdown('<div class="label">Corpus</div><ul class="corpus">'
                     + "".join(f"<li>{c}</li>" for c in COMPANIES) + "</ul>", unsafe_allow_html=True)
-        st.caption("Documents d'enregistrement universel 2025. Chaque question est traitée indépendamment : "
-                   "l'assistant ne garde pas de mémoire des échanges.")
+        st.caption("Documents d'enregistrement universel 2025. "
+                   + ("Les questions de suite sont interprétées dans le contexte de la conversation ; chaque réponse "
+                      "repart des documents." if ss.get("ctx", True) else
+                      "Chaque question est traitée indépendamment : l'assistant ne garde pas de mémoire des échanges."))
         st.markdown('<div class="label">Service</div>', unsafe_allow_html=True)
         health = client.health()
         label, tone = HEALTH.get(health.get("status"), ("État inconnu", "absent"))
@@ -421,7 +476,14 @@ def main() -> None:
             st.markdown(f'<div class="question">{esc(question)}</div>', unsafe_allow_html=True)
         with st.chat_message("assistant", avatar=":material/query_stats:"):
             with st.spinner("Recherche dans les documents et vérification des citations…"):
-                result = client.ask(question, mode, bool(ss.get("trace")))
+                sid = None
+                if ss.get("ctx", True):
+                    sid = ss.get("session_id") or client.create_session()
+                    ss.session_id = sid
+                result = client.ask(question, mode, bool(ss.get("trace")), session_id=sid)
+                if sid and result.get("error", {}).get("code") == "session_not_found":  # session expiree cote API
+                    ss.session_id = client.create_session()
+                    result = client.ask(question, mode, bool(ss.get("trace")), session_id=ss.session_id)
         ss.messages.append({"role": "assistant", "question": question, "mode": mode} | result)
         st.rerun()
 
@@ -437,6 +499,8 @@ def render_response(st, ss, m: dict, i: int, last: bool, ask_later, page_dialog)
     cited = [s for s in r["sources"] if s["cited"]]
     t, u, system = r["timings_ms"], r["usage"], r["system"]
     n = len(cited)
+    if line := interpretation(r.get("context")):
+        st.markdown(line, unsafe_allow_html=True)
     st.markdown(f'<div class="verdict"><span class="state {tone}"><span class="sq"></span>{label}</span>'
                 f'<span>{MODES[system["mode"]]} · {fmt_ms(t["total_ms"])} · '
                 f'{n} source{"s" if n > 1 else ""} citée{"s" if n > 1 else ""}</span></div>', unsafe_allow_html=True)
@@ -505,6 +569,13 @@ def render_response(st, ss, m: dict, i: int, last: bool, ask_later, page_dialog)
             st.markdown('<div class="label">Avertissements du contrôle</div>', unsafe_allow_html=True)
             for w in r["warnings"]:
                 st.caption(md(w))
+        if ctx := r.get("context"):
+            st.markdown('<div class="label">Contexte conversationnel</div>', unsafe_allow_html=True)
+            st.caption(f"Tour {ctx['turn']} · route : {ROUTES[ctx['route']]} · historique : environ "
+                       f"{fmt_int(ctx['history_tokens'])} tokens" + (" · historique compressé" if ctx["compacted"] else ""))
+            if ctx["changes"]:
+                st.caption(md(" ; ".join(ctx["changes"])))
+            st.dataframe(context_rows(ctx), hide_index=True)
         if system["mode"] == "v4":
             st.caption("Mode v4 : un seul passage, sans graphe LangGraph.")
         elif r.get("trace"):

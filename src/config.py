@@ -13,7 +13,6 @@ CHUNKS_PATH = ROOT / "data" / "chunks.jsonl"
 CONTEXTS_PATH = ROOT / "data" / "contexts.jsonl"
 RESULTS_DIR = ROOT / "results"
 
-CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "claude-haiku-5-5")
 ANSWER_MODEL = os.getenv("ANSWER_MODEL", "claude-sonnet-5-5")
 
 # Generation (etape 5) : fournisseur interchangeable, voir src/llm.py.
@@ -31,6 +30,21 @@ GEMINI_LIMITS = {  # modele -> (requetes/min, tokens/min, requetes/jour)
     JUDGE_MODEL: (int(os.getenv("JUDGE_RPM", "15")), int(os.getenv("JUDGE_TPM", "250000")), int(os.getenv("JUDGE_RPD", "500"))),
 }
 LLM_USAGE_PATH = ROOT / ".cache" / "llm" / "usage.jsonl"  # hors git
+
+# Contexte conversationnel (docs/context_engineering.md) : client Gemini secondaire, cle CONTEXT_API_KEY dans .env,
+# quota et journal d'usage propres. Deux taches : reformulation des questions de suite et compression de l'historique.
+CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "gemini-3.5-flash-lite")
+CONTEXT_RPM = int(os.getenv("CONTEXT_RPM", "15"))
+CONTEXT_TPM = int(os.getenv("CONTEXT_TPM", "250000"))
+CONTEXT_RPD = int(os.getenv("CONTEXT_RPD", "500"))
+CONTEXT_USAGE_PATH = ROOT / ".cache" / "llm" / "usage_context.jsonl"  # hors git
+CONTEXT_HISTORY_TOKENS = int(os.getenv("CONTEXT_HISTORY_TOKENS", "4000"))  # vue lue par la reformulation
+CONTEXT_SUMMARY_TOKENS = int(os.getenv("CONTEXT_SUMMARY_TOKENS", "500"))  # resume des tours compresses
+CONTEXT_KEEP_RECENT = int(os.getenv("CONTEXT_KEEP_RECENT", "3"))  # derniers tours gardes intacts a la compression
+CONTEXT_RAW_MAX_TURNS = int(os.getenv("CONTEXT_RAW_MAX_TURNS", "50"))  # historique brut stocke par session
+CONTEXT_RAW_MAX_CHARS = int(os.getenv("CONTEXT_RAW_MAX_CHARS", "200000"))
+SESSION_TTL_S = int(os.getenv("SESSION_TTL_S", "7200"))  # sessions en memoire, sans persistance
+SESSION_MAX = int(os.getenv("SESSION_MAX", "500"))
 
 # Tarifs Haiku 5.5, en dollars par million de tokens, pour un prompt
 # d'au plus 100 000 tokens. Au-dela, l'entree passe a 0,50 et la sortie a
