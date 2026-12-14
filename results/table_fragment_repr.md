@@ -1,22 +1,14 @@
-# Représentations de recherche des fragments du Parent Store (sans embedding)
+# Pièces de recherche des fragments du Parent Store
 
-5968 fragments (`data/tables/fragments.jsonl`). Code : `src/table_fragment_repr.py`. Données : `data/tables/fragment_reprs.jsonl` (hors git). md = fragment tel quel ; B = ColN effacés, lignes et colonnes vides retirées ; C = « intitulé : colonne = valeur », repli sur B si la structure est douteuse. Une représentation de plus de 400 tokens est coupée en pièces de recherche (titre et en-tête répétés, coupe entre lignes, puis entre cellules, puis entre mots : aucun nombre coupé) ; la preuve reste le fragment original.
+Version `frag-v2`. 5968 fragments. Représentation C, repli sur B. Longueurs comptées avec les tokenizers réels de BGE-M3 et du reranker (identiques sur ce corpus ; le plus grand des deux est retenu). Code : `src/table_fragment_repr.py` ; données : `data/tables/fragment_pieces.jsonl` (hors git).
 
-| Représentation | tokens médiane | P90 | max | fragments > 400 | fragments > 512 (reranker) | pièces (= embeddings) | pièces > 400 |
-|---|---|---|---|---|---|---|---|
-| md | 360 | 404 | 8806 | 606 | 348 | 8247 | 1339 |
-| B | 355 | 402 | 8653 | 602 | 333 | 7399 | 80 |
-| C | 357 | 518 | 8653 | 1328 | 615 | 8180 | 10 |
+- Type : C 2475 (41%), B 3493 ; raisons du repli : en-tête qui ressemble à une donnée 1645, plusieurs valeurs dans une cellule 738, en-têtes manquants 450, en-tête coupé sur plusieurs colonnes 266, valeur dans l'intitulé de ligne 233, colonne de valeurs sans intitulé 99, contrôle des cellules 35, nombre de cellules irrégulier 18, contrôle des nombres 6, en-tête seul 3.
+- Représentation : tokens médiane 357, P90 518, max 8653 ; > 400 : 1328 fragments, découpés en pièces.
+- Pièces (= futurs embeddings) : **8176** ; médiane 335, max 479 tokens ; > 400 : 128.
+- Signalements : ligne longue sans en-tête utilisable : association colonne perdue 141, valeur longue coupée (intitulé et colonne répétés) 28, en-tête trop long : réduit au titre dans les pièces 2, nombres absents des pièces 2.
+- Fragments découpés : 1293.
 
-C transformé : 2475 fragments (41%) ; repli sur B : 3493 (en-tête qui ressemble à une donnée 1645, plusieurs valeurs dans une cellule 738, en-têtes manquants 450, en-tête coupé sur plusieurs colonnes 266, valeur dans l'intitulé de ligne 233, colonne de valeurs sans intitulé 99, contrôle des cellules 35, nombre de cellules irrégulier 18, contrôle des nombres 6, en-tête seul 3).
-
-Les pièces au-dessus de 400 tokens sont celles dont l'en-tête seul dépasse presque le budget (au moins 40 tokens de données sont gardés par pièce).
-
-## Exemple : fragment trop long
-
-`lvmh_2025-p0212-t0-f2` : C 1021 tokens → 4 pièces (350, 351, 327, 149 tokens).
-
-Première pièce :
+Exemple : `lvmh_2025-p0212-t0-f2`, 1021 tokens → 4 pièces. Deux premières :
 
 ````text
 LVMH — Annexes (page 212)
@@ -24,4 +16,12 @@ LVMH — Annexes (page 212)
 S1‑5 : Exigences de publication (selon les résultats de l’analyse de la matérialité) ESRS E5 – Utilisation des ressources et économie circulaire approches visant à gérer les risques matériels et à saisir les opportunités matérielles concernant le personnel de l’entreprise, et efficacité de ces actions = Cibles liées à la gestion des impacts négatifs matériels, à la promotion ; Sections = SOC 1.3 ; Pages = 144
 S1‑5 : Exigences de publication (selon les résultats de l’analyse de la matérialité) ESRS E5 – Utilisation des ressources et économie circulaire approches visant à gérer les risques matériels et à saisir les opportunités matérielles concernant le personnel de l’entreprise, et efficacité de ces actions = des impacts positifs et à la gestion des risques et opportunités matériels
 S1‑6 : Exigences de publication (selon les résultats de l’analyse de la matérialité) ESRS E5 – Utilisation des ressources et économie circulaire approches visant à gérer les risques matériels et à saisir les opportunités matérielles concernant le personnel de l’entreprise, et efficacité de ces actions = Caractéristiques des salariés de l’entreprise ; Sections = SOC 1.2 ; Pages = 142
+````
+
+````text
+LVMH — Annexes (page 212)
+[Tableau, page 212] Exigences de publication (selon les résultats de l’analyse de la matérialité) ESRS E5 – Utilisation des ressources et économie circulaire
+S1‑7 : Exigences de publication (selon les résultats de l’analyse de la matérialité) ESRS E5 – Utilisation des ressources et économie circulaire approches visant à gérer les risques matériels et à saisir les opportunités matérielles concernant le personnel de l’entreprise, et efficacité de ces actions = Caractéristiques des non‑salariés assimilés au personnel de l’entreprise ; Sections = MDP ; Pages = -
+S1‑8 : Exigences de publication (selon les résultats de l’analyse de la matérialité) ESRS E5 – Utilisation des ressources et économie circulaire approches visant à gérer les risques matériels et à saisir les opportunités matérielles concernant le personnel de l’entreprise, et efficacité de ces actions = Couverture des négociations collectives et dialogue social ; Sections = SOC 1.4.4 ; Pages = 150
+S1‑9 : Exigences de publication (selon les résultats de l’analyse de la matérialité) ESRS E5 – Utilisation des ressources et économie circulaire approches visant à gérer les risques matériels et à saisir les opportunités matérielles concernant le personnel de l’entreprise, et efficacité de ces actions = Indicateurs de diversité ; Sections = SOC 1.6 ; Pages = 158
 ````
