@@ -621,7 +621,7 @@ def test_health_reports_context_without_calls():
     sid = new_session(c)
     ask(c, "Quelle est la marge opérationnelle de Safran en 2025 ?", session_id=sid)
     h = c.get("/health").json()["context"]
-    assert h["sessions"] == 1 and h["store"] == "memory" and h["history_budget_tokens"] == 4000
+    assert h["sessions"] == 1 and h["store"] == "memory" and h["history_budget_tokens"] == 16000 and h["history_strategy"] == "rolling_summary"
     assert h["client"]["key_configured"] is False and h["tasks"]["rewrite"]["calls"] == 0
 
 

@@ -14,9 +14,14 @@ Routes, dans l'ordre :
 - repli : appel impossible ou refuse par les garde-fous ; enrichissement signale avec une seule societe active ;
 - clarification : referent ambigu ; aucune societe n'est choisie a la place de l'utilisateur, pas d'appel au RAG.
 
-Historique : brut dans la session (limites de stockage) ; compression progressive (rolling summary) des tours
-anciens quand la vue lue par la reformulation depasse CONTEXT_HISTORY_TOKENS. Les questions resolues par les
-regles ne lisent pas l'historique : elles ne declenchent ni reformulation ni compression.
+Historique : brut dans la session (limites de stockage). Ce que la reformulation en lit depend de la strategie
+choisie a la creation de la conversation (CONTEXT_HISTORY_STRATEGY), interchangeable pour les comparer :
+- sliding_window : les derniers tours qui tiennent dans le budget ; les plus anciens sortent de la vue ;
+- rolling_summary : resume progressif des tours anciens quand la vue depasse le budget (derniers tours intacts) ;
+- window_state : fenetre glissante + etat structure mis a jour par le LLM a chaque tour.
+Budget (CONTEXT_HISTORY_TOKENS) et taille du resume ou de l'etat (CONTEXT_SUMMARY_TOKENS) sont des parametres.
+Les questions resolues par les regles ne lisent pas l'historique : elles ne declenchent ni reformulation ni
+compression (l'etat structure de window_state, lui, est mis a jour a chaque tour).
 """
 
 from __future__ import annotations
@@ -30,12 +35,15 @@ from typing import Callable
 from pydantic import BaseModel, Field
 
 from .companies import ALIASES, detect_companies, normalize
-from .config import (CONTEXT_HISTORY_TOKENS, CONTEXT_KEEP_RECENT, CONTEXT_RAW_MAX_CHARS, CONTEXT_RAW_MAX_TURNS,
-                     CONTEXT_SUMMARY_TOKENS, REPORTS)
+from .config import (CONTEXT_HISTORY_STRATEGY, CONTEXT_HISTORY_TOKENS, CONTEXT_KEEP_RECENT, CONTEXT_RAW_MAX_CHARS,
+                     CONTEXT_RAW_MAX_TURNS, CONTEXT_SUMMARY_TOKENS, REPORTS)
 from .query_transform import numbers_in
 
 REWRITE_VERSION = "ctx-rewrite-v1"
 COMPACT_VERSION = "ctx-compact-v1"
+STATE_VERSION = "ctx-state-v1"
+STRATEGIES = ("sliding_window", "rolling_summary", "window_state")
+TASKS = ("rewrite", "compaction", "state")
 COMPANIES = [r["company"] for r in REPORTS]
 ANSWER_MAX_CHARS = 4000            # reponse brute stockee par tour
 VIEW_ANSWER_CHARS = (1200, 400, 0)  # reponse montree a la reformulation, reduite si le budget l'exige
@@ -128,6 +136,9 @@ PREPOSITIONS = {"par", "pour", "chez", "au", "aux", "dans", "sur", "en", "avec",
 PREV = re.compile(r"\b(l['’]\s*)?(ann[ée]e pr[ée]c[ée]dente|exercice pr[ée]c[ée]dent|ann[ée]e derni[èe]re|an dernier|N\s*-\s*1)\b",
                   re.I)
 NEXT = re.compile(r"\b(l['’]\s*)?(ann[ée]e suivante|exercice suivant|N\s*\+\s*1)\b", re.I)
+# Rappel d'un tour ancien (« Revenons à la question du début ») : toujours au LLM, qui lit l'historique.
+RECALL = re.compile(r"\b(revenons|reviens|revenir|retournons|tout a l heure|plus tot|au debut|premiere question|"
+                    r"question precedente|question d avant|dont (nous avons|on a) parle)\b")
 
 
 def norm_map(text: str) -> tuple[str, list[int]]:
@@ -325,9 +336,20 @@ def empty_state() -> dict:
             "pending": None, "anchors": {}, "turn": 0}
 
 
-def new_conversation() -> dict:
-    """turns : historique brut ; summary : resume des tours compresses (None tant qu'il n'y en a pas)."""
-    return {"state": empty_state(), "turns": [], "summary": None, "dropped": 0}
+def new_conversation(strategy: str = CONTEXT_HISTORY_STRATEGY, budget: int = CONTEXT_HISTORY_TOKENS,
+                     summary_tokens: int = CONTEXT_SUMMARY_TOKENS, keep_recent: int = CONTEXT_KEEP_RECENT) -> dict:
+    """turns : historique brut ; summary : resume des tours compresses ou sortis du stockage (None sinon) ;
+    memory : etat structure du LLM (window_state) ; history : strategie et parametres, fixes pour la conversation."""
+    if strategy not in STRATEGIES:
+        raise ValueError(f"strategie d'historique inconnue : {strategy} ({', '.join(STRATEGIES)})")
+    return {"state": empty_state(), "turns": [], "summary": None, "dropped": 0, "memory": None,
+            "history": {"strategy": strategy, "budget": budget, "summary_tokens": summary_tokens,
+                        "keep_recent": keep_recent}}
+
+
+def params(conv: dict) -> dict:
+    return conv.get("history") or {"strategy": "rolling_summary", "budget": CONTEXT_HISTORY_TOKENS,
+                                   "summary_tokens": CONTEXT_SUMMARY_TOKENS, "keep_recent": CONTEXT_KEEP_RECENT}
 
 
 def usage_entry() -> dict:
@@ -390,6 +412,28 @@ Règles :
 2. Garde les contraintes posées par l'utilisateur (périmètre, segment, unité, mode de comparaison).
 3. Garde les références utiles : pour chaque expression qui pourrait être reprise (« ce segment », « cette \
 division »), indique ce qu'elle désigne et le numéro du tour.
+4. Garde les points en suspens (précision demandée, question restée sans réponse).
+5. Résume chaque question de l'utilisateur en une ligne, avec son numéro de tour, et note le statut de chaque \
+réponse (réponse, partielle, abstention, précision demandée).
+6. Ne reprends aucun chiffre, aucun fait et aucune conclusion des réponses de l'assistant. N'écris aucun nombre qui \
+ne figure pas dans les messages de l'utilisateur.
+7. N'invente rien. Sois concis.
+
+Réponds en JSON avec les champs companies, periods, topics, constraints, references (expression, designe, tour), \
+open_points, user_questions, outcomes."""
+
+STATE_SYSTEM = """Tu tiens à jour l'état structuré d'une conversation entre un utilisateur et un assistant de \
+recherche documentaire sur les documents d'enregistrement universel 2025 de BNP Paribas, TotalEnergies, Schneider \
+Electric, LVMH et Safran. Cet état sert uniquement à comprendre les références des questions suivantes ; il n'est \
+jamais une preuve. On te donne l'état précédent (s'il existe) et le dernier tour : produis l'état complet qui le \
+remplace.
+
+Règles :
+1. Garde les sociétés, périodes, sujets et indicateurs abordés, ceux de l'état précédent compris ; place en premier \
+ceux du dernier tour.
+2. Garde les contraintes posées par l'utilisateur (périmètre, segment, unité, mode de comparaison).
+3. Garde les références utiles : pour chaque expression qui pourrait être reprise (« ce segment », « la première \
+société », « la question du début »), indique ce qu'elle désigne et le numéro du tour.
 4. Garde les points en suspens (précision demandée, question restée sans réponse).
 5. Résume chaque question de l'utilisateur en une ligne, avec son numéro de tour, et note le statut de chaque \
 réponse (réponse, partielle, abstention, précision demandée).
@@ -541,9 +585,9 @@ def trim_summary(content: dict, limit: int = CONTEXT_SUMMARY_TOKENS) -> dict:
     return c
 
 
-def compact(conv: dict, llm, usage: dict, keep_recent: int = CONTEXT_KEEP_RECENT) -> bool:
+def compact(conv: dict, llm, usage: dict, keep_recent: int | None = None) -> bool:
     """Integre au resume les tours non gardes. LLM si disponible, sinon resume deterministe. Vrai si compression."""
-    keep = kept_turns(conv, keep_recent)
+    keep = kept_turns(conv, params(conv)["keep_recent"] if keep_recent is None else keep_recent)
     fold = [t for t in conv["turns"] if not t.get("covered") and t["n"] not in keep]
     if not fold:
         return False
@@ -568,7 +612,8 @@ def compact(conv: dict, llm, usage: dict, keep_recent: int = CONTEXT_KEEP_RECENT
         raw_complete = conv["dropped"] == 0 and conv["summary"] and len(covered) == conv["summary"]["count"]
         content = deterministic_summary(None, covered + fold) if raw_complete else deterministic_summary(prev, fold)
     s = conv["summary"] or {"first": fold[0]["n"], "count": 0, "passes": 0}
-    conv["summary"] = {"content": trim_summary(content), "first": min(s["first"], fold[0]["n"]), "last": fold[-1]["n"],
+    conv["summary"] = {"content": trim_summary(content, params(conv)["summary_tokens"]),
+                       "first": min(s["first"], fold[0]["n"]), "last": fold[-1]["n"],
                        "count": s["count"] + len(fold), "passes": s["passes"] + 1,
                        "version": COMPACT_VERSION if usage.get("fallback") is None else "deterministe"}
     for t in fold:
@@ -586,12 +631,80 @@ def enforce_storage(conv: dict, max_turns: int = CONTEXT_RAW_MAX_TURNS, max_char
         if not t.get("covered"):
             prev = conv["summary"]
             content = deterministic_summary(prev["content"] if prev else None, [t])
-            conv["summary"] = {"content": trim_summary(content), "first": prev["first"] if prev else t["n"],
+            conv["summary"] = {"content": trim_summary(content, params(conv)["summary_tokens"]),
+                               "first": prev["first"] if prev else t["n"],
                                "last": max(prev["last"] if prev else 0, t["n"]),
                                "count": (prev["count"] if prev else 0) + 1, "passes": (prev["passes"] if prev else 0) + 1,
                                "version": "deterministe"}
         conv["turns"].pop(0)
         conv["dropped"] += 1
+
+
+# ---------- strategies d'historique (interchangeables) ----------
+
+def window_text(turns: list[dict], budget: int) -> str:
+    """Derniers tours qui tiennent dans le budget (le dernier toujours present, reponse retiree s'il le faut)."""
+    parts, used = [], 0
+    for t in reversed(turns):
+        x = turn_text(t, VIEW_ANSWER_CHARS[0])
+        n = estimate_tokens(x) + 1
+        if parts and used + n > budget:
+            break
+        if not parts and n > budget:
+            x = turn_text(t, 0)
+            n = estimate_tokens(x) + 1
+        parts.append(x)
+        used += n
+    return "\n\n".join(reversed(parts))
+
+
+def memory_text(conv: dict) -> str:
+    m = conv.get("memory")
+    if not m:
+        return ""
+    body = json.dumps(m["content"], ensure_ascii=False)
+    return f"État structuré de la conversation (mis à jour au tour {m['turn']} ; contexte, pas une preuve) : {body}"
+
+
+def view(conv: dict, budget: int | None = None) -> tuple[str, int]:
+    """Historique lu par la reformulation, selon la strategie. (texte, tokens estimes)"""
+    budget = params(conv)["budget"] if budget is None else budget
+    strategy = params(conv)["strategy"]
+    if strategy == "rolling_summary":
+        return history_view(conv, budget)
+    head = memory_text(conv) if strategy == "window_state" else ""
+    text = "\n\n".join(x for x in [head, window_text(conv["turns"], max(0, budget - estimate_tokens(head)))] if x)
+    return text, estimate_tokens(text)
+
+
+def prepare(conv: dict, llm, usage: dict, budget: int) -> None:
+    """Avant une reformulation : rolling_summary compresse si la vue brute depasse le budget ; rien sinon."""
+    if params(conv)["strategy"] == "rolling_summary" and raw_view_tokens(conv) > budget:
+        compact(conv, llm, usage)
+
+
+def update_state(conv: dict, turn: dict, llm, usage: dict) -> None:
+    """window_state, apres chaque tour : l'etat structure integre le dernier tour (LLM, garde-fous du code ;
+    sans client ou en cas d'echec, mise a jour deterministe)."""
+    prev = conv["memory"]["content"] if conv.get("memory") else None
+    content = None
+    if llm is not None:
+        prompt = (f"État précédent : {json.dumps(prev, ensure_ascii=False) if prev else 'aucun'}\n\n"
+                  f"Dernier tour :\n\n{turn_text(turn, VIEW_ANSWER_CHARS[0])}")
+        try:
+            parsed = _call(llm, prompt, STATE_SYSTEM, Summary, "ctx-state", 900, usage)
+            content, violations, added = guard_summary(parsed.model_dump(), [turn], prev, conv)
+            usage["guard"] += violations + [f"ajouté : {a}" for a in added]
+            if len(violations) > 3:
+                content, usage["fallback"] = None, "garde-fous"
+        except Exception as e:
+            usage["fallback"] = f"erreur : {type(e).__name__}"
+    else:
+        usage["fallback"] = "client absent"
+    if content is None:
+        content = deterministic_summary(prev, [turn])
+    conv["memory"] = {"content": trim_summary(content, params(conv)["summary_tokens"]), "turn": turn["n"],
+                      "version": STATE_VERSION if usage["fallback"] is None else "deterministe"}
 
 
 # ---------- resolution ----------
@@ -643,12 +756,12 @@ def _fallback(conv: dict, message: str, a: dict, why: str) -> dict:
     return _result("repli", finish(q), inherited=inherited, changes=changes)
 
 
-def _rewrite(conv: dict, message: str, a: dict, llm, usage: dict) -> dict:
+def _rewrite(conv: dict, message: str, a: dict, llm, usage: dict, budget: int) -> dict:
     st = conv["state"]
-    view, _ = history_view(conv)
+    hist, _ = view(conv, budget)
     state_view = {k: st[k] for k in ("companies", "periods", "indicator", "topic")} | {"question_precedente": st["base_question"]}
     prompt = (f"État de la conversation : {json.dumps(state_view, ensure_ascii=False)}\n\n"
-              f"Historique (contexte conversationnel, pas une preuve ; nombres des réponses masqués) :\n{view}\n\n"
+              f"Historique (contexte conversationnel, pas une preuve ; nombres des réponses masqués) :\n{hist}\n\n"
               f"Nouveau message : {message}")
     try:
         out = _call(llm, prompt, REWRITE_SYSTEM, RewriteOut, "ctx-rewrite", 256, usage)
@@ -724,12 +837,13 @@ def _rules(conv: dict, message: str, a: dict) -> dict | None:
 
 
 def resolve(conv: dict, message: str, llm=None, cues: Callable[[str], dict] | None = None,
-            budget: int = CONTEXT_HISTORY_TOKENS) -> dict:
+            budget: int | None = None) -> dict:
     """Question autonome pour le RAG. Ne modifie pas l'etat (record le fait apres la reponse) ; une compression
     eventuelle ne porte que sur les tours passes et reste acquise.
 
     Sortie : route, question, changes, inherited, options, reason, llm (usage par tache)."""
-    usage = {"rewrite": usage_entry(), "compaction": usage_entry()}
+    usage = {task: usage_entry() for task in TASKS}
+    budget = params(conv)["budget"] if budget is None else budget
     res = _resolve(conv, message.strip(), llm, cues, budget, usage)
     res["llm"] = usage
     res["compacted"] = usage["compaction"]["calls"] > 0 or usage["compaction"]["fallback"] is not None
@@ -757,6 +871,13 @@ def _resolve(conv: dict, message: str, llm, cues, budget: int, usage: dict, narr
         res["changes"] = [f"précision : {join_companies(chosen)}"] + res["changes"]
         return res
 
+    if RECALL.search(normalize(message)):  # reference a un tour ancien : ni gabarit ni message tel quel
+        if llm is None:
+            usage["rewrite"]["fallback"] = "client absent"
+            return _fallback(view_conv, message, a, "rappel d'un tour ancien : client secondaire absent")
+        prepare(conv, llm, usage["compaction"], budget)
+        return _rewrite(view_conv, message, a, llm, usage["rewrite"], budget)
+
     if not is_elliptic(a):
         if a["companies"] or not st["companies"]:
             return _result("autonome", message)
@@ -779,13 +900,13 @@ def _resolve(conv: dict, message: str, llm, cues, budget: int, usage: dict, narr
     if llm is None:
         usage["rewrite"]["fallback"] = "client absent"
         return _fallback(view_conv, message, a, "client secondaire absent")
-    if raw_view_tokens(conv) > budget:
-        compact(conv, llm, usage["compaction"])
-    return _rewrite(view_conv, message, a, llm, usage["rewrite"])
+    prepare(conv, llm, usage["compaction"], budget)
+    return _rewrite(view_conv, message, a, llm, usage["rewrite"], budget)
 
 
-def record(conv: dict, message: str, res: dict, out: dict) -> dict:
-    """Ajoute le tour a l'historique et fait avancer l'etat. out : sortie du RAG (ou de clarify_output)."""
+def record(conv: dict, message: str, res: dict, out: dict, llm=None) -> dict:
+    """Ajoute le tour a l'historique et fait avancer l'etat. out : sortie du RAG (ou de clarify_output).
+    window_state : met aussi a jour l'etat structure (llm : client secondaire ; usage dans res["llm"]["state"])."""
     st = conv["state"]
     if res.get("reset"):
         conv["state"] = st = empty_state() | {"turn": st["turn"]}
@@ -822,6 +943,9 @@ def record(conv: dict, message: str, res: dict, out: dict) -> dict:
         st["anchors"].pop("pending", None)
     st["turn"] = n
     enforce_storage(conv)
+    if params(conv)["strategy"] == "window_state":
+        usage = res.setdefault("llm", {}).setdefault("state", usage_entry())
+        update_state(conv, turn, llm, usage)
     return turn
 
 
@@ -839,4 +963,5 @@ def public_view(conv: dict) -> dict:
             "turns": [{k: t[k] for k in ("n", "message", "question", "route", "status")} | {"compressed": bool(t.get("covered"))}
                       for t in conv["turns"]],
             "summary": ({k: v for k, v in conv["summary"].items()} if conv["summary"] else None),
-            "dropped_turns": conv["dropped"], "history_tokens": raw_view_tokens(conv)}
+            "dropped_turns": conv["dropped"], "history_tokens": view(conv)[1],
+            "history": dict(params(conv)), "memory": conv.get("memory")}

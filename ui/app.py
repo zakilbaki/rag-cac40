@@ -224,7 +224,7 @@ def interpretation(ctx: dict | None) -> str:
 
 def context_rows(ctx: dict) -> list[dict]:
     """Usage du client secondaire, par tâche."""
-    names = {"rewrite": "Reformulation", "compaction": "Compression"}
+    names = {"rewrite": "Reformulation", "compaction": "Compression", "state": "État structuré"}
     return [{"Tâche": names[k], "Appels": u["calls"], "Tokens entrée": u["input_tokens"], "Tokens sortie": u["output_tokens"],
              "Durée (ms)": u["ms"], "Repli": u["fallback"] or "", "Garde-fous": " ; ".join(u["guard"])}
             for k, u in ctx["llm"].items()]

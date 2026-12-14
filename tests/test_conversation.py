@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from src import conversation as cv
-from src.companies import detect_companies
+from src.companies import detect_companies, normalize
 from src.llm import LLMResponse, QuotaExceeded
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,8 +61,9 @@ def test_first_turn_is_sent_unchanged_for_all_dev_questions():
 
 
 def test_conversations_dev_are_frozen():
-    data = (ROOT / "eval/conversations_dev.jsonl").read_bytes()
-    assert hashlib.sha256(data).hexdigest() == (ROOT / "eval/conversations_dev.sha256").read_text().split()[0]
+    for name in ("conversations_dev", "conversations_long_dev"):
+        data = (ROOT / f"eval/{name}.jsonl").read_bytes()
+        assert hashlib.sha256(data).hexdigest() == (ROOT / f"eval/{name}.sha256").read_text().split()[0]
 
 
 def test_baseline_modules_do_not_import_the_context_layer():
@@ -368,9 +369,120 @@ def test_conversation_eval_runs_with_a_fake_secondary_client():
     from eval import conversation_eval as ce
 
     echo = FakeLLM(rewrite=lambda p: {"question": re.search(r"Nouveau message : (.*)", p).group(1)})
-    out = ce.run("construction", llm=echo, chain=True, budget=600)
+    out = ce.run("construction", llm=echo, data="long", strategy="rolling_summary", budget=600)
     s = out["summary"]
     assert s["llm_usage"]["rewrite"]["calls"] == s["llm_turns"]["n"] > 0 and s["compactions"] > 0
-    assert s["llm_usage"]["compaction"]["calls"] > 0 and s["config"] == {"llm": None, "chain": True, "budget": 600}
+    assert s["llm_usage"]["compaction"]["calls"] > 0 and s["recalls"]["n"] == 16
+    assert s["config"] == {"llm": None, "data": "long", "strategy": "rolling_summary", "budget": 600, "summary_tokens": 500}
+    w = ce.run("construction", llm=echo, data="long", strategy="window_state", budget=600)["summary"]
+    assert w["llm_usage"]["state"]["calls"] == w["turns"] and w["llm_usage"]["compaction"]["calls"] == 0
     base = ce.run("construction")["summary"]
     assert base["llm_usage"]["rewrite"]["calls"] == 0 and "llm" not in base["llm_turns"]["routes"]  # niveau 1 : aucun appel
+
+
+# ---------- strategies d'historique interchangeables ----------
+
+RULES_PLAN = ["Quelle est la marge opérationnelle de Safran en 2025 ?", "Et pour LVMH ?", "Pourquoi ?", "Et en 2024 ?",
+              "Et son résultat net ?", "Comment l'expliquer ?", "Et pour TotalEnergies ?", "Pourquoi ?"]
+
+
+def play_s(strategy, messages, llm=None, budget=16000, summary_tokens=500, answer=LONG):
+    conv = cv.new_conversation(strategy=strategy, budget=budget, summary_tokens=summary_tokens)
+    out = []
+    for m in messages:
+        res = cv.resolve(conv, m, llm=llm)
+        o = cv.clarify_output(res) if res["route"] == "clarification" else rag(
+            "answer", detect_companies(res["question"]) or ["Safran"], answer)
+        cv.record(conv, m, res, o, llm=llm)
+        out.append(res)
+    return conv, out
+
+
+def test_unknown_strategy_is_refused_and_defaults_are_configurable():
+    with pytest.raises(ValueError, match="inconnue"):
+        cv.new_conversation(strategy="semantic")
+    conv = cv.new_conversation()
+    assert conv["history"] == {"strategy": "rolling_summary", "budget": 16000, "summary_tokens": 500, "keep_recent": 3}
+
+
+def test_rule_resolutions_do_not_depend_on_the_strategy():
+    got = {s: [(r["route"], r["question"]) for r in play_s(s, RULES_PLAN * 2, FakeLLM(), budget=800)[1]]
+           for s in cv.STRATEGIES}
+    assert got["sliding_window"] == got["rolling_summary"] == got["window_state"]
+
+
+def test_sliding_window_drops_old_turns_without_any_compaction():
+    llm = FakeLLM()
+    conv, _ = play_s("sliding_window", RULES_PLAN * 2, llm, budget=1500)
+    assert "ctx-compact" not in llm.tags() and "ctx-state" not in llm.tags() and conv["summary"] is None
+    text, tokens = cv.view(conv)
+    assert tokens <= 1500 and "[Tour 16]" in text and "[Tour 1]" not in text and "Résumé" not in text
+    big, _ = cv.view(conv, budget=10 ** 6)
+    assert "[Tour 1]" in big  # budget parametre : tout l'historique s'il tient
+
+
+def test_window_state_updates_the_state_every_turn_with_guardrails():
+    llm = FakeLLM(compact=lambda p: {"companies": ["Safran", "BNP Paribas"], "topics": ["marge de 15,3 %"],
+                                     "references": [{"expression": "le premier sujet", "designe": "la marge", "tour": 1}]})
+    conv, res = play_s("window_state", RULES_PLAN, llm, budget=1500, answer="La marge atteint 15,3 %. " + LONG)
+    assert llm.tags().count("ctx-state") == len(RULES_PLAN)  # chaque tour, regles comprises
+    assert llm.tags().count("ctx-rewrite") == sum(r["route"] in ("llm", "repli") for r in res)
+    m = conv["memory"]
+    text = json.dumps(m["content"], ensure_ascii=False)
+    assert m["turn"] == len(RULES_PLAN) and "15,3" not in text and "BNP" not in text
+    assert {"Safran", "LVMH", "TotalEnergies"} <= set(m["content"]["companies"])
+    prompt = [c for c in llm.calls if c["tag"] == "ctx-rewrite"][-1]["prompt"]
+    assert "État structuré de la conversation" in prompt and "le premier sujet" in prompt
+    assert res[-1]["llm"]["state"]["calls"] == 1
+
+
+def test_window_state_without_client_or_on_error_is_deterministic():
+    conv, _ = play_s("window_state", RULES_PLAN[:3], None)
+    assert conv["memory"]["version"] == "deterministe" and conv["memory"]["content"]["companies"] == ["Safran", "LVMH"]
+    conv, res = play_s("window_state", RULES_PLAN[:2], FakeLLM(raise_on={"ctx-state": RuntimeError("503")}))
+    assert res[-1]["llm"]["state"]["fallback"] == "erreur : RuntimeError" and conv["memory"]["version"] == "deterministe"
+
+
+def test_summary_size_is_a_parameter():
+    many = lambda p: {"user_questions": [f"tour {i} : question" for i in range(1, 8)], "topics": ["marge"]}
+    sizes = {}
+    for limit in (60, 2000):
+        conv, _ = play_s("rolling_summary", RULES_PLAN, FakeLLM(compact=many), budget=1200, summary_tokens=limit)
+        sizes[limit] = cv.estimate_tokens(json.dumps(conv["summary"]["content"], ensure_ascii=False))
+    assert sizes[60] < sizes[2000]
+
+
+def test_public_view_reports_the_strategy():
+    conv, _ = play_s("window_state", RULES_PLAN[:2], None)
+    v = cv.public_view(conv)
+    assert v["history"]["strategy"] == "window_state" and v["memory"]["turn"] == 2
+
+
+def test_long_conversations_are_rebuilt_identically_and_use_construction_only():
+    from eval import build_long_conversations as b
+
+    convs = b.build()
+    text = "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in convs)
+    assert text == (ROOT / "eval/conversations_long_dev.jsonl").read_text(encoding="utf-8")
+    control = {json.loads(x)["conv"] for x in (ROOT / "eval/conversations_dev.jsonl").read_text().splitlines()
+               if json.loads(x)["split"] != "construction"}
+    assert not control & {s for c in convs for s in c["sources"]}
+    recalls = [t for c in convs for t in c["turns"] if "recall_of" in t]
+    assert len(recalls) == 16 and all(cv.RECALL.search(normalize(t["message"])) for t in recalls)
+
+
+def test_recall_messages_go_to_the_llm_route():
+    conv, _ = convo("Quelle est la marge opérationnelle de Safran en 2025 ?", "Et pour LVMH ?")
+    llm = FakeLLM(rewrite=lambda p: {"question": "Quelle est la marge opérationnelle de TotalEnergies en 2025 ?"})
+    res = cv.resolve(conv, "Revenons à la toute première question de la conversation : et pour TotalEnergies ?", llm=llm)
+    assert res["route"] == "llm" and llm.tags() == ["ctx-rewrite"]
+    assert cv.resolve(conv, "Revenons à la première question : reprends-la pour 2024.")["route"] == "repli"
+
+
+def test_strategy_grid_varies_summary_size_only_under_pressure():
+    from eval import compare_strategies as cs
+
+    g = cs.grid([16000, 800], [250, 500, 1000])
+    assert [x for x in g if x[1] == 16000] == [("sliding_window", 16000, 500), ("rolling_summary", 16000, 500),
+                                               ("window_state", 16000, 500)]
+    assert len([x for x in g if x[1] == 800]) == 7

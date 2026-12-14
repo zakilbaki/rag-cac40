@@ -38,8 +38,10 @@ CONTEXT_RPM = int(os.getenv("CONTEXT_RPM", "15"))
 CONTEXT_TPM = int(os.getenv("CONTEXT_TPM", "250000"))
 CONTEXT_RPD = int(os.getenv("CONTEXT_RPD", "500"))
 CONTEXT_USAGE_PATH = ROOT / ".cache" / "llm" / "usage_context.jsonl"  # hors git
-CONTEXT_HISTORY_TOKENS = int(os.getenv("CONTEXT_HISTORY_TOKENS", "4000"))  # vue lue par la reformulation
-CONTEXT_SUMMARY_TOKENS = int(os.getenv("CONTEXT_SUMMARY_TOKENS", "500"))  # resume des tours compresses
+# Strategie d'historique (src/conversation.py) : sliding_window | rolling_summary | window_state
+CONTEXT_HISTORY_STRATEGY = os.getenv("CONTEXT_HISTORY_STRATEGY", "rolling_summary")
+CONTEXT_HISTORY_TOKENS = int(os.getenv("CONTEXT_HISTORY_TOKENS", "16000"))  # vue lue par la reformulation
+CONTEXT_SUMMARY_TOKENS = int(os.getenv("CONTEXT_SUMMARY_TOKENS", "500"))  # resume ou etat structure ; a fixer par l'experience
 CONTEXT_KEEP_RECENT = int(os.getenv("CONTEXT_KEEP_RECENT", "3"))  # derniers tours gardes intacts a la compression
 CONTEXT_RAW_MAX_TURNS = int(os.getenv("CONTEXT_RAW_MAX_TURNS", "50"))  # historique brut stocke par session
 CONTEXT_RAW_MAX_CHARS = int(os.getenv("CONTEXT_RAW_MAX_CHARS", "200000"))

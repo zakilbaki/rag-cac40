@@ -736,3 +736,53 @@ baseline-dev-v5` est vide sur ces fichiers.
 - **Lexique.** Il est construit sur le dev ; les semestres et les trimestres ne sont pas des emplacements de période.
 - **Mesures restantes.** Les niveaux 2 (recherche) et 3 (client secondaire réel) ne sont pas encore mesurés.
 - **SQLite** est reporté.
+
+## 10. Stratégies d'historique interchangeables (2026-12-14)
+
+La stratégie est fixée à la création de la conversation (`CONTEXT_HISTORY_STRATEGY`, défaut `rolling_summary`),
+avec ses paramètres. Elle ne change que l'historique lu par la reformulation. Les règles lisent l'état
+déterministe et donnent les mêmes questions quelle que soit la stratégie (testé).
+
+| Stratégie | Vue lue par la reformulation | Appels supplémentaires |
+|---|---|---|
+| `sliding_window` | Derniers tours qui tiennent dans le budget. Les plus anciens sortent de la vue. | aucun |
+| `rolling_summary` | Résumé des tours anciens et derniers tours intacts. Compression seulement si la vue dépasse le budget, au tour qui appelle le LLM. | `ctx-compact`, à la demande |
+| `window_state` | État structuré (sociétés, périodes, sujets, contraintes, références, questions, statuts) et fenêtre glissante. | `ctx-state`, à **chaque** tour, règles comprises |
+
+**Paramètres :**
+- budget d'historique : `CONTEXT_HISTORY_TOKENS`, 16 000 par défaut ;
+- taille du résumé ou de l'état : `CONTEXT_SUMMARY_TOKENS`, 500 par défaut, à fixer par l'expérience ;
+- `CONTEXT_KEEP_RECENT`.
+
+**Garde-fous.** L'état structuré a les mêmes que le résumé : nombres et sociétés non autorisés retirés,
+entités du tour garanties. Sans client ou en cas d'échec, une mise à jour déterministe prend le relais. L'usage
+est compté dans une troisième tâche, `state`, dans l'API, `/health` et l'interface.
+
+**Rappels de tours anciens.** Un message comme « Revenons à la question du début… » (`RECALL`) part toujours vers
+la reformulation par le LLM, jamais vers un gabarit ni tel quel. Les 30 conversations de construction n'en
+contiennent aucun : leurs résultats sont inchangés.
+
+**Conversations longues de développement** (`eval/conversations_long_dev.jsonl`, gelé, construit par
+`eval/build_long_conversations.py`) :
+- 4 conversations de 27 à 29 tours, 112 tours en tout ;
+- source : les segments de la partie construction dont la première question nomme sa société. Le tiers de
+  contrôle n'est pas lu ;
+- annotations adaptées au contexte long :
+  - le constructeur vérifie que chaque tour d'origine se résout comme dans sa conversation seule, sur ce que
+    contrôle l'annotation (précision ou question, sociétés, années) ;
+  - 16 tours de rappel annotés pour ce contexte : `rappel_debut`, `rappel_sujet`, `rappel_annee`,
+    `rappel_societe` ;
+- réponses simulées : les réponses v5 déjà générées pour les questions de développement (aucun appel).
+
+**Limite.** Avec des réponses de taille réelle (153 caractères en médiane), la vue complète la plus longue fait
+environ 2 500 tokens. À 16 000 tokens, les trois stratégies voient donc tout l'historique. La pression est
+simulée par un budget de 800 tokens.
+
+**Comparaison préparée** (`eval/compare_strategies.py`) :
+- grille : les 3 stratégies × budget 16 000 et 800 × taille du résumé ou de l'état 250, 500 et 1 000. La taille ne
+  varie que sous pression ;
+- coût : 859 appels du client secondaire, mesuré exactement par `--dry`, sans réseau. Le quota local est de 500
+  par jour, d'où deux jours ;
+- avant chaque configuration, le script vérifie que le quota restant suffit, sinon il s'arrête ; les
+  configurations déjà mesurées sont sautées ;
+- aucun cache n'intervient : les évaluations n'importent pas `src/cache.py`, ce qui est testé.

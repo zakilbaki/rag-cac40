@@ -148,6 +148,7 @@ class TaskUsage(BaseModel):
 class ContextLLM(BaseModel):
     rewrite: TaskUsage = Field(description="Reformulation conversationnelle (client secondaire).")
     compaction: TaskUsage = Field(description="Compression de l'historique (client secondaire).")
+    state: TaskUsage = Field(description="Mise à jour de l'état structuré (stratégie window_state).")
 
 
 class ContextInfo(BaseModel):
@@ -239,6 +240,7 @@ class ContextHealth(BaseModel):
     sessions: int
     store: Literal["memory"]
     history_budget_tokens: int
+    history_strategy: str
     client: dict = Field(description="Client secondaire : modèle, clé présente, compteur local du jour.")
     tasks: dict = Field(description="Depuis le démarrage, par tâche : appels, erreurs, replis, tokens.")
 
@@ -670,11 +672,11 @@ def setup_logging(level: int = logging.INFO) -> None:
 # ---------- application ----------
 
 def context_info(sess, res: dict, turn: int) -> dict:
-    from .conversation import raw_view_tokens
+    from .conversation import view
 
     return {"session_id": sess.id, "turn": turn, "question": res["question"], "route": res["route"],
             "inherited": res["inherited"], "changes": res["changes"], "options": res["options"],
-            "compacted": res["compacted"], "history_tokens": raw_view_tokens(sess.conv), "llm": res["llm"]}
+            "compacted": res["compacted"], "history_tokens": view(sess.conv)[1], "llm": res["llm"]}
 
 
 def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MAX_WAITING, preload: bool = PRELOAD,
@@ -683,7 +685,7 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
     from . import cache as kc
     from . import conversation as cv
     from . import config as cfg
-    from .config import CONTEXT_HISTORY_TOKENS
+    from .config import CONTEXT_HISTORY_STRATEGY, CONTEXT_HISTORY_TOKENS
     from .sessions import SessionStore
 
     backend = backend or Backend()
@@ -709,7 +711,7 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
     ctx_cues = getattr(backend, "cues", None)
     ctx_state = getattr(backend, "context_state", lambda: {"model": "-", "key_configured": False, "local_counter": None})
     ctx_stats = {task: {"calls": 0, "errors": 0, "fallbacks": 0, "input_tokens": 0, "output_tokens": 0}
-                 for task in ("rewrite", "compaction")}
+                 for task in cv.TASKS}
     stats_lock = threading.Lock()
 
     def count(usage: dict) -> None:
@@ -867,7 +869,7 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
                     excerpts = backend.excerpts([s["chunk_id"] for s in out.get("retrieved", [])]) if req.include_excerpts else None
                 ctx = None
                 if sess is not None and not ticket["abandoned"]:  # l'etat n'avance que si la reponse est rendue
-                    turn = cv.record(sess.conv, req.question, res, out)
+                    turn = cv.record(sess.conv, req.question, res, out, llm=ctx_llm())
                     sessions.touch(sess)
                     ctx = context_info(sess, res, turn["n"])
                 if ticket["abandoned"]:
@@ -921,7 +923,7 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
             u = ctx["llm"]
             info |= {"turn": ctx["turn"], "route": ctx["route"], "compacted": ctx["compacted"],
                      "history_tokens": ctx["history_tokens"]}
-            for task in ("rewrite", "compaction"):
+            for task in cv.TASKS:
                 info |= {f"ctx_{task}_calls": u[task]["calls"], f"ctx_{task}_input_tokens": u[task]["input_tokens"],
                          f"ctx_{task}_output_tokens": u[task]["output_tokens"], f"ctx_{task}_ms": u[task]["ms"],
                          f"ctx_{task}_fallback": u[task]["fallback"]}
@@ -994,7 +996,8 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
                                               uptime_s=round((datetime.now(timezone.utc) - started).total_seconds(), 1)),
                            queue=QueueState(**runner.state()),
                            context=ContextHealth(sessions=sessions.count(), store="memory",
-                                                 history_budget_tokens=CONTEXT_HISTORY_TOKENS, client=ctx_state(),
+                                                 history_budget_tokens=CONTEXT_HISTORY_TOKENS,
+                                                 history_strategy=CONTEXT_HISTORY_STRATEGY, client=ctx_state(),
                                                  tasks={k: dict(v) for k, v in ctx_stats.items()}),
                            cache=cache_health())
         return JSONResponse(h.model_dump(), status_code=200 if status == "ok" else 503)
