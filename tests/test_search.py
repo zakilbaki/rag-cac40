@@ -227,3 +227,44 @@ def test_cli_rerank_default_follows_config(monkeypatch):
         monkeypatch.setattr("sys.argv", ["search", *argv])
         search.main()
         assert calls[-1] is expected, (argv, cfg)
+
+
+# ---------- option Table Retriever (Q2) ----------
+
+class IndexES(FakeES):
+    """Resultats differents selon l'index (general / tableaux)."""
+
+    def __init__(self, general, tables):
+        super().__init__()
+        self.general, self.tables = general, tables
+
+    def search(self, **kw):
+        self.calls.append(kw)
+        ids = self.tables if kw["index"] == "cac40_tables" else self.general
+        return {"hits": {"hits": [hit(i, page=n, text=f"C {i}") for n, i in enumerate(ids[: kw["size"]], 1)]}}
+
+
+def test_with_tables_adds_only_new_candidates_with_original_text():
+    general = [{"id": f"g{i}", "text": f"g{i}"} for i in range(25)]
+    tables = [{"id": "g3", "text": "C g3", "chunk": "g3"}, {"id": "t1", "text": "C t1", "chunk": "chunk t1"},
+              {"id": "t2", "text": "C t2", "chunk": "chunk t2"}, {"id": "t3", "text": "C t3", "chunk": "chunk t3"}]
+    out = search.with_tables(general, tables, depth=20, quota=2)
+    assert len(out) == 20 and [h["id"] for h in out[-2:]] == ["t1", "t2"]
+    assert out[-1]["text"] == "chunk t2" and [h["id"] for h in out[:18]] == [f"g{i}" for i in range(18)]
+
+
+def test_retrieve_with_tables_off_by_default_and_quota_when_on():
+    es = IndexES([f"g{i}" for i in range(30)], ["t1", "g0", "t2", "t3"])
+    scorer = lambda q, texts: [float(len(texts) - k) for k in range(len(texts))]  # garde l'ordre
+    off = search.retrieve("q", size=10, companies=[], depth=20, query_vector=[0.0] * 1024, scorer=scorer, es=es,
+                          use_tables=False)
+    assert all(c["index"] != "cac40_tables" for c in es.calls)
+    on = search.retrieve("q", size=20, companies=[], depth=20, query_vector=[0.0] * 1024, scorer=scorer, es=es,
+                         use_tables=True, quota=2)
+    ids = [h["id"] for h in on["hits"]]
+    assert ids[-2:] == ["t1", "t2"] and "g18" not in ids and [h["id"] for h in off["hits"]][:10] == ids[:10]
+    assert on["hits"][-1]["text"] == "chunk t2"
+
+
+def test_table_text_plain_chunk_unchanged():
+    assert search.table_text({"id": "x", "has_table": False, "text": "abc"}) == "abc"

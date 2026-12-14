@@ -23,9 +23,8 @@ from elasticsearch.helpers import bulk
 
 from . import es as es_mod
 from . import table_repr as tr
-from .config import BGEM3_DIM, BGEM3_REVISION, CHUNKS_PATH, EXTRACT_DIR, REPORTS, ROOT
+from .config import BGEM3_DIM, BGEM3_REVISION, CHUNKS_PATH, ES_INDEX_TABLES, EXTRACT_DIR, REPORTS, ROOT
 
-ES_INDEX_TABLES = "cac40_tables"
 CACHE = ROOT / ".cache" / "tables"
 INDEX_OPTIONS = {"type": "hnsw", "m": 16, "ef_construction": 100}  # comme cac40_bgem3
 
