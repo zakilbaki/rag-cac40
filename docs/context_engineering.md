@@ -937,3 +937,54 @@ python -m eval.compare_strategies --llm --budgets 800 --summary-tokens 250 1000
 **Reprendre la validation**
 - Rejouer les trois tâches avec la réserve, toujours en trois appels.
 - Au premier succès, regarder si la sortie contient un raisonnement.
+
+## 15. Première sélection de modèles alternatifs pour le client secondaire (2026-12-15)
+
+`eval/context_models.py` fait au plus 8 requêtes par modèle, nouveaux essais compris :
+- 5 reformulations difficiles parmi les 24 confiées au LLM sur la partie construction : `c11.2`, `c26.3`, `c40.2`,
+  `c08.3`, `c43.4`. Ce sont des échecs du premier passage Gemini (période perdue) ou du repli déterministe
+  (référence à une réponse, comparaison) ;
+- une compression ;
+- une mise à jour de l'état structuré.
+
+Les tours précédant chaque cas sont rejoués sans appel, à partir des reformulations Gemini déjà obtenues. Les
+résultats sont rangés dans `results/context_models/<fournisseur>/<modele>.json`.
+
+**Fournisseurs**
+- Adaptateur générique `OpenAICompatProvider` (httpx, mode JSON et schéma Pydantic dans la consigne) : un nouveau
+  fournisseur demande une seule ligne dans `OPENAI_COMPAT`.
+- Groq : clé `GROQ_API_KEY`.
+- Les limites sont propres à chaque modèle, avec désormais un quota de tokens par jour (`CONTEXT_MODELS`).
+
+| Modèle | Reformulation | Sans correction du code | JSON valide | Compression | État | Latence méd. | Tokens entrée / sortie |
+|---|---|---|---|---|---|---|---|
+| Gemini 3.5 Flash-Lite (référence, déjà mesurée) | 5/5 | 5/5 | 5/5 | — | — | 1,6 s | 2 905 / 198 |
+| Groq `openai/gpt-oss-20b` | **5/5** | **5/5** | 7/7 | oui | oui | 0,6 s | 6 144 / 1 413 |
+| Groq `qwen/qwen3.8-27b` | **5/5** | 4/5 | 7/7 | oui | oui | **0,3 s** | 5 912 / 1 356 |
+| Groq `openai/gpt-oss-120b` | 4/5 | 4/5 | 7/7 | oui | oui | 1,1 s | 6 144 / 1 833 |
+| AI Studio `gemma-4-31b-it` | 4/5 | 4/5 | 4/7 | échec | échec | 43 s | 2 590 / 2 978 |
+| AI Studio `gemma-4-26b-a4b-it` | 1/5 | 1/5 | 1/7 | échec | échec | 26 s | 668 / 814 |
+
+**Lecture**
+- **Groq** : les trois modèles sont disponibles, avec un JSON valide à chaque appel. Compression et état gardent
+  toutes les sociétés attendues.
+  - `gpt-oss-120b` demande une précision sur « Lequel a le plus augmenté ? » (`c43.4`), alors que la comparaison
+    des deux sociétés actives était attendue.
+  - `qwen3.8-27b` a eu besoin d'une fois de la reprise de période par le code.
+- **Gemma** : la plupart des requêtes ont échoué en 503 (modèle surchargé), et le plafond de 8 requêtes a été
+  atteint avant la compression et l'état.
+  - Quand Gemma répond, son JSON est valide, mais il produit environ 730 tokens pour une seule question
+    reformulée, ce qui suggère un raisonnement interne compté dans la sortie.
+  - Il met de 30 à 70 s par réponse, ce qui le rend inutilisable en interactif aujourd'hui.
+
+**Limites**
+- 5 cas et 1 appel par tâche : c'est une présélection, pas une mesure.
+- Les tokens d'entrée de Groq incluent le schéma JSON placé dans la consigne. Les tokens de sortie incluent un
+  raisonnement court (`reasoning_effort` « low », « none » pour Qwen).
+- Le quota de Groq est de 100 requêtes par jour et par modèle, contre 844 pour la grille complète de stratégies.
+
+**Reprendre**
+```bash
+python -m eval.context_models --table                        # tableau, sans appel
+python -m eval.context_models --model openai/gpt-oss-20b --force
+```

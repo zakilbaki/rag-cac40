@@ -32,7 +32,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from src.config import (ANSWER_MODEL, CONTEXT_MODEL, CONTEXT_USAGE_PATH, context_limits,
+from src.config import (ANSWER_MODEL, CONTEXT_MODEL, CONTEXT_USAGE_PATH, OPENAI_COMPAT, context_limits, context_provider,
                         GEMINI_LIMITS, GEMINI_MODEL, GEMINI_RPD, GEMINI_RPM, GEMINI_TPM, LLM_PROVIDER, LLM_USAGE_PATH)
 
 PACIFIC = ZoneInfo("America/Los_Angeles")  # le quota journalier Gemini repart a minuit, heure du Pacifique
@@ -90,35 +90,40 @@ class RateLimiter:
     """
 
     def __init__(self, rpm: int, tpm: int, rpd: int, usage_path: Path, provider: str = "gemini",
-                 model: str | None = None, clock=time.time, sleep=time.sleep):
-        self.rpm, self.tpm, self.rpd, self.provider, self.model = rpm, tpm, rpd, provider, model
+                 model: str | None = None, clock=time.time, sleep=time.sleep, tpd: int | None = None):
+        self.rpm, self.tpm, self.rpd, self.tpd, self.provider, self.model = rpm, tpm, rpd, tpd, provider, model
         self.path, self.clock, self.sleep = usage_path, clock, sleep
         self.window: deque[tuple[float, int]] = deque()  # (instant, tokens estimes)
         self.day = self._day()
-        self.today = self._count_today()
+        self.today, self.tokens_today = self._count_today()
 
     def _day(self) -> str:
         return datetime.fromtimestamp(self.clock(), PACIFIC).date().isoformat()
 
     def _count_today(self) -> int:
+        """(requetes, tokens) du jour pour ce fournisseur et ce modele, relus dans le journal."""
         if not self.path.exists():
-            return 0
-        n = 0
+            return 0, 0
+        n = k = 0
         for line in self.path.read_text(encoding="utf-8").splitlines():
             try:
                 r = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            n += (r.get("day") == self.day and r.get("provider") == self.provider
-                  and (self.model is None or r.get("model") == self.model))
-        return n
+            if (r.get("day") == self.day and r.get("provider") == self.provider
+                    and (self.model is None or r.get("model") == self.model)):
+                n += 1
+                k += r.get("input_tokens", 0) + r.get("output_tokens", 0)
+        return n, k
 
     def acquire(self, tokens: int) -> None:
         """Bloque jusqu'a ce que l'appel tienne dans les quotas, puis le compte."""
         if self._day() != self.day:
-            self.day, self.today = self._day(), 0
+            self.day, self.today, self.tokens_today = self._day(), 0, 0
         if tokens > self.tpm:  # ne tiendrait jamais dans la fenetre : attendre serait infini
             raise ValueError(f"requete estimee a {tokens} tokens, au-dela du quota de {self.tpm} tokens/minute")
+        if self.tpd is not None and self.tokens_today + tokens > self.tpd:
+            raise QuotaExceeded(f"{self.model or self.provider} : {self.tokens_today}/{self.tpd} tokens aujourd'hui")
         if self.today >= self.rpd:
             raise QuotaExceeded(f"{self.model or self.provider} : {self.today}/{self.rpd} requetes aujourd'hui "
                                 f"(jour Pacifique {self.day})")
@@ -134,6 +139,7 @@ class RateLimiter:
             self.sleep(wait)
         self.window.append((self.clock(), tokens))
         self.today += 1
+        self.tokens_today += tokens
 
     def status(self) -> dict:
         now = self.clock()
@@ -199,6 +205,54 @@ def json_instruction(schema) -> str:
     """Sortie JSON demandee par consigne (modeles sans JSON contraint), validee ensuite par parse_json."""
     return ("Réponds uniquement par un objet JSON conforme à ce schéma, sans texte autour :\n"
             + json.dumps(schema.model_json_schema(), ensure_ascii=False))
+
+
+class OpenAICompatProvider:
+    """Tout fournisseur a l'API OpenAI Chat Completions (Groq, etc.) : httpx, sans SDK supplementaire.
+
+    Sortie structuree : mode JSON (response_format json_object) et schema dans la consigne, valide ensuite par
+    parse_json ; extra : parametres propres au modele (ex. effort de raisonnement), ajoutes au corps de la requete.
+    """
+
+    def __init__(self, name: str, model: str, base_url: str, key_env: str, extra: dict | None = None, timeout: float = 60.0):
+        import httpx
+
+        key = os.environ.get(key_env, "").strip()
+        if not key:
+            raise RuntimeError(f"{key_env} absente : la renseigner dans .env (voir .env.example)")
+        self._http = httpx.Client(base_url=base_url, timeout=timeout, headers={"Authorization": f"Bearer {key}"})
+        self.name, self.model, self.extra = name, model, extra or {}
+
+    def __repr__(self) -> str:
+        return f"OpenAICompatProvider(name={self.name!r}, model={self.model!r})"
+
+    def call(self, prompt: str, system: str | None, max_tokens: int, temperature: float, schema=None) -> tuple[str, int, int]:
+        import httpx
+
+        if schema:
+            system = ((system + "\n\n") if system else "") + json_instruction(schema)
+        messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+        body = {"model": self.model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature,
+                **({"response_format": {"type": "json_object"}} if schema else {}), **self.extra}
+        try:
+            r = self._http.post("/chat/completions", json=body)
+        except httpx.TransportError as e:
+            raise RetryableError(503) from e
+        if r.status_code in RETRY_CODES:
+            ra = r.headers.get("retry-after")
+            raise RetryableError(r.status_code, float(ra) if ra and ra.replace(".", "", 1).isdigit() else None)
+        if r.status_code != 200:
+            msg = (r.json().get("error") or {}).get("message", "") if "json" in r.headers.get("content-type", "") else ""
+            raise RuntimeError(f"{self.name} {r.status_code} : {msg[:300]}")
+        data = r.json()
+        u = data.get("usage") or {}
+        return (data["choices"][0]["message"].get("content") or "", u.get("prompt_tokens", 0),
+                u.get("completion_tokens", 0))
+
+
+# parametres propres a certains modeles OpenAI-compatibles (raisonnement court : sortie JSON dans le plafond)
+OPENAI_COMPAT_EXTRA = {"openai/gpt-oss-120b": {"reasoning_effort": "low"}, "openai/gpt-oss-20b": {"reasoning_effort": "low"},
+                       "qwen/qwen3.8-27b": {"reasoning_effort": "none"}}
 
 
 class ClaudeProvider:
@@ -303,10 +357,17 @@ def get_context_llm(model: str | None = None) -> LLM:
     CONTEXT_MODEL (ou model : Gemini ou Gemma de l'API Gemini Developer), limites propres au modele (context_limits),
     journal d'usage propre (CONTEXT_USAGE_PATH, compte par modele). Le client de la generation ne change pas."""
     model = model or CONTEXT_MODEL
-    if not model.startswith(("gemini", "gemma")):
-        raise RuntimeError(f"le client secondaire doit etre un modele Gemini ou Gemma, pas {model!r} (voir .env.example)")
-    limiter = RateLimiter(*context_limits(model), CONTEXT_USAGE_PATH, model=model)
-    return LLM(GeminiProvider(model, key_env="CONTEXT_API_KEY"), limiter, usage_path=CONTEXT_USAGE_PATH)
+    try:
+        name = context_provider(model)
+    except ValueError as e:
+        raise RuntimeError(str(e)) from None
+    if name == "gemini":
+        provider = GeminiProvider(model, key_env="CONTEXT_API_KEY")
+    else:
+        provider = OpenAICompatProvider(name, model, **OPENAI_COMPAT[name], extra=OPENAI_COMPAT_EXTRA.get(model))
+    rpm, tpm, rpd, tpd = context_limits(model)
+    limiter = RateLimiter(rpm, tpm, rpd, CONTEXT_USAGE_PATH, provider=name, model=model, tpd=tpd)
+    return LLM(provider, limiter, usage_path=CONTEXT_USAGE_PATH)
 
 
 def usage_today(path: Path = LLM_USAGE_PATH) -> dict:

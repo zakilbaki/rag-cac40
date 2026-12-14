@@ -134,7 +134,7 @@ def test_env_example_matches_the_code():
     active = set(re.findall(r"^([A-Z][A-Z0-9_]+)=", example, re.M))
     documented = active | set(re.findall(r"^# ([A-Z][A-Z0-9_]+)=", example, re.M))
     code = "".join(p.read_text(encoding="utf-8") for d in ("src", "ui") for p in (ROOT / d).glob("*.py"))
-    read = set(re.findall(r'os\.(?:getenv|environ\.get)\("([A-Z0-9_]+)"', code)) | set(re.findall(r'key_env="([A-Z_]+)"', code))
+    read = set(re.findall(r'os\.(?:getenv|environ\.get)\("([A-Z0-9_]+)"', code)) | set(re.findall(r'key_env"?\s*[=:]\s*"([A-Z_]+)"', code))
     assert active <= read, active - read
     assert read <= documented, read - documented
     assert re.search(r"^GEMINI_MODEL=gemini-3\.5-flash-lite$", example, re.M)

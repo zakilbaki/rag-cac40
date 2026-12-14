@@ -1,0 +1,214 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "available": true,
+ "requests": 7,
+ "errors": [],
+ "summary": {
+  "rewrite_ok": "4/5",
+  "rewrite_ok_without_code_fixes": "4/5",
+  "json_valid": "7/7",
+  "compaction_ok": true,
+  "state_ok": true,
+  "ms_median": 1141,
+  "input_tokens": 6144,
+  "output_tokens": 1833
+ },
+ "cases": [
+  {
+   "case": "c11.2",
+   "message": "Et son évolution par rapport à 2024 ?",
+   "question": "Quelle est l'évolution du résultat avant impôt de Global Banking en 2025 par rapport à 2024 ?",
+   "route": "llm",
+   "ok": true,
+   "code_fixes": [],
+   "json_ok": true,
+   "error": null,
+   "fallback": null,
+   "guard": [],
+   "ms": 1141,
+   "input_tokens": 655,
+   "output_tokens": 166
+  },
+  {
+   "case": "c26.3",
+   "message": "Et sur l'ensemble de l'exercice ?",
+   "question": "Combien d'actions BNP Paribas SA a-t-elle rachetées sur l'ensemble de l'exercice 2025 ?",
+   "route": "llm",
+   "ok": true,
+   "code_fixes": [],
+   "json_ok": true,
+   "error": null,
+   "fallback": null,
+   "guard": [],
+   "ms": 2947,
+   "input_tokens": 735,
+   "output_tokens": 116
+  },
+  {
+   "case": "c40.2",
+   "message": "Et leur évolution par rapport à 2024 ?",
+   "question": "Comment les dépenses de R&D autofinancées par division de Safran évoluent-elles en 2025 par rapport à 2024 ?",
+   "route": "llm",
+   "ok": true,
+   "code_fixes": [],
+   "json_ok": true,
+   "error": null,
+   "fallback": null,
+   "guard": [],
+   "ms": 595,
+   "input_tokens": 683,
+   "output_tokens": 208
+  },
+  {
+   "case": "c08.3",
+   "message": "Quelles difficultés sont anticipées pour cette activité en 2026 ?",
+   "question": "Quelles difficultés sont anticipées pour l'activité Vins et Spiritueux de LVMH en 2026 ?",
+   "route": "llm",
+   "ok": true,
+   "code_fixes": [],
+   "json_ok": true,
+   "error": null,
+   "fallback": null,
+   "guard": [],
+   "ms": 517,
+   "input_tokens": 775,
+   "output_tokens": 107
+  },
+  {
+   "case": "c43.4",
+   "message": "Lequel a le plus augmenté ?",
+   "question": "",
+   "route": "clarification",
+   "ok": false,
+   "code_fixes": [],
+   "json_ok": true,
+   "error": null,
+   "fallback": null,
+   "guard": [],
+   "ms": 707,
+   "input_tokens": 787,
+   "output_tokens": 105
+  }
+ ],
+ "tasks": [
+  {
+   "task": "compaction",
+   "folded_turns": 7,
+   "companies_kept": [
+    "LVMH",
+    "Safran"
+   ],
+   "companies_lost": [],
+   "ok": true,
+   "json_ok": true,
+   "error": null,
+   "fallback": null,
+   "guard": [
+    "ajouté : topics : effectifs"
+   ],
+   "ms": 1251,
+   "input_tokens": 1299,
+   "output_tokens": 468
+  },
+  {
+   "task": "state",
+   "companies_expected": [
+    "LVMH",
+    "Safran",
+    "TotalEnergies"
+   ],
+   "companies": [
+    "TotalEnergies",
+    "LVMH",
+    "Safran"
+   ],
+   "ok": true,
+   "json_ok": true,
+   "error": null,
+   "fallback": null,
+   "guard": [],
+   "ms": 58506,
+   "input_tokens": 1210,
+   "output_tokens": 663
+  }
+ ],
+ "gemini_reference": {
+  "summary": {
+   "rewrite_ok": "5/5",
+   "rewrite_ok_without_code_fixes": "5/5",
+   "json_valid": "5/5",
+   "compaction_ok": null,
+   "state_ok": null,
+   "ms_median": 1635,
+   "input_tokens": 2905,
+   "output_tokens": 198
+  },
+  "cases": [
+   {
+    "case": "c11.2",
+    "question": "Quelle est l'évolution du résultat avant impôt de Global Banking par rapport à 2024 en 2025 ?",
+    "ok": true,
+    "json_ok": true,
+    "error": null,
+    "fallback": null,
+    "guard": [],
+    "ms": 834,
+    "input_tokens": 502,
+    "output_tokens": 34
+   },
+   {
+    "case": "c26.3",
+    "question": "Combien d'actions BNP Paribas SA a-t-elle rachetées sur l'ensemble de l'exercice 2025 ?",
+    "ok": true,
+    "json_ok": true,
+    "error": null,
+    "fallback": null,
+    "guard": [],
+    "ms": 1635,
+    "input_tokens": 587,
+    "output_tokens": 42
+   },
+   {
+    "case": "c40.2",
+    "question": "Quelle est l'évolution des dépenses de R&D autofinancées par rapport à 2024 pour les divisions de Safran en 2025 ?",
+    "ok": true,
+    "json_ok": true,
+    "error": null,
+    "fallback": null,
+    "guard": [],
+    "ms": 2223,
+    "input_tokens": 530,
+    "output_tokens": 41
+   },
+   {
+    "case": "c08.3",
+    "question": "Quelles difficultés sont anticipées pour l'activité Vins et Spiritueux de LVMH en 2026 ?",
+    "ok": true,
+    "json_ok": true,
+    "error": null,
+    "fallback": null,
+    "guard": [],
+    "ms": 3214,
+    "input_tokens": 647,
+    "output_tokens": 38
+   },
+   {
+    "case": "c43.4",
+    "question": "Lequel de TotalEnergies ou de BNP Paribas a le plus augmenté ses effectifs en 2025 ?",
+    "ok": true,
+    "json_ok": true,
+    "error": null,
+    "fallback": null,
+    "guard": [],
+    "ms": 833,
+    "input_tokens": 639,
+    "output_tokens": 43
+   }
+  ]
+ },
+ "data_sha256": {
+  "court": "d08a7382f68b17b6105a66e1f454b5e59cdfe863aa3b20c0d4961c08a74bfa68",
+  "long": "5ce3c50d3541dc4678acf4a5f206832e8029de45554b9d570ec9bfe632b1865e"
+ }
+}

@@ -154,7 +154,7 @@ def test_context_client_uses_its_own_key_and_quota(tmp_path, monkeypatch):
     assert (g.limiter.rpm, g.limiter.tpm, g.limiter.rpd, g.limiter.model) == (30, 16000, 14400, "gemma-4-26b-a4b-it")
     assert g.limiter.path == c.limiter.path and c.limiter.model == L.CONTEXT_MODEL
     monkeypatch.setattr(L, "CONTEXT_MODEL", "claude-haiku-5-5")
-    with pytest.raises(RuntimeError, match="Gemini ou Gemma"):
+    with pytest.raises(RuntimeError, match="modele inconnu"):
         L.get_context_llm()
 
 

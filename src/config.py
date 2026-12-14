@@ -34,22 +34,36 @@ LLM_USAGE_PATH = ROOT / ".cache" / "llm" / "usage.jsonl"  # hors git
 # Contexte conversationnel (docs/context_engineering.md) : client Gemini secondaire, cle CONTEXT_API_KEY dans .env,
 # quota et journal d'usage propres. Deux taches : reformulation des questions de suite et compression de l'historique.
 CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "gemini-3.5-flash-lite")
-CONTEXT_LIMITS = {  # modele -> (requetes/min, tokens/min, requetes/jour), offre gratuite AI Studio du projet
-    "gemini-3.5-flash-lite": (15, 250000, 500),
-    "gemma-4-26b-a4b-it": (30, 16000, 14400),
-    "gemma-4-31b-it": (30, 16000, 14400),
+# modele -> (fournisseur, requetes/min, tokens/min, requetes/jour, tokens/jour ou None), offres gratuites du projet
+CONTEXT_MODELS = {
+    "gemini-3.5-flash-lite": ("gemini", 15, 250000, 500, None),
+    "gemma-4-26b-a4b-it": ("gemini", 30, 16000, 14400, None),   # AI Studio, cle CONTEXT_API_KEY
+    "gemma-4-31b-it": ("gemini", 30, 16000, 14400, None),
+    "openai/gpt-oss-120b": ("groq", 10, 8000, 100, 200000),     # Groq, cle GROQ_API_KEY
+    "openai/gpt-oss-20b": ("groq", 10, 8000, 100, 200000),
+    "qwen/qwen3.8-27b": ("groq", 10, 8000, 100, 200000),
 }
+# fournisseurs OpenAI-compatibles (POST {base_url}/chat/completions) : en ajouter un = une ligne ici
+OPENAI_COMPAT = {"groq": {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"}}
 
 
-def context_limits(model: str = CONTEXT_MODEL) -> tuple[int, int, int]:
-    """Limites du modele ; CONTEXT_RPM/TPM/RPD dans .env les remplacent pour le modele par defaut seulement."""
-    rpm, tpm, rpd = CONTEXT_LIMITS.get(model, CONTEXT_LIMITS["gemini-3.5-flash-lite"])
+def context_provider(model: str) -> str:
+    if model in CONTEXT_MODELS:
+        return CONTEXT_MODELS[model][0]
+    if model.startswith(("gemini", "gemma")):
+        return "gemini"
+    raise ValueError(f"modele inconnu du client secondaire : {model!r} (CONTEXT_MODELS dans src/config.py)")
+
+
+def context_limits(model: str = CONTEXT_MODEL) -> tuple[int, int, int, int | None]:
+    """(rpm, tpm, rpd, tpd) du modele ; CONTEXT_RPM/TPM/RPD dans .env ne valent que pour le modele par defaut."""
+    _, rpm, tpm, rpd, tpd = CONTEXT_MODELS.get(model, CONTEXT_MODELS["gemini-3.5-flash-lite"])
     if model != CONTEXT_MODEL:
-        return rpm, tpm, rpd
-    return (int(os.getenv("CONTEXT_RPM", rpm)), int(os.getenv("CONTEXT_TPM", tpm)), int(os.getenv("CONTEXT_RPD", rpd)))
+        return rpm, tpm, rpd, tpd
+    return (int(os.getenv("CONTEXT_RPM", rpm)), int(os.getenv("CONTEXT_TPM", tpm)), int(os.getenv("CONTEXT_RPD", rpd)), tpd)
 
 
-CONTEXT_RPM, CONTEXT_TPM, CONTEXT_RPD = context_limits()
+CONTEXT_RPM, CONTEXT_TPM, CONTEXT_RPD, _ = context_limits()
 CONTEXT_USAGE_PATH = ROOT / ".cache" / "llm" / "usage_context.jsonl"  # hors git
 # Strategie d'historique (src/conversation.py) : sliding_window | rolling_summary | window_state
 CONTEXT_HISTORY_STRATEGY = os.getenv("CONTEXT_HISTORY_STRATEGY", "rolling_summary")
