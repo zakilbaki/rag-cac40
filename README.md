@@ -21,7 +21,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · Évaluation finale sur le jeu de test indépendant ([protocole](docs/protocole_eval_finale.md), [rapport](results/rapport_test_final.md)) | faite : v5 contre v4 sur 100 questions ; relecture humaine du juge à faire |
 | 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite : tests avec des faux, et test de bout en bout local (4 statuts, v4 et v5) |
 | 5 · Interface Streamlit (`ui/app.py`), via l'API uniquement | faite : tests avec une API à RAG factice |
-| 5 · Context engineering : conversations multi-tours ([proposition](docs/context_engineering.md)) | proposition à valider, pas de code |
+| 5 · Context engineering : conversations multi-tours ([proposition](docs/context_engineering.md)) | proposition à valider (reformulation et compression de l’historique), pas de code |
 | 5 · MCP | à faire |
 | 6 · README final | à faire |
 

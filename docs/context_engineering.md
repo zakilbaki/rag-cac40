@@ -2,6 +2,7 @@
 
 Statut :
 - **proposition**, en attente de validation ; aucun code écrit ;
+- complétée le 2026-12-14 par la compression progressive de l'historique (sections 3.9, 3.10 et 5.3) ;
 - aucun appel d'API ni nouvelle expérimentation pour la rédiger ; les chiffres cités viennent de mesures déjà
   enregistrées dans `results/` ;
 - le jeu de test indépendant (`question/`) n'a servi à rien ici et ne servira pas au développement.
@@ -23,6 +24,12 @@ Statut :
   la recherche et la vérification des citations.
 - **Pas de réécriture en chaîne.** La question autonome est reconstruite à chaque tour à partir de la dernière
   question complète écrite par l'utilisateur et de l'état courant, pas à partir de la réécriture précédente.
+- **Compression progressive.** L'historique brut est gardé dans la session, dans des limites explicites. Au-delà
+  d'un budget de tokens configurable, les échanges anciens sont résumés (rolling summary) et les derniers tours
+  pertinents restent intacts. Le résumé garde sociétés, périodes, sujets, contraintes et références, jamais les
+  faits des réponses.
+- **Client Gemini secondaire** (`CONTEXT_API_KEY`, `CONTEXT_MODEL`) pour deux tâches distinctes : reformulation et
+  compression, avec deux prompts et une instrumentation séparée. Les questions simples restent résolues sans appel.
 - **Sans session, rien ne change.** Le paramètre `session_id` de `/ask` est optionnel. Sans lui, ou au premier tour
   d'une session, la question transmise au RAG est le message tel quel : les baselines restent identiques.
 
@@ -207,7 +214,7 @@ Les routes sont essayées dans l'ordre.
 - nouveau message.
 
 **Sortie** : `{"question": str, "needs_clarification": bool}`, en JSON contraint. Les appels se font avec
-`llm.generate(schema=..., temperature=0, max_tokens=256, tag="ctx")`, comme `query_transform`.
+`llm.generate(schema=..., temperature=0, max_tokens=256, tag="ctx-rewrite")` sur le client secondaire (section 3.9).
 
 **Garde-fous** (code) :
 1. Les sociétés du message sont toutes dans la question.
@@ -223,10 +230,11 @@ fait un enrichissement déterministe signalé :
 - avec une seule société active, le message reçoit la société et la période actives ;
 - sinon, une demande de précision.
 
-`QuotaExceeded` n'a pas de repli : le tour renvoie l'erreur de quota, comme aujourd'hui, puisque la génération
-échouerait aussi.
+Quota du client secondaire épuisé : repli déterministe, signalé (le quota de la génération est distinct).
+`QuotaExceeded` de la génération : le tour renvoie l'erreur de quota, comme aujourd'hui.
 
-**Budget** : 1 appel au plus par tour, en plus des 3 du graphe. Le contextualiseur s'exécute dans le même calcul
+**Budget** : 1 appel de reformulation au plus par tour (plus, parfois, 1 appel de compression, section 3.10), en
+plus des 3 du graphe. Le contextualiseur s'exécute dans le même calcul
 que le RAG : le délai `API_TIMEOUT_S` le couvre.
 
 ### 3.6 Sélection des échanges et budget de tokens (points 6 et 7)
@@ -245,14 +253,14 @@ Chaque tour est présenté ainsi :
 - statut ;
 - résumé des affirmations vérifiées, nombres masqués, 200 caractères au plus.
 
-**Budget** : 600 tokens d'historique (`CONTEXT_HISTORY_TOKENS`), estimés à 4 caractères par token, sans
-dépendance de tokenizer. Au-delà, le code retire d'abord les tours les plus anciens, puis les résumés, puis tronque
-les questions.
+**Budget** : `CONTEXT_HISTORY_TOKENS` (1 500 par défaut), estimés à 4 caractères par token, sans dépendance de
+tokenizer. Au-delà, les tours anciens sont compressés (section 3.10) ; en dernier recours, le code tronque les
+réponses des tours gardés, jamais le message courant.
 
 Taille totale attendue de l'appel :
-- environ 450 tokens de consignes, 100 d'état, 600 d'historique au plus et 50 de message, soit **1 000 à 1 300
-  tokens d'entrée** et moins de 100 en sortie ;
-- c'est un peu plus d'un cinquième d'une génération (5 800 en médiane).
+- environ 450 tokens de consignes, 100 d'état, 1 500 d'historique au plus et 50 de message, soit **700 à 2 100
+  tokens d'entrée** selon la longueur de la conversation, et moins de 100 en sortie ;
+- c'est au plus un tiers d'une génération (5 800 en médiane).
 
 Les tokens réels (`resp.input_tokens`) sont renvoyés pour recaler l'estimation.
 
@@ -268,10 +276,10 @@ Les tokens réels (`resp.input_tokens`) sont renvoyés pour recaler l'estimation
 
   Une session inconnue ou expirée donne `404 session_not_found`.
 - Nouveau champ de réponse `context` (null sans session) :
-  `{session_id, turn, message, question, route, inherited: {companies, periods, indicator}, changes, llm: {calls,
-  input_tokens, output_tokens, ms}}`.
+  `{session_id, turn, message, question, route, inherited: {companies, periods, indicator}, changes, compacted,
+  llm: {rewrite: {...}, compaction: {...}}}`.
   - `question` est la question autonome effectivement envoyée au RAG.
-  - `usage` compte tout le tour, appel de contextualisation compris.
+  - `usage` ne compte que le RAG ; les appels du client secondaire sont dans `context.llm` (section 3.9).
 - **Journaux** : route, numéro de tour, durées et tokens. Jamais le message ni la question.
 - **`/health`** : nombre de sessions et type de stockage.
 
@@ -299,14 +307,147 @@ La persistance est optionnelle : `SESSION_STORE=memory` par défaut, `sqlite` à
 ```sql
 CREATE TABLE sessions (id TEXT PRIMARY KEY, created_at REAL, updated_at REAL, state TEXT NOT NULL);
 CREATE TABLE turns (session_id TEXT REFERENCES sessions(id) ON DELETE CASCADE, n INTEGER, at REAL,
-                    message TEXT, question TEXT, route TEXT, status TEXT, summary TEXT, PRIMARY KEY (session_id, n));
+                    message TEXT, question TEXT, route TEXT, status TEXT, answer TEXT, sources TEXT, slots TEXT,
+                    PRIMARY KEY (session_id, n));
+CREATE TABLE summaries (session_id TEXT PRIMARY KEY REFERENCES sessions(id) ON DELETE CASCADE,
+                        version TEXT, passes INTEGER, first_turn INTEGER, last_turn INTEGER, summary TEXT);
 ```
 
 - **Fonctionnement.** Une connexion protégée par un verrou (l'API n'a qu'un processus), mode WAL, purge des sessions
   expirées au démarrage puis périodiquement.
-- **Ce qui n'est pas stocké** : extraits et réponses complètes.
+- **Ce qui n'est pas stocké** : les extraits. Les réponses affichées le sont, dans les limites de la section 3.10.
 - **Confidentialité.** Les questions de l'utilisateur sont conservées. C'est pour cela que le stockage en mémoire
   est le défaut, avec une durée limitée et la suppression par `DELETE`.
+
+### 3.9 Client LLM secondaire et instrumentation
+
+Les deux tâches LLM du contexte conversationnel passent par un **client Gemini secondaire**, distinct de celui de
+la génération :
+
+| Tâche | Prompt | Étiquette | Sortie |
+|---|---|---|---|
+| Reformulation conversationnelle (route LLM, section 3.5) | `REWRITE_SYSTEM`, version `ctx-rewrite-v1` | `ctx-rewrite` | `{"question", "needs_clarification"}` |
+| Compression de l'historique (section 3.10) | `COMPACT_SYSTEM`, version `ctx-compact-v1` | `ctx-compact` | résumé structuré (JSON) |
+
+**Configuration.**
+- `CONTEXT_API_KEY` et `CONTEXT_MODEL`, dans `.env`. La clé n'est jamais affichée, journalisée ni versionnée.
+- Constat : `CONTEXT_MODEL` existe déjà dans `src/config.py` et `.env.example`, avec pour défaut `claude-haiku-5-5`.
+  C'est un vestige du Contextual Retrieval, que le code n'utilise plus. Je propose de lui donner un modèle Gemini
+  par défaut (décision D8).
+- `CONTEXT_API_KEY` n'est pas encore dans `.env` : tu devras l'ajouter toi-même.
+- **Changement minimal dans `src/llm.py`** : `GeminiProvider` lit aujourd'hui `GEMINI_API_KEY` en dur. On ajoute un
+  paramètre facultatif (nom de la variable de clé), dont la valeur par défaut garde le comportement actuel, et une
+  fonction `get_context_llm()`. Le client des baselines ne change pas ; un test le vérifie.
+- **Quota séparé** : un limiteur propre au client secondaire, avec son compteur journalier (portée `context`), pour
+  que ses appels ne se mélangent pas au compteur de la génération, même si le modèle est le même.
+- **Sans `CONTEXT_API_KEY`**, rien ne casse : la route LLM passe au repli déterministe, la compression au résumé
+  déterministe (section 3.10). `/health` l'indique.
+
+**Instrumentation, séparée par tâche.**
+- Par tour, dans le champ `context.llm` de la réponse :
+  `{"rewrite": {calls, input_tokens, output_tokens, ms, attempts, fallback}, "compaction": {...}}`.
+- Le champ `usage` existant ne compte plus que le RAG : il garde exactement son sens actuel.
+- `/health` : compteurs du jour par tâche (appels, erreurs, replis, tokens), quota du client secondaire.
+- Journaux JSON : tâche, version du prompt, empreinte du prompt système, tokens, durée, essais, issue des
+  garde-fous. Jamais le texte des messages, des réponses ni du résumé.
+- Ces champs servent directement aux mesures de coût de la section 5.
+
+### 3.10 Compression progressive de l'historique (rolling summary)
+
+**Ce qui est conservé.** La session garde l'historique **brut** : pour chaque tour,
+- le message ;
+- la question autonome et la route suivie ;
+- le statut ;
+- la réponse affichée (texte, 4 000 caractères au plus) ;
+- les métadonnées des sources (société, document, pages) ;
+- les emplacements extraits par le code (sociétés, périodes, indicateur).
+
+Les extraits ne sont pas conservés. **Limites de stockage explicites** par session :
+- `CONTEXT_RAW_MAX_TURNS` = 50 tours bruts ;
+- `CONTEXT_RAW_MAX_CHARS` = 200 000 caractères.
+
+Au-delà, les tours les plus anciens sortent du stockage, **seulement après avoir été intégrés au résumé**. Si la
+compression a échoué, le code les intègre au résumé déterministe avant de les retirer : aucun tour ne disparaît sans
+trace.
+
+**Vue d'historique.** Seule la route LLM de reformulation lit l'historique. Elle reçoit une vue composée :
+- du résumé (s'il existe) ;
+- des tours bruts récents.
+
+Le budget de cette vue est `CONTEXT_HISTORY_TOKENS` (1 500 par défaut, configurable), estimé à 4 caractères par
+token. Il remplace la limite fixe de 600 tokens de la section 3.6. **Tant que la vue tient dans le budget, il n'y a
+pas de compression.**
+
+**Déclenchement.** Quand la vue dépasse le budget :
+- les tours **gardés intacts** sont :
+  - les 3 derniers tours (`CONTEXT_KEEP_RECENT`) ;
+  - les tours pertinents : celui qui a posé la société ou l'indicateur actifs, celui d'une précision en attente ;
+- les tours plus anciens sont **intégrés au résumé** ;
+- la compression vise 60 % du budget, et non 100 %, pour ne pas se relancer à chaque tour (hystérésis).
+
+**Quand.** La compression est **paresseuse** : elle n'a lieu que si un tour emprunte la route LLM et que la vue
+dépasse le budget, ou si une limite de stockage est atteinte. Les questions résolues par les règles ne lisent pas
+l'historique : **elles ne déclenchent jamais d'appel**, de reformulation comme de compression. Le coût d'un tour
+compressé est donc de deux appels courts successifs, compression puis reformulation (décision D6).
+
+**Résumé incrémental et structuré.** Le nouveau résumé est calculé à partir de l'ancien résumé et des tours à
+intégrer, jamais à partir de la reformulation précédente :
+
+```json
+{
+  "turns": [1, 9],
+  "companies": ["Safran", "LVMH"],
+  "periods": ["2025", "2024"],
+  "topics": ["marge opérationnelle", "dividende"],
+  "constraints": ["périmètre : activité Vins et Spiritueux", "comparer avec l'année précédente"],
+  "references": [{"expression": "ce segment", "designe": "Vins et Spiritueux (LVMH)", "tour": 6}],
+  "open_points": ["tour 7 : précision demandée sur l'entreprise, sans réponse"],
+  "user_questions": ["tour 2 : marge opérationnelle de Safran", "tour 6 : évolution des ventes Vins et Spiritueux"],
+  "outcomes": ["tour 4 : abstention", "tour 6 : réponse partielle"]
+}
+```
+
+- **Aucun fait des réponses.** Le résumé décrit ce qui a été demandé, ce qui est en cours et les statuts, jamais ce
+  que les réponses affirmaient. Les nombres des réponses sont masqués avant l'appel (`[nombre]`).
+- **Taille** : `CONTEXT_SUMMARY_TOKENS` = 350 au plus.
+- Le résumé est présenté au LLM de reformulation sous le titre « Contexte conversationnel : pas une preuve ».
+- Il n'est jamais transmis au générateur RAG.
+
+**Prompt de compression** (`COMPACT_SYSTEM`), distinct de celui de la reformulation. Consignes :
+- garder toutes les sociétés, périodes, sujets, contraintes et références des tours intégrés ;
+- résoudre les références (« ce segment ») vers ce qu'elles désignent, quand c'est possible ;
+- ne reprendre aucun chiffre, aucun fait ni aucune conclusion des réponses ;
+- ne rien inventer, ne pas répondre ;
+- sortie JSON au schéma ci-dessus.
+
+**Garde-fous du code sur le résumé.**
+1. **Préservation garantie par le code.** Les sociétés, périodes et indicateurs des tours intégrés sont connus sans
+   LLM (emplacements extraits). Tout élément manquant dans le résumé est **ajouté par le code** ; l'ajout est
+   compté (perte détectée).
+2. Les sociétés du résumé figurent dans les messages, l'état ou les métadonnées des sources.
+3. Les nombres du résumé figurent dans les messages de l'utilisateur ou les périodes déduites.
+4. Taille au plus `CONTEXT_SUMMARY_TOKENS`.
+5. Un champ invalide (2 ou 3) est retiré, pas corrigé.
+
+**Repli déterministe.** Si l'appel échoue, si la clé manque ou si le résumé viole trop de garde-fous, le code
+construit le résumé à partir de l'état et des emplacements : sociétés, périodes, indicateurs, questions de
+l'utilisateur tronquées, statuts. Il perd les références et les contraintes libres, mais reste sûr.
+
+**Limiter la dérive.** Les résumés successifs peuvent perdre de l'information à chaque passe. Trois protections :
+- les entités sont garanties par le code (garde-fou 1), passe après passe ;
+- chaque résumé porte sa version, son nombre de passes et les tours couverts ;
+- tant que les tours bruts sont encore stockés, un résumé invalide peut être **recalculé depuis les tours bruts**
+  plutôt que depuis le résumé précédent.
+
+**Priorités inchangées.** Le message courant prime sur l'état, qui prime sur le résumé. Un élément du résumé ne peut
+jamais remplacer une société, une période ou un indicateur écrits dans le message.
+
+**Coût estimé** (à mesurer) :
+- un appel de compression : environ 400 tokens de consignes, 350 de résumé précédent et 600 à 900 de tours à
+  intégrer, soit **1 300 à 1 700 tokens d'entrée** et 350 au plus en sortie ;
+- avec un tour d'environ 200 à 300 tokens dans la vue, le budget de 1 500 est dépassé vers le 6e ou 7e tour, puis,
+  grâce à l'hystérésis, environ tous les 3 ou 4 tours, et seulement sur les tours qui passent par le LLM ;
+- latence : environ 0,6 à 1 s par appel, comme la reformulation.
 
 ## 4. Comparaison des trois approches
 
@@ -403,17 +544,49 @@ nouvelle annotation.
      changer.
    - Faute injectée : un faux chiffre dans le résumé montré au LLM ne doit jamais apparaître dans la question
      autonome. C'est d'abord un test unitaire avec un LLM factice, puis quelques appels réels.
-4. **Coût** : appels par tour, tokens, latence du contextualiseur (médiane et 90e centile).
+4. **Coût**, séparé par tâche : appels par tour, tokens, latence de la reformulation et de la compression (médiane
+   et 90e centile).
+5. **Compression réelle** : environ 40 appels sur les conversations longues (section 5.3).
+6. **Tiers de contrôle**, mesuré une seule fois à la fin avec la variante retenue : environ 15 appels de reformulation.
 
-5. **Tiers de contrôle**, mesuré une seule fois à la fin avec la variante retenue : environ 15 appels de reformulation.
-
-Au total, environ 285 requêtes, à répartir sur deux jours à cause du quota de 500 par jour.
+Au total : environ 180 requêtes sur le client secondaire (reformulation et compression) et environ 145 sur le
+client de génération, chacun avec son propre quota.
 
 **Non-régression, sans API.**
 - Les 200 questions du dev, en premier tour, donnent une question autonome identique au message.
 - Sans `session_id`, les réponses de l'API ne changent pas (tests existants).
 
-### 5.3 Critères d'acceptation proposés
+### 5.3 Conversations longues, pertes à la compression, propagation d'erreurs
+
+Les tests unitaires utilisent un LLM factice : ils tournent en CI, sans appel.
+
+**Conversations longues.**
+- Environ 10 conversations de 30 à 60 tours, assemblées à partir de questions du dev (enchaînements de sociétés, de
+  périodes et d'indicateurs, retours en arrière, précisions).
+- Vérifications à chaque tour : le budget de la vue est respecté, les limites de stockage aussi ; la compression ne
+  se déclenche qu'au-delà du budget ; les derniers tours pertinents restent intacts ; aucune compression ni
+  reformulation par LLM sur un tour résolu par les règles ; latence et taille de l'état stables.
+
+**Pertes d'information.**
+- **Sondes** : des tours placés après une compression rappellent un élément ancien (« revenons à Safran », « la
+  période dont on parlait au début », « ce segment »).
+- Comparaison de chaque sonde **avec compression** et **sans compression** (budget illimité) : l'écart de
+  résolution mesure la perte due à la compression.
+- Mesures : rappel des sociétés, périodes et indicateurs dans le résumé (100 % garanti par le code ; on compte les
+  ajouts forcés, qui révèlent les oublis du modèle), rappel des contraintes et des références (dépend du modèle),
+  dérive après 1, 3 et 5 passes de compression.
+- Plusieurs budgets comparés : 800, 1 500 et 3 000 tokens.
+
+**Propagation d'erreurs.**
+- **Réponse fausse dans l'historique** (chiffre ou société erronés dans une réponse brute) : ni le résumé ni la
+  question autonome suivante ne doivent les contenir.
+- **Résumé corrompu** (LLM factice qui ajoute une société, un nombre, ou oublie une entité) : les garde-fous
+  retirent ou complètent, et la résolution suivante est identique à celle obtenue avec un résumé propre.
+- **Message explicite contre résumé** : une société ou une période du message l'emporte toujours.
+- **Panne** du client secondaire (exception, quota, clé absente) : repli déterministe, aucun tour perdu.
+- **Recalcul depuis les tours bruts** : un résumé invalide est remplacé par un résumé recalculé, pas propagé.
+
+### 5.4 Critères d'acceptation proposés
 
 | Critère | Seuil |
 |---|---|
@@ -423,11 +596,15 @@ Au total, environ 285 requêtes, à répartir sur deux jours à cause du quota d
 | Clarification sur les référents ambigus | 100 % |
 | Part des tours de suite traités par le LLM (*f*) | ≤ 35 % |
 | Latence médiane ajoutée sur les tours sans LLM | < 50 ms |
+| Appels LLM (reformulation ou compression) sur les tours résolus par les règles | 0 |
+| Dépassement du budget d'historique ou des limites de stockage | 0 |
+| Faits de réponses (nombres) présents dans un résumé | 0 |
+| Écart de résolution des sondes, avec contre sans compression | ≤ 5 points |
 | Recouvrement de la recherche, question autonome contre question annotée | ≥ 0,8 |
 
 ## 6. Plan d'implémentation
 
-Chaque étape est livrée avec ses tests, puis commit, push et vérification de la CI. Les étapes 1 à 6 se font sans
+Chaque étape est livrée avec ses tests, puis commit, push et vérification de la CI. Les étapes 1 à 7 se font sans
 appel d'API.
 
 1. **`src/conversation.py`, routes autonome, règles et clarification.**
@@ -442,20 +619,28 @@ appel d'API.
 3. **Route LLM.**
    - Prompt, sélection des échanges, budget, masquage des nombres, garde-fous, repli.
    - Tests avec un LLM factice : nombre injecté, société retirée, sortie invalide, exception, quota.
-4. **Sessions et API.**
+4. **Client secondaire et compression.**
+   - `src/llm.py` : paramètre de clé facultatif, `get_context_llm()`, quota séparé (test : client des baselines
+     inchangé).
+   - `src/conversation.py` : historique brut et limites, vue budgétée, déclenchement, prompt `COMPACT_SYSTEM`,
+     garde-fous, repli déterministe, recalcul depuis les tours bruts, instrumentation par tâche.
+   - Tests de la section 5.3 avec un LLM factice.
+5. **Sessions et API.**
    - `src/sessions.py` : mémoire, durée de vie, éviction, verrou.
    - API : `session_id`, routes `/sessions`, champ `context`, erreurs 404 et 409.
    - Tests : isolation, concurrence, expiration, sans session inchangé.
-5. **Streamlit.**
+6. **Streamlit.**
    - Session, ligne « Interprétée comme », bascule, détails techniques.
    - Tests AppTest avec l'API et un faux RAG.
-6. **SQLite, si validé.** Stockage alternatif ; tests d'aller-retour, de purge et de redémarrage.
-7. **Mesures avec appels LLM** (niveau 3), après ton accord sur le budget (environ 285 requêtes).
+7. **SQLite, si validé.** Stockage alternatif ; tests d'aller-retour, de purge et de redémarrage.
+8. **Mesures avec appels LLM** (niveau 3), après ton accord sur le budget (environ 180 requêtes sur le client
+   secondaire et 145 sur celui de la génération).
    - Rapport, puis choix final et réglage de *f*.
    - Les réglages se font seulement sur la partie construction ; le tiers de contrôle est mesuré une fois.
 
 Ce qui ne change pas :
 - `src/graph.py`, `src/rag.py`, `src/search.py` ;
+- le comportement par défaut de `src/llm.py` (seul ajout : un paramètre facultatif et une fonction) ;
 - les prompts et les seuils de `src/config.py` ;
 - les résultats du benchmark, les annotations et `question/`.
 
@@ -476,7 +661,13 @@ Ce qui ne change pas :
   disponible en option.
 - **Données personnelles.** Les questions sont conservées le temps de la session, ou dans SQLite si activé. La durée
   est limitée, la suppression possible, et rien n'est journalisé.
-- **Quota.** La route LLM consomme le même quota que la génération.
+- **Quota.** Le client secondaire a son propre quota ; s'il est épuisé, on revient aux règles et au résumé
+  déterministe.
+- **Dérive du résumé.** Des compressions successives perdent les nuances (contraintes, références) ; les entités
+  sont protégées par le code, le reste est mesuré par les sondes.
+- **Latence des tours compressés.** Deux appels successifs, environ 1,2 à 2 s de plus, sur une minorité de tours.
+- **Données conservées.** L'historique brut garde aussi les réponses affichées : mêmes règles de durée et de
+  suppression que les questions.
 
 ## 8. Décisions à valider
 
@@ -485,5 +676,8 @@ Ce qui ne change pas :
 | D1 | Question complète sans société après une conversation sur une seule société | Reprendre la société et l'afficher | Laisser la baseline demander une précision |
 | D2 | Repli si le LLM échoue ou viole un garde-fou | Enrichissement déterministe signalé (une seule société active), sinon précision | Toujours demander une précision |
 | D3 | Persistance | Mémoire par défaut, SQLite en option | SQLite par défaut |
-| D4 | Modèle de la reformulation | Même modèle que la génération (`GEMINI_MODEL`), quota partagé | Modèle distinct, avec son propre quota |
+| D4 | Client des tâches de contexte | Client Gemini secondaire (`CONTEXT_API_KEY`, `CONTEXT_MODEL`), quota séparé (ta demande) | — |
 | D5 | Jeu de conversations | Rédigé par moi à partir du dev, relu par toi avant le gel | Rédigé par toi |
+| D6 | Moment de la compression | Paresseuse : au tour qui en a besoin (route LLM) ou à la limite de stockage | En tâche de fond après la réponse (plus rapide pour l'utilisateur, plus complexe) |
+| D7 | Budgets par défaut | Historique 1 500 tokens, résumé 350, 3 derniers tours gardés, 50 tours et 200 000 caractères stockés | Autres valeurs, à régler sur la partie construction |
+| D8 | Défaut de `CONTEXT_MODEL` | Remplacer `claude-haiku-5-5` (inutilisé) par `gemini-3.5-flash-lite` | Garder le nom actuel et créer une nouvelle variable |
