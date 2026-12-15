@@ -31,11 +31,11 @@ Correctness : questions répondues (écart apparié sur les questions répondues
 | Cause | Faits | dont chiffrés | Valeur fausse | Absents | Corrigés par l'Oracle |
 |---|---|---|---|---|---|
 | abstention | 8 | 5 | 0 | 8 | 6 |
-| génération : omission | 2 | 0 | 0 | 2 | 1 |
+| génération : omission | 5 | 3 | 0 | 5 | 1 |
 | extraction des tableaux | 6 | 2 | 2 | 4 | 2 |
 | extraction du texte | 1 | 1 | 0 | 1 | 0 |
 | retrieval | 15 | 15 | 1 | 14 | 13 |
-| reranking | 20 | 15 | 0 | 20 | 15 |
+| reranking | 17 | 12 | 0 | 17 | 15 |
 | annotation à revoir | 1 | 1 | 1 | 0 | 0 |
 | **Total** | 53 | 39 | 4 | 49 | 37 |
 
@@ -54,7 +54,7 @@ Correctness : questions répondues (écart apparié sur les questions répondues
 | u-saf-20 | Safran | multi-hop | abstain → abstain | 0/6 → 0/6 | abstention |
 | u-sch-15 | Schneider Electric | tableau | abstain → answer | 0/3 → 3/3 | reranking |
 | u-bnp-17 | BNP Paribas | — | partial → answer | 1/3 → 3/3 | retrieval |
-| u-lvmh-20 | LVMH | multi-hop | partial → partial | 8/15 → 9/15 | reranking |
+| u-lvmh-20 | LVMH | multi-hop | partial → partial | 8/15 → 9/15 | génération : omission |
 | u-saf-06 | Safran | tableau | partial → answer | 8/12 → 12/12 | retrieval |
 | u-sch-17 | Schneider Electric | multi-hop | partial → partial | 3/6 → 0/6 | extraction des tableaux |
 | u-tte-18 | TotalEnergies | multi-hop | answer → answer | 2/3 → 3/3 | retrieval |
@@ -99,9 +99,9 @@ Correctness : questions répondues (écart apparié sur les questions répondues
 | u-bnp-17#1 | number | absent (juge : dans le contexte) | reranking | 12858 : page tables, 1 chunk(s) tableau, candidat, non transmis | correct | confirmée (corrigé par l'oracle) |
 | u-bnp-17#3 | number | absent (juge : dans le contexte) | retrieval | 10254 : page tables, 1 chunk(s) tableau, hors candidats, non transmis | correct | confirmée (corrigé par l'oracle) |
 | u-lvmh-20#7 | number | absent (juge : dans le contexte) | retrieval | 22.9 : page tables, 2 chunk(s) tableau, profond, non transmis | correct | confirmée (corrigé par l'oracle) |
-| u-lvmh-20#10 | number | absent | reranking | 48.7 : page tables, 1 chunk(s) tableau, candidat, non transmis | absent | non confirmée (échec aussi avec l'oracle) |
-| u-lvmh-20#11 | number | absent | reranking | 53.7 : page tables, 1 chunk(s) tableau, candidat, non transmis | absent | non confirmée (échec aussi avec l'oracle) |
-| u-lvmh-20#12 | number | absent | reranking | 47.9 : page tables, 1 chunk(s) tableau, candidat, non transmis | absent | non confirmée (échec aussi avec l'oracle) |
+| u-lvmh-20#10 | number | absent | génération : omission (reranking) | 48.7 : page tables, 1 chunk(s) tableau, candidat, non transmis | absent | confirmée (échec aussi avec l'oracle)<br>Relecture : le chunk LVMH-2025-00021 (p. 12-13, parts de marché Hennessy) est transmis au 1er passage, omis par la réponse (15 faits), puis écarté par la fusion du 2e passage ; l'Oracle l'omet aussi |
+| u-lvmh-20#11 | number | absent | génération : omission (reranking) | 53.7 : page tables, 1 chunk(s) tableau, candidat, non transmis | absent | confirmée (échec aussi avec l'oracle)<br>Relecture : idem u-lvmh-20#10 |
+| u-lvmh-20#12 | number | absent | génération : omission (reranking) | 47.9 : page tables, 1 chunk(s) tableau, candidat, non transmis | absent | confirmée (échec aussi avec l'oracle)<br>Relecture : idem u-lvmh-20#10 |
 | u-lvmh-20#13 | text | absent | reranking | texte : page n/a, 18 chunk(s) tableau, candidat, transmis | correct | confirmée (corrigé par l'oracle) |
 | u-lvmh-20#14 | text | absent | reranking | texte : page n/a, 18 chunk(s) tableau, candidat, transmis | correct | confirmée (corrigé par l'oracle) |
 | u-lvmh-20#15 | text | absent | reranking | texte : page n/a, 18 chunk(s) tableau, candidat, transmis | correct | confirmée (corrigé par l'oracle) |

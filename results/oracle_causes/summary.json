@@ -411,7 +411,7 @@
    "level": "multi-hop",
    "status_v5": "partial",
    "status_oracle": "partial",
-   "cause": "reranking",
+   "cause": "génération : omission",
    "v5": {
     "req_correct": 8,
     "n_required": 15,
@@ -2207,8 +2207,8 @@
    "verdict": "absent",
    "judge_in_context": false,
    "auto_cause": "reranking",
-   "cause": "reranking",
-   "review": "",
+   "cause": "génération : omission",
+   "review": "le chunk LVMH-2025-00021 (p. 12-13, parts de marché Hennessy) est transmis au 1er passage, omis par la réponse (15 faits), puis écarté par la fusion du 2e passage ; l'Oracle l'omet aussi",
    "units": [
     {
      "value": "48.7",
@@ -2232,7 +2232,7 @@
    "oracle_status": "partial",
    "oracle_verdict": "absent",
    "oracle_in_context": true,
-   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+   "confirmation": "confirmée (échec aussi avec l'oracle)"
   },
   {
    "id": "u-lvmh-20",
@@ -2244,8 +2244,8 @@
    "verdict": "absent",
    "judge_in_context": false,
    "auto_cause": "reranking",
-   "cause": "reranking",
-   "review": "",
+   "cause": "génération : omission",
+   "review": "idem u-lvmh-20#10",
    "units": [
     {
      "value": "53.7",
@@ -2269,7 +2269,7 @@
    "oracle_status": "partial",
    "oracle_verdict": "absent",
    "oracle_in_context": true,
-   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+   "confirmation": "confirmée (échec aussi avec l'oracle)"
   },
   {
    "id": "u-lvmh-20",
@@ -2281,8 +2281,8 @@
    "verdict": "absent",
    "judge_in_context": false,
    "auto_cause": "reranking",
-   "cause": "reranking",
-   "review": "",
+   "cause": "génération : omission",
+   "review": "idem u-lvmh-20#10",
    "units": [
     {
      "value": "47.9",
@@ -2306,7 +2306,7 @@
    "oracle_status": "partial",
    "oracle_verdict": "absent",
    "oracle_in_context": true,
-   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+   "confirmation": "confirmée (échec aussi avec l'oracle)"
   },
   {
    "id": "u-lvmh-20",

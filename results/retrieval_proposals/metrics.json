@@ -1,0 +1,2077 @@
+{
+ "n_questions": 178,
+ "n_facts": 374,
+ "variants": {
+  "base": [
+   20,
+   10,
+   null
+  ],
+  "P1a tableaux garantis": [
+   20,
+   10,
+   "table_candidates"
+  ],
+  "P1c 2 places tableaux": [
+   20,
+   10,
+   "table_chunks"
+  ],
+  "P1b K = 12": [
+   20,
+   12,
+   null
+  ],
+  "P1b K = 15": [
+   20,
+   15,
+   null
+  ],
+  "P2 profondeur 30": [
+   30,
+   10,
+   null
+  ],
+  "P2 profondeur 40": [
+   40,
+   10,
+   null
+  ],
+  "P1a + P2 (40)": [
+   40,
+   10,
+   "table_candidates"
+  ],
+  "P1c + P2 (40)": [
+   40,
+   10,
+   "table_chunks"
+  ],
+  "P1b (15) + P2 (40)": [
+   40,
+   15,
+   null
+  ]
+ },
+ "results": {
+  "base": {
+   "page": {
+    "value": 0.8342245989304813,
+    "gain": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.6764705882352942,
+    "gain": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 138,
+   "extraits": 10.0,
+   "caracteres": 13873.039325842698
+  },
+  "P1a tableaux garantis": {
+   "page": {
+    "value": 0.8502673796791443,
+    "gain": {
+     "value": 0.016042780748663055,
+     "ci95": [
+      -0.013440860215053752,
+      0.054632153472735964
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.6925133689839572,
+    "gain": {
+     "value": 0.016042780748663055,
+     "ci95": [
+      -0.01933701657458564,
+      0.061728395061728336
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 135,
+   "extraits": 10.0,
+   "caracteres": 13485.0
+  },
+  "P1c 2 places tableaux": {
+   "page": {
+    "value": 0.8342245989304813,
+    "gain": {
+     "value": 0.0,
+     "ci95": [
+      -0.0119760479041916,
+      0.013736263736263691
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.6925133689839572,
+    "gain": {
+     "value": 0.016042780748663055,
+     "ci95": [
+      -0.013700517000641586,
+      0.05938301074763055
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 136,
+   "extraits": 10.0,
+   "caracteres": 13401.797752808989
+  },
+  "P1b K = 12": {
+   "page": {
+    "value": 0.8342245989304813,
+    "gain": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.713903743315508,
+    "gain": {
+     "value": 0.03743315508021383,
+     "ci95": [
+      0.0,
+      0.0871670702179177
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 140,
+   "extraits": 12.0,
+   "caracteres": 16575.73595505618
+  },
+  "P1b K = 15": {
+   "page": {
+    "value": 0.8556149732620321,
+    "gain": {
+     "value": 0.021390374331550777,
+     "ci95": [
+      0.0,
+      0.05699851961509985
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.7299465240641712,
+    "gain": {
+     "value": 0.053475935828877,
+     "ci95": [
+      0.009258547008546942,
+      0.10638733868154852
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 142,
+   "extraits": 15.0,
+   "caracteres": 20677.280898876405
+  },
+  "P2 profondeur 30": {
+   "page": {
+    "value": 0.8315508021390374,
+    "gain": {
+     "value": -0.002673796791443861,
+     "ci95": [
+      -0.051724137931034475,
+      0.04336043360433606
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.6925133689839572,
+    "gain": {
+     "value": 0.016042780748663055,
+     "ci95": [
+      -0.020620334162815532,
+      0.058203757693553626
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 141,
+   "extraits": 10.0,
+   "caracteres": 13874.314606741573
+  },
+  "P2 profondeur 40": {
+   "page": {
+    "value": 0.8288770053475936,
+    "gain": {
+     "value": -0.005347593582887722,
+     "ci95": [
+      -0.05623471882640585,
+      0.042822058294350485
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.6898395721925134,
+    "gain": {
+     "value": 0.013368983957219194,
+     "ci95": [
+      -0.025445292620865038,
+      0.056497522175488306
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 141,
+   "extraits": 10.0,
+   "caracteres": 13845.252808988764
+  },
+  "P1a + P2 (40)": {
+   "page": {
+    "value": 0.8475935828877005,
+    "gain": {
+     "value": 0.013368983957219194,
+     "ci95": [
+      -0.0471982546705998,
+      0.0727701112334384
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.6925133689839572,
+    "gain": {
+     "value": 0.016042780748663055,
+     "ci95": [
+      -0.02754820936639113,
+      0.06233062330623307
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 138,
+   "extraits": 10.0,
+   "caracteres": 13390.005617977527
+  },
+  "P1c + P2 (40)": {
+   "page": {
+    "value": 0.8288770053475936,
+    "gain": {
+     "value": -0.005347593582887722,
+     "ci95": [
+      -0.05730835173094086,
+      0.044156048998320194
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.679144385026738,
+    "gain": {
+     "value": 0.002673796791443861,
+     "ci95": [
+      -0.03846401028277632,
+      0.04603580562659848
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 136,
+   "extraits": 10.0,
+   "caracteres": 13404.578651685393
+  },
+  "P1b (15) + P2 (40)": {
+   "page": {
+    "value": 0.8716577540106952,
+    "gain": {
+     "value": 0.03743315508021394,
+     "ci95": [
+      0.00911109960654379,
+      0.07407628920786812
+     ],
+     "n": 178
+    }
+   },
+   "passage": {
+    "value": 0.7459893048128342,
+    "gain": {
+     "value": 0.06951871657754005,
+     "ci95": [
+      0.024590163934426257,
+      0.12359701582699051
+     ],
+     "n": 178
+    }
+   },
+   "questions_complete": 146,
+   "extraits": 15.0,
+   "caracteres": 20675.932584269663
+  }
+ },
+ "by_level": {
+  "contexte": {
+   "base": {
+    "page": {
+     "value": 1.0,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.9122807017543859,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 18,
+    "extraits": 10.0,
+    "caracteres": 14680.9
+   },
+   "P1a tableaux garantis": {
+    "page": {
+     "value": 1.0,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.9122807017543859,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 18,
+    "extraits": 10.0,
+    "caracteres": 14221.75
+   },
+   "P1c 2 places tableaux": {
+    "page": {
+     "value": 1.0,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.9122807017543859,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 18,
+    "extraits": 10.0,
+    "caracteres": 14164.75
+   },
+   "P1b K = 12": {
+    "page": {
+     "value": 1.0,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.9122807017543859,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 18,
+    "extraits": 12.0,
+    "caracteres": 17614.65
+   },
+   "P1b K = 15": {
+    "page": {
+     "value": 1.0,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.9649122807017544,
+     "gain": {
+      "value": 0.052631578947368474,
+      "ci95": [
+       0.0,
+       0.16363636363636358
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 19,
+    "extraits": 15.0,
+    "caracteres": 21894.2
+   },
+   "P2 profondeur 30": {
+    "page": {
+     "value": 0.9298245614035088,
+     "gain": {
+      "value": -0.07017543859649122,
+      "ci95": [
+       -0.21818181818181814,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.8947368421052632,
+     "gain": {
+      "value": -0.01754385964912275,
+      "ci95": [
+       -0.05454545454545445,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 18,
+    "extraits": 10.0,
+    "caracteres": 14720.0
+   },
+   "P2 profondeur 40": {
+    "page": {
+     "value": 0.8947368421052632,
+     "gain": {
+      "value": -0.10526315789473684,
+      "ci95": [
+       -0.2666666666666667,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.8596491228070176,
+     "gain": {
+      "value": -0.05263157894736836,
+      "ci95": [
+       -0.13793103448275856,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 17,
+    "extraits": 10.0,
+    "caracteres": 14717.8
+   },
+   "P1a + P2 (40)": {
+    "page": {
+     "value": 0.9649122807017544,
+     "gain": {
+      "value": -0.03508771929824561,
+      "ci95": [
+       -0.11538461538461542,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.8771929824561403,
+     "gain": {
+      "value": -0.03508771929824561,
+      "ci95": [
+       -0.11538461538461542,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 17,
+    "extraits": 10.0,
+    "caracteres": 14065.1
+   },
+   "P1c + P2 (40)": {
+    "page": {
+     "value": 0.8947368421052632,
+     "gain": {
+      "value": -0.10526315789473684,
+      "ci95": [
+       -0.2666666666666667,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.8596491228070176,
+     "gain": {
+      "value": -0.05263157894736836,
+      "ci95": [
+       -0.13793103448275856,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 17,
+    "extraits": 10.0,
+    "caracteres": 14194.75
+   },
+   "P1b (15) + P2 (40)": {
+    "page": {
+     "value": 1.0,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.9122807017543859,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 18,
+    "extraits": 15.0,
+    "caracteres": 22060.7
+   }
+  },
+  "factuel": {
+   "base": {
+    "page": {
+     "value": 0.7837837837837838,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6216216216216216,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 14,
+    "extraits": 10.0,
+    "caracteres": 14288.7
+   },
+   "P1a tableaux garantis": {
+    "page": {
+     "value": 0.7297297297297297,
+     "gain": {
+      "value": -0.05405405405405406,
+      "ci95": [
+       -0.15384615384615385,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.5675675675675675,
+     "gain": {
+      "value": -0.05405405405405406,
+      "ci95": [
+       -0.15384615384615385,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 12,
+    "extraits": 10.0,
+    "caracteres": 13875.6
+   },
+   "P1c 2 places tableaux": {
+    "page": {
+     "value": 0.7297297297297297,
+     "gain": {
+      "value": -0.05405405405405406,
+      "ci95": [
+       -0.15384615384615385,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.5675675675675675,
+     "gain": {
+      "value": -0.05405405405405406,
+      "ci95": [
+       -0.15384615384615385,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 12,
+    "extraits": 10.0,
+    "caracteres": 13791.15
+   },
+   "P1b K = 12": {
+    "page": {
+     "value": 0.7837837837837838,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6216216216216216,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 14,
+    "extraits": 12.0,
+    "caracteres": 17254.2
+   },
+   "P1b K = 15": {
+    "page": {
+     "value": 0.7837837837837838,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6216216216216216,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 14,
+    "extraits": 15.0,
+    "caracteres": 21624.3
+   },
+   "P2 profondeur 30": {
+    "page": {
+     "value": 0.8648648648648649,
+     "gain": {
+      "value": 0.08108108108108114,
+      "ci95": [
+       0.0,
+       0.2571428571428571
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.7027027027027027,
+     "gain": {
+      "value": 0.08108108108108114,
+      "ci95": [
+       0.0,
+       0.2571428571428572
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 15,
+    "extraits": 10.0,
+    "caracteres": 14261.05
+   },
+   "P2 profondeur 40": {
+    "page": {
+     "value": 0.8648648648648649,
+     "gain": {
+      "value": 0.08108108108108114,
+      "ci95": [
+       0.0,
+       0.2571428571428571
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.7027027027027027,
+     "gain": {
+      "value": 0.08108108108108114,
+      "ci95": [
+       0.0,
+       0.2571428571428572
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 15,
+    "extraits": 10.0,
+    "caracteres": 14256.35
+   },
+   "P1a + P2 (40)": {
+    "page": {
+     "value": 0.8108108108108109,
+     "gain": {
+      "value": 0.027027027027027084,
+      "ci95": [
+       -0.1333333333333333,
+       0.21875
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6486486486486487,
+     "gain": {
+      "value": 0.027027027027027084,
+      "ci95": [
+       -0.1333333333333333,
+       0.21875
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 13,
+    "extraits": 10.0,
+    "caracteres": 13774.25
+   },
+   "P1c + P2 (40)": {
+    "page": {
+     "value": 0.8108108108108109,
+     "gain": {
+      "value": 0.027027027027027084,
+      "ci95": [
+       -0.1333333333333333,
+       0.21875
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6486486486486487,
+     "gain": {
+      "value": 0.027027027027027084,
+      "ci95": [
+       -0.1333333333333333,
+       0.21875
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 13,
+    "extraits": 10.0,
+    "caracteres": 13741.7
+   },
+   "P1b (15) + P2 (40)": {
+    "page": {
+     "value": 0.8648648648648649,
+     "gain": {
+      "value": 0.08108108108108114,
+      "ci95": [
+       0.0,
+       0.2571428571428571
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.7027027027027027,
+     "gain": {
+      "value": 0.08108108108108114,
+      "ci95": [
+       0.0,
+       0.2571428571428572
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 15,
+    "extraits": 15.0,
+    "caracteres": 21457.2
+   }
+  },
+  "multi-hop": {
+   "base": {
+    "page": {
+     "value": 0.7777777777777778,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6555555555555556,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 10,
+    "extraits": 10.0,
+    "caracteres": 13944.7
+   },
+   "P1a tableaux garantis": {
+    "page": {
+     "value": 0.8444444444444444,
+     "gain": {
+      "value": 0.06666666666666665,
+      "ci95": [
+       0.0,
+       0.16822429906542058
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6333333333333333,
+     "gain": {
+      "value": -0.022222222222222254,
+      "ci95": [
+       -0.08000000000000007,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 9,
+    "extraits": 10.0,
+    "caracteres": 13497.1
+   },
+   "P1c 2 places tableaux": {
+    "page": {
+     "value": 0.8,
+     "gain": {
+      "value": 0.022222222222222254,
+      "ci95": [
+       0.0,
+       0.07228915662650603
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6555555555555556,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 10,
+    "extraits": 10.0,
+    "caracteres": 13366.7
+   },
+   "P1b K = 12": {
+    "page": {
+     "value": 0.7777777777777778,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6555555555555556,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 10,
+    "extraits": 12.0,
+    "caracteres": 16381.4
+   },
+   "P1b K = 15": {
+    "page": {
+     "value": 0.8666666666666667,
+     "gain": {
+      "value": 0.0888888888888889,
+      "ci95": [
+       0.0,
+       0.19130434782608696
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6555555555555556,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 10,
+    "extraits": 15.0,
+    "caracteres": 20262.3
+   },
+   "P2 profondeur 30": {
+    "page": {
+     "value": 0.7666666666666667,
+     "gain": {
+      "value": -0.011111111111111072,
+      "ci95": [
+       -0.038461538461538436,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6,
+     "gain": {
+      "value": -0.05555555555555558,
+      "ci95": [
+       -0.12121212121212122,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 9,
+    "extraits": 10.0,
+    "caracteres": 14094.75
+   },
+   "P2 profondeur 40": {
+    "page": {
+     "value": 0.7666666666666667,
+     "gain": {
+      "value": -0.011111111111111072,
+      "ci95": [
+       -0.040000000000000036,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.5888888888888889,
+     "gain": {
+      "value": -0.06666666666666665,
+      "ci95": [
+       -0.1339308726067747,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 8,
+    "extraits": 10.0,
+    "caracteres": 13957.5
+   },
+   "P1a + P2 (40)": {
+    "page": {
+     "value": 0.8222222222222222,
+     "gain": {
+      "value": 0.0444444444444444,
+      "ci95": [
+       -0.0547945205479452,
+       0.15740740740740733
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.5888888888888889,
+     "gain": {
+      "value": -0.06666666666666665,
+      "ci95": [
+       -0.16417910447761197,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 7,
+    "extraits": 10.0,
+    "caracteres": 13458.35
+   },
+   "P1c + P2 (40)": {
+    "page": {
+     "value": 0.7888888888888889,
+     "gain": {
+      "value": 0.011111111111111072,
+      "ci95": [
+       -0.033342696629213464,
+       0.06451612903225812
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.5888888888888889,
+     "gain": {
+      "value": -0.06666666666666665,
+      "ci95": [
+       -0.16417910447761197,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 7,
+    "extraits": 10.0,
+    "caracteres": 13471.3
+   },
+   "P1b (15) + P2 (40)": {
+    "page": {
+     "value": 0.8,
+     "gain": {
+      "value": 0.022222222222222254,
+      "ci95": [
+       0.0,
+       0.08081490581490568
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.6777777777777778,
+     "gain": {
+      "value": 0.022222222222222254,
+      "ci95": [
+       0.0,
+       0.08081490581490579
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 11,
+    "extraits": 15.0,
+    "caracteres": 20694.2
+   }
+  },
+  "non classées": {
+   "base": {
+    "page": {
+     "value": 0.923728813559322,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.9067796610169492,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 92,
+    "extraits": 10.0,
+    "caracteres": 13980.408163265307
+   },
+   "P1a tableaux garantis": {
+    "page": {
+     "value": 0.923728813559322,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.8983050847457628,
+     "gain": {
+      "value": -0.008474576271186418,
+      "ci95": [
+       -0.027027027027027084,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 91,
+    "extraits": 10.0,
+    "caracteres": 13603.622448979591
+   },
+   "P1c 2 places tableaux": {
+    "page": {
+     "value": 0.923728813559322,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.8983050847457628,
+     "gain": {
+      "value": -0.008474576271186418,
+      "ci95": [
+       -0.027027027027027084,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 91,
+    "extraits": 10.0,
+    "caracteres": 13518.938775510203
+   },
+   "P1b K = 12": {
+    "page": {
+     "value": 0.923728813559322,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.9067796610169492,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 92,
+    "extraits": 12.0,
+    "caracteres": 16724.11224489796
+   },
+   "P1b K = 15": {
+    "page": {
+     "value": 0.923728813559322,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.9067796610169492,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 92,
+    "extraits": 15.0,
+    "caracteres": 20844.744897959183
+   },
+   "P2 profondeur 30": {
+    "page": {
+     "value": 0.9661016949152542,
+     "gain": {
+      "value": 0.0423728813559322,
+      "ci95": [
+       0.0,
+       0.11864406779661019
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.9661016949152542,
+     "gain": {
+      "value": 0.05932203389830504,
+      "ci95": [
+       0.0,
+       0.13955890832212153
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 95,
+    "extraits": 10.0,
+    "caracteres": 13951.938775510203
+   },
+   "P2 profondeur 40": {
+    "page": {
+     "value": 0.9745762711864406,
+     "gain": {
+      "value": 0.05084745762711862,
+      "ci95": [
+       0.0,
+       0.12903225806451613
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.9745762711864406,
+     "gain": {
+      "value": 0.06779661016949146,
+      "ci95": [
+       0.008403361344537785,
+       0.14876033057851246
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 96,
+    "extraits": 10.0,
+    "caracteres": 13963.530612244898
+   },
+   "P1a + P2 (40)": {
+    "page": {
+     "value": 0.9745762711864406,
+     "gain": {
+      "value": 0.05084745762711862,
+      "ci95": [
+       0.0,
+       0.12903225806451613
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.9661016949152542,
+     "gain": {
+      "value": 0.05932203389830504,
+      "ci95": [
+       -0.008001612903225812,
+       0.14173375249735579
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 95,
+    "extraits": 10.0,
+    "caracteres": 13526.969387755102
+   },
+   "P1c + P2 (40)": {
+    "page": {
+     "value": 0.9661016949152542,
+     "gain": {
+      "value": 0.0423728813559322,
+      "ci95": [
+       -0.009745370370370219,
+       0.12096774193548387
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.9576271186440678,
+     "gain": {
+      "value": 0.05084745762711862,
+      "ci95": [
+       -0.01754385964912275,
+       0.13385826771653542
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 94,
+    "extraits": 10.0,
+    "caracteres": 13534.173469387755
+   },
+   "P1b (15) + P2 (40)": {
+    "page": {
+     "value": 0.9745762711864406,
+     "gain": {
+      "value": 0.05084745762711862,
+      "ci95": [
+       0.0,
+       0.12903225806451613
+      ],
+      "n": 98
+     }
+    },
+    "passage": {
+     "value": 0.9745762711864406,
+     "gain": {
+      "value": 0.06779661016949146,
+      "ci95": [
+       0.008403361344537785,
+       0.14876033057851246
+      ],
+      "n": 98
+     }
+    },
+    "questions_complete": 96,
+    "extraits": 15.0,
+    "caracteres": 20820.102040816328
+   }
+  },
+  "tableau": {
+   "base": {
+    "page": {
+     "value": 0.6527777777777778,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.16666666666666666,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 4,
+    "extraits": 10.0,
+    "caracteres": 12051.75
+   },
+   "P1a tableaux garantis": {
+    "page": {
+     "value": 0.6805555555555556,
+     "gain": {
+      "value": 0.02777777777777779,
+      "ci95": [
+       -0.04054054054054046,
+       0.13636363636363635
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.3194444444444444,
+     "gain": {
+      "value": 0.15277777777777776,
+      "ci95": [
+       0.0,
+       0.3125
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 5,
+    "extraits": 10.0,
+    "caracteres": 11764.3
+   },
+   "P1c 2 places tableaux": {
+    "page": {
+     "value": 0.6527777777777778,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.2916666666666667,
+     "gain": {
+      "value": 0.12500000000000003,
+      "ci95": [
+       0.0,
+       0.27999999999999997
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 5,
+    "extraits": 10.0,
+    "caracteres": 11710.6
+   },
+   "P1b K = 12": {
+    "page": {
+     "value": 0.6527777777777778,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.3611111111111111,
+     "gain": {
+      "value": 0.19444444444444445,
+      "ci95": [
+       0.0,
+       0.37180232558139525
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 6,
+    "extraits": 12.0,
+    "caracteres": 14325.65
+   },
+   "P1b K = 15": {
+    "page": {
+     "value": 0.6527777777777778,
+     "gain": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.4027777777777778,
+     "gain": {
+      "value": 0.23611111111111113,
+      "ci95": [
+       0.037037037037037035,
+       0.4109589041095891
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 7,
+    "extraits": 15.0,
+    "caracteres": 18107.75
+   },
+   "P2 profondeur 30": {
+    "page": {
+     "value": 0.5972222222222222,
+     "gain": {
+      "value": -0.05555555555555558,
+      "ci95": [
+       -0.23335937500000004,
+       0.10344827586206895
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.19444444444444445,
+     "gain": {
+      "value": 0.02777777777777779,
+      "ci95": [
+       -0.03947368421052633,
+       0.13559322033898308
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 4,
+    "extraits": 10.0,
+    "caracteres": 12041.1
+   },
+   "P2 profondeur 40": {
+    "page": {
+     "value": 0.5972222222222222,
+     "gain": {
+      "value": -0.05555555555555558,
+      "ci95": [
+       -0.23335937500000004,
+       0.10344827586206895
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.20833333333333334,
+     "gain": {
+      "value": 0.041666666666666685,
+      "ci95": [
+       0.0,
+       0.14754098360655737
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 5,
+    "extraits": 10.0,
+    "caracteres": 11869.8
+   },
+   "P1a + P2 (40)": {
+    "page": {
+     "value": 0.5972222222222222,
+     "gain": {
+      "value": -0.05555555555555558,
+      "ci95": [
+       -0.273972602739726,
+       0.15492957746478875
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.25,
+     "gain": {
+      "value": 0.08333333333333334,
+      "ci95": [
+       -0.015151515151515166,
+       0.22729266347687374
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 6,
+    "extraits": 10.0,
+    "caracteres": 11591.2
+   },
+   "P1c + P2 (40)": {
+    "page": {
+     "value": 0.6111111111111112,
+     "gain": {
+      "value": -0.04166666666666663,
+      "ci95": [
+       -0.21311475409836067,
+       0.11250440140845062
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.20833333333333334,
+     "gain": {
+      "value": 0.041666666666666685,
+      "ci95": [
+       0.0,
+       0.14754098360655737
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 5,
+    "extraits": 10.0,
+    "caracteres": 11575.55
+   },
+   "P1b (15) + P2 (40)": {
+    "page": {
+     "value": 0.6944444444444444,
+     "gain": {
+      "value": 0.04166666666666663,
+      "ci95": [
+       0.0,
+       0.14754098360655743
+      ],
+      "n": 20
+     }
+    },
+    "passage": {
+     "value": 0.3472222222222222,
+     "gain": {
+      "value": 0.18055555555555555,
+      "ci95": [
+       0.0,
+       0.352112676056338
+      ],
+      "n": 20
+     }
+    },
+    "questions_complete": 6,
+    "extraits": 15.0,
+    "caracteres": 17785.2
+   }
+  }
+ },
+ "lost_facts": {
+  "bnp-02#1": "retrieval",
+  "u-tte-06#1": "retrieval",
+  "u-tte-06#2": "retrieval",
+  "u-tte-06#3": "retrieval",
+  "u-lvmh-12#3": "reranking",
+  "u-lvmh-12#5": "reranking",
+  "u-saf-07#2": "reranking",
+  "u-saf-07#3": "reranking",
+  "u-saf-07#4": "reranking",
+  "u-saf-20#1": "reranking",
+  "u-saf-20#2": "reranking",
+  "u-saf-20#4": "retrieval",
+  "u-saf-20#5": "retrieval",
+  "u-sch-15#1": "reranking",
+  "u-sch-15#2": "reranking",
+  "u-sch-15#3": "reranking",
+  "u-bnp-17#1": "reranking",
+  "u-bnp-17#3": "retrieval",
+  "u-lvmh-20#7": "retrieval",
+  "u-lvmh-20#13": "reranking",
+  "u-lvmh-20#14": "reranking",
+  "u-lvmh-20#15": "reranking",
+  "u-saf-06#3": "retrieval",
+  "u-saf-06#4": "retrieval",
+  "u-saf-06#11": "reranking",
+  "u-saf-06#12": "retrieval",
+  "u-tte-18#2": "retrieval",
+  "u-lvmh-09#1": "reranking",
+  "u-sch-20#2": "retrieval",
+  "u-sch-20#5": "retrieval",
+  "u-lvmh-01#3": "retrieval",
+  "u-lvmh-01#4": "reranking"
+ },
+ "recovered": {
+  "base": {
+   "bnp-02#1": false,
+   "u-tte-06#1": false,
+   "u-tte-06#2": false,
+   "u-tte-06#3": false,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": false,
+   "u-saf-07#3": false,
+   "u-saf-07#4": false,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": false,
+   "u-sch-15#2": true,
+   "u-sch-15#3": false,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": false,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": false,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  },
+  "P1a tableaux garantis": {
+   "bnp-02#1": false,
+   "u-tte-06#1": false,
+   "u-tte-06#2": false,
+   "u-tte-06#3": false,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": false,
+   "u-saf-07#3": false,
+   "u-saf-07#4": false,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": false,
+   "u-sch-15#2": true,
+   "u-sch-15#3": false,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": true,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": false,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  },
+  "P1c 2 places tableaux": {
+   "bnp-02#1": false,
+   "u-tte-06#1": false,
+   "u-tte-06#2": false,
+   "u-tte-06#3": false,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": false,
+   "u-saf-07#3": false,
+   "u-saf-07#4": false,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": true,
+   "u-sch-15#2": true,
+   "u-sch-15#3": true,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": true,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": false,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  },
+  "P1b K = 12": {
+   "bnp-02#1": false,
+   "u-tte-06#1": false,
+   "u-tte-06#2": false,
+   "u-tte-06#3": false,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": false,
+   "u-saf-07#3": false,
+   "u-saf-07#4": false,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": true,
+   "u-sch-15#2": true,
+   "u-sch-15#3": true,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": true,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": false,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  },
+  "P1b K = 15": {
+   "bnp-02#1": false,
+   "u-tte-06#1": false,
+   "u-tte-06#2": false,
+   "u-tte-06#3": false,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": true,
+   "u-saf-07#3": true,
+   "u-saf-07#4": true,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": true,
+   "u-sch-15#2": true,
+   "u-sch-15#3": true,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": true,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": false,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  },
+  "P2 profondeur 30": {
+   "bnp-02#1": false,
+   "u-tte-06#1": true,
+   "u-tte-06#2": true,
+   "u-tte-06#3": true,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": false,
+   "u-saf-07#3": false,
+   "u-saf-07#4": false,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": false,
+   "u-sch-15#2": true,
+   "u-sch-15#3": false,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": false,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": false,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  },
+  "P2 profondeur 40": {
+   "bnp-02#1": true,
+   "u-tte-06#1": true,
+   "u-tte-06#2": true,
+   "u-tte-06#3": true,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": false,
+   "u-saf-07#3": false,
+   "u-saf-07#4": false,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": false,
+   "u-sch-15#2": true,
+   "u-sch-15#3": false,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": false,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": false,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  },
+  "P1a + P2 (40)": {
+   "bnp-02#1": true,
+   "u-tte-06#1": true,
+   "u-tte-06#2": true,
+   "u-tte-06#3": true,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": false,
+   "u-saf-07#3": false,
+   "u-saf-07#4": false,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": false,
+   "u-sch-15#2": true,
+   "u-sch-15#3": false,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": false,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": false,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  },
+  "P1c + P2 (40)": {
+   "bnp-02#1": true,
+   "u-tte-06#1": true,
+   "u-tte-06#2": true,
+   "u-tte-06#3": true,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": false,
+   "u-saf-07#3": false,
+   "u-saf-07#4": false,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": false,
+   "u-sch-15#2": true,
+   "u-sch-15#3": false,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": false,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": false,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  },
+  "P1b (15) + P2 (40)": {
+   "bnp-02#1": true,
+   "u-tte-06#1": true,
+   "u-tte-06#2": true,
+   "u-tte-06#3": true,
+   "u-lvmh-12#3": true,
+   "u-lvmh-12#5": true,
+   "u-saf-07#2": false,
+   "u-saf-07#3": false,
+   "u-saf-07#4": false,
+   "u-saf-20#1": false,
+   "u-saf-20#2": false,
+   "u-saf-20#4": false,
+   "u-saf-20#5": false,
+   "u-sch-15#1": false,
+   "u-sch-15#2": true,
+   "u-sch-15#3": false,
+   "u-bnp-17#1": false,
+   "u-bnp-17#3": false,
+   "u-lvmh-20#7": false,
+   "u-lvmh-20#13": true,
+   "u-lvmh-20#14": true,
+   "u-lvmh-20#15": true,
+   "u-saf-06#3": false,
+   "u-saf-06#4": false,
+   "u-saf-06#11": true,
+   "u-saf-06#12": false,
+   "u-tte-18#2": false,
+   "u-lvmh-09#1": true,
+   "u-sch-20#2": false,
+   "u-sch-20#5": false,
+   "u-lvmh-01#3": false,
+   "u-lvmh-01#4": false
+  }
+ },
+ "rerank_latency_ms": {
+  "questions": 19,
+  "20": {
+   "p50": 2752.442416996928,
+   "p95": 3414.1484253137605
+  },
+  "40": {
+   "p50": 5397.681875008857,
+   "p95": 6631.887753796764
+  }
+ }
+}

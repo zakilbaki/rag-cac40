@@ -54,6 +54,12 @@ REVIEW = {
     "u-lvmh-15#1": ("abstention", "le modèle répond juste (statut answer, 2 affirmations vérifiées sur LVMH) ; le graphe "
                     "impose une clarification : question sans société, contexte à 4 sociétés"),
     "u-lvmh-15#3": ("abstention", "idem u-lvmh-15#1"),
+    # rejeu du 1er passage (eval/retrieval_proposals.py) : le contexte final de v5 n'est pas celui du 1er passage
+    "u-lvmh-20#10": ("génération : omission", "le chunk LVMH-2025-00021 (p. 12-13, parts de marché Hennessy) est "
+                     "transmis au 1er passage, omis par la réponse (15 faits), puis écarté par la fusion du 2e passage ; "
+                     "l'Oracle l'omet aussi"),
+    "u-lvmh-20#11": ("génération : omission", "idem u-lvmh-20#10"),
+    "u-lvmh-20#12": ("génération : omission", "idem u-lvmh-20#10"),
 }
 log = logging.getLogger("oracle_causes")
 

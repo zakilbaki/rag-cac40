@@ -20,7 +20,7 @@
 | Générateur | Correct. Même modèle, même prompt v2, même contrôle numérique v2 que le 1er passage de v5 (`src.rag`, `RAG_ADAPTIVE=false` imposé). |
 | Contexte | **Incomplet pour 3 des 27 échecs v5** (u-tte-18, u-sch-20, u-lvmh-20). Le contexte rassemble les chunks des pages de preuve, triés par le reranker, et n'en garde que 10. Sur une page riche (11 à 34 chunks), le passage qui porte la valeur est classé au-delà du 10e et disparaît. |
 | Contrôle du contexte | Correct pour les faits chiffrés (valeur cherchée dans le texte). Les faits textuels ne sont contrôlés que par le juge. |
-| Attribution (`attribute`) | **Biaisée vers la génération.** Elle accuse le générateur dès que le juge dit « fait présent dans le contexte ». Or le juge surestime cette présence : dans bnp-02, u-tte-06 et u-saf-20, le passage de preuve n'avait pas été transmis. Le rapport v5 attribue ainsi 18 échecs sur 27 à la génération. Sur les 20 cas analysés ici, 6 seulement relèvent du générateur. |
+| Attribution (`attribute`) | **Biaisée vers la génération.** Elle accuse le générateur dès que le juge dit « fait présent dans le contexte ». Or le juge surestime cette présence : dans bnp-02, u-tte-06 et u-saf-20, le passage de preuve n'avait pas été transmis. Le rapport v5 attribue ainsi 18 échecs sur 27 à la génération. Sur les 20 cas analysés ici, 7 seulement relèvent du générateur. |
 | Taxonomie | Deux familles seulement, retrieval et génération. Ni reranking, ni extraction, ni calcul, ni abstention. |
 | Fraîcheur | Pas relancé depuis la baseline v3, dont le prompt était différent. |
 
@@ -65,10 +65,11 @@ Une valeur de moins de 3 chiffres (« 5 », « 19 ») exige aussi l'accord du ju
 
 **Lecture de l'Oracle.** Pour une cause liée au contexte, elle est confirmée si l'Oracle obtient le fait.
 
-**Relecture.** Les chunks et les réponses de v5 et de l'Oracle ont été relus pour les 20 cas. Le diagnostic automatique a été corrigé pour 9 faits (`REVIEW` dans le script, raison écrite pour chacun) :
-- 7 faits relèvent en réalité de l'extraction des tableaux. La valeur est présente dans le chunk, mais la structure du tableau est perdue, ce que le contrôle automatique ne peut pas voir.
+**Relecture.** Les chunks et les réponses de v5 et de l'Oracle ont été relus pour les 20 cas. Le diagnostic automatique a été corrigé pour 12 faits (`REVIEW` dans le script, raison écrite pour chacun) :
+- 6 faits relèvent en réalité de l'extraction des tableaux. La valeur est présente dans le chunk, mais la structure du tableau est perdue, ce que le contrôle automatique ne peut pas voir.
 - 1 fait relève de l'annotation.
 - 2 faits de u-lvmh-15 relèvent d'une abstention imposée par le graphe. La cause automatique était déjà « abstention » : la correction n'ajoute que l'explication.
+- 3 faits de u-lvmh-20 relèvent d'une omission du générateur, pas du reranking. Le rejeu du 1er passage (section 8) montre que le passage Hennessy (p. 12-13) était transmis au 1er passage. La réponse l'a omis, puis la fusion du 2e passage l'a écarté du contexte final, le seul que voit le diagnostic automatique.
 
 ## 3. Gains de l'Oracle
 
@@ -93,32 +94,31 @@ Une valeur de moins de 3 chiffres (« 5 », « 19 ») exige aussi l'accord du ju
 
 | Cause retenue | Faits | Chiffrés | Valeur fausse | Corrigés par l'Oracle |
 |---|---|---|---|---|
-| Reranking : passage parmi les 20 candidats, écarté des 10 transmis | 20 | 15 | 0 | 15 |
+| Reranking : passage parmi les 20 candidats, écarté des 10 transmis | 17 | 12 | 0 | 15 |
 | Retrieval : passage hors des 20 candidats | 15 | 15 | 1 | 13 |
 | Extraction des tableaux : structure perdue | 6 | 2 | 2 | 2 |
 | Extraction du texte : valeur coupée dans le PDF | 1 | 1 | 0 | 0 |
 | Abstention à tort, fait dans le contexte | 8 | 5 | 0 | 6 |
-| Génération : omission, fait dans le contexte | 2 | 0 | 0 | 1 |
+| Génération : omission, fait dans le contexte | 5 | 3 | 0 | 1 |
 | Génération : valeur erronée, fait dans le contexte | 0 | | | |
 | Calcul | 0 | | | |
 | Annotation à revoir | 1 | 1 | 1 | — |
 
-- **Le contexte domine : 42 faits sur 53 (79 %)** se perdent avant le générateur (retrieval, reranking, extraction).
-- **Ce sont surtout des tableaux.** Pour 33 des 35 faits de retrieval et de reranking, le passage de preuve est un chunk avec tableau : états financiers, tableaux par division, séries pluriannuelles.
+- **Le contexte domine : 39 faits sur 53 (74 %)** se perdent avant le générateur (retrieval, reranking, extraction).
+- **Ce sont surtout des tableaux.** Pour 30 des 32 faits de retrieval et de reranking, le passage de preuve est un chunk avec tableau : états financiers, tableaux par division, séries pluriannuelles.
 - **Retrieval :** 12 des 15 passages manquants sont dans les listes BM25 et kNN, mais classés au-delà des 20 candidats reclassés. 3 sont absents des 100 + 100 candidats : u-bnp-17#3 (comptes sociaux, p. 657), u-tte-18#2 et u-lvmh-01#3.
-- **Confirmation par l'Oracle :** 28 des 35 causes de retrieval et de reranking sont confirmées. Les 7 autres :
-  - 3 faits de u-lvmh-20 : l'Oracle omet aussi les parts de marché Hennessy, sur une réponse à 15 faits ;
-  - 4 faits de u-saf-20 : l'Oracle s'abstient aussi.
+- **Confirmation par l'Oracle :** 28 des 32 causes de retrieval et de reranking sont confirmées.
+  - ce sont les 4 faits de u-saf-20 : l'Oracle s'abstient aussi.
 
 ### Par question (cause dominante, 20 cas)
 
 | Cause | Questions |
 |---|---|
 | Retrieval | 7 : bnp-02, u-tte-06, u-bnp-17, u-saf-06, u-tte-18, u-sch-20, u-lvmh-01 |
-| Reranking | 4 : u-saf-07, u-sch-15, u-lvmh-20, u-lvmh-09 |
+| Reranking | 3 : u-saf-07, u-sch-15, u-lvmh-09 |
 | Abstention | 4 : u-lvmh-12, u-lvmh-13, u-lvmh-15, u-saf-20 |
 | Extraction des tableaux | 2 : u-saf-09, u-sch-17 |
-| Génération (omission) | 2 : u-saf-15, u-tte-16 |
+| Génération (omission) | 3 : u-saf-15, u-tte-16, u-lvmh-20 |
 | Annotation à revoir | 1 : tte-09 |
 
 ### Erreurs numériques
@@ -148,7 +148,7 @@ v5 donne 4 valeurs fausses sur des faits requis, plus 1 affirmation chiffrée fa
 ### Omissions de faits
 
 49 des 53 faits manqués sont des omissions. Leur cause est presque toujours en amont.
-- **Le passage n'est pas transmis (35 faits)**, le cas typique des réponses `partial`. Exemples :
+- **Le passage n'est pas transmis (32 faits)**, le cas typique des réponses `partial`. Exemples :
   - u-bnp-17 : le résultat consolidé total et les comptes sociaux sont absents, seul le résultat part du Groupe est transmis ;
   - u-saf-06 : 4 valeurs sur 12 d'un tableau par division ;
   - u-lvmh-09 : part de marché Hennessy.
@@ -161,13 +161,13 @@ v5 donne 4 valeurs fausses sur des faits requis, plus 1 affirmation chiffrée fa
 - **Omission pure du générateur (2 faits textuels).**
   - u-saf-15#2 : la consultation des parties prenantes est omise, y compris avec l'Oracle.
   - u-tte-16#3 : l'explicitation du périmètre manque ; l'Oracle la donne.
-- **Réponses très longues.** Avec l'Oracle, u-lvmh-20 (15 faits) omet encore 6 valeurs présentes dans le contexte.
+- **Réponses très longues (u-lvmh-20, 15 faits).** Les parts de marché Hennessy sont omises par v5 au 1er passage alors que le passage est transmis. Avec l'Oracle, la réponse omet encore 6 valeurs présentes dans le contexte.
 
 ## 5. Améliorations proposées (non implémentées)
 
 Elles sont classées par nombre de faits concernés. Chacune se mesure d'abord **sans LLM** quand c'est possible (rappel de pages au rejeu, comme `candidate_pool`), puis sur le jeu de développement.
 
-1. **Reranking des tableaux (20 faits, 4 questions).**
+1. **Reranking des tableaux (17 faits, 3 questions).**
    - **Constat.** Les passages corrects sont parmi les 20 candidats, mais le reranker les classe sous le 10e.
    - **Pistes :**
      - réserver dans les 10 extraits transmis une place aux 2 candidats de `cac40_tables`, aujourd'hui garantis seulement dans les candidats ;
@@ -205,7 +205,7 @@ Elles sont classées par nombre de faits concernés. Chacune se mesure d'abord *
    - **Constat.** Les cas sont trop rares pour justifier un changement de prompt.
    - **Piste.** À revoir si les points 1 à 5 font remonter d'autres omissions.
 
-Ordre recommandé : 1 et 2 (rejeu sans LLM, quasi gratuits), puis 4, puis 5. Les points 3 et 5 modifient le graphe : ils relèvent d'une version v6, comparée à v5.
+Ordre recommandé : 1 et 2 (rejeu sans LLM, quasi gratuits, mesurés en section 8), puis 4, puis 5. Les points 3 et 5 modifient le graphe : ils relèvent d'une version v6, comparée à v5.
 
 ## 6. Limites
 
@@ -214,10 +214,70 @@ Ordre recommandé : 1 et 2 (rejeu sans LLM, quasi gratuits), puis 4, puis 5. Les
 - **Rejeu approximatif.** Les candidats du 2e passage v5 sont rejoués avec la détection de société de `src.companies`. Pour une valeur courte (moins de 3 chiffres), la présence dans un chunk reste approximative.
 - **Juge et relecture.**
   - Le juge v3 est indicatif : sa relecture humaine reste à faire.
-  - La relecture des 20 cas n'a été faite qu'une fois, sans relecture croisée. Les 9 corrections sont listées avec leur raison dans `REVIEW` et dans `report.md`.
+  - La relecture des 20 cas n'a été faite qu'une fois, sans relecture croisée. Les 12 corrections sont listées avec leur raison dans `REVIEW` et dans `report.md`.
 
-## 7. Reproduire
+## 8. Mesure des propositions 1 et 2, sans LLM
+
+Script : `eval/retrieval_proposals.py`. Tests : `tests/test_retrieval_proposals.py`. Sorties :
+`results/retrieval_proposals/` (`report.md`, `metrics.json`, `selections.jsonl`, scores du reranker en cache).
+
+**Méthode.**
+- **Rejeu du 1er passage de `src.search.retrieve`**, celui de v4 et de v5, sur les 178 questions avec réponse (374 faits requis). Aucun appel LLM.
+- **Variantes simulées** à partir des mêmes listes BM25, kNN et RRF et des mêmes scores du reranker. Le code de production n'est pas modifié.
+- **Validation :** la variante de base reproduit `retrieve` à l'identique, dans le même ordre, sur 30 questions tirées au sort.
+- **Mesure principale :** le passage vérifié est-il transmis ? Pour un fait chiffré, c'est le chunk de la page de preuve qui contient la valeur, comme pour l'Oracle. Pour un fait textuel, c'est un chunk de sa page de preuve.
+- **Statistiques :** écarts appariés à la base, bootstrap de 10 000 tirages (graine 0).
+
+| Variante (candidats reclassés, extraits transmis) | Passage vérifié transmis | Écart [IC 95 %] | Questions « tableau » (n = 20) | Contexte transmis (caractères) | Reranker (médiane) |
+|---|---|---|---|---|---|
+| Base (20, 10) | 67,6 % | — | 17 % | 13 900 | 2,8 s |
+| P1a : candidats `cac40_tables` garantis (20, 10) | 69,3 % | +1,6 pt [−1,9 ; +6,2] | 32 % | −3 % | 2,8 s |
+| P1c : 2 places pour les chunks avec tableau (20, 10) | 69,3 % | +1,6 pt [−1,4 ; +5,9] | 29 % | −3 % | 2,8 s |
+| P1b : K = 12 (20, 12) | 71,4 % | +3,7 pts [+0,0 ; +8,7] | 36 % | +19 % | 2,8 s |
+| **P1b : K = 15 (20, 15)** | **73,0 %** | **+5,3 pts [+0,9 ; +10,6]** | **40 %** | +49 % | 2,8 s |
+| P2 : profondeur 30 (30, 10) | 69,3 % | +1,6 pt [−2,1 ; +5,8] | 19 % | 0 % | — |
+| P2 : profondeur 40 (40, 10) | 69,0 % | +1,3 pt [−2,5 ; +5,6] | 21 % | 0 % | 5,4 s |
+| P1b + P2 (40, 15) | 74,6 % | +7,0 pts [+2,5 ; +12,4] | 35 % | +49 % | 5,4 s |
+
+Les variantes P1a + P2 et P1c + P2 (+1,6 et +0,3 pt) figurent dans `report.md`. Latence du reranker : MPS, 19 questions, après chauffe ; P95 : 3,4 s à 20 candidats, 6,6 s à 40.
+
+**Faits perdus dans l'analyse causale (32).** Nombre de faits dont le passage vérifié est transmis au 1er passage :
+
+| | Base | P1a | P1c | K = 12 | K = 15 | Profondeur 40 | K = 15 + profondeur 40 |
+|---|---|---|---|---|---|---|---|
+| Perdus par le reranking (17) | 6 | 7 | 9 | 9 | 12 | 6 | 8 |
+| Perdus par le retrieval (15) | 0 | 0 | 0 | 0 | 0 | 4 | 4 |
+
+La base en transmet déjà 6. Ce sont des faits textuels, que l'analyse jugeait absents d'après le juge alors qu'un chunk de leur page est transmis. La mesure par page est plus large que celle du juge.
+
+**Lecture.**
+- **Seul gain significatif : transmettre plus d'extraits (P1b).**
+  - K = 15 récupère 12 des 17 faits perdus par le reranking.
+  - Il fait passer les questions « tableau » de 17 % à 40 % de passages transmis.
+  - Il ne coûte aucune latence de reranking, mais 49 % de contexte en plus : environ 6 800 caractères, soit près de 1 700 tokens d'entrée à 4 caractères par token (estimation).
+  - K = 12 fait les deux tiers du chemin pour 19 % de contexte en plus.
+- **Places réservées (P1a, P1c) : gratuites, mais non significatives.**
+  - Elles aident les questions « tableau » (+12 à +15 pts).
+  - Elles déplacent des passages utiles ailleurs : questions factuelles 62 % → 57 %.
+- **Profondeur du reranking (P2) : déconseillée seule.**
+  - Elle retrouve 4 des 15 faits perdus par le retrieval, et aide les questions factuelles (+8 pts).
+  - Elle dégrade les questions « contexte » et « multi-hop » (−5 et −7 pts), car plus de candidats signifie plus de concurrents pour les 10 places.
+  - Elle double la latence du reranker (2,8 s → 5,4 s de médiane).
+- **Combinaison K = 15 + profondeur 40 :** +1,7 pt seulement de plus que K = 15 seul, pour une latence doublée.
+
+**Recommandation.**
+1. Évaluer K = 12 et K = 15 avec le générateur sur le jeu de développement, puisque le rappel ne dit pas si le modèle exploite les extraits supplémentaires. Mesures : completeness, correctness, abstentions, tokens. Chaque variante coûte environ 200 générations et 180 jugements Gemini : à planifier sur une journée de quota.
+2. Une variante intermédiaire se mesure sans LLM avec les scores en cache : 10 extraits, plus 5 seulement si leur score au reranker dépasse un seuil.
+3. Écarter la profondeur 40 seule.
+
+**Limites.**
+- La mesure porte sur le 1er passage : le 2e passage de v5 peut retrouver certains passages.
+- Pour un fait textuel, le passage vérifié est une approximation par page.
+- Les questions « tableau » sont seulement 20 : leur écart reste indicatif.
+
+## 9. Reproduire
 
 ```bash
 RAG_ADAPTIVE=false PYTHONPATH=. python -m eval.oracle_causes   # 0 appel : générations et jugements en cache
+PYTHONPATH=. python -m eval.retrieval_proposals                 # 0 appel LLM : scores du reranker en cache
 ```
