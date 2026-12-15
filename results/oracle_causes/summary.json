@@ -1,0 +1,3419 @@
+{
+ "cases": [
+  "bnp-02",
+  "tte-09",
+  "u-saf-09",
+  "u-tte-06",
+  "u-lvmh-12",
+  "u-lvmh-13",
+  "u-lvmh-15",
+  "u-saf-07",
+  "u-saf-20",
+  "u-sch-15",
+  "u-bnp-17",
+  "u-lvmh-20",
+  "u-saf-06",
+  "u-sch-17",
+  "u-tte-18",
+  "u-lvmh-09",
+  "u-saf-15",
+  "u-sch-20",
+  "u-tte-16",
+  "u-lvmh-01"
+ ],
+ "witnesses": [
+  "u-bnp-14",
+  "lvmh-13",
+  "saf-14",
+  "sch-02",
+  "tte-10"
+ ],
+ "questions": [
+  {
+   "id": "bnp-02",
+   "company": "BNP Paribas",
+   "level": null,
+   "status_v5": "answer",
+   "status_oracle": "answer",
+   "cause": "retrieval",
+   "v5": {
+    "req_correct": 0,
+    "n_required": 1,
+    "incorrect": 1,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 1,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "BNP_Paribas-2025-00041",
+    "BNP_Paribas-2025-00042",
+    "BNP_Paribas-2025-00045",
+    "BNP_Paribas-2025-00044",
+    "BNP_Paribas-2025-00043"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "tte-09",
+   "company": "TotalEnergies",
+   "level": null,
+   "status_v5": "answer",
+   "status_oracle": "partial",
+   "cause": "annotation à revoir",
+   "v5": {
+    "req_correct": 0,
+    "n_required": 1,
+    "incorrect": 1,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 0,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "TotalEnergies-2025-02259",
+    "TotalEnergies-2025-02258",
+    "TotalEnergies-2025-02261",
+    "TotalEnergies-2025-02263",
+    "TotalEnergies-2025-02262",
+    "TotalEnergies-2025-02264",
+    "TotalEnergies-2025-02260",
+    "TotalEnergies-2025-02257"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": false
+   }
+  },
+  {
+   "id": "u-saf-09",
+   "company": "Safran",
+   "level": "tableau",
+   "status_v5": "answer",
+   "status_oracle": "answer",
+   "cause": "extraction des tableaux",
+   "v5": {
+    "req_correct": 2,
+    "n_required": 4,
+    "incorrect": 2,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 4,
+    "n_required": 4,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Safran-2025-01868",
+    "Safran-2025-01869",
+    "Safran-2025-01867",
+    "Safran-2025-01870",
+    "Safran-2025-01871"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-tte-06",
+   "company": "TotalEnergies",
+   "level": "tableau",
+   "status_v5": "partial",
+   "status_oracle": "answer",
+   "cause": "retrieval",
+   "v5": {
+    "req_correct": 0,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 1
+   },
+   "oracle": {
+    "req_correct": 3,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "TotalEnergies-2025-02314",
+    "TotalEnergies-2025-02312",
+    "TotalEnergies-2025-02313"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-lvmh-12",
+   "company": "LVMH",
+   "level": "contexte",
+   "status_v5": "abstain",
+   "status_oracle": "answer",
+   "cause": "abstention",
+   "v5": {
+    "req_correct": 0,
+    "n_required": 4,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 4,
+    "n_required": 4,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "LVMH-2025-00007",
+    "LVMH-2025-00006",
+    "LVMH-2025-01299",
+    "LVMH-2025-00219",
+    "LVMH-2025-01296",
+    "LVMH-2025-00005",
+    "LVMH-2025-00216",
+    "LVMH-2025-00008",
+    "LVMH-2025-01298",
+    "LVMH-2025-01297"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-lvmh-13",
+   "company": "LVMH",
+   "level": "contexte",
+   "status_v5": "clarify",
+   "status_oracle": "answer",
+   "cause": "abstention",
+   "v5": {
+    "req_correct": 0,
+    "n_required": 2,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 2,
+    "n_required": 2,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "LVMH-2025-00219",
+    "LVMH-2025-00218",
+    "LVMH-2025-00217",
+    "LVMH-2025-00216",
+    "LVMH-2025-00007",
+    "LVMH-2025-00005",
+    "LVMH-2025-00008",
+    "LVMH-2025-00006",
+    "LVMH-2025-00220"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-lvmh-15",
+   "company": "LVMH",
+   "level": "contexte",
+   "status_v5": "clarify",
+   "status_oracle": "partial",
+   "cause": "abstention",
+   "v5": {
+    "req_correct": 0,
+    "n_required": 2,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 2,
+    "n_required": 2,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "LVMH-2025-01444",
+    "LVMH-2025-01446",
+    "LVMH-2025-01445",
+    "LVMH-2025-01442",
+    "LVMH-2025-01443",
+    "LVMH-2025-01447"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-saf-07",
+   "company": "Safran",
+   "level": "tableau",
+   "status_v5": "abstain",
+   "status_oracle": "answer",
+   "cause": "reranking",
+   "v5": {
+    "req_correct": 0,
+    "n_required": 4,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 3,
+    "n_required": 4,
+    "incorrect": 1,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Safran-2025-00245",
+    "Safran-2025-00240",
+    "Safran-2025-00243",
+    "Safran-2025-00241",
+    "Safran-2025-00242",
+    "Safran-2025-00244"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": false
+   }
+  },
+  {
+   "id": "u-saf-20",
+   "company": "Safran",
+   "level": "multi-hop",
+   "status_v5": "abstain",
+   "status_oracle": "abstain",
+   "cause": "abstention",
+   "v5": {
+    "req_correct": 0,
+    "n_required": 6,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 0,
+    "n_required": 6,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Safran-2025-01413",
+    "Safran-2025-01412",
+    "Safran-2025-01431",
+    "Safran-2025-01411",
+    "Safran-2025-01405",
+    "Safran-2025-01410",
+    "Safran-2025-01424",
+    "Safran-2025-01429",
+    "Safran-2025-01409",
+    "Safran-2025-01414"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": false
+   }
+  },
+  {
+   "id": "u-sch-15",
+   "company": "Schneider Electric",
+   "level": "tableau",
+   "status_v5": "abstain",
+   "status_oracle": "answer",
+   "cause": "reranking",
+   "v5": {
+    "req_correct": 0,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 3,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Schneider_Electric-2025-02207",
+    "Schneider_Electric-2025-02208",
+    "Schneider_Electric-2025-02206",
+    "Schneider_Electric-2025-02210",
+    "Schneider_Electric-2025-02211",
+    "Schneider_Electric-2025-02209",
+    "Schneider_Electric-2025-02205"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-bnp-17",
+   "company": "BNP Paribas",
+   "level": null,
+   "status_v5": "partial",
+   "status_oracle": "answer",
+   "cause": "retrieval",
+   "v5": {
+    "req_correct": 1,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 3,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "BNP_Paribas-2025-00640",
+    "BNP_Paribas-2025-00639",
+    "BNP_Paribas-2025-02845",
+    "BNP_Paribas-2025-02844",
+    "BNP_Paribas-2025-00641",
+    "BNP_Paribas-2025-00816",
+    "BNP_Paribas-2025-00818",
+    "BNP_Paribas-2025-02847",
+    "BNP_Paribas-2025-02848",
+    "BNP_Paribas-2025-00815"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-lvmh-20",
+   "company": "LVMH",
+   "level": "multi-hop",
+   "status_v5": "partial",
+   "status_oracle": "partial",
+   "cause": "reranking",
+   "v5": {
+    "req_correct": 8,
+    "n_required": 15,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 9,
+    "n_required": 15,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "LVMH-2025-00015",
+    "LVMH-2025-00021",
+    "LVMH-2025-00034",
+    "LVMH-2025-00026",
+    "LVMH-2025-00028",
+    "LVMH-2025-00027",
+    "LVMH-2025-00031",
+    "LVMH-2025-00029",
+    "LVMH-2025-00020",
+    "LVMH-2025-00033"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": false
+   }
+  },
+  {
+   "id": "u-saf-06",
+   "company": "Safran",
+   "level": "tableau",
+   "status_v5": "partial",
+   "status_oracle": "answer",
+   "cause": "retrieval",
+   "v5": {
+    "req_correct": 8,
+    "n_required": 12,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 12,
+    "n_required": 12,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Safran-2025-00240",
+    "Safran-2025-00242",
+    "Safran-2025-00241",
+    "Safran-2025-00243",
+    "Safran-2025-00245",
+    "Safran-2025-00244"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-sch-17",
+   "company": "Schneider Electric",
+   "level": "multi-hop",
+   "status_v5": "partial",
+   "status_oracle": "partial",
+   "cause": "extraction des tableaux",
+   "v5": {
+    "req_correct": 3,
+    "n_required": 6,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 0,
+    "n_required": 6,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Schneider_Electric-2025-00122",
+    "Schneider_Electric-2025-00008",
+    "Schneider_Electric-2025-00121",
+    "Schneider_Electric-2025-00009",
+    "Schneider_Electric-2025-00124",
+    "Schneider_Electric-2025-00123"
+   ],
+   "success": {
+    "v4": true,
+    "v5": false,
+    "oracle": false
+   }
+  },
+  {
+   "id": "u-tte-18",
+   "company": "TotalEnergies",
+   "level": "multi-hop",
+   "status_v5": "answer",
+   "status_oracle": "answer",
+   "cause": "retrieval",
+   "v5": {
+    "req_correct": 2,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 3,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "TotalEnergies-2025-02181",
+    "TotalEnergies-2025-02180",
+    "TotalEnergies-2025-02185",
+    "TotalEnergies-2025-02194",
+    "TotalEnergies-2025-02182",
+    "TotalEnergies-2025-02193",
+    "TotalEnergies-2025-02192",
+    "TotalEnergies-2025-02195",
+    "TotalEnergies-2025-02183",
+    "TotalEnergies-2025-00023"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-lvmh-09",
+   "company": "LVMH",
+   "level": "tableau",
+   "status_v5": "partial",
+   "status_oracle": "answer",
+   "cause": "reranking",
+   "v5": {
+    "req_correct": 2,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 3,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "LVMH-2025-00016",
+    "LVMH-2025-00015",
+    "LVMH-2025-00017",
+    "LVMH-2025-00019",
+    "LVMH-2025-00020",
+    "LVMH-2025-00021",
+    "LVMH-2025-00018"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-saf-15",
+   "company": "Safran",
+   "level": "contexte",
+   "status_v5": "partial",
+   "status_oracle": "answer",
+   "cause": "génération : omission",
+   "v5": {
+    "req_correct": 1,
+    "n_required": 2,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 1,
+    "n_required": 2,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Safran-2025-01324",
+    "Safran-2025-01327",
+    "Safran-2025-01328",
+    "Safran-2025-01329",
+    "Safran-2025-01326",
+    "Safran-2025-01325",
+    "Safran-2025-01323"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": false
+   }
+  },
+  {
+   "id": "u-sch-20",
+   "company": "Schneider Electric",
+   "level": "multi-hop",
+   "status_v5": "partial",
+   "status_oracle": "partial",
+   "cause": "retrieval",
+   "v5": {
+    "req_correct": 1,
+    "n_required": 4,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 3,
+    "n_required": 4,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Schneider_Electric-2025-02146",
+    "Schneider_Electric-2025-02147",
+    "Schneider_Electric-2025-02436",
+    "Schneider_Electric-2025-02439",
+    "Schneider_Electric-2025-02437",
+    "Schneider_Electric-2025-02151",
+    "Schneider_Electric-2025-02149",
+    "Schneider_Electric-2025-02148",
+    "Schneider_Electric-2025-02150",
+    "Schneider_Electric-2025-02438"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": false
+   }
+  },
+  {
+   "id": "u-tte-16",
+   "company": "TotalEnergies",
+   "level": "multi-hop",
+   "status_v5": "partial",
+   "status_oracle": "partial",
+   "cause": "génération : omission",
+   "v5": {
+    "req_correct": 2,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 3,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "TotalEnergies-2025-02314",
+    "TotalEnergies-2025-03121",
+    "TotalEnergies-2025-02312",
+    "TotalEnergies-2025-03119",
+    "TotalEnergies-2025-03120",
+    "TotalEnergies-2025-02313"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-lvmh-01",
+   "company": "LVMH",
+   "level": "factuel",
+   "status_v5": "answer",
+   "status_oracle": "answer",
+   "cause": "retrieval",
+   "v5": {
+    "req_correct": 1,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 3,
+    "n_required": 3,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "LVMH-2025-00006",
+    "LVMH-2025-00007",
+    "LVMH-2025-00008",
+    "LVMH-2025-00005"
+   ],
+   "success": {
+    "v4": false,
+    "v5": false,
+    "oracle": true
+   }
+  },
+  {
+   "id": "u-bnp-14",
+   "company": "BNP Paribas",
+   "level": null,
+   "status_v5": "partial",
+   "status_oracle": "answer",
+   "cause": "—",
+   "v5": {
+    "req_correct": 2,
+    "n_required": 2,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 2,
+    "n_required": 2,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "BNP_Paribas-2025-00739",
+    "BNP_Paribas-2025-00014",
+    "BNP_Paribas-2025-00013",
+    "BNP_Paribas-2025-00738",
+    "BNP_Paribas-2025-00012",
+    "BNP_Paribas-2025-00015"
+   ],
+   "success": {
+    "v4": false,
+    "v5": true,
+    "oracle": true
+   }
+  },
+  {
+   "id": "lvmh-13",
+   "company": "LVMH",
+   "level": null,
+   "status_v5": "answer",
+   "status_oracle": "answer",
+   "cause": "—",
+   "v5": {
+    "req_correct": 1,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 1,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "LVMH-2025-01352",
+    "LVMH-2025-01353",
+    "LVMH-2025-01350",
+    "LVMH-2025-01351"
+   ],
+   "success": {
+    "v4": true,
+    "v5": true,
+    "oracle": true
+   }
+  },
+  {
+   "id": "saf-14",
+   "company": "Safran",
+   "level": null,
+   "status_v5": "answer",
+   "status_oracle": "answer",
+   "cause": "—",
+   "v5": {
+    "req_correct": 1,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 1,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Safran-2025-00949",
+    "Safran-2025-00951",
+    "Safran-2025-00950",
+    "Safran-2025-00948",
+    "Safran-2025-00952"
+   ],
+   "success": {
+    "v4": true,
+    "v5": true,
+    "oracle": true
+   }
+  },
+  {
+   "id": "sch-02",
+   "company": "Schneider Electric",
+   "level": null,
+   "status_v5": "answer",
+   "status_oracle": "answer",
+   "cause": "—",
+   "v5": {
+    "req_correct": 1,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 1,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "Schneider_Electric-2025-00045",
+    "Schneider_Electric-2025-00044",
+    "Schneider_Electric-2025-00047",
+    "Schneider_Electric-2025-00049",
+    "Schneider_Electric-2025-00048",
+    "Schneider_Electric-2025-00046",
+    "Schneider_Electric-2025-00043"
+   ],
+   "success": {
+    "v4": false,
+    "v5": true,
+    "oracle": true
+   }
+  },
+  {
+   "id": "tte-10",
+   "company": "TotalEnergies",
+   "level": null,
+   "status_v5": "answer",
+   "status_oracle": "answer",
+   "cause": "—",
+   "v5": {
+    "req_correct": 1,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle": {
+    "req_correct": 1,
+    "n_required": 1,
+    "incorrect": 0,
+    "extra_wrong": 0
+   },
+   "oracle_context": [
+    "TotalEnergies-2025-02361",
+    "TotalEnergies-2025-02360",
+    "TotalEnergies-2025-02362",
+    "TotalEnergies-2025-02359",
+    "TotalEnergies-2025-02356",
+    "TotalEnergies-2025-02363",
+    "TotalEnergies-2025-02358",
+    "TotalEnergies-2025-02357"
+   ],
+   "success": {
+    "v4": true,
+    "v5": true,
+    "oracle": true
+   }
+  }
+ ],
+ "facts": [
+  {
+   "id": "bnp-02",
+   "fact": "bnp-02#1",
+   "type": "number",
+   "text": "Client Wealth Management au-delà de 5 millions d'euros d'actifs investis",
+   "value": "5",
+   "status": "answer",
+   "verdict": "incorrect",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "5",
+     "pages": [
+      16
+     ],
+     "chunks": [
+      "BNP_Paribas-2025-00041",
+      "BNP_Paribas-2025-00043",
+      "BNP_Paribas-2025-00044",
+      "BNP_Paribas-2025-00045"
+     ],
+     "table": false,
+     "found_in_page": [
+      "text"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": true,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "tte-09",
+   "fact": "tte-09#1",
+   "type": "number",
+   "text": "7 760 062 actions souscrites par les salariés",
+   "value": "7760062",
+   "status": "answer",
+   "verdict": "incorrect",
+   "judge_in_context": true,
+   "auto_cause": "génération : valeur erronée",
+   "cause": "annotation à revoir",
+   "review": "question sans année : la p. 440 liste plusieurs augmentations de capital (7 760 062 et 10 251 337 actions) ; v5 cite celle de juin 2025 (10 572 824), l'Oracle les deux",
+   "units": [
+    {
+     "value": "7760062",
+     "pages": [
+      440
+     ],
+     "chunks": [
+      "TotalEnergies-2025-02259"
+     ],
+     "table": false,
+     "found_in_page": [
+      "text"
+     ],
+     "artefact": false,
+     "sent": true,
+     "anywhere": true,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "à relire"
+  },
+  {
+   "id": "u-saf-09",
+   "fact": "u-saf-09#3",
+   "type": "number",
+   "text": "Salariés : part du capital",
+   "value": "5.55",
+   "status": "answer",
+   "verdict": "incorrect",
+   "judge_in_context": true,
+   "auto_cause": "génération : valeur erronée",
+   "cause": "extraction des tableaux",
+   "review": "deux camemberts côte à côte (p. 235 et 290) aplatis : « 8,57 % Salariés » précède « 5,55 % Salariés » ; v5 inverse capital et droits de vote, l'Oracle (p. 486) non",
+   "units": [
+    {
+     "value": "5.55",
+     "pages": [
+      488
+     ],
+     "chunks": [
+      "Safran-2025-01870"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": true,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-saf-09",
+   "fact": "u-saf-09#4",
+   "type": "number",
+   "text": "Salariés : part des droits de vote exerçables",
+   "value": "8.57",
+   "status": "answer",
+   "verdict": "incorrect",
+   "judge_in_context": true,
+   "auto_cause": "génération : valeur erronée",
+   "cause": "extraction des tableaux",
+   "review": "idem u-saf-09#3",
+   "units": [
+    {
+     "value": "8.57",
+     "pages": [
+      488
+     ],
+     "chunks": [
+      "Safran-2025-01870"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": true,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-tte-06",
+   "fact": "u-tte-06#1",
+   "type": "number",
+   "text": "Chiffre d'affaires de 237 128 M$ en 2023",
+   "value": "237128",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "237128",
+     "pages": [
+      453
+     ],
+     "chunks": [
+      "TotalEnergies-2025-02312"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-tte-06",
+   "fact": "u-tte-06#2",
+   "type": "number",
+   "text": "214 550 M$ en 2024",
+   "value": "214550",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "214550",
+     "pages": [
+      453
+     ],
+     "chunks": [
+      "TotalEnergies-2025-02312"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-tte-06",
+   "fact": "u-tte-06#3",
+   "type": "number",
+   "text": "201 196 M$ en 2025 : baisse continue",
+   "value": "201196",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "201196",
+     "pages": [
+      453
+     ],
+     "chunks": [
+      "TotalEnergies-2025-02312"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-lvmh-12",
+   "fact": "u-lvmh-12#1",
+   "type": "number",
+   "text": "Variation publiée des ventes",
+   "value": "-5",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "abstention",
+   "cause": "abstention",
+   "review": "",
+   "units": [
+    {
+     "value": "5",
+     "pages": [
+      4,
+      63,
+      320
+     ],
+     "chunks": [
+      "LVMH-2025-00006",
+      "LVMH-2025-00007",
+      "LVMH-2025-00216",
+      "LVMH-2025-00217",
+      "LVMH-2025-00219",
+      "LVMH-2025-01295",
+      "LVMH-2025-01296",
+      "LVMH-2025-01297",
+      "LVMH-2025-01299"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables",
+      "text"
+     ],
+     "artefact": false,
+     "sent": true,
+     "anywhere": true,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "corrigé par l'oracle (contexte plus court et ciblé)"
+  },
+  {
+   "id": "u-lvmh-12",
+   "fact": "u-lvmh-12#2",
+   "type": "number",
+   "text": "Variation organique des ventes",
+   "value": "-1",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "abstention",
+   "cause": "abstention",
+   "review": "",
+   "units": [
+    {
+     "value": "1",
+     "pages": [
+      4,
+      63,
+      320
+     ],
+     "chunks": [
+      "LVMH-2025-00005",
+      "LVMH-2025-00006",
+      "LVMH-2025-00007",
+      "LVMH-2025-00008",
+      "LVMH-2025-00217",
+      "LVMH-2025-00218",
+      "LVMH-2025-00219",
+      "LVMH-2025-00220",
+      "LVMH-2025-01295",
+      "LVMH-2025-01296",
+      "LVMH-2025-01297",
+      "LVMH-2025-01298"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables",
+      "text"
+     ],
+     "artefact": false,
+     "sent": true,
+     "anywhere": true,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "corrigé par l'oracle (contexte plus court et ciblé)"
+  },
+  {
+   "id": "u-lvmh-12",
+   "fact": "u-lvmh-12#3",
+   "type": "number",
+   "text": "Effet des parités monétaires, environ",
+   "value": "-3",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "3",
+     "pages": [
+      4,
+      5,
+      63,
+      320
+     ],
+     "chunks": [
+      "LVMH-2025-00005",
+      "LVMH-2025-00006",
+      "LVMH-2025-00007",
+      "LVMH-2025-00009",
+      "LVMH-2025-00216",
+      "LVMH-2025-00217",
+      "LVMH-2025-00218",
+      "LVMH-2025-00220",
+      "LVMH-2025-01295",
+      "LVMH-2025-01296",
+      "LVMH-2025-01297",
+      "LVMH-2025-01298",
+      "LVMH-2025-01299"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables",
+      "text"
+     ],
+     "artefact": false,
+     "sent": true,
+     "anywhere": true,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-lvmh-12",
+   "fact": "u-lvmh-12#5",
+   "type": "text",
+   "text": "Effet de périmètre négligeable",
+   "value": null,
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      4,
+      5,
+      63,
+      320
+     ],
+     "chunks": [
+      "LVMH-2025-00005",
+      "LVMH-2025-00006",
+      "LVMH-2025-00007",
+      "LVMH-2025-00008",
+      "LVMH-2025-00009",
+      "LVMH-2025-00216",
+      "LVMH-2025-00217",
+      "LVMH-2025-00218",
+      "LVMH-2025-00219",
+      "LVMH-2025-00220",
+      "LVMH-2025-01295",
+      "LVMH-2025-01296",
+      "LVMH-2025-01297",
+      "LVMH-2025-01298",
+      "LVMH-2025-01299"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-lvmh-13",
+   "fact": "u-lvmh-13#1",
+   "type": "number",
+   "text": "Prélèvements d'eau pour les besoins process, par rapport à 2019",
+   "value": "-19",
+   "status": "clarify",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "abstention",
+   "cause": "abstention",
+   "review": "",
+   "units": [
+    {
+     "value": "19",
+     "pages": [
+      4,
+      63
+     ],
+     "chunks": [
+      "LVMH-2025-00008",
+      "LVMH-2025-00219"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": true,
+     "anywhere": true,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "corrigé par l'oracle (contexte plus court et ciblé)"
+  },
+  {
+   "id": "u-lvmh-13",
+   "fact": "u-lvmh-13#2",
+   "type": "number",
+   "text": "Prélèvements d'eau pour les besoins agricoles, par rapport à 2019",
+   "value": "9.4",
+   "status": "clarify",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "abstention",
+   "cause": "abstention",
+   "review": "",
+   "units": [
+    {
+     "value": "9.4",
+     "pages": [
+      63
+     ],
+     "chunks": [
+      "LVMH-2025-00219"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": true,
+     "anywhere": true,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "corrigé par l'oracle (contexte plus court et ciblé)"
+  },
+  {
+   "id": "u-lvmh-15",
+   "fact": "u-lvmh-15#1",
+   "type": "text",
+   "text": "Tiffany et TAG Heuer (Montres et Joaillerie)",
+   "value": null,
+   "status": "clarify",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "abstention",
+   "cause": "abstention",
+   "review": "le modèle répond juste (statut answer, 2 affirmations vérifiées sur LVMH) ; le graphe impose une clarification : question sans société, contexte à 4 sociétés",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      358
+     ],
+     "chunks": [
+      "LVMH-2025-01442",
+      "LVMH-2025-01443",
+      "LVMH-2025-01444",
+      "LVMH-2025-01445",
+      "LVMH-2025-01446",
+      "LVMH-2025-01447"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "corrigé par l'oracle (contexte plus court et ciblé)"
+  },
+  {
+   "id": "u-lvmh-15",
+   "fact": "u-lvmh-15#3",
+   "type": "number",
+   "text": "Dépréciation de 1 667 M€ en cas de hausse d'un point du taux d'actualisation après impôt",
+   "value": "1667",
+   "status": "clarify",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "abstention",
+   "cause": "abstention",
+   "review": "idem u-lvmh-15#1",
+   "units": [
+    {
+     "value": "1667",
+     "pages": [
+      358
+     ],
+     "chunks": [
+      "LVMH-2025-01445",
+      "LVMH-2025-01446"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": true,
+     "anywhere": true,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "corrigé par l'oracle (contexte plus court et ciblé)"
+  },
+  {
+   "id": "u-saf-07",
+   "fact": "u-saf-07#1",
+   "type": "text",
+   "text": "Équipements & Défense a la plus forte hausse du cash-flow libre",
+   "value": null,
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "extraction des tableaux",
+   "review": "p. 73 : la ligne d'en-tête des divisions est perdue (colonnes « 2024 | 2025 » sans nom) ; l'Oracle désigne Propulsion au lieu d'Équipements & Défense. v5 : passage écarté par le reranking",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      73
+     ],
+     "chunks": [
+      "Safran-2025-00240",
+      "Safran-2025-00241",
+      "Safran-2025-00242",
+      "Safran-2025-00243",
+      "Safran-2025-00244",
+      "Safran-2025-00245"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "incorrect",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-saf-07",
+   "fact": "u-saf-07#2",
+   "type": "number",
+   "text": "Équipements & Défense, cash-flow libre 2024",
+   "value": "569",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "569",
+     "pages": [
+      73
+     ],
+     "chunks": [
+      "Safran-2025-00243",
+      "Safran-2025-00244"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-saf-07",
+   "fact": "u-saf-07#3",
+   "type": "number",
+   "text": "Équipements & Défense, cash-flow libre 2025",
+   "value": "1093",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "1093",
+     "pages": [
+      73
+     ],
+     "chunks": [
+      "Safran-2025-00243"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-saf-07",
+   "fact": "u-saf-07#4",
+   "type": "computed",
+   "text": "Hausse Équipements & Défense",
+   "value": null,
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "1093",
+     "pages": [
+      73
+     ],
+     "chunks": [
+      "Safran-2025-00243"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    },
+    {
+     "value": "569",
+     "pages": [
+      73
+     ],
+     "chunks": [
+      "Safran-2025-00243",
+      "Safran-2025-00244"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-saf-20",
+   "fact": "u-saf-20#1",
+   "type": "number",
+   "text": "Émissions absolues de l'utilisation des produits vendus",
+   "value": "63.4",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "63.4",
+     "pages": [
+      387
+     ],
+     "chunks": [
+      "Safran-2025-01414"
+     ],
+     "table": true,
+     "found_in_page": [
+      "text"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "abstain",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-saf-20",
+   "fact": "u-saf-20#2",
+   "type": "number",
+   "text": "Émissions absolues de l'utilisation des produits vendus",
+   "value": "72.6",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "72.6",
+     "pages": [
+      387
+     ],
+     "chunks": [
+      "Safran-2025-01414"
+     ],
+     "table": true,
+     "found_in_page": [
+      "text"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "abstain",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-saf-20",
+   "fact": "u-saf-20#4",
+   "type": "number",
+   "text": "Intensité des émissions de l'utilisation des produits vendus",
+   "value": "5.05",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "5.05",
+     "pages": [
+      385
+     ],
+     "chunks": [
+      "Safran-2025-01409"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "abstain",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-saf-20",
+   "fact": "u-saf-20#5",
+   "type": "number",
+   "text": "Intensité des émissions de l'utilisation des produits vendus",
+   "value": "4.67",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "4.67",
+     "pages": [
+      385
+     ],
+     "chunks": [
+      "Safran-2025-01409"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "abstain",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-saf-20",
+   "fact": "u-saf-20#7",
+   "type": "text",
+   "text": "Hausse des livraisons d'avions après une année 2024 pénalisée par la baisse des livraisons Boeing",
+   "value": null,
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "abstention",
+   "cause": "abstention",
+   "review": "",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391
+     ],
+     "chunks": [
+      "Safran-2025-01404",
+      "Safran-2025-01405",
+      "Safran-2025-01406",
+      "Safran-2025-01407",
+      "Safran-2025-01408",
+      "Safran-2025-01409",
+      "Safran-2025-01410",
+      "Safran-2025-01411",
+      "Safran-2025-01412",
+      "Safran-2025-01413",
+      "Safran-2025-01414",
+      "Safran-2025-01415",
+      "Safran-2025-01416",
+      "Safran-2025-01417",
+      "Safran-2025-01418",
+      "Safran-2025-01419",
+      "Safran-2025-01420",
+      "Safran-2025-01421",
+      "Safran-2025-01422",
+      "Safran-2025-01423",
+      "Safran-2025-01424",
+      "Safran-2025-01425",
+      "Safran-2025-01426",
+      "Safran-2025-01427",
+      "Safran-2025-01428",
+      "Safran-2025-01429",
+      "Safran-2025-01430",
+      "Safran-2025-01431",
+      "Safran-2025-01432",
+      "Safran-2025-01433",
+      "Safran-2025-01434",
+      "Safran-2025-01435",
+      "Safran-2025-01436",
+      "Safran-2025-01437"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "abstain",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-saf-20",
+   "fact": "u-saf-20#8",
+   "type": "text",
+   "text": "L'intensité (gCO2eq/siège.km) baisse : les émissions sont rapportées à un volume de sièges.km plus élevé",
+   "value": null,
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "abstention",
+   "cause": "abstention",
+   "review": "",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391
+     ],
+     "chunks": [
+      "Safran-2025-01404",
+      "Safran-2025-01405",
+      "Safran-2025-01406",
+      "Safran-2025-01407",
+      "Safran-2025-01408",
+      "Safran-2025-01409",
+      "Safran-2025-01410",
+      "Safran-2025-01411",
+      "Safran-2025-01412",
+      "Safran-2025-01413",
+      "Safran-2025-01414",
+      "Safran-2025-01415",
+      "Safran-2025-01416",
+      "Safran-2025-01417",
+      "Safran-2025-01418",
+      "Safran-2025-01419",
+      "Safran-2025-01420",
+      "Safran-2025-01421",
+      "Safran-2025-01422",
+      "Safran-2025-01423",
+      "Safran-2025-01424",
+      "Safran-2025-01425",
+      "Safran-2025-01426",
+      "Safran-2025-01427",
+      "Safran-2025-01428",
+      "Safran-2025-01429",
+      "Safran-2025-01430",
+      "Safran-2025-01431",
+      "Safran-2025-01432",
+      "Safran-2025-01433",
+      "Safran-2025-01434",
+      "Safran-2025-01435",
+      "Safran-2025-01436",
+      "Safran-2025-01437"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "abstain",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-sch-15",
+   "fact": "u-sch-15#1",
+   "type": "number",
+   "text": "Autres produits et charges financiers, total",
+   "value": "-198",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "198",
+     "pages": [
+      507
+     ],
+     "chunks": [
+      "Schneider_Electric-2025-02210",
+      "Schneider_Electric-2025-02211"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-sch-15",
+   "fact": "u-sch-15#2",
+   "type": "text",
+   "text": "Le poste de charge le plus important est celui des intérêts financiers liés à IFRS 16",
+   "value": null,
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      507
+     ],
+     "chunks": [
+      "Schneider_Electric-2025-02205",
+      "Schneider_Electric-2025-02206",
+      "Schneider_Electric-2025-02207",
+      "Schneider_Electric-2025-02208",
+      "Schneider_Electric-2025-02209",
+      "Schneider_Electric-2025-02210",
+      "Schneider_Electric-2025-02211"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-sch-15",
+   "fact": "u-sch-15#3",
+   "type": "number",
+   "text": "Intérêts financiers IFRS 16",
+   "value": "-62",
+   "status": "abstain",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "62",
+     "pages": [
+      507
+     ],
+     "chunks": [
+      "Schneider_Electric-2025-02210",
+      "Schneider_Electric-2025-02211"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-bnp-17",
+   "fact": "u-bnp-17#1",
+   "type": "number",
+   "text": "Résultat net consolidé total de 12 858 M€",
+   "value": "12858",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "12858",
+     "pages": [
+      203
+     ],
+     "chunks": [
+      "BNP_Paribas-2025-00816"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-bnp-17",
+   "fact": "u-bnp-17#3",
+   "type": "number",
+   "text": "Résultat net des comptes sociaux de BNP Paribas SA de 10 254 M€",
+   "value": "10254",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "10254",
+     "pages": [
+      657
+     ],
+     "chunks": [
+      "BNP_Paribas-2025-02847"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": false
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-lvmh-20",
+   "fact": "u-lvmh-20#7",
+   "type": "number",
+   "text": "Part de marché champagne",
+   "value": "22.9",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "22.9",
+     "pages": [
+      12
+     ],
+     "chunks": [
+      "LVMH-2025-00019",
+      "LVMH-2025-00020"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-lvmh-20",
+   "fact": "u-lvmh-20#10",
+   "type": "number",
+   "text": "Part de marché Hennessy (cognac)",
+   "value": "48.7",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "48.7",
+     "pages": [
+      12
+     ],
+     "chunks": [
+      "LVMH-2025-00021"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-lvmh-20",
+   "fact": "u-lvmh-20#11",
+   "type": "number",
+   "text": "Part de marché Hennessy (cognac)",
+   "value": "53.7",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "53.7",
+     "pages": [
+      12
+     ],
+     "chunks": [
+      "LVMH-2025-00021"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-lvmh-20",
+   "fact": "u-lvmh-20#12",
+   "type": "number",
+   "text": "Part de marché Hennessy (cognac)",
+   "value": "47.9",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "47.9",
+     "pages": [
+      12
+     ],
+     "chunks": [
+      "LVMH-2025-00021"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-lvmh-20",
+   "fact": "u-lvmh-20#13",
+   "type": "text",
+   "text": "Difficultés 2026 : taxes aux États-Unis",
+   "value": null,
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      12,
+      14,
+      15
+     ],
+     "chunks": [
+      "LVMH-2025-00015",
+      "LVMH-2025-00016",
+      "LVMH-2025-00017",
+      "LVMH-2025-00018",
+      "LVMH-2025-00019",
+      "LVMH-2025-00020",
+      "LVMH-2025-00021",
+      "LVMH-2025-00026",
+      "LVMH-2025-00027",
+      "LVMH-2025-00028",
+      "LVMH-2025-00029",
+      "LVMH-2025-00030",
+      "LVMH-2025-00031",
+      "LVMH-2025-00032",
+      "LVMH-2025-00033",
+      "LVMH-2025-00034",
+      "LVMH-2025-00035",
+      "LVMH-2025-00036"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-lvmh-20",
+   "fact": "u-lvmh-20#14",
+   "type": "text",
+   "text": "Difficultés 2026 : mesures anti-dumping en Chine",
+   "value": null,
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      12,
+      14,
+      15
+     ],
+     "chunks": [
+      "LVMH-2025-00015",
+      "LVMH-2025-00016",
+      "LVMH-2025-00017",
+      "LVMH-2025-00018",
+      "LVMH-2025-00019",
+      "LVMH-2025-00020",
+      "LVMH-2025-00021",
+      "LVMH-2025-00026",
+      "LVMH-2025-00027",
+      "LVMH-2025-00028",
+      "LVMH-2025-00029",
+      "LVMH-2025-00030",
+      "LVMH-2025-00031",
+      "LVMH-2025-00032",
+      "LVMH-2025-00033",
+      "LVMH-2025-00034",
+      "LVMH-2025-00035",
+      "LVMH-2025-00036"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-lvmh-20",
+   "fact": "u-lvmh-20#15",
+   "type": "text",
+   "text": "Difficultés 2026 : effets de change défavorables",
+   "value": null,
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      12,
+      14,
+      15
+     ],
+     "chunks": [
+      "LVMH-2025-00015",
+      "LVMH-2025-00016",
+      "LVMH-2025-00017",
+      "LVMH-2025-00018",
+      "LVMH-2025-00019",
+      "LVMH-2025-00020",
+      "LVMH-2025-00021",
+      "LVMH-2025-00026",
+      "LVMH-2025-00027",
+      "LVMH-2025-00028",
+      "LVMH-2025-00029",
+      "LVMH-2025-00030",
+      "LVMH-2025-00031",
+      "LVMH-2025-00032",
+      "LVMH-2025-00033",
+      "LVMH-2025-00034",
+      "LVMH-2025-00035",
+      "LVMH-2025-00036"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-saf-06",
+   "fact": "u-saf-06#3",
+   "type": "number",
+   "text": "Propulsion, ROC ajusté 2024",
+   "value": "2819",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "2819",
+     "pages": [
+      73
+     ],
+     "chunks": [
+      "Safran-2025-00243"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-saf-06",
+   "fact": "u-saf-06#4",
+   "type": "number",
+   "text": "Propulsion, ROC ajusté 2025",
+   "value": "3600",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "3600",
+     "pages": [
+      73
+     ],
+     "chunks": [
+      "Safran-2025-00243"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-saf-06",
+   "fact": "u-saf-06#11",
+   "type": "number",
+   "text": "Aircraft Interiors, ROC ajusté 2024",
+   "value": "27",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "27",
+     "pages": [
+      73
+     ],
+     "chunks": [
+      "Safran-2025-00242",
+      "Safran-2025-00243"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": true,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-saf-06",
+   "fact": "u-saf-06#12",
+   "type": "number",
+   "text": "Aircraft Interiors, ROC ajusté 2025",
+   "value": "108",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "108",
+     "pages": [
+      73
+     ],
+     "chunks": [
+      "Safran-2025-00243"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-sch-17",
+   "fact": "u-sch-17#1",
+   "type": "text",
+   "text": "Dépassé : émissions de CO2 économisées ou évitées chez les clients",
+   "value": null,
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "génération : omission",
+   "cause": "extraction des tableaux",
+   "review": "tableau SSI p. 36 : colonne « Progrès en 2025 » extraite à « 0 % » ; les résultats (862 M, 56 %, 75 %) ne sont que sur la page de chiffres clés, sans libellé apparié",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      5,
+      36
+     ],
+     "chunks": [
+      "Schneider_Electric-2025-00008",
+      "Schneider_Electric-2025-00009",
+      "Schneider_Electric-2025-00121",
+      "Schneider_Electric-2025-00122",
+      "Schneider_Electric-2025-00123",
+      "Schneider_Electric-2025-00124"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-sch-17",
+   "fact": "u-sch-17#4",
+   "type": "text",
+   "text": "Dépassé : réduction des émissions des 1 000 principaux fournisseurs",
+   "value": null,
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "génération : omission",
+   "cause": "extraction des tableaux",
+   "review": "idem u-sch-17#1",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      5,
+      36
+     ],
+     "chunks": [
+      "Schneider_Electric-2025-00008",
+      "Schneider_Electric-2025-00009",
+      "Schneider_Electric-2025-00121",
+      "Schneider_Electric-2025-00122",
+      "Schneider_Electric-2025-00123",
+      "Schneider_Electric-2025-00124"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-sch-17",
+   "fact": "u-sch-17#7",
+   "type": "text",
+   "text": "Non atteint : revenus à impact positif",
+   "value": null,
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "génération : omission",
+   "cause": "extraction des tableaux",
+   "review": "idem u-sch-17#1",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      5,
+      36
+     ],
+     "chunks": [
+      "Schneider_Electric-2025-00008",
+      "Schneider_Electric-2025-00009",
+      "Schneider_Electric-2025-00121",
+      "Schneider_Electric-2025-00122",
+      "Schneider_Electric-2025-00123",
+      "Schneider_Electric-2025-00124"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-tte-18",
+   "fact": "u-tte-18#2",
+   "type": "number",
+   "text": "Dividendes distribués",
+   "value": "8.1",
+   "status": "answer",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "8.1",
+     "pages": [
+      13
+     ],
+     "chunks": [
+      "TotalEnergies-2025-00023"
+     ],
+     "table": false,
+     "found_in_page": [
+      "text"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": false
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-lvmh-09",
+   "fact": "u-lvmh-09#1",
+   "type": "number",
+   "text": "Part de marché de Hennessy",
+   "value": "48.7",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "48.7",
+     "pages": [
+      12
+     ],
+     "chunks": [
+      "LVMH-2025-00021"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-saf-15",
+   "fact": "u-saf-15#2",
+   "type": "text",
+   "text": "Consultation des parties prenantes internes et externes, et analyses spécifiques",
+   "value": null,
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "génération : omission",
+   "cause": "génération : omission",
+   "review": "",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      369
+     ],
+     "chunks": [
+      "Safran-2025-01323",
+      "Safran-2025-01324",
+      "Safran-2025-01325",
+      "Safran-2025-01326",
+      "Safran-2025-01327",
+      "Safran-2025-01328",
+      "Safran-2025-01329"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "absent",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-sch-20",
+   "fact": "u-sch-20#2",
+   "type": "number",
+   "text": "Résultat d'exploitation, comptes consolidés",
+   "value": "6699",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "6699",
+     "pages": [
+      494
+     ],
+     "chunks": [
+      "Schneider_Electric-2025-02148"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-sch-20",
+   "fact": "u-sch-20#3",
+   "type": "number",
+   "text": "Résultat financier, comptes sociaux",
+   "value": "2472",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "extraction du texte",
+   "cause": "extraction du texte",
+   "review": "",
+   "units": [
+    {
+     "value": "2472",
+     "pages": [
+      494,
+      562
+     ],
+     "chunks": [],
+     "table": false,
+     "found_in_page": [],
+     "artefact": true,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": false
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "absent",
+   "oracle_in_context": false,
+   "confirmation": "non confirmée (échec aussi avec l'oracle)"
+  },
+  {
+   "id": "u-sch-20",
+   "fact": "u-sch-20#5",
+   "type": "number",
+   "text": "Résultat financier, comptes consolidés",
+   "value": "-519",
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "519",
+     "pages": [
+      494
+     ],
+     "chunks": [
+      "Schneider_Electric-2025-02148"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": false,
+     "pool": false,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-tte-16",
+   "fact": "u-tte-16#3",
+   "type": "text",
+   "text": "Unités différentes (dollars contre euros) et périmètres différents (groupe consolidé contre société mère seule)",
+   "value": null,
+   "status": "partial",
+   "verdict": "absent",
+   "judge_in_context": true,
+   "auto_cause": "génération : omission",
+   "cause": "génération : omission",
+   "review": "",
+   "units": [
+    {
+     "value": null,
+     "pages": [
+      453,
+      618
+     ],
+     "chunks": [
+      "TotalEnergies-2025-02312",
+      "TotalEnergies-2025-02313",
+      "TotalEnergies-2025-02314",
+      "TotalEnergies-2025-03119",
+      "TotalEnergies-2025-03120",
+      "TotalEnergies-2025-03121"
+     ],
+     "table": true,
+     "found_in_page": [],
+     "artefact": false,
+     "sent": true,
+     "anywhere": false,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "partial",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "corrigé par l'oracle (contexte plus court et ciblé)"
+  },
+  {
+   "id": "u-lvmh-01",
+   "fact": "u-lvmh-01#3",
+   "type": "number",
+   "text": "Variation publiée",
+   "value": "-5",
+   "status": "answer",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "retrieval",
+   "cause": "retrieval",
+   "review": "",
+   "units": [
+    {
+     "value": "5",
+     "pages": [
+      4
+     ],
+     "chunks": [
+      "LVMH-2025-00006",
+      "LVMH-2025-00007"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": true,
+     "pool": false,
+     "deep": false
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  },
+  {
+   "id": "u-lvmh-01",
+   "fact": "u-lvmh-01#4",
+   "type": "number",
+   "text": "Variation organique",
+   "value": "-1",
+   "status": "answer",
+   "verdict": "absent",
+   "judge_in_context": false,
+   "auto_cause": "reranking",
+   "cause": "reranking",
+   "review": "",
+   "units": [
+    {
+     "value": "1",
+     "pages": [
+      4
+     ],
+     "chunks": [
+      "LVMH-2025-00005",
+      "LVMH-2025-00006",
+      "LVMH-2025-00007",
+      "LVMH-2025-00008"
+     ],
+     "table": true,
+     "found_in_page": [
+      "tables",
+      "text"
+     ],
+     "artefact": false,
+     "sent": false,
+     "anywhere": true,
+     "pool": true,
+     "deep": true
+    }
+   ],
+   "oracle_status": "answer",
+   "oracle_verdict": "correct",
+   "oracle_in_context": true,
+   "confirmation": "confirmée (corrigé par l'oracle)"
+  }
+ ],
+ "gains": {
+  "cas|Correctness (faits)|v5": {
+   "value": 0.1282051282051282,
+   "ci95": [
+    0.022222222222222254,
+    0.3143233082706761
+   ],
+   "n": 14
+  },
+  "cas|Correctness (faits)|v4": {
+   "value": 0.12195121951219512,
+   "ci95": [
+    0.021276595744680882,
+    0.33333333333333337
+   ],
+   "n": 13
+  },
+  "cas|Correctness (questions)|v5": {
+   "value": 0.1428571428571428,
+   "ci95": [
+    -0.1428571428571428,
+    0.4285714285714286
+   ],
+   "n": 14
+  },
+  "cas|Correctness (questions)|v4": {
+   "value": 0.15384615384615385,
+   "ci95": [
+    -0.15384615384615385,
+    0.46153846153846156
+   ],
+   "n": 13
+  },
+  "cas|Completeness|v5": {
+   "value": 0.36904761904761907,
+   "ci95": [
+    0.18367346938775514,
+    0.6031746031746031
+   ],
+   "n": 20
+  },
+  "cas|Completeness|v4": {
+   "value": 0.3452380952380953,
+   "ci95": [
+    0.09754130605822192,
+    0.6153846153846154
+   ],
+   "n": 20
+  },
+  "cas|Réussite (juste et complète)|v5": {
+   "value": 0.65,
+   "ci95": [
+    0.45,
+    0.85
+   ],
+   "n": 20
+  },
+  "cas|Réussite (juste et complète)|v4": {
+   "value": 0.6,
+   "ci95": [
+    0.35,
+    0.85
+   ],
+   "n": 20
+  },
+  "témoins|Correctness (faits)|v5": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 5
+  },
+  "témoins|Correctness (faits)|v4": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 3
+  },
+  "témoins|Correctness (questions)|v5": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 5
+  },
+  "témoins|Correctness (questions)|v4": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 3
+  },
+  "témoins|Completeness|v5": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 5
+  },
+  "témoins|Completeness|v4": {
+   "value": 0.5,
+   "ci95": [
+    0.0,
+    0.875
+   ],
+   "n": 5
+  },
+  "témoins|Réussite (juste et complète)|v5": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 5
+  },
+  "témoins|Réussite (juste et complète)|v4": {
+   "value": 0.4,
+   "ci95": [
+    0.0,
+    0.8
+   ],
+   "n": 5
+  }
+ },
+ "metrics": {
+  "v4": {
+   "cas": {
+    "correctness_facts": {
+     "value": 0.8780487804878049,
+     "ci95": [
+      0.6666666666666666,
+      0.9787234042553191
+     ],
+     "n": 13,
+     "num": 36.0,
+     "den": 41.0
+    },
+    "correctness_questions": {
+     "value": 0.6923076923076923,
+     "ci95": [
+      0.46153846153846156,
+      0.9230769230769231
+     ],
+     "n": 13,
+     "num": 9.0,
+     "den": 13.0
+    },
+    "completeness": {
+     "value": 0.42857142857142855,
+     "ci95": [
+      0.24049367088607596,
+      0.5728155339805825
+     ],
+     "n": 18,
+     "num": 33.0,
+     "den": 77.0
+    }
+   },
+   "témoins": {
+    "correctness_facts": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 3,
+     "num": 4.0,
+     "den": 4.0
+    },
+    "correctness_questions": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 3,
+     "num": 3.0,
+     "den": 3.0
+    },
+    "completeness": {
+     "value": 0.5,
+     "ci95": [
+      0.125,
+      1.0
+     ],
+     "n": 5,
+     "num": 3.0,
+     "den": 6.0
+    }
+   }
+  },
+  "v5": {
+   "cas": {
+    "correctness_facts": {
+     "value": 0.8717948717948718,
+     "ci95": [
+      0.6856766917293233,
+      0.9777777777777777
+     ],
+     "n": 14,
+     "num": 34.0,
+     "den": 39.0
+    },
+    "correctness_questions": {
+     "value": 0.7142857142857143,
+     "ci95": [
+      0.5,
+      0.9285714285714286
+     ],
+     "n": 14,
+     "num": 10.0,
+     "den": 14.0
+    },
+    "completeness": {
+     "value": 0.36904761904761907,
+     "ci95": [
+      0.20588235294117646,
+      0.4864864864864865
+     ],
+     "n": 20,
+     "num": 31.0,
+     "den": 84.0
+    }
+   },
+   "témoins": {
+    "correctness_facts": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 5,
+     "num": 8.0,
+     "den": 8.0
+    },
+    "correctness_questions": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 5,
+     "num": 5.0,
+     "den": 5.0
+    },
+    "completeness": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 5,
+     "num": 6.0,
+     "den": 6.0
+    }
+   }
+  },
+  "oracle": {
+   "cas": {
+    "correctness_facts": {
+     "value": 0.9864864864864865,
+     "ci95": [
+      0.9558823529411765,
+      1.0
+     ],
+     "n": 19,
+     "num": 73.0,
+     "den": 74.0
+    },
+    "correctness_questions": {
+     "value": 0.8421052631578947,
+     "ci95": [
+      0.6842105263157895,
+      1.0
+     ],
+     "n": 19,
+     "num": 16.0,
+     "den": 19.0
+    },
+    "completeness": {
+     "value": 0.7380952380952381,
+     "ci95": [
+      0.5507205666829507,
+      0.9191959921798631
+     ],
+     "n": 20,
+     "num": 62.0,
+     "den": 84.0
+    }
+   },
+   "témoins": {
+    "correctness_facts": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 5,
+     "num": 8.0,
+     "den": 8.0
+    },
+    "correctness_questions": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 5,
+     "num": 5.0,
+     "den": 5.0
+    },
+    "completeness": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 5,
+     "num": 6.0,
+     "den": 6.0
+    }
+   }
+  }
+ }
+}

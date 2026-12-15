@@ -23,6 +23,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · Interface Streamlit (`ui/app.py`), via l'API uniquement | faite : tests avec une API à RAG factice |
 | 5 · Context engineering : conversations multi-tours (`src/conversation.py`, [conception](docs/context_engineering.md), [évaluation hors ligne](results/conversation_dev.md)) | fait : sessions en mémoire, règles, reformulation et compression par client Gemini secondaire (`CONTEXT_API_KEY`), tests avec clients factices ; mesures avec le LLM à faire |
 | 6 · Caching applicatif (`src/cache.py`, [conception](docs/caching.md)) | fait : cache exact des réponses (API, avant la file, invalidé par l'empreinte du pipeline) et de la recherche (2,7 s → 0,05 ms), sans cache sémantique ; tests hors ligne |
+| 5 · Analyse causale des erreurs avec l'Oracle, 20 échecs de v5 sur le jeu de développement (`eval/oracle_causes.py`, [analyse](results/analyse_causale_oracle.md)) | faite : 79 % des faits manqués se perdent avant le générateur (reranking, retrieval, extraction des tableaux) ; améliorations proposées, non implémentées |
 | 5 · MCP | à faire |
 | 6 · README final | à faire |
 
