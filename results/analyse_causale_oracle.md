@@ -107,8 +107,7 @@ Une valeur de moins de 3 chiffres (« 5 », « 19 ») exige aussi l'accord du ju
 - **Le contexte domine : 39 faits sur 53 (74 %)** se perdent avant le générateur (retrieval, reranking, extraction).
 - **Ce sont surtout des tableaux.** Pour 30 des 32 faits de retrieval et de reranking, le passage de preuve est un chunk avec tableau : états financiers, tableaux par division, séries pluriannuelles.
 - **Retrieval :** 12 des 15 passages manquants sont dans les listes BM25 et kNN, mais classés au-delà des 20 candidats reclassés. 3 sont absents des 100 + 100 candidats : u-bnp-17#3 (comptes sociaux, p. 657), u-tte-18#2 et u-lvmh-01#3.
-- **Confirmation par l'Oracle :** 28 des 32 causes de retrieval et de reranking sont confirmées.
-  - ce sont les 4 faits de u-saf-20 : l'Oracle s'abstient aussi.
+- **Confirmation par l'Oracle :** 28 des 32 causes de retrieval et de reranking sont confirmées. Les 4 autres sont les faits de u-saf-20 : l'Oracle s'abstient aussi.
 
 ### Par question (cause dominante, 20 cas)
 
