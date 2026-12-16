@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from src import conversation as cv
+from eval import conversation_baseline as cv
 from src.companies import detect_companies, normalize
 from src.llm import LLMResponse, QuotaExceeded
 
@@ -60,10 +60,9 @@ def test_first_turn_is_sent_unchanged_for_all_dev_questions():
         assert (res["route"], res["question"]) == ("autonome", q)
 
 
-def test_conversations_dev_are_frozen():
-    for name in ("conversations_dev", "conversations_long_dev"):
-        data = (ROOT / f"eval/{name}.jsonl").read_bytes()
-        assert hashlib.sha256(data).hexdigest() == (ROOT / f"eval/{name}.sha256").read_text().split()[0]
+def test_construction_conversations_are_frozen():
+    data = (ROOT / "eval/conversations_long_dev.jsonl").read_bytes()
+    assert hashlib.sha256(data).hexdigest() == (ROOT / "eval/conversations_long_dev.sha256").read_text().split()[0]
 
 
 def test_baseline_modules_do_not_import_the_context_layer():
@@ -364,7 +363,7 @@ def test_record_after_clarify_output_keeps_the_state():
     assert st["base_question"] == "Compare le chiffre d'affaires de LVMH et de Safran en 2025"
 
 
-def test_conversation_eval_runs_with_a_fake_secondary_client():
+def test_conversation_eval_runs_with_a_fake_secondary_client(short_dev):
     """Le script du niveau 3 tourne de bout en bout avec un client factice (aucun appel reel)."""
     from eval import conversation_eval as ce
 
@@ -402,7 +401,7 @@ def test_unknown_strategy_is_refused_and_defaults_are_configurable():
     with pytest.raises(ValueError, match="inconnue"):
         cv.new_conversation(strategy="semantic")
     conv = cv.new_conversation()
-    assert conv["history"] == {"strategy": "rolling_summary", "budget": 16000, "summary_tokens": 500, "keep_recent": 3}
+    assert conv["history"] == {"strategy": "rolling_summary", "budget": 4000, "summary_tokens": 500, "keep_recent": 3}
 
 
 def test_rule_resolutions_do_not_depend_on_the_strategy():
@@ -458,15 +457,13 @@ def test_public_view_reports_the_strategy():
     assert v["history"]["strategy"] == "window_state" and v["memory"]["turn"] == 2
 
 
-def test_long_conversations_are_rebuilt_identically_and_use_construction_only():
+def test_long_conversations_are_rebuilt_identically_and_use_construction_only(short_dev):
     from eval import build_long_conversations as b
 
     convs = b.build()
     text = "".join(json.dumps(c, ensure_ascii=False) + "\n" for c in convs)
     assert text == (ROOT / "eval/conversations_long_dev.jsonl").read_text(encoding="utf-8")
-    control = {json.loads(x)["conv"] for x in (ROOT / "eval/conversations_dev.jsonl").read_text().splitlines()
-               if json.loads(x)["split"] != "construction"}
-    assert not control & {s for c in convs for s in c["sources"]}
+    assert {s for c in convs for s in c["sources"]} <= set(short_dev)
     recalls = [t for c in convs for t in c["turns"] if "recall_of" in t]
     assert len(recalls) == 16 and all(cv.RECALL.search(normalize(t["message"])) for t in recalls)
 

@@ -13,6 +13,7 @@ sentence-transformers>=3.0,<7
 
 # Etape 5 : reponses (src/llm.py, Gemini ou Claude)
 google-genai>=3.9,<4
+tiktoken>=0.12,<1  # GPT-OSS context budgeting
 httpx>=0.27  # fournisseurs OpenAI-compatibles du client secondaire (deja requis par google-genai)
 anthropic>=0.49
 

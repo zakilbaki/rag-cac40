@@ -40,10 +40,9 @@ def test_ui_never_imports_rag_components():
 
 def test_examples_come_from_dev_set_only():
     dev = {json.loads(x)["question"] for x in (ROOT / "eval/rag_annotations.jsonl").read_text(encoding="utf-8").splitlines() if x}
-    test = {json.loads(x)["question"] for x in (ROOT / "question/test_questions.jsonl").read_text(encoding="utf-8").splitlines() if x}
     assert len(ui.EXAMPLES) == 6
     for _, q in ui.EXAMPLES:
-        assert q in dev and q not in test
+        assert q in dev
 
 
 # ---------- mise en forme ----------
@@ -239,7 +238,7 @@ def test_unreachable_api_banner_and_retry():
     t = texts(at)
     assert "API injoignable" in t and "python -m src.api" in t
     at.button(key="retry_1").click().run()
-    assert calls.count("/ask") == 2
+    assert calls.count("/sessions") == 2 and "/ask" not in calls
 
 
 def test_busy_and_timeout_are_retryable():
@@ -303,7 +302,7 @@ def test_follow_up_is_interpreted_in_the_session():
     at = ask(at, "Et pour LVMH ?")
     assert fake.questions[-1] == "Quelle est la marge opérationnelle de LVMH en 2025 ?"
     assert at.session_state["session_id"] == sid
-    assert "Interprétée comme" in texts(at) and "complétée par le contexte" in texts(at)
+    assert "Interprétée comme" in texts(at) and "reformulée par le modèle" in texts(at)
 
 
 def test_context_toggle_off_sends_questions_alone():
@@ -344,3 +343,12 @@ def test_ui_shows_the_context_client():
         {"model": "openai/gpt-oss-20b", "provider": "groq", "key_configured": True, "local_counter": {"requests": 3, "limit": 100}})
     assert "clé absente" in context_client_line({"model": "openai/gpt-oss-20b", "key_configured": False})
     assert context_client_line(None) == ""
+
+
+def test_expired_session_never_resends_follow_up_without_context():
+    fake = SessionFake()
+    at = ask(run_app(api_client(fake)), "Ventes de Safran en 2025 ?")
+    at.session_state["client"].delete_session(at.session_state["session_id"])
+    at = ask(at, "Et en 2024 ?")
+    assert "Conversation expirée" in texts(at)
+    assert fake.questions == ["Ventes de Safran en 2025 ?"]

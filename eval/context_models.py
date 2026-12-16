@@ -19,7 +19,7 @@ import json
 from pathlib import Path
 
 from eval import conversation_eval as ce
-from src import conversation as cv
+from eval import conversation_baseline as cv
 from src.companies import detect_companies
 from src.llm import LLMResponse
 

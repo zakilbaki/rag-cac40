@@ -24,7 +24,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from src import conversation as cv
+from eval import conversation_baseline as cv
 from src.companies import detect_companies
 from src.config import REPORTS
 

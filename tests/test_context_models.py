@@ -4,7 +4,7 @@ import json
 import httpx
 import pytest
 
-from src.conversation import RewriteOut, Summary
+from eval.conversation_baseline import RewriteOut, Summary
 from src.llm import LLM, OpenAICompatProvider, QuotaExceeded, RateLimiter, RetryableError
 
 
@@ -76,7 +76,7 @@ def test_context_client_registry(monkeypatch):
         L.get_context_llm("openai/gpt-oss-20b")
 
 
-def test_context_models_selection_stays_under_the_request_cap(monkeypatch, tmp_path):
+def test_context_models_selection_stays_under_the_request_cap(monkeypatch, tmp_path, short_dev):
     from eval import context_models as cm
     from src import llm as L
 

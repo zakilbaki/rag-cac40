@@ -12,6 +12,8 @@ COPY requirements.txt docker/constraints.txt ./
 RUN pip install --index-url https://download.pytorch.org/whl/cpu "torch==$(grep -E '^torch==' constraints.txt | cut -d= -f3)" \
  && pip install -r requirements.txt -c constraints.txt
 
+ENV TIKTOKEN_CACHE_DIR=/opt/tiktoken
+RUN python -c "import tiktoken; tiktoken.get_encoding('o200k_harmony')" && chmod -R a+rX /opt/tiktoken
 COPY src/ src/
 RUN useradd --create-home --uid 1000 app && mkdir -p /app/.cache /models/huggingface \
  && chown -R app /app/.cache /models

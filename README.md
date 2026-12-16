@@ -21,7 +21,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · Évaluation finale sur le jeu de test indépendant ([protocole](docs/protocole_eval_finale.md), [rapport](results/rapport_test_final.md)) | faite : v5 contre v4 sur 100 questions ; relecture humaine du juge à faire |
 | 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite : tests avec des faux, et test de bout en bout local (4 statuts, v4 et v5) |
 | 5 · Interface Streamlit (`ui/app.py`), via l'API uniquement | faite : tests avec une API à RAG factice |
-| 5 · Context engineering : conversations multi-tours (`src/conversation.py`, [conception](docs/context_engineering.md), [évaluation hors ligne](results/conversation_dev.md)) | fait : sessions en mémoire, règles, reformulation et compression par client Gemini secondaire (`CONTEXT_API_KEY`), tests avec clients factices ; mesures avec le LLM à faire |
+| 5 · [Conversational context](docs/context_engineering.md) | Groq GPT-OSS-20B rewrites every follow-up or requests clarification. Rolling summaries use a 4,000-token history budget. [Paired development replay](results/context_pair.md) |
 | 6 · Caching applicatif (`src/cache.py`, [conception](docs/caching.md)) | fait : cache exact des réponses (API, avant la file, invalidé par l'empreinte du pipeline) et de la recherche (2,7 s → 0,05 ms), sans cache sémantique ; tests hors ligne |
 | 5 · Analyse causale des erreurs avec l'Oracle, 20 échecs de v5 sur le jeu de développement (`eval/oracle_causes.py`, [analyse](results/analyse_causale_oracle.md)) | faite : 74 % des faits manqués se perdent avant le générateur (reranking, retrieval, extraction des tableaux) ; propositions 1 et 2 mesurées sans LLM (`eval/retrieval_proposals.py`) : seul K = 15 est significatif (+5 pts de passages transmis) ; rien n'est implémenté |
 | 5 · MCP | à faire |
@@ -119,7 +119,8 @@ Airbus faisait partie de la sélection d'origine, mais ne publie plus de documen
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env    # puis renseigner GEMINI_API_KEY (générateur) et CONTEXT_API_KEY (contexte conversationnel)
+cp .env.example .env    # Set GEMINI_API_KEY for generation and GROQ_API_KEY for follow-ups.
+python -c "import tiktoken; tiktoken.get_encoding('o200k_harmony')"  # Cache the vocabulary once.
 ```
 
 Placer les cinq PDF dans `data/pdfs/`, puis :
@@ -154,7 +155,7 @@ curl -s localhost:8000/ask -H 'Content-Type: application/json' -d '{"question": 
 
 `POST /ask` renvoie le statut (`answer`, `partial`, `abstain`, `clarify`), la réponse, les affirmations avec leurs citations et les extraits (`mode` : `v5` par défaut ou `v4` ; options `include_excerpts`, `include_trace`). Une question calculée à la fois, 4 en attente, délai de 90 s (`API_TIMEOUT_S`, attente comprise). `GET /documents/{document}/pages/{page}` renvoie une page d'un DEU en PNG (avec `highlight` pour surligner un passage). Contrats et choix : [`docs/api_architecture.md`](docs/api_architecture.md).
 
-**Conversations** : `POST /sessions` ouvre une session (en mémoire, 2 h d'inactivité). Avec `session_id` dans `/ask`, une question de suite (« Et pour LVMH ? ») est réécrite en question autonome avant la recherche : règles déterministes d'abord, client secondaire de contextualisation sinon. La réponse indique la question envoyée et la route dans `context`. Les anciennes réponses ne servent jamais de preuve ; au-delà de 16 000 tokens d'historique (`CONTEXT_HISTORY_TOKENS`), les tours anciens sont résumés (`CONTEXT_HISTORY_STRATEGY`, défaut `rolling_summary`). Conception : [`docs/context_engineering.md`](docs/context_engineering.md).
+**Conversations.** Create an in-memory session with `POST /sessions` and include its `session_id` in `/ask`. The first message goes straight to the selected RAG. Subsequent messages go through the [context layer](docs/context_engineering.md) before the answer cache and retrieval. The API returns either a validated standalone question in `context.question`, a targeted clarification, or a context error. Sessionless requests keep their original behavior.
 
 **Cache** : une question autonome déjà calculée (même mode, même pipeline) est servie sans appel LLM, même si la file est pleine ; `use_cache: false` force le recalcul. Toute modification du code, des modèles, des réglages ou des index invalide le cache. Conception : [`docs/caching.md`](docs/caching.md).
 
@@ -176,18 +177,7 @@ python -m src.api                 # 1. l'API (chargement des modèles : environ 
 streamlit run ui/app.py           # 2. l'interface sur http://localhost:8501
 ```
 
-**Modèle de contextualisation** (`CONTEXT_MODEL` dans `.env`, lu au démarrage de l'API) ; le générateur reste Gemini (`GEMINI_MODEL`) :
-
-| `CONTEXT_MODEL` | Fournisseur | Clé dans `.env` |
-|---|---|---|
-| `openai/gpt-oss-20b` (défaut provisoire), `openai/gpt-oss-120b`, `qwen/qwen3.8-27b` | Groq | `GROQ_API_KEY` |
-| `gemini-3.5-flash-lite` (alternative), `gemma-4-26b-a4b-it`, `gemma-4-31b-it` | Google AI Studio | `CONTEXT_API_KEY` |
-
-```bash
-CONTEXT_MODEL=gemini-3.5-flash-lite python -m src.api   # changer de modèle pour une session de l'API
-```
-
-Limites par modèle (requêtes et tokens par minute et par jour) : `CONTEXT_MODELS` dans `src/config.py`. Sans la clé du modèle choisi, l'API fonctionne avec les règles et le repli déterministe. `/health` (`context.client`) et la colonne Service de l'interface indiquent le modèle, le fournisseur et le compteur local du jour.
+**Follow-up settings.** The default context model is `openai/gpt-oss-20b` via Groq. Gemini still generates document answers. Without a configured Groq key the first question works and follow-ups return `context_unavailable`. Check `/health` for the effective history budget, model and local usage estimates. Existing `.env` files override defaults. Update `CONTEXT_HISTORY_TOKENS` to `4000` if it still specifies `16000`.
 
 L'interface (`ui/app.py`) passe uniquement par l'API, en HTTP ; elle n'importe aucun composant du RAG. L'adresse de l'API se règle avec `RAG_API_URL` (défaut `http://127.0.0.1:8000`).
 

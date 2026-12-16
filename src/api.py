@@ -15,7 +15,7 @@ va a son terme et garde le creneau jusque-la ; son resultat n'est pas renvoye.
 Journal : une ligne JSON par requete, sans le texte des questions ; cles API et question masquees partout.
 
 Sessions (session_id dans /ask, facultatif) : le message est d'abord transforme en question autonome par
-src.conversation (regles, client Gemini secondaire si CONTEXT_API_KEY) ; le RAG ne recoit que cette question.
+src.conversation (Groq for every follow-up) ; le RAG ne recoit que cette question.
 Sans session_id, le comportement est celui de la baseline.
 """
 from __future__ import annotations
@@ -148,14 +148,13 @@ class TaskUsage(BaseModel):
 class ContextLLM(BaseModel):
     rewrite: TaskUsage = Field(description="Reformulation conversationnelle (client secondaire).")
     compaction: TaskUsage = Field(description="Compression de l'historique (client secondaire).")
-    state: TaskUsage = Field(description="Mise à jour de l'état structuré (stratégie window_state).")
 
 
 class ContextInfo(BaseModel):
     session_id: str
     turn: int
     question: str = Field(description="Question autonome effectivement envoyée au RAG (vide si clarification).")
-    route: Literal["autonome", "regles", "llm", "repli", "clarification"]
+    route: Literal["autonome", "llm", "clarification"]
     inherited: dict = Field(description="Ce qui a été repris du contexte : companies, periods.")
     changes: list[str]
     options: list[str] = Field(description="Sociétés proposées quand la route est clarification.")
@@ -306,23 +305,29 @@ STATUS_EXAMPLES = {
 ASK_RESPONSES = {
     200: {"description": "Réponse du RAG pour les quatre statuts (une abstention ou une demande de précision n'est pas "
                          "une erreur HTTP).", "content": {"application/json": {"examples": STATUS_EXAMPLES}}},
-    422: {"model": ErrorResponse, "description": "Requête invalide.", "content": {"application/json": {"examples": {
+    422: {"model": ErrorResponse, "description": "Requête invalide ou contexte trop long.", "content": {"application/json": {"examples": {
+        "context_budget": _err("context_budget", "historique trop long"),
         "invalid_request": _err("invalid_request", "requête invalide")}}}},
     404: {"model": ErrorResponse, "description": "Session inconnue ou expirée (session_id).", "content": {
         "application/json": {"examples": {"session_not_found": _err("session_not_found", "session inconnue ou expirée")}}}},
     409: {"model": ErrorResponse, "description": "Une question de la même session est déjà en cours.", "content": {
         "application/json": {"examples": {"session_busy": _err("session_busy", "une question de cette session est déjà en cours")}}}},
     429: {"model": ErrorResponse, "description": "Quota atteint. En-tête Retry-After.", "content": {"application/json": {"examples": {
+        "context_quota": _err("context_quota", "quota de contextualisation atteint"),
         "quota_exceeded": _err("quota_exceeded", "quota journalier atteint selon le compteur local du service"),
         "upstream_rate_limited": _err("upstream_rate_limited", "Gemini refuse les requêtes (429) après plusieurs essais")}}}},
     500: {"model": ErrorResponse, "description": "Erreur interne ou sortie incohérente (citation absente des extraits).",
           "content": {"application/json": {"examples": {
               "internal_error": _err("internal_error", "erreur interne ; détail dans le journal du service"),
               "inconsistent_output": _err("inconsistent_output", "citation S3 / X-2025-00001 absente des extraits transmis")}}}},
+    502: {"model": ErrorResponse, "description": "Reformulation ou résumé invalide.",
+          "content": {"application/json": {"examples": {
+              "context_invalid": _err("context_invalid", "réponse du contextualiseur refusée")}}}},
     503: {"model": ErrorResponse, "description": "Service occupé, pas prêt, ou dépendance indisponible. En-tête Retry-After.",
           "content": {"application/json": {"examples": {
               "busy": _err("busy", "file d'attente pleine (1 calcul en cours, 4 en attente)"),
               "not_ready": _err("not_ready", "modèles en cours de chargement"),
+              "context_unavailable": _err("context_unavailable", "contextualisation indisponible"),
               "llm_unavailable": _err("llm_unavailable", "Gemini indisponible (erreur 503) après plusieurs essais"),
               "search_unavailable": _err("search_unavailable", "Elasticsearch injoignable")}}}},
     504: {"model": ErrorResponse, "description": "Délai dépassé.", "content": {"application/json": {"examples": {
@@ -572,7 +577,7 @@ class Backend:
 
     def context_llm(self):
         """Client secondaire (CONTEXT_MODEL, cle selon le fournisseur) ; None si la cle est absente ou le modele
-        inconnu : les regles et le repli deterministe suffisent alors."""
+        inconnu. Les relances sont alors bloquees."""
         from .config import CONTEXT_MODEL, context_key_env
 
         if self.ctx_llm is None:
@@ -584,11 +589,6 @@ class Backend:
             except (ValueError, RuntimeError) as e:
                 log.warning("client secondaire indisponible : %s", e)
         return self.ctx_llm
-
-    def cues(self, question: str) -> dict:
-        from .cues import question_cues
-
-        return question_cues(question)
 
     def context_state(self) -> dict:
         from .config import CONTEXT_MODEL, CONTEXT_USAGE_PATH, context_key_env, context_limits, context_provider
@@ -687,11 +687,11 @@ def setup_logging(level: int = logging.INFO) -> None:
 # ---------- application ----------
 
 def context_info(sess, res: dict, turn: int) -> dict:
-    from .conversation import view
+    from .conversation import history_size
 
     return {"session_id": sess.id, "turn": turn, "question": res["question"], "route": res["route"],
             "inherited": res["inherited"], "changes": res["changes"], "options": res["options"],
-            "compacted": res["compacted"], "history_tokens": view(sess.conv)[1], "llm": res["llm"]}
+            "compacted": res["compacted"], "history_tokens": history_size(sess.conv), "llm": res["llm"]}
 
 
 def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MAX_WAITING, preload: bool = PRELOAD,
@@ -700,7 +700,7 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
     from . import cache as kc
     from . import conversation as cv
     from . import config as cfg
-    from .config import CONTEXT_HISTORY_STRATEGY, CONTEXT_HISTORY_TOKENS
+    from .config import CONTEXT_HISTORY_TOKENS
     from .sessions import SessionStore
 
     backend = backend or Backend()
@@ -723,7 +723,6 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
 
     sessions = sessions or SessionStore()
     ctx_llm = getattr(backend, "context_llm", lambda: None)  # les faux RAG des tests n'ont pas de client secondaire
-    ctx_cues = getattr(backend, "cues", None)
     ctx_state = getattr(backend, "context_state", lambda: {"model": "-", "key_configured": False, "local_counter": None})
     ctx_stats = {task: {"calls": 0, "errors": 0, "fallbacks": 0, "input_tokens": 0, "output_tokens": 0}
                  for task in cv.TASKS}
@@ -867,7 +866,16 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
             try:
                 res, question = None, req.question
                 if sess is not None:  # le RAG ne recoit que la question autonome
-                    res = cv.resolve(sess.conv, req.question, llm=ctx_llm(), cues=ctx_cues)
+                    try:
+                        llm = ctx_llm() if sess.conv["state"]["turn"] else None
+                        res = cv.resolve(sess.conv, req.question, llm=llm)
+                    except cv.ContextError as exc:
+                        count(exc.usage)
+                        status = {"context_quota": 429, "context_invalid": 502,
+                                  "context_budget": 422}.get(exc.code, 503)
+                        raise ApiError(status, exc.code, "Contexte non résolu. Aucune recherche lancée.") from None
+                    if ticket["abandoned"]:
+                        raise ApiError(504, "timeout", "Traitement interrompu.")
                     question = res["question"]
                     count(res["llm"])
                 got = None
@@ -884,7 +892,7 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
                     excerpts = backend.excerpts([s["chunk_id"] for s in out.get("retrieved", [])]) if req.include_excerpts else None
                 ctx = None
                 if sess is not None and not ticket["abandoned"]:  # l'etat n'avance que si la reponse est rendue
-                    turn = cv.record(sess.conv, req.question, res, out, llm=ctx_llm())
+                    turn = cv.record(sess.conv, req.question, res, out)
                     sessions.touch(sess)
                     ctx = context_info(sess, res, turn["n"])
                 if ticket["abandoned"]:
@@ -1012,7 +1020,7 @@ def create_app(backend=None, timeout_s: float = TIMEOUT_S, max_waiting: int = MA
                            queue=QueueState(**runner.state()),
                            context=ContextHealth(sessions=sessions.count(), store="memory",
                                                  history_budget_tokens=CONTEXT_HISTORY_TOKENS,
-                                                 history_strategy=CONTEXT_HISTORY_STRATEGY, client=ctx_state(),
+                                                 history_strategy="rolling_summary", client=ctx_state(),
                                                  tasks={k: dict(v) for k, v in ctx_stats.items()}),
                            cache=cache_health())
         return JSONResponse(h.model_dump(), status_code=200 if status == "ok" else 503)

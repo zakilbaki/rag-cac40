@@ -47,8 +47,8 @@ HEALTH = {
 }
 RETRYABLE = {"unreachable", "client_timeout", "busy", "not_ready", "timeout", "llm_unavailable", "search_unavailable",
              "upstream_rate_limited", "session_busy"}
-ROUTES = {"autonome": "question complète", "regles": "complétée par le contexte", "llm": "reformulée par le modèle",
-          "repli": "complétée par le contexte (repli)", "clarification": "précision demandée par l'assistant"}
+ROUTES = {"autonome": "question complète", "llm": "reformulée par le modèle",
+          "clarification": "précision demandée par l'assistant"}
 
 
 # ---------- client de l'API ----------
@@ -195,6 +195,10 @@ def error_text(err: dict, api_url: str = API_URL) -> tuple[str, str]:
             return "warning", "Délai dépassé avant le traitement : la question n'a pas été traitée." + later
         return "warning", "Délai dépassé pendant le traitement : la réponse n'a pas pu être renvoyée." + later
     messages = {
+        "context_unavailable": ("error", "Contextualisation indisponible. Aucune recherche lancée."),
+        "context_invalid": ("warning", "Reformulation refusée. Précisez votre question."),
+        "context_quota": ("warning", "Quota du modèle de contextualisation atteint. Aucune recherche lancée."),
+        "context_budget": ("warning", "Historique trop long. Ouvrez une conversation avec une question complète."),
         "unreachable": ("error", f"L'API ne répond pas ({api_url}). Lancez-la avec `python -m src.api`."),
         "client_timeout": ("warning", "Pas de réponse de l'API dans le délai imparti." + later),
         "busy": ("warning", "Le service traite déjà plusieurs questions." + later),
@@ -206,7 +210,7 @@ def error_text(err: dict, api_url: str = API_URL) -> tuple[str, str]:
         "search_unavailable": ("error", "Le moteur de recherche documentaire est indisponible." + later),
         "invalid_request": ("error", "Question invalide : elle doit compter de 3 à 1 000 caractères."),
         "session_busy": ("warning", "Une question de cette conversation est déjà en cours." + later),
-        "session_not_found": ("warning", "La conversation a expiré côté service : une nouvelle a été ouverte."),
+        "session_not_found": ("warning", "Conversation expirée. Renvoyez une question complète dans une nouvelle conversation."),
         "inconsistent_output": ("error", "Réponse écartée : une citation ne correspondait pas aux extraits." + ref),
         "internal_error": ("error", "Erreur interne du service." + ref),
     }
@@ -217,7 +221,7 @@ def interpretation(ctx: dict | None) -> str:
     """Ligne « Interprétée comme » quand la question envoyée au RAG diffère du message ; vide sinon."""
     if not ctx or ctx["route"] in ("autonome", "clarification") or not ctx["question"]:
         return ""
-    notes = [ROUTES[ctx["route"]]] + [c for c in ctx["changes"] if not c.startswith(("repli", "reformulée"))]
+    notes = [ROUTES[ctx["route"]]] + [c for c in ctx["changes"] if not c.startswith("reformulée")]
     return (f'<div class="interp"><span class="k">Interprétée comme</span> {esc(ctx["question"])}'
             f'<span class="meta">{esc(" · ".join(notes))}</span></div>')
 
@@ -227,7 +231,7 @@ def context_client_line(c: dict | None) -> str:
     if not c or not c.get("model"):
         return ""
     if not c.get("key_configured"):
-        return f"Contexte : {c['model']} — clé absente, règles et repli seulement."
+        return f"Contexte : {c['model']} · clé absente, relances indisponibles."
     n = c.get("local_counter") or {}
     return (f"Contexte : {c['model']} ({c.get('provider')}) · {n.get('requests', 0)} / {n.get('limit', '?')} requêtes "
             "aujourd'hui (compteur local).")
@@ -235,9 +239,9 @@ def context_client_line(c: dict | None) -> str:
 
 def context_rows(ctx: dict) -> list[dict]:
     """Usage du client secondaire, par tâche."""
-    names = {"rewrite": "Reformulation", "compaction": "Compression", "state": "État structuré"}
+    names = {"rewrite": "Reformulation", "compaction": "Compression"}
     return [{"Tâche": names[k], "Appels": u["calls"], "Tokens entrée": u["input_tokens"], "Tokens sortie": u["output_tokens"],
-             "Durée (ms)": u["ms"], "Repli": u["fallback"] or "", "Garde-fous": " ; ".join(u["guard"])}
+             "Durée (ms)": u["ms"], "Tentatives": u["attempts"], "Garde-fous": " ; ".join(u["guard"])}
             for k, u in ctx["llm"].items()]
 
 
@@ -498,11 +502,12 @@ def main() -> None:
                 if ss.get("ctx", True):
                     sid = ss.get("session_id") or client.create_session()
                     ss.session_id = sid
-                result = client.ask(question, mode, bool(ss.get("trace")), session_id=sid, use_cache=use_cache)
-                if sid and result.get("error", {}).get("code") == "session_not_found":  # session expiree cote API
-                    ss.session_id = client.create_session()
-                    result = client.ask(question, mode, bool(ss.get("trace")), session_id=ss.session_id,
-                                        use_cache=use_cache)
+                if ss.get("ctx", True) and not sid:
+                    result = {"error": {"code": "unreachable"}}
+                else:
+                    result = client.ask(question, mode, bool(ss.get("trace")), session_id=sid, use_cache=use_cache)
+                if result.get("error", {}).get("code") == "session_not_found":
+                    ss.pop("session_id", None)
         ss.messages.append({"role": "assistant", "question": question, "mode": mode} | result)
         st.rerun()
 
@@ -538,7 +543,8 @@ def render_response(st, ss, m: dict, i: int, last: bool, ask_later, page_dialog)
         st.caption("Les extraits consultés ne permettent pas de répondre. Précisez l'indicateur, la période ou la société.")
     elif r["status"] == "clarify":
         st.markdown(md(r["reason"]))
-        if last:
+        ctx = r.get("context") or {}
+        if last and (ctx.get("route") != "clarification" or ctx.get("options")):
             with st.container(border=True, key=f"clarify_{i}"):
                 company = st.pills("Préciser la société", clarify_options(r), key=f"cl_co_{i}")
                 if company:

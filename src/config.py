@@ -32,7 +32,7 @@ GEMINI_LIMITS = {  # modele -> (requetes/min, tokens/min, requetes/jour)
 LLM_USAGE_PATH = ROOT / ".cache" / "llm" / "usage.jsonl"  # hors git
 
 # Contexte conversationnel (docs/context_engineering.md) : client secondaire (reformulation, compression, etat),
-# journal d'usage propre. Provisoire : gpt-oss-20b via Groq (GROQ_API_KEY) ; alternative : gemini-3.5-flash-lite
+# journal d'usage propre. gpt-oss-20b via Groq (GROQ_API_KEY) ; alternative : gemini-3.5-flash-lite
 # (CONTEXT_API_KEY). Modeles disponibles et limites : CONTEXT_MODELS. Le generateur RAG reste sur Gemini.
 CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "openai/gpt-oss-20b")
 # modele -> (fournisseur, requetes/min, tokens/min, requetes/jour, tokens/jour ou None), offres gratuites du projet
@@ -67,9 +67,9 @@ def context_key_env(model: str = CONTEXT_MODEL) -> str:
     p = context_provider(model)
     return "CONTEXT_API_KEY" if p == "gemini" else OPENAI_COMPAT[p]["key_env"]
 CONTEXT_USAGE_PATH = ROOT / ".cache" / "llm" / "usage_context.jsonl"  # hors git
-# Strategie d'historique (src/conversation.py) : sliding_window | rolling_summary | window_state
+# Only the historical evaluation scripts use the strategy selector.
 CONTEXT_HISTORY_STRATEGY = os.getenv("CONTEXT_HISTORY_STRATEGY", "rolling_summary")
-CONTEXT_HISTORY_TOKENS = int(os.getenv("CONTEXT_HISTORY_TOKENS", "16000"))  # vue lue par la reformulation
+CONTEXT_HISTORY_TOKENS = int(os.getenv("CONTEXT_HISTORY_TOKENS", "4000"))  # vue lue par la reformulation
 CONTEXT_SUMMARY_TOKENS = int(os.getenv("CONTEXT_SUMMARY_TOKENS", "500"))  # resume ou etat structure ; a fixer par l'experience
 CONTEXT_KEEP_RECENT = int(os.getenv("CONTEXT_KEEP_RECENT", "3"))  # derniers tours gardes intacts a la compression
 CONTEXT_RAW_MAX_TURNS = int(os.getenv("CONTEXT_RAW_MAX_TURNS", "50"))  # historique brut stocke par session

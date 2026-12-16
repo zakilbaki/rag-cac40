@@ -35,7 +35,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from src import conversation as cv
+from eval import conversation_baseline as cv
 from src.companies import detect_companies, normalize
 
 ROOT = Path(__file__).resolve().parent.parent

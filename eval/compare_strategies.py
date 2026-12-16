@@ -22,7 +22,7 @@ import re
 from pathlib import Path
 
 from eval import conversation_eval as ce
-from src import conversation as cv
+from eval import conversation_baseline as cv
 from src.llm import LLMResponse
 
 ROOT = Path(__file__).resolve().parent.parent

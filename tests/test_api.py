@@ -45,6 +45,21 @@ class Fake:
         self.lock = threading.Lock()
         self.calls, self.ends, self.active, self.max_active = [], [], 0, 0
 
+    def context_llm(self):
+        return self
+
+    def generate(self, prompt, schema, **kwargs):
+        from src.llm import LLMResponse
+        msg = json.loads(prompt)["message"]
+        scripted = {
+            "Et pour LVMH ?": ("Quelle est la marge opérationnelle de LVMH en 2025 ?" if "2025" in prompt else "Quelle est la marge de LVMH ?", []),
+            "Et son résultat net ?": ("De quelle société parlez-vous ?", ["LVMH", "Safran"]),
+            "Safran": ("Quel est le résultat net de Safran en 2025 ?", []),
+        }
+        q, choices = scripted.get(msg, (msg, []))
+        parsed = schema(question=q, needs_clarification=bool(choices), options=choices)
+        return LLMResponse("{}", "fake", "fake", 10, 5, 1, 1, parsed)
+
     def load(self):
         if self.load_gate:
             assert self.load_gate.wait(5)
@@ -510,7 +525,7 @@ def test_openapi_documents_contracts():
     assert set(ask_op["responses"]) >= {"200", "422", "429", "500", "503", "504"}
     assert set(ask_op["responses"]["200"]["content"]["application/json"]["examples"]) == {"answer", "partial", "abstain", "clarify"}
     assert set(ask_op["responses"]["503"]["content"]["application/json"]["examples"]) == {
-        "busy", "not_ready", "llm_unavailable", "search_unavailable"}
+        "busy", "not_ready", "llm_unavailable", "search_unavailable", "context_unavailable"}
     props = spec["components"]["schemas"]["AskRequest"]["properties"]
     assert set(props) == {"question", "mode", "include_excerpts", "include_trace", "session_id", "use_cache"}
     assert {"/sessions", "/sessions/{session_id}"} <= set(spec["paths"])
@@ -535,12 +550,12 @@ def test_session_follow_ups_send_standalone_questions_to_the_rag():
     r2 = ask(c, "Et pour LVMH ?", session_id=sid)
     assert r1.json()["context"]["route"] == "autonome" and r2.status_code == 200
     ctx = r2.json()["context"]
-    assert ctx | {"route": "regles", "turn": 2, "question": "Quelle est la marge opérationnelle de LVMH en 2025 ?"} == ctx
+    assert ctx | {"route": "llm", "turn": 2, "question": "Quelle est la marge opérationnelle de LVMH en 2025 ?"} == ctx
     assert [q for q, _, _ in fake.calls] == ["Quelle est la marge opérationnelle de Safran en 2025 ?",
                                              "Quelle est la marge opérationnelle de LVMH en 2025 ?"]
-    assert ctx["llm"]["rewrite"]["calls"] == 0 and r2.json()["usage"]["llm_calls"] == 3  # usage : le RAG seul
+    assert ctx["llm"]["rewrite"]["calls"] == 1 and r2.json()["usage"]["llm_calls"] == 3  # usage : le RAG seul
     view = c.get(f"/sessions/{sid}").json()
-    assert [t["route"] for t in view["turns"]] == ["autonome", "regles"] and view["state"]["companies"] == ["LVMH"]
+    assert [t["route"] for t in view["turns"]] == ["autonome", "llm"] and view["state"]["companies"] == ["LVMH"]
     assert "80,8" not in json.dumps(view, ensure_ascii=False)  # reponses non exposees
 
 
@@ -610,7 +625,7 @@ def test_session_logs_have_route_and_usage_but_no_text(logs):
     ask(c, "Quelle est la marge opérationnelle de Safran en 2025 ?", session_id=sid)
     ask(c, "Et pour LVMH ?", session_id=sid)
     line = [x for x in logs() if x.get("path") == "/ask"][-1]
-    assert line["route"] == "regles" and line["turn"] == 2 and line["ctx_rewrite_calls"] == 0
+    assert line["route"] == "llm" and line["turn"] == 2 and line["ctx_rewrite_calls"] == 1
     assert line["session"] != sid and sid not in json.dumps(logs())
     text = json.dumps(logs(), ensure_ascii=False)
     assert "LVMH" not in text and "marge" not in text
@@ -621,7 +636,7 @@ def test_health_reports_context_without_calls():
     sid = new_session(c)
     ask(c, "Quelle est la marge opérationnelle de Safran en 2025 ?", session_id=sid)
     h = c.get("/health").json()["context"]
-    assert h["sessions"] == 1 and h["store"] == "memory" and h["history_budget_tokens"] == 16000 and h["history_strategy"] == "rolling_summary"
+    assert h["sessions"] == 1 and h["store"] == "memory" and h["history_budget_tokens"] == 4000 and h["history_strategy"] == "rolling_summary"
     assert h["client"]["key_configured"] is False and h["tasks"]["rewrite"]["calls"] == 0
 
 

@@ -160,7 +160,7 @@ def test_context_client_uses_its_own_key_and_quota(tmp_path, monkeypatch):
 
 def test_gemma_gets_instructions_and_schema_in_the_message():
     """Gemma sur l'API Gemini : pas de consigne systeme ni de JSON contraint ; le schema passe par le message."""
-    from src.conversation import RewriteOut, Summary
+    from eval.conversation_baseline import RewriteOut, Summary
     from src.llm import GeminiProvider, LLM, parse_json
 
     seen = {}

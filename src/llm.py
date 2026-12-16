@@ -299,6 +299,9 @@ class LLM:
         """schema : classe pydantic ; la reponse est alors du JSON valide, lu dans LLMResponse.parsed."""
         reserve = GEMMA_OUTPUT_RESERVE if self.provider.model.startswith("gemma") else 0
         est = estimate_tokens(prompt + (system or "")) + max_tokens + reserve
+        if isinstance(self.provider, OpenAICompatProvider) and self.provider.name == "groq":
+            from .context_tokens import request_tokens
+            est = request_tokens(prompt, system, schema, max_tokens)
         t0 = time.perf_counter()
         for attempt in range(1, MAX_ATTEMPTS + 1):
             if self.limiter:
