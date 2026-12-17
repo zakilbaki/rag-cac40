@@ -33,9 +33,9 @@ EXAMPLES = [  # (société · thème, question)
 ]
 MODES = {"v5": "v5 · adaptatif", "v4": "v4 · passage unique"}
 STATUS = {  # libellé, classe CSS de la couleur du statut (DESIGN.md)
-    "answer": ("Réponse vérifiée", "verified"),
+    "answer": ("Réponse citée", "verified"),
     "partial": ("Réponse partielle", "partial"),
-    "abstain": ("Absent des documents", "absent"),
+    "abstain": ("Preuves insuffisantes", "absent"),
     "clarify": ("Précision nécessaire", "clarify"),
 }
 HEALTH = {
@@ -418,19 +418,14 @@ def main() -> None:
 
         st.button("Nouvelle conversation", icon=":material/add:", width="stretch",
                   on_click=new_conversation, disabled=not ss.messages)
-        st.segmented_control("Moteur", list(MODES), format_func=MODES.get, default="v5", required=True, key="mode",
-                             help="v5 : graphe adaptatif (relance la recherche si la première réponse est incomplète). "
-                                  "v4 : un seul passage, plus rapide.")
-        st.toggle("Trace LangGraph", key="trace", help="Ajoute la trace des décisions du graphe aux détails techniques.")
-        st.toggle("Contexte conversationnel", value=True, key="ctx",
-                  help="Les questions de suite (« Et pour LVMH ? », « Et en 2024 ? ») sont réécrites en questions "
-                       "complètes avant la recherche. Les réponses précédentes ne servent jamais de preuve.")
+        with st.expander("Réglages"):
+            st.segmented_control("Moteur", list(MODES), format_func=MODES.get, default="v5", required=True, key="mode",
+                                 help="v5 peut relancer la recherche. v4 effectue un seul passage.")
+            st.toggle("Trace LangGraph", key="trace", help="Affiche les décisions du graphe dans les détails.")
+            st.toggle("Contexte conversationnel", value=True, key="ctx",
+                      help="Les relances reprennent la société, la période ou l’indicateur de la conversation.")
         st.markdown('<div class="label">Corpus</div><ul class="corpus">'
                     + "".join(f"<li>{c}</li>" for c in COMPANIES) + "</ul>", unsafe_allow_html=True)
-        st.caption("Documents d'enregistrement universel 2025. "
-                   + ("Les questions de suite sont interprétées dans le contexte de la conversation ; chaque réponse "
-                      "repart des documents." if ss.get("ctx", True) else
-                      "Chaque question est traitée indépendamment : l'assistant ne garde pas de mémoire des échanges."))
         st.markdown('<div class="label">Service</div>', unsafe_allow_html=True)
         health = client.health()
         label, tone = HEALTH.get(health.get("status"), ("État inconnu", "absent"))
@@ -441,17 +436,18 @@ def main() -> None:
             st.caption(" ; ".join(why))
         if (q := health.get("queue")) and (q["running"] or q["waiting"]):
             st.caption(f"{q['running']} question en cours, {q['waiting']} en attente")
-        if counter := health.get("llm", {}).get("local_counter"):
-            st.caption(f"Compteur local : {counter['requests']} / {counter['limit']} requêtes aujourd'hui "
-                       "(estimation ; le quota réel est géré par Google).")
-        if line := context_client_line((health.get("context") or {}).get("client")):
-            st.caption(line)
-        st.caption(f"API : `{client.base_url}`")
-        st.button("Actualiser l'état", icon=":material/refresh:", type="tertiary")
+        with st.expander("Informations du service"):
+            if counter := health.get("llm", {}).get("local_counter"):
+                st.caption(f"Compteur local : {counter['requests']} / {counter['limit']} requêtes aujourd'hui "
+                           "(estimation ; le quota réel est géré par Google).")
+            if line := context_client_line((health.get("context") or {}).get("client")):
+                st.caption(line)
+            st.caption(f"API : `{client.base_url}`")
+            st.button("Actualiser l'état", icon=":material/refresh:", type="tertiary")
 
     # ----- en-tête -----
-    st.title("Assistant d'analyse financière", anchor=False)
-    st.caption("Réponses fondées uniquement sur les DEU 2025, avec des citations vérifiées et les pages d'origine.")
+    st.title("RAG CAC 40", anchor=False)
+    st.caption("Interrogez cinq rapports annuels 2025 et ouvrez les pages citées dans les réponses.")
     if health.get("status") == "unreachable":
         st.error(f"L'API ne répond pas à l'adresse `{client.base_url}`. Lancez-la avec `python -m src.api`, "
                  "puis actualisez l'état.", icon=":material/cloud_off:")
@@ -535,7 +531,7 @@ def render_response(st, ss, m: dict, i: int, last: bool, ask_later, page_dialog)
         st.markdown(f'<div class="note"><b>Ce qui manque.</b> {esc(r["reason"])}</div>', unsafe_allow_html=True)
     elif r["status"] == "abstain":
         st.markdown(md(r["reason"]))
-        st.caption("Les extraits consultés ne permettent pas de répondre. Précisez l'indicateur, la période ou la société.")
+        st.caption("Les passages consultés ne suffisent pas à établir la réponse.")
     elif r["status"] == "clarify":
         st.markdown(md(r["reason"]))
         if last:
