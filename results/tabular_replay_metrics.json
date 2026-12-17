@@ -1,0 +1,943 @@
+{
+  "questions": 178,
+  "facts": 374,
+  "metrics": {
+    "baseline": {
+      "page": {
+        "value": 0.8342245989304813,
+        "gain": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 178
+        }
+      },
+      "passage": {
+        "value": 0.6764705882352942,
+        "gain": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 178
+        }
+      },
+      "questions_complete": 138,
+      "extraits": 10.0,
+      "caracteres": 13873.039325842698,
+      "selection_ms_p50": 0.005125,
+      "selection_ms_p95": 0.009160650000000005,
+      "geometry_facts": 0,
+      "units_found": 267,
+      "units": 391,
+      "by_level": {
+        "contexte": {
+          "page": {
+            "value": 1.0,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.9122807017543859,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 18,
+          "extraits": 10.0,
+          "caracteres": 14680.9,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "factuel": {
+          "page": {
+            "value": 0.7837837837837838,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.6216216216216216,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 14,
+          "extraits": 10.0,
+          "caracteres": 14288.7,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "multi-hop": {
+          "page": {
+            "value": 0.7777777777777778,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.6555555555555556,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 10,
+          "extraits": 10.0,
+          "caracteres": 13944.7,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "non classées": {
+          "page": {
+            "value": 0.923728813559322,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "passage": {
+            "value": 0.9067796610169492,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "questions_complete": 92,
+          "extraits": 10.0,
+          "caracteres": 13980.408163265307,
+          "n_questions": 98,
+          "gained": 0,
+          "lost": 0
+        },
+        "tableau": {
+          "page": {
+            "value": 0.6527777777777778,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.16666666666666666,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 4,
+          "extraits": 10.0,
+          "caracteres": 12051.75,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "geometry": {
+      "page": {
+        "value": 0.8342245989304813,
+        "gain": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 178
+        }
+      },
+      "passage": {
+        "value": 0.6764705882352942,
+        "gain": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 178
+        }
+      },
+      "questions_complete": 138,
+      "extraits": 10.0,
+      "caracteres": 13891.123595505618,
+      "selection_ms_p50": 0.1944795,
+      "selection_ms_p95": 0.5954231500000001,
+      "geometry_facts": 3,
+      "units_found": 267,
+      "units": 391,
+      "by_level": {
+        "contexte": {
+          "page": {
+            "value": 1.0,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.9122807017543859,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 18,
+          "extraits": 10.0,
+          "caracteres": 14680.9,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "factuel": {
+          "page": {
+            "value": 0.7837837837837838,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.6216216216216216,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 14,
+          "extraits": 10.0,
+          "caracteres": 14306.7,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "multi-hop": {
+          "page": {
+            "value": 0.7777777777777778,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.6555555555555556,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 10,
+          "extraits": 10.0,
+          "caracteres": 13944.7,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "non classées": {
+          "page": {
+            "value": 0.923728813559322,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "passage": {
+            "value": 0.9067796610169492,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "questions_complete": 92,
+          "extraits": 10.0,
+          "caracteres": 13984.081632653062,
+          "n_questions": 98,
+          "gained": 0,
+          "lost": 0
+        },
+        "tableau": {
+          "page": {
+            "value": 0.6527777777777778,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.16666666666666666,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 4,
+          "extraits": 10.0,
+          "caracteres": 12176.7,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "fusion": {
+      "page": {
+        "value": 0.8288770053475936,
+        "gain": {
+          "value": -0.005347593582887722,
+          "ci95": [
+            -0.013966480446927387,
+            0.0
+          ],
+          "n": 178
+        }
+      },
+      "passage": {
+        "value": 0.6871657754010695,
+        "gain": {
+          "value": 0.010695187165775333,
+          "ci95": [
+            -0.02631578947368418,
+            0.057871973831514094
+          ],
+          "n": 178
+        }
+      },
+      "questions_complete": 137,
+      "extraits": 10.0,
+      "caracteres": 13729.516853932584,
+      "selection_ms_p50": 0.008625,
+      "selection_ms_p95": 0.012423149999999999,
+      "geometry_facts": 0,
+      "units_found": 271,
+      "units": 391,
+      "by_level": {
+        "contexte": {
+          "page": {
+            "value": 1.0,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.9122807017543859,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 18,
+          "extraits": 10.0,
+          "caracteres": 14517.35,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "factuel": {
+          "page": {
+            "value": 0.7567567567567568,
+            "gain": {
+              "value": -0.027027027027026973,
+              "ci95": [
+                -0.09999999999999998,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.5945945945945946,
+            "gain": {
+              "value": -0.027027027027026973,
+              "ci95": [
+                -0.09999999999999998,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 13,
+          "extraits": 10.0,
+          "caracteres": 14144.6,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 1
+        },
+        "multi-hop": {
+          "page": {
+            "value": 0.7777777777777778,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.6,
+            "gain": {
+              "value": -0.05555555555555558,
+              "ci95": [
+                -0.12121212121212122,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 9,
+          "extraits": 10.0,
+          "caracteres": 13622.0,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 5
+        },
+        "non classées": {
+          "page": {
+            "value": 0.923728813559322,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "passage": {
+            "value": 0.9067796610169492,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "questions_complete": 92,
+          "extraits": 10.0,
+          "caracteres": 13893.010204081633,
+          "n_questions": 98,
+          "gained": 0,
+          "lost": 0
+        },
+        "tableau": {
+          "page": {
+            "value": 0.6388888888888888,
+            "gain": {
+              "value": -0.01388888888888895,
+              "ci95": [
+                -0.050000000000000044,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.3055555555555556,
+            "gain": {
+              "value": 0.13888888888888892,
+              "ci95": [
+                0.0,
+                0.28915662650602414
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 5,
+          "extraits": 10.0,
+          "caracteres": 11833.0,
+          "n_questions": 20,
+          "gained": 10,
+          "lost": 0
+        }
+      }
+    },
+    "adaptive": {
+      "page": {
+        "value": 0.8556149732620321,
+        "gain": {
+          "value": 0.021390374331550777,
+          "ci95": [
+            0.0,
+            0.05699851961509985
+          ],
+          "n": 178
+        }
+      },
+      "passage": {
+        "value": 0.7219251336898396,
+        "gain": {
+          "value": 0.045454545454545414,
+          "ci95": [
+            0.005494505494505475,
+            0.09660574412532641
+          ],
+          "n": 178
+        }
+      },
+      "questions_complete": 141,
+      "extraits": 12.98876404494382,
+      "caracteres": 17902.58988764045,
+      "selection_ms_p50": 0.003958,
+      "selection_ms_p95": 0.0059545000000000015,
+      "geometry_facts": 0,
+      "units_found": 284,
+      "units": 391,
+      "by_level": {
+        "contexte": {
+          "page": {
+            "value": 1.0,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.9649122807017544,
+            "gain": {
+              "value": 0.052631578947368474,
+              "ci95": [
+                0.0,
+                0.16363636363636358
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 19,
+          "extraits": 13.25,
+          "caracteres": 19446.7,
+          "n_questions": 20,
+          "gained": 3,
+          "lost": 0
+        },
+        "factuel": {
+          "page": {
+            "value": 0.7837837837837838,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.6216216216216216,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 14,
+          "extraits": 14.15,
+          "caracteres": 20438.45,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "multi-hop": {
+          "page": {
+            "value": 0.8666666666666667,
+            "gain": {
+              "value": 0.0888888888888889,
+              "ci95": [
+                0.0,
+                0.19130434782608696
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.6555555555555556,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 10,
+          "extraits": 14.0,
+          "caracteres": 18919.2,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "non classées": {
+          "page": {
+            "value": 0.923728813559322,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "passage": {
+            "value": 0.9067796610169492,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "questions_complete": 92,
+          "extraits": 12.408163265306122,
+          "caracteres": 17227.061224489797,
+          "n_questions": 98,
+          "gained": 0,
+          "lost": 0
+        },
+        "tableau": {
+          "page": {
+            "value": 0.6527777777777778,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.3611111111111111,
+            "gain": {
+              "value": 0.19444444444444445,
+              "ci95": [
+                0.0,
+                0.37180232558139525
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 6,
+          "extraits": 13.4,
+          "caracteres": 16116.1,
+          "n_questions": 20,
+          "gained": 14,
+          "lost": 0
+        }
+      }
+    },
+    "fixed15": {
+      "page": {
+        "value": 0.8556149732620321,
+        "gain": {
+          "value": 0.021390374331550777,
+          "ci95": [
+            0.0,
+            0.05699851961509985
+          ],
+          "n": 178
+        }
+      },
+      "passage": {
+        "value": 0.7299465240641712,
+        "gain": {
+          "value": 0.053475935828877,
+          "ci95": [
+            0.009258547008546942,
+            0.10638733868154852
+          ],
+          "n": 178
+        }
+      },
+      "questions_complete": 142,
+      "extraits": 15.0,
+      "caracteres": 20677.280898876405,
+      "selection_ms_p50": 0.0033125,
+      "selection_ms_p95": 0.004775050000000001,
+      "geometry_facts": 0,
+      "units_found": 288,
+      "units": 391,
+      "by_level": {
+        "contexte": {
+          "page": {
+            "value": 1.0,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.9649122807017544,
+            "gain": {
+              "value": 0.052631578947368474,
+              "ci95": [
+                0.0,
+                0.16363636363636358
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 19,
+          "extraits": 15.0,
+          "caracteres": 21894.2,
+          "n_questions": 20,
+          "gained": 3,
+          "lost": 0
+        },
+        "factuel": {
+          "page": {
+            "value": 0.7837837837837838,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.6216216216216216,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 14,
+          "extraits": 15.0,
+          "caracteres": 21624.3,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "multi-hop": {
+          "page": {
+            "value": 0.8666666666666667,
+            "gain": {
+              "value": 0.0888888888888889,
+              "ci95": [
+                0.0,
+                0.19130434782608696
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.6555555555555556,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 10,
+          "extraits": 15.0,
+          "caracteres": 20262.3,
+          "n_questions": 20,
+          "gained": 0,
+          "lost": 0
+        },
+        "non classées": {
+          "page": {
+            "value": 0.923728813559322,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "passage": {
+            "value": 0.9067796610169492,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 98
+            }
+          },
+          "questions_complete": 92,
+          "extraits": 15.0,
+          "caracteres": 20844.744897959183,
+          "n_questions": 98,
+          "gained": 0,
+          "lost": 0
+        },
+        "tableau": {
+          "page": {
+            "value": 0.6527777777777778,
+            "gain": {
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "n": 20
+            }
+          },
+          "passage": {
+            "value": 0.4027777777777778,
+            "gain": {
+              "value": 0.23611111111111113,
+              "ci95": [
+                0.037037037037037035,
+                0.4109589041095891
+              ],
+              "n": 20
+            }
+          },
+          "questions_complete": 7,
+          "extraits": 15.0,
+          "caracteres": 18107.75,
+          "n_questions": 20,
+          "gained": 17,
+          "lost": 0
+        }
+      }
+    }
+  },
+  "geometry_chunks": [
+    [
+      "saf-11",
+      "Safran-2025-00242",
+      1
+    ],
+    [
+      "u-saf-01",
+      "Safran-2025-00242",
+      1
+    ],
+    [
+      "u-saf-08",
+      "Safran-2025-00244",
+      7
+    ]
+  ]
+}
