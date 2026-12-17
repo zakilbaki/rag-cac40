@@ -1,0 +1,58 @@
+{
+  "fingerprint": "bb1d9ee0e7276e193f75531ec1536a4b63a5ee1261ede108b7354109e04c85be",
+  "summary": {
+    "n": 2,
+    "correct": 1,
+    "justified": 1,
+    "unjustified": 0,
+    "missed": 1,
+    "errors": 1,
+    "leaks": 0,
+    "omissions": 0,
+    "p50_ms": 522.84,
+    "p95_ms": 629.62,
+    "attempts": 2,
+    "input": 1682,
+    "output": 106,
+    "compressions": 0
+  },
+  "rows": [
+    {
+      "case": "B/L4.5/3",
+      "message": "Pourquoi a-t-il baissé ?",
+      "expected": "clarify",
+      "category": "ambigu",
+      "question": "",
+      "route": "clarification",
+      "clarification": "Parlez-vous du résultat net part du Groupe de LVMH ou de celui de Safran en 2025 ?",
+      "error": null,
+      "ms": 629.62,
+      "attempts": 1,
+      "input": 867,
+      "output": 57,
+      "compressions": 0,
+      "expect_ok": true,
+      "got": "clarify",
+      "ok": true
+    },
+    {
+      "case": "B/L4.24/2",
+      "message": "Et son résultat net ?",
+      "expected": "clarify",
+      "category": "ambigu",
+      "question": "",
+      "route": "error",
+      "clarification": null,
+      "error": "context_invalid",
+      "ms": 522.84,
+      "attempts": 1,
+      "input": 815,
+      "output": 49,
+      "compressions": 0,
+      "ok": false,
+      "got": "error"
+    }
+  ],
+  "attempts": 2,
+  "campaign_attempts": 30
+}

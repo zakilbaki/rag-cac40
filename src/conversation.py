@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .companies import detect_companies
 from .config import (CONTEXT_HISTORY_TOKENS, CONTEXT_KEEP_RECENT, CONTEXT_RAW_MAX_CHARS,
                      CONTEXT_RAW_MAX_TURNS, CONTEXT_SUMMARY_TOKENS, context_limits)
-from .context_tokens import count, request_tokens
+from .context_tokens import count, gemini_request_tokens, gemini_text_budget, request_tokens
 from .llm import QuotaExceeded, RetryableError
 from .query_transform import numbers_in
 
@@ -30,17 +30,31 @@ son indicateur, sa période et ses contraintes en remplaçant seulement les dime
 modifiées par le message. Une société citée dans le passé n'est pas forcément active.
 La dernière société choisie par l'utilisateur prime sur les reformulations automatiques.
 Pour un rappel ancien, consulte le tour visé, même dans summary.
-3. Par défaut needs_clarification=false. Écris la question autonome en français dans question.
-Exemple fictif : « Dette de X en 2023 ? », « Et Y ? », « Et en 2022 ? » donne
-« Quelle est la dette de Y en 2022 ? ». Le fait d'avoir évoqué X puis Y ne crée pas
-d'ambiguïté. Pour une année relative indique base_year et calcule l'année voisine.
-4. Si la dernière question compare plusieurs entités et qu'une référence singulière
-ne permet pas de choisir, ou si un référent indispensable manque, needs_clarification=true.
-Dans question demande seulement l'élément manquant. Ne redemande jamais une information
-déjà donnée. Pour un choix entre sociétés, remplis options. Une réponse courte à cette
-demande complète la question en suspens et donne needs_clarification=false.
+3. Distingue remplacement et comparaison. « Et pour B ? » change la société,
+tandis que « Et par rapport à B ? » garde A comme sujet et ajoute B comme point de comparaison.
+Reprends la période et l'indicateur de la question comparée si le message ne les change pas.
+Pour une année relative indique base_year et calcule l'année voisine.
+4. Si le sujet actif compare A et B et que le message dit « son », « sa », « il » ou
+« elle » sans désigner laquelle, demande quelle société est visée. Mets
+needs_clarification=true et options=[A,B]. La première société nommée, la société
+la plus récente et le sens supposé de l'évolution ne tranchent pas cette ambiguïté.
+Exemple : « Quelle marge pour A en 2025 ? », « Et par rapport à B ? », « Pourquoi a-t-elle
+baissé ? » donne obligatoirement une clarification : « Parlez-vous de la marge de A
+ou de celle de B en 2025 ? ». Pour « Et sa dette ? », demande « Souhaitez-vous connaître
+la dette de A ou celle de B ? ». Ne reformule pas déjà la recherche dans ces cas.
+N'écris ni balises ni entités HTML.
+« Lequel des deux a le plus baissé ? » demande une comparaison des deux et est résoluble.
+« Et sa dette ? » après une comparaison demande une société. « Et la dette de B ? »
+est résoluble. Si le dernier tour demandait une précision et que l'utilisateur répond
+par une société ou une période, applique cette réponse à la demande en suspens.
+Pour toute autre ambiguïté qui change le sens de la recherche, demande uniquement
+ce qui manque. Sinon rends la question autonome avec needs_clarification=false.
 5. Conserve les termes financiers, le périmètre et les unités. Une référence à un résultat
-inconnu peut être décrite par le critère de sélection. Aucun fait de réponse, chiffre
+inconnu peut être décrite par le critère de sélection. Par exemple, « cette division »
+peut devenir « la division de A dont le chiffre d'affaires a le plus progressé en 2025 »
+si la question précédente définit ce critère. Si l'identité dépend d'une réponse
+absente du dialogue et qu'aucun critère ne permet de la retrouver, demande le référent.
+Aucun fait de réponse, chiffre
 ou entreprise inventé. Hors clarification, options est vide."""
 
 COMPACT_SYSTEM = """Résume en JSON le résumé antérieur et les anciens tours fournis.
@@ -96,11 +110,11 @@ def dump(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
-def view(conv):
+def view(conv, count_tokens=None):
     if not conv["turns"] and not conv["summary"]:
         return "", 0
     text = dump({"summary": conv["summary"], "recent": conv["turns"]})
-    return text, count(text)
+    return text, (count_tokens or count)(text)
 
 
 def history_size(conv):
@@ -126,8 +140,8 @@ def fail(usage, task, code):
     raise ContextError(code, usage) from None
 
 
-def call(llm, task, prompt, system, schema, output, usage, ceiling):
-    if request_tokens(prompt, system, schema, output) > ceiling:
+def call(llm, task, prompt, system, schema, output, usage, ceiling, request_budget):
+    if request_budget(prompt, system, schema, output) > ceiling:
         fail(usage, task, "context_budget")
     u = usage[task]
     u["calls"] += 1
@@ -178,30 +192,36 @@ def rewrite_prompt(history, message):
 
 def prepare(conv, message, llm, usage):
     cfg = conv["history"]
-    ceiling = min(context_limits(MODEL)[1], getattr(getattr(llm, "limiter", None), "tpm", 10**9))
+    provider = getattr(llm, "provider", None)
+    model = getattr(provider, "model", MODEL)
+    gemini = getattr(provider, "name", None) == "gemini"
+    count_tokens = gemini_text_budget if gemini else count
+    request_budget = gemini_request_tokens if gemini else request_tokens
+    model_limit = 1_048_576 if gemini else 131_072
+    ceiling = min(model_limit, getattr(getattr(llm, "limiter", None), "tpm", context_limits(model)[1]))
     summary_limit = cfg["summary_tokens"]
     output = 2 * summary_limit + 512
     while True:
-        history, size = view(conv)
+        history, size = view(conv, count_tokens)
         prompt = rewrite_prompt(history, message)
-        fits = request_tokens(prompt, REWRITE_SYSTEM, RewriteOut, REWRITE_OUTPUT) <= ceiling
+        fits = request_budget(prompt, REWRITE_SYSTEM, RewriteOut, REWRITE_OUTPUT) <= ceiling
         turns = conv["turns"]
         if (fits and size <= cfg["budget"] and len(turns) < CONTEXT_RAW_MAX_TURNS and
                 len(history) + len(message) + 1000 <= CONTEXT_RAW_MAX_CHARS):
-            return prompt, ceiling
+            return prompt, ceiling, request_budget
         # The compression request has its own instructions, schema and completion reserve.
         # Fold the largest contiguous prefix that fits, then check both budgets again.
         for n in range(len(turns) - cfg["keep_recent"], 0, -1):
             fold = turns[:n]
             body = dump({"summary": conv["summary"], "old": fold, "max_tokens": summary_limit})
-            if request_tokens(body, COMPACT_SYSTEM, Summary, output) <= ceiling:
+            if request_budget(body, COMPACT_SYSTEM, Summary, output) <= ceiling:
                 break
         else:
             fail(usage, "compaction", "context_budget")
-        result = call(llm, "compaction", body, COMPACT_SYSTEM, Summary, output, usage, ceiling)
+        result = call(llm, "compaction", body, COMPACT_SYSTEM, Summary, output, usage, ceiling, request_budget)
         topics = result.model_dump()["topics"]
         validate_summary(topics, conv["summary"], fold, usage)
-        if count(dump(topics)) > summary_limit:
+        if count_tokens(dump(topics)) > summary_limit:
             fail(usage, "compaction", "context_budget")
         conv["summary"], conv["turns"] = topics, turns[n:]
         conv["dropped"] += n
@@ -237,8 +257,8 @@ def resolve(conv, message, llm=None):
     # Stage compression until the RAG succeeds. A retry sees the original conversation.
     staged = conv.copy()
     try:
-        prompt, ceiling = prepare(staged, message, llm, usage)
-        out = call(llm, "rewrite", prompt, REWRITE_SYSTEM, RewriteOut, REWRITE_OUTPUT, usage, ceiling)
+        prompt, ceiling, request_budget = prepare(staged, message, llm, usage)
+        out = call(llm, "rewrite", prompt, REWRITE_SYSTEM, RewriteOut, REWRITE_OUTPUT, usage, ceiling, request_budget)
         validate_rewrite(out, staged, message, usage)
     except ContextError:
         raise

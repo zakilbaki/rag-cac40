@@ -142,11 +142,12 @@ def test_context_client_uses_its_own_key_and_quota(tmp_path, monkeypatch):
     from src import llm as L
     from src.llm import GeminiProvider
 
-    monkeypatch.delenv("CONTEXT_API_KEY", raising=False)
+    monkeypatch.delenv("CONTEXT_GEMINI_TEST_API_KEY", raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", FAKE_KEY)
-    with pytest.raises(RuntimeError, match="CONTEXT_API_KEY absente"):
+    with pytest.raises(RuntimeError, match="CONTEXT_GEMINI_TEST_API_KEY absente"):
         L.get_context_llm("gemini-3.5-flash-lite")
     GeminiProvider("gemini-3.5-flash-lite")  # generateur inchange : GEMINI_API_KEY
+    monkeypatch.setenv("CONTEXT_GEMINI_TEST_API_KEY", FAKE_KEY)
     monkeypatch.setenv("CONTEXT_API_KEY", FAKE_KEY)
     c = L.get_context_llm("gemini-3.5-flash-lite")
     assert c.usage_path == L.CONTEXT_USAGE_PATH != L.LLM_USAGE_PATH and c.limiter.path == L.CONTEXT_USAGE_PATH

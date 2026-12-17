@@ -49,7 +49,7 @@ TIMEOUT_S = float(os.getenv("API_TIMEOUT_S", "90"))
 MAX_WAITING = int(os.getenv("API_MAX_WAITING", "4"))
 PRELOAD = os.getenv("API_PRELOAD", "true").lower() in ("1", "true", "yes")
 REQUEST_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
-SECRET_ENV = ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "CONTEXT_API_KEY", "GROQ_API_KEY")
+SECRET_ENV = ("GEMINI_API_KEY", "ANTHROPIC_API_KEY", "CONTEXT_API_KEY", "GROQ_API_KEY", "CONTEXT_GEMINI_TEST_API_KEY")
 SESSION_ID = r"^[A-Za-z0-9_-]{16,64}$"
 
 log = logging.getLogger("src.api")

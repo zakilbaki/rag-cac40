@@ -31,11 +31,11 @@ GEMINI_LIMITS = {  # modele -> (requetes/min, tokens/min, requetes/jour)
 }
 LLM_USAGE_PATH = ROOT / ".cache" / "llm" / "usage.jsonl"  # hors git
 
-# Contexte conversationnel (docs/context_engineering.md) : client secondaire (reformulation, compression, etat),
-# journal d'usage propre. gpt-oss-20b via Groq (GROQ_API_KEY) ; alternative : gemini-3.5-flash-lite
-# (CONTEXT_API_KEY). Modeles disponibles et limites : CONTEXT_MODELS. Le generateur RAG reste sur Gemini.
-CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", "openai/gpt-oss-20b")
-# modele -> (fournisseur, requetes/min, tokens/min, requetes/jour, tokens/jour ou None), offres gratuites du projet
+# Conversation provider and quota settings are independent of RAG generation.
+CONTEXT_GEMINI_TEST_MODEL = "gemini-3.5-flash-lite"
+CONTEXT_GEMINI_TEST_KEY = "CONTEXT_GEMINI_TEST_API_KEY"
+CONTEXT_MODEL = os.getenv("CONTEXT_MODEL", CONTEXT_GEMINI_TEST_MODEL)
+# Model, requests per minute, tokens per minute, requests per day, tokens per day.
 CONTEXT_MODELS = {
     "gemini-3.5-flash-lite": ("gemini", 15, 250000, 500, None),
     "gemma-4-26b-a4b-it": ("gemini", 30, 16000, 14400, None),   # AI Studio, cle CONTEXT_API_KEY
@@ -64,6 +64,8 @@ def context_limits(model: str = CONTEXT_MODEL) -> tuple[int, int, int, int | Non
 
 def context_key_env(model: str = CONTEXT_MODEL) -> str:
     """Variable de .env qui porte la cle du modele : CONTEXT_API_KEY (Gemini, Gemma) ou celle du fournisseur."""
+    if model == CONTEXT_GEMINI_TEST_MODEL:
+        return CONTEXT_GEMINI_TEST_KEY
     p = context_provider(model)
     return "CONTEXT_API_KEY" if p == "gemini" else OPENAI_COMPAT[p]["key_env"]
 CONTEXT_USAGE_PATH = ROOT / ".cache" / "llm" / "usage_context.jsonl"  # hors git

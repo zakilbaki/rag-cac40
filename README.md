@@ -21,7 +21,7 @@ Assistant de questions-réponses sur cinq rapports annuels du CAC 40 (exercice 2
 | 5 · Évaluation finale sur le jeu de test indépendant ([protocole](docs/protocole_eval_finale.md), [rapport](results/rapport_test_final.md)) | faite : v5 contre v4 sur 100 questions ; relecture humaine du juge à faire |
 | 5 · API FastAPI (`src/api.py`, [architecture](docs/api_architecture.md)) | faite : tests avec des faux, et test de bout en bout local (4 statuts, v4 et v5) |
 | 5 · Interface Streamlit (`ui/app.py`), via l'API uniquement | faite : tests avec une API à RAG factice |
-| 5 · [Conversational context](docs/context_engineering.md) | Groq GPT-OSS-20B rewrites every follow-up or requests clarification. Rolling summaries use a 4,000-token history budget. [Paired development replay](results/context_pair.md) |
+| 5 · [Conversational context](docs/context_engineering.md) | Gemini 3.5 Flash-Lite rewrites every follow-up or requests clarification. Rolling summaries use a 4,000-token history budget. [Paired development replay](results/context_pair.md) |
 | 6 · Caching applicatif (`src/cache.py`, [conception](docs/caching.md)) | fait : cache exact des réponses (API, avant la file, invalidé par l'empreinte du pipeline) et de la recherche (2,7 s → 0,05 ms), sans cache sémantique ; tests hors ligne |
 | 5 · Analyse causale des erreurs avec l'Oracle, 20 échecs de v5 sur le jeu de développement (`eval/oracle_causes.py`, [analyse](results/analyse_causale_oracle.md)) | faite : 74 % des faits manqués se perdent avant le générateur (reranking, retrieval, extraction des tableaux) ; propositions 1 et 2 mesurées sans LLM (`eval/retrieval_proposals.py`) : seul K = 15 est significatif (+5 pts de passages transmis) ; rien n'est implémenté |
 | 5 · MCP | à faire |
@@ -119,7 +119,7 @@ Airbus faisait partie de la sélection d'origine, mais ne publie plus de documen
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env    # Set GEMINI_API_KEY for generation and GROQ_API_KEY for follow-ups.
+cp .env.example .env    # Set GEMINI_API_KEY for generation and CONTEXT_GEMINI_TEST_API_KEY for follow-ups.
 python -c "import tiktoken; tiktoken.get_encoding('o200k_harmony')"  # Cache the vocabulary once.
 ```
 
@@ -177,7 +177,7 @@ python -m src.api                 # 1. l'API (chargement des modèles : environ 
 streamlit run ui/app.py           # 2. l'interface sur http://localhost:8501
 ```
 
-**Follow-up settings.** The default context model is `openai/gpt-oss-20b` via Groq. Gemini still generates document answers. Without a configured Groq key the first question works and follow-ups return `context_unavailable`. Check `/health` for the effective history budget, model and local usage estimates. Existing `.env` files override defaults. Update `CONTEXT_HISTORY_TOKENS` to `4000` if it still specifies `16000`.
+**Follow-up settings.** The provisional default is `gemini-3.5-flash-lite` with `CONTEXT_GEMINI_TEST_API_KEY`. To select Groq, set `CONTEXT_MODEL=openai/gpt-oss-20b` and configure `GROQ_API_KEY`. Check `/health` for the effective model, budget and local usage estimates. Existing `.env` values override defaults, including previous model and history settings.
 
 L'interface (`ui/app.py`) passe uniquement par l'API, en HTTP ; elle n'importe aucun composant du RAG. L'adresse de l'API se règle avec `RAG_API_URL` (défaut `http://127.0.0.1:8000`).
 

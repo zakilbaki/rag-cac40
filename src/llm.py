@@ -172,6 +172,10 @@ class GeminiProvider:
         from google.genai import errors
 
         json_out = {"response_mime_type": "application/json", "response_schema": schema} if schema else {}
+        if schema and self.model == "gemini-3.5-flash-lite" and getattr(self, "context_request", False):
+            json_out = {"response_mime_type": "application/json",
+                        "response_json_schema": schema.model_json_schema(),
+                        "thinking_config": self._types.ThinkingConfig(thinking_level="MINIMAL")}
         if self.model.startswith("gemma"):  # ni consigne systeme ni JSON contraint : tout passe dans le message
             prompt = "\n\n".join(x for x in (system, json_instruction(schema) if schema else None, prompt) if x)
             system, json_out = None, {}
@@ -291,7 +295,9 @@ class ClaudeProvider:
 # ---------- interface commune ----------
 
 class LLM:
-    def __init__(self, provider, limiter: RateLimiter | None = None, usage_path: Path = LLM_USAGE_PATH, sleep=time.sleep):
+    def __init__(self, provider, limiter: RateLimiter | None = None, usage_path: Path = LLM_USAGE_PATH, sleep=time.sleep,
+                 request_budget=None):
+        self.request_budget = request_budget
         self.provider, self.limiter, self.usage_path, self.sleep = provider, limiter, usage_path, sleep
 
     def generate(self, prompt: str, system: str | None = None, max_tokens: int = 1024, temperature: float = 0.0,
@@ -299,7 +305,9 @@ class LLM:
         """schema : classe pydantic ; la reponse est alors du JSON valide, lu dans LLMResponse.parsed."""
         reserve = GEMMA_OUTPUT_RESERVE if self.provider.model.startswith("gemma") else 0
         est = estimate_tokens(prompt + (system or "")) + max_tokens + reserve
-        if isinstance(self.provider, OpenAICompatProvider) and self.provider.name == "groq":
+        if self.request_budget is not None:
+            est = self.request_budget(prompt, system, schema, max_tokens)
+        elif isinstance(self.provider, OpenAICompatProvider) and self.provider.name == "groq":
             from .context_tokens import request_tokens
             est = request_tokens(prompt, system, schema, max_tokens)
         t0 = time.perf_counter()
@@ -355,7 +363,7 @@ def get_llm(provider: str = LLM_PROVIDER, model: str | None = None) -> LLM:
     raise ValueError(f"fournisseur inconnu : {provider}")
 
 
-def get_context_llm(model: str | None = None) -> LLM:
+def get_context_llm(model: str | None = None, *, gemini_test: bool = False) -> LLM:
     """Client secondaire du contexte conversationnel (reformulation, compression, etat) : cle CONTEXT_API_KEY, modele
     CONTEXT_MODEL (ou model : Gemini ou Gemma de l'API Gemini Developer), limites propres au modele (context_limits),
     journal d'usage propre (CONTEXT_USAGE_PATH, compte par modele). Le client de la generation ne change pas."""
@@ -364,13 +372,23 @@ def get_context_llm(model: str | None = None) -> LLM:
         name = context_provider(model)
     except ValueError as e:
         raise RuntimeError(str(e)) from None
+    from .config import CONTEXT_GEMINI_TEST_MODEL
+    from .context_tokens import gemini_request_tokens
+
+    if gemini_test and model != CONTEXT_GEMINI_TEST_MODEL:
+        raise ValueError("The test key is reserved for Gemini 3.5 Flash-Lite")
     if name == "gemini":
-        provider = GeminiProvider(model, key_env="CONTEXT_API_KEY")
+        if model == CONTEXT_GEMINI_TEST_MODEL:
+            provider = GeminiProvider(model, key_env="CONTEXT_GEMINI_TEST_API_KEY")
+        else:
+            provider = GeminiProvider(model, key_env="CONTEXT_API_KEY")
+        provider.context_request = model == CONTEXT_GEMINI_TEST_MODEL
     else:
         provider = OpenAICompatProvider(name, model, **OPENAI_COMPAT[name], extra=OPENAI_COMPAT_EXTRA.get(model))
     rpm, tpm, rpd, tpd = context_limits(model)
     limiter = RateLimiter(rpm, tpm, rpd, CONTEXT_USAGE_PATH, provider=name, model=model, tpd=tpd)
-    return LLM(provider, limiter, usage_path=CONTEXT_USAGE_PATH)
+    return LLM(provider, limiter, usage_path=CONTEXT_USAGE_PATH,
+               request_budget=gemini_request_tokens if model == CONTEXT_GEMINI_TEST_MODEL else None)
 
 
 def usage_today(path: Path = LLM_USAGE_PATH) -> dict:

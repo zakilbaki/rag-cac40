@@ -781,9 +781,9 @@ def test_context_client_follows_the_configured_model(monkeypatch):
     assert b.context_llm().provider.name == "groq" and "GROQ_API_KEY" in api.SECRET_ENV
     b.ctx_llm = None
     monkeypatch.setattr(config, "CONTEXT_MODEL", "gemini-3.5-flash-lite")
-    monkeypatch.setenv("CONTEXT_API_KEY", "AQ.fake")
+    monkeypatch.setenv("CONTEXT_GEMINI_TEST_API_KEY", "AQ.fake")
     s = b.context_state()
-    assert (s["provider"], s["key_env"], s["limits"]["rpd"]) == ("gemini", "CONTEXT_API_KEY", 500)
+    assert (s["provider"], s["key_env"], s["limits"]["rpd"]) == ("gemini", "CONTEXT_GEMINI_TEST_API_KEY", 500)
     assert b.context_llm().provider.model == "gemini-3.5-flash-lite"
     b.ctx_llm = None
     monkeypatch.setattr(config, "CONTEXT_MODEL", "inconnu-1b")
