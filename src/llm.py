@@ -1,20 +1,8 @@
-"""Appel LLM independant du fournisseur (Gemini ou Claude).
+"""Language model clients with structured output, rate limits, retries and usage logs.
 
-    llm = get_llm()                      # LLM_PROVIDER dans .env, gemini par defaut
-    r = llm.generate("question", system="consignes", max_tokens=512)
-    r.text, r.input_tokens, r.output_tokens
-
-Ce module gere :
-- les quotas (requetes/minute, tokens/minute, requetes/jour), avant chaque appel ;
-- les erreurs 429 et 5xx : nouvel essai avec attente exponentielle, ou le delai
-  demande par l'API s'il est donne ;
-- le suivi des tokens : une ligne par appel dans .cache/llm/usage.jsonl (hors git).
-
-La cle API est lue dans l'environnement au moment de creer le client et n'est
-gardee nulle part ailleurs : ni dans les objets, ni dans les logs, ni dans les erreurs.
-
-    python -m src.llm ping       # verifie le modele et fait un appel de test
-    python -m src.llm usage      # consommation du jour
+Provider configuration comes from the environment. Generation and conversation
+clients have separate credentials and counters. Usage records contain metadata
+such as the model, token counts and status.
 """
 
 from __future__ import annotations

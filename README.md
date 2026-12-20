@@ -1,123 +1,105 @@
 # RAG CAC 40
 
-A French-language question-answering app for the FY2025 annual reports of BNP Paribas, LVMH, Safran, Schneider Electric and TotalEnergies. Ask a financial question, inspect the cited excerpts, and open the original PDF page directly in Streamlit. The app can ask for clarification, provide a partial answer or abstain when the available evidence is insufficient.
+[![Tests](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml/badge.svg?branch=codex%2Fportfolio-finalization)](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](docs/docker.md)
+[![MIT license](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
-![A cited LVMH equity answer in Streamlit](docs/images/answer.png)
+Ask financial questions in French across five FY2025 annual reports and verify answers against the original PDF pages. The project investigates where document-grounded QA breaks down on financial tables, ambiguous questions, and facts the corpus does not support.
 
-[Run the app](#quick-start-on-macos) · [Evaluation](#evaluation) · [90-second demo](docs/demo.md) · [Docker setup](docs/docker.md)
+![Streamlit answering an LVMH equity question with cited PDF pages](demo/assets/answer.png)
+
+[85-second walkthrough](demo/README.md) · [Run locally](#quickstart) · [Evaluation protocol](docs/evaluation.md) · [Engineering guide](docs/engineering.md)
+
+**Corpus** · 5 issuers · 3,274 PDF pages · 2,420 extracted tables · 14,036 chunks. [Corpus inventory](docs/synthese_projet.md#2-corpus) · [Official sources](data/sources.md)
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    PDF["Five FY2025 PDFs"] --> Extract["PyMuPDF extraction and chunking"]
-    Extract --> Index["Elasticsearch<br/>General and table indexes"]
-    Chat["Streamlit"] --> API["FastAPI"]
-    API --> Context["Session context<br/>Resolve follow-ups"]
-    Context -->|Clarification needed| Output
-    Context --> Cache["Exact answer cache"]
-    Cache -->|Miss| Search["Company-aware BM25 + BGE-M3<br/>RRF and cross-encoder reranking"]
-    Index --> Search
-    Search --> Graph["LangGraph v5<br/>Gemini answer and evidence checks"]
-    Graph -->|Weak first pass| Search
-    Graph --> Output["Answer, partial, clarify or abstain"]
-    Cache -->|Hit| Output
-    Output --> Chat
-    Chat -->|Open citation| Page["FastAPI PDF page rendering"]
-    PDF --> Page
+    PDF["FY2025 PDFs"] --> Ingest["PyMuPDF<br/>Extraction and chunking"]
+    Ingest --> ES["Elasticsearch<br/>General and table indexes"]
+    UI["Streamlit"] --> API["FastAPI"]
+    API --> Context["Session resolver"]
+    Context -->|Standalone question| Cache["Exact cache"]
+    Context -->|Clarification| Response
+    Cache -->|Miss| Search["BM25 + BGE-M3<br/>RRF and cross-encoder"]
+    ES --> Search
+    Search --> Graph["LangGraph v5<br/>Gemini and evidence checks"]
+    Graph -->|Conditional second pass| Search
+    Graph --> Response["Cited answer, partial answer,<br/>clarification, or abstention"]
+    Cache -->|Hit| Response
+    Response --> UI
+    API -->|Page request| PDF
 ```
 
-- **Retrieval** combines lexical and dense search, then reranks up to 20 candidates per company. The stable profile can reserve up to two candidate slots for table hits and passes up to ten excerpts per pass.
-- **Generation** checks structured claims, references and numeric support against retrieved evidence. The adaptive graph can make a second search pass.
-- **Conversation** resolves follow-ups such as `Et pour Safran ?` in an in-memory session. The stable contextualizer uses deterministic rules with an optional secondary model for unresolved references and rolling summaries. Each answer uses document evidence.
-- **Stack** uses Python 3.12, PyMuPDF, Elasticsearch 8.19.6, BGE-M3, BGE reranker v2-m3, Gemini, LangGraph, FastAPI and Streamlit. Docker runs the local stack on CPU. Apple Silicon can use MPS in native mode.
+- **Traceable answers.** The API checks citation references and numeric support. The UI opens the original physical PDF page and highlights the cited excerpt when it can locate it.
+- **Hybrid, table-aware retrieval.** Lexical and dense rankings are combined with reciprocal rank fusion. A cross-encoder reranks up to 20 candidates per company, with up to two table candidates admitted from the specialized index. The stable profile passes up to ten excerpts per pass.
+- **Adaptive generation and follow-ups.** v5 can run a second pass after a weak first result. The separate session resolver handles common follow-ups with rules and uses a secondary model when configured. Previous answers provide conversation context. Evidence comes from the reports.
+- **Stack.** Python 3.12, PyMuPDF, Elasticsearch 8.19.6, BGE-M3, BGE reranker v2-m3, Gemini, LangGraph, FastAPI, Streamlit and Docker. [Frozen v5 configuration](docs/release-profile.md)
 
-## Quick start on macOS
+## Evaluation
 
-Clone the repository and prepare Python. The dependency constraints record the package versions used for the release checks.
+### Independent RAG evaluation · 100 questions
+
+The held-out set contained 70 answerable, 10 ambiguous and 20 unanswerable questions. Both runs used the frozen baseline. v4 uses one pass and v5 enables adaptive retrieval and generation.
+
+| Layer | Metric | v4 | v5 |
+|---|---|---:|---:|
+| Retrieval | Page Hit@10 on annotated answer or clarification cases | 91% (73/80) | 91% (73/80) |
+| Generation | Fact correctness on answered cases | 94% (134/142) | 92% (146/158) |
+| Generation | Mean faithfulness on answers with claims | 100% | 98% |
+| Generation | Required-fact completeness | 65% | 70% |
+| Abstention | Recall on unanswerable questions | 90% (18/20) | 90% (18/20) |
+| Runtime | Median retrieval + LLM latency, paired report | 4.4 s | 7.5 s |
+
+The paired completeness gain was **+5 percentage points** (reported 95% interval +0 to +10). v5 made 172 generation calls versus 100 for v4. The conditional correctness denominators differ because v5 answered more questions. Page Hit@10 checks whether at least one annotated company-page pair was retrieved. Faithfulness is averaged per answer over claims judged supported. It measures support in the retrieved context. **The LLM judge has not been validated by human review**, so the judge-derived scores are indicative. [Independent report](results/rapport_test_final.md) · [Paired comparison](results/rag_eval/test_v5/paired_test_v4_test_v5.md)
+
+### Development studies and error analysis
+
+- **Retrieval and reranking.** On 178 originals and 534 reformulations, raw RRF with depth-20 reranking raised reformulation Hit@10 from 73.6% to 77.9%. Depth 50 reached 79.4% at a higher median latency in that study, 7.7 s versus 3.0 s. These are development results. [Reranking ablation](results/rerank_rrf.md)
+- **Oracle RAG.** Tracing 53 missed required facts across 20 selected v5 development failures attributed **39/53 (74%)** to extraction, retrieval or reranking. The verified-evidence Oracle recovered 37 facts with the same generator. The failure-selected sample supports diagnosis of these cases. [Oracle analysis](results/analyse_causale_oracle.md)
+- **Separate experiments.** Adaptive table selection improved evidence coverage from 67.6% to 72.2% on a development replay. Systematic Gemini follow-up resolution passed 37/46 by semantic review in 15 control conversations with simulated RAG outputs. Both experiments remain on their own branches. [Experiments and limitations](docs/experiments.md)
+
+## Quickstart
+
+From a fresh checkout, use Python 3.12 and the checked-in dependency constraints.
 
 ```bash
-git clone https://github.com/zakilbaki/rag-cac40.git
+git clone --branch codex/portfolio-finalization https://github.com/zakilbaki/rag-cac40.git
 cd rag-cac40
-git checkout v1.0.0
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt -c docker/constraints.txt
 cp -n .env.example .env
 ```
 
-Set `GEMINI_API_KEY` in `.env`. Basic conversational follow-ups work with the built-in rules. Set `GROQ_API_KEY` to enable the optional secondary client in the default context configuration. Download the five official PDFs with the expected filenames under `data/pdfs/`. [Corpus manifest and publisher links](data/sources.md)
+Set `GEMINI_API_KEY` in the local `.env`. Basic follow-ups work with the built-in rules. Set `GROQ_API_KEY` to enable the default optional context provider. Download the five original French reports under `data/pdfs/` using the filenames in the [source manifest](data/sources.md).
 
-On an empty Elasticsearch instance, prepare the corpus and build the two indexes used by v5. The first run downloads the embedding weights and builds vectors locally. It can take substantial time and memory.
+On an empty Elasticsearch instance, start the service and build the corpus. On macOS use `make native-es`, or use `docker compose up -d --wait elasticsearch` for Docker.
 
 ```bash
-make native-es
 python -m src.extract
 python -m src.chunk
 python -m src.build_indexes
 ```
 
-If you already have both v5 indexes from the matching corpus, reuse them. The original PDFs and prebuilt snapshots are supplied separately from the Git checkout. See the [Docker and snapshot guide](docs/docker.md) for a clean Docker build or restoration from an existing snapshot.
+For native execution, run `make native-api` and `make native-ui` in separate terminals. For Docker, use `HF_HUB_OFFLINE=0 make up` on first boot and `make up` once the models are cached. Existing installations with both matching indexes can reuse them. [Docker, snapshots and native setup](docs/docker.md)
 
-Start the API and UI in separate terminals from the repository root.
+Open [Streamlit](http://127.0.0.1:8501) or the [API console](http://127.0.0.1:8000/docs). The [reproduction guide](docs/evaluation.md) explains how to inspect archived results offline and reproduce runs from the original tags.
 
-```bash
-make native-api
-make native-ui
-```
+## Repository map
 
-Open [Streamlit](http://127.0.0.1:8501) or [FastAPI OpenAPI](http://127.0.0.1:8000/docs). Ask in French. Select a page button in the **Sources** section to open the corresponding PDF. Leave **v5 · adaptatif** and conversation mode enabled for the demo.
+| Path | Contents |
+|---|---|
+| `src/`, `ui/` | Application, retrieval, generation, ingestion and Streamlit |
+| `eval/`, `question/` | Evaluation code, development fixtures and frozen independent dataset |
+| `results/` | Archived metrics, run outputs and original experimental reports |
+| `docker/`, `docker-compose.yml`, `scripts/` | Local deployment, index snapshots and maintenance |
+| `tests/`, `.github/` | Unit tests and CI |
+| `docs/`, `demo/` | Engineering documentation, walkthrough and real screenshots |
 
-```bash
-curl -fsS http://127.0.0.1:8000/health
-curl -fsS http://127.0.0.1:8000/ask \
-  -H 'Content-Type: application/json' \
-  -d '{"mode":"v5","question":"Quel est le total des capitaux propres de LVMH fin 2025 ?"}'
-python -m pytest -q tests
-```
+## Limits and license
 
-## Stable v5 profile
+The corpus covers five annual reports in French. Complex table structure, exact numeric associations and ambiguous follow-ups remain failure modes. Citations help readers audit a response, and an abstention describes the evidence available to the system. The service configuration is intended for local use. Model latency and output can vary with hardware, indexes, quotas and provider updates.
 
-The checked-in [environment template](.env.example) matches the evaluated first-pass configuration. Existing environment variables override the template. The [release profile](docs/release-profile.md) lists the model identifiers, retrieval settings and evaluation scope. v4 remains available for single-pass comparison. The experimental branch changes are referenced below.
-
-## Evaluation
-
-### Independent RAG evaluation
-
-The original v4/v5 comparison used **100 held-out questions and 243 annotated facts**, with 70 answerable, 10 ambiguous and 20 unanswerable questions. The following figures are historical measurements from the frozen baseline. The LLM judge **has not been validated by human review**, so judge-derived figures are indicative. Fact correctness is conditional on answered facts, with different denominators. [Full evaluation report and protocol](results/rapport_test_final.md) · [v4 metric counts](results/rag_eval/test_v4/metrics.json) · [v5 metric counts](results/rag_eval/test_v5/metrics.json)
-
-| Layer | Metric | v4 | v5 |
-|---|---|---:|---:|
-| Retrieval | Page hit@10 | 91% | 91% |
-| Retrieval | Evidence-page recall per fact | 88% | 88% |
-| Generation | Fact correctness on answered facts | 94% (134/142) | 92% (146/158) |
-| Generation | Question correctness on answered questions | 90% (53/59) | 85% (56/66) |
-| Generation | Completeness on answerable questions | 65% | 70% |
-| Generation | Faithfulness | 100% (61) | 98% (68) |
-| Generation | Correct abstentions on unanswerable questions | 18/20 | 18/20 |
-| Runtime | Median retrieval + generation | 4.4 s | 7.5 s |
-
-The paired completeness difference was +5 percentage points, with a reported 95% interval of +0 to +10 points. The report also records lower conditional question correctness for v5 and more generator calls. These scores assess standalone RAG questions. Conversational resolution has a separate evaluation.
-
-### Separate experiments
-
-| Study | Finding | Scope |
-|---|---|---|
-| Tabular retrieval | Adaptive selection increased complete evidence coverage from 67.6% to 72.2%. Mean context rose from 13,873 to 17,903 characters. | Cached first-pass replay on 178 development questions. Evidence coverage is a proxy for what the model can answer. |
-| Contextualization | Frozen systematic Gemini achieved 40/46 automatic passes and 37/46 semantic passes. Two clarifications were justified, two were unnecessary and one was missed. | 15 control conversations with simulated RAG outputs. The experiment tracked error propagation, including errors in previous resolutions. |
-
-The tabular alternatives and systematic contextualizer are preserved on their experimental branches. See the [experiment archive](docs/experiments.md) for immutable links, comparisons and observed limitations.
-
-## Limitations
-
-- Coverage is limited to five French FY2025 reports. Some table headers, merged cells and charts are difficult to extract reliably.
-- A citation gives a reader an evidence trail. Automated checks can still accept a value from the wrong row or miss a semantic error.
-- An abstention describes the evidence available to the system. It cannot establish the absence of a fact everywhere.
-- Sessions are local to the API process. Model service behavior, quotas, hardware and index reconstruction can affect outputs and latency.
-- The API and Elasticsearch settings are intended for a local demonstration.
-
-## Demo and license
-
-[Recording script and verified source pages](docs/demo.md) · [Home screen](docs/images/home.png) · [PDF citation](docs/images/citation.png) · [Follow-up](docs/images/follow-up.png) · [Abstention](docs/images/abstention.png)
-
-The code is available under the [MIT License](LICENSE). The original reports belong to their publishers.
+The software is [MIT-licensed](LICENSE). The source reports belong to their publishers and are downloaded separately.

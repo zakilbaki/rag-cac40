@@ -1,24 +1,9 @@
-"""Recherche.
+"""Company-aware lexical and dense retrieval with RRF and cross-encoder reranking.
 
-Pipeline finale (`retrieve`), sur l'index cac40_bgem3 (chunks bruts) :
-    1. societes detectees dans la question (src/companies.py, sans LLM) ;
-    2. BM25 + kNN BGE-M3, top 100 chacun, filtres sur la societe s'il y en a une ;
-    3. fusion RRF (k = 60) ;
-    4. reranking bge-reranker-v2-m3 du top 20 (desactivable, profondeur reglable).
-Option Table Retriever (TABLE_RETRIEVER, desactivee par defaut) : BM25 + kNN sur cac40_tables, fusion RRF ;
-les TABLE_QUOTA premiers resultats absents des 20 candidats remplacent les derniers ; le reranker lit la
-representation C (src/table_repr.py) des chunks avec tableau. Le texte rendu reste le chunk original.
-Question sur plusieurs societes : les etapes 2 a 4 tournent une fois par societe,
-puis les listes sont entrelacees (A1, B1, A2, B2...) : aucune societe ne peut
-occuper seule le haut du classement. Aucune societe citee : pas de filtre.
-
-Fonctions historiques (`bm25`, `dense`, `rrf`, `search`) : e5-small sur cac40_raw /
-cac40_ctx, gardees telles quelles pour reproduire les resultats de l'etape 4.
-
-Usage :
-    python -m src.search "Quel est le chiffre d'affaires de Safran ?"
-    python -m src.search "Compare la dette de Safran et de Schneider" --no-rerank
-    python -m src.search "..." --legacy --mode bm25 --index raw --company Safran
+The stable profile uses the BGE-M3 general index and a specialized table index.
+Table retrieval admits candidates from that index and reranks them using their
+table-aware representation. The passages returned for citation preserve the
+original chunks. Legacy e5 indexes remain available for reproducing prior runs.
 """
 
 from __future__ import annotations
@@ -230,11 +215,11 @@ def parse_args(argv=None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("query")
     ap.add_argument("--size", type=int, default=10)
-    ap.add_argument("--rerank", dest="rerank", action="store_true", default=None, help="forcer le reranking")
-    ap.add_argument("--no-rerank", dest="rerank", action="store_false", help="desactiver le reranking")
+    ap.add_argument("--rerank", dest="rerank", action="store_true", default=None, help="Enable cross-encoder reranking")
+    ap.add_argument("--no-rerank", dest="rerank", action="store_false", help="Disable reranking")
     ap.add_argument("--depth", type=int, default=RERANK_DEPTH)
-    ap.add_argument("--no-filter", action="store_true", help="ignorer les societes detectees")
-    ap.add_argument("--legacy", action="store_true", help="recherche historique e5-small (etape 4)")
+    ap.add_argument("--no-filter", action="store_true", help="Ignore detected company filters")
+    ap.add_argument("--legacy", action="store_true", help="Use the historical e5-small retrieval pipeline")
     ap.add_argument("--mode", choices=MODES, default="rrf")
     ap.add_argument("--index", choices=["raw", "ctx"], default="ctx")
     ap.add_argument("--company")

@@ -53,4 +53,4 @@ Use [Streamlit on port 8501](http://127.0.0.1:8501) and [the OpenAPI page on por
 
 ## Release smoke checks
 
-The release images built successfully on Docker Desktop 28.5.1 with Compose 2.40.2. Elasticsearch, API and Streamlit reached healthy status. The Docker instance reused the matching existing index volume with 14,036 general chunks and 6,313 table chunks. The API rendered LVMH PDF page 325 from the mounted source corpus. The separate native Apple Silicon run loaded the models on MPS and exercised the live walkthrough. A full rebuild of the corpus vectors was outside the release smoke test. [Verified walkthrough](demo.md)
+The release images built successfully on Docker Desktop 28.5.1 with Compose 2.40.2. Elasticsearch, API and Streamlit reached healthy status. The Docker instance reused the matching existing index volume with 14,036 general chunks and 6,313 table chunks. The API rendered LVMH PDF page 325 from the mounted source corpus. The separate native Apple Silicon run loaded the models on MPS and exercised the live walkthrough. A full rebuild of the corpus vectors was outside the release smoke test. [Verified walkthrough](../demo/README.md)

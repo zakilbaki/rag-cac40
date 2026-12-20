@@ -1,27 +1,26 @@
-# Etape 0 : extraction et decoupage
+# Corpus extraction and local model inference
 pymupdf>=1.24,<3
 transformers>=4.44,<6
-python-dotenv>=1.0
-tqdm>=4.66
-
-# Etape 0 (option --ocr) : necessite aussi le binaire tesseract + fra
-pytesseract>=0.3.10
-
-# Etape 1 : Elasticsearch 8.x + vecteurs
-elasticsearch>=8.14,<9
 sentence-transformers>=3.0,<7
+numpy>=1.26,<3
+tqdm>=4.66
+pytesseract>=0.3.10  # Optional system executable: install Tesseract and French language data for --ocr.
 
-# Etape 5 : reponses (src/llm.py, Gemini ou Claude)
+# Search and configuration
+elasticsearch>=8.14,<9
+python-dotenv>=1.0
+
+# Answer and contextualization providers
 google-genai>=3.9,<4
-httpx>=0.27  # fournisseurs OpenAI-compatibles du client secondaire (deja requis par google-genai)
-anthropic>=0.49
+httpx>=0.27
+anthropic>=0.49  # Legacy provider retained for historical runs.
 
-# Etape 3 : tests
-pytest>=8.0
-
-# Etape 5 : agent, API, MCP, interface
+# Runtime
 langgraph>=0.2
+pydantic>=2,<3
 fastapi>=0.115
 uvicorn>=0.30
-mcp>=1.2
 streamlit>=1.38
+
+# Tests
+pytest>=8.0

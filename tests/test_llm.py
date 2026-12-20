@@ -1,7 +1,6 @@
 """Tests sans reseau : quotas, retries, journal, absence de la cle dans les sorties."""
 
 import json
-import re
 import subprocess
 from pathlib import Path
 
@@ -113,9 +112,18 @@ def test_key_never_in_repr_or_log(tmp_path, monkeypatch):
     assert FAKE_KEY not in (tmp_path / "u.jsonl").read_text()
 
 
-def test_precheck_blocks_google_key():
-    pattern = re.search(r"grep -nIE '([^']+)'", (ROOT / "scripts/precheck.sh").read_text()).group(1)
-    assert re.search(pattern, f"GEMINI_API_KEY={FAKE_KEY}")
+def test_precheck_blocks_google_key(tmp_path):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    file = tmp_path / "config.txt"
+    file.write_text(f"GEMINI_API_KEY={FAKE_KEY}\n")
+    subprocess.run(["git", "add", "config.txt"], cwd=tmp_path, check=True)
+    file.write_text("GEMINI_API_KEY=\n")
+
+    result = subprocess.run(["bash", str(ROOT / "scripts/precheck.sh")],
+                            cwd=tmp_path, capture_output=True, text=True)
+    assert result.returncode == 1
+    assert "Possible secret in config.txt" in result.stdout
+    assert FAKE_KEY not in result.stdout + result.stderr
 
 
 def test_env_is_ignored_by_git():

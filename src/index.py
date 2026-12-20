@@ -1,11 +1,4 @@
-"""Charge les chunks dans Elasticsearch : BM25 + vecteur e5 dans le meme document.
-
-Usage :
-    python -m src.index                       # index brut, data/chunks.jsonl
-    python -m src.index --recreate            # supprime l'index avant
-    python -m src.index --limit 200           # essai rapide
-    python -m src.index --input data/contexts.jsonl --index cac40_ctx
-"""
+"""Build the legacy e5 Elasticsearch indexes from a chunk file."""
 
 from __future__ import annotations
 

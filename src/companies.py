@@ -1,14 +1,4 @@
-"""Detection des societes citees dans une question, par dictionnaire d'alias (sans LLM).
-
-    detect_companies("Compare la marge de Safran et de Schneider")  -> ["Safran", "Schneider Electric"]
-    detect_companies("Quel est le dividende proposé ?")             -> []
-
-Regles :
-- comparaison sans accents ni casse, sur des mots entiers ;
-- l'ordre de sortie suit la premiere apparition dans la question ;
-- "Total" seul n'est PAS un alias : "le total des capitaux propres" est tres
-  frequent dans les questions financieres. Seul "TotalEnergies" est reconnu.
-"""
+"""Report issuer detection and normalization for French financial queries."""
 
 from __future__ import annotations
 

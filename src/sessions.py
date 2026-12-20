@@ -1,11 +1,4 @@
-"""Sessions conversationnelles en memoire (docs/context_engineering.md ; pas de persistance pour l'instant).
-
-- identifiant cree par le serveur (128 bits), secret au porteur ; jamais journalise en clair ;
-- une conversation par session, aucune lecture croisee ;
-- un tour a la fois par session (verrou non bloquant : 409 cote API) ;
-- duree de vie SESSION_TTL_S sans activite, SESSION_MAX sessions au plus (les moins recentes sont evincees,
-  jamais une session en cours de calcul).
-"""
+"""In-memory conversation sessions with expiry and bounded storage."""
 
 from __future__ import annotations
 

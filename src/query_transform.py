@@ -1,9 +1,4 @@
-"""Transformations de requete pour la recherche (docs/protocole_query_transformations.md).
-
-Experimentales, hors de la pipeline principale : decomposition (DEC), reecriture (QR), multi-requetes (MQ).
-Un appel LLM par question ; controles dans le code : une requete qui ajoute un nombre ou une societe
-absents de la question d'origine est ecartee.
-"""
+"""Query transformations and guards used by the adaptive graph and retrieval experiments."""
 
 from __future__ import annotations
 

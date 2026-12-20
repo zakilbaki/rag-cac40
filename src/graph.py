@@ -1,17 +1,4 @@
-"""RAG adaptatif reactif (LangGraph), option RAG_ADAPTIVE : premier passage = pipeline v4, puis intervention
-conditionnelle. Conception : docs/rag_adaptatif.md. LangGraph orchestre ; chaque noeud appelle les composants du
-projet (src.search, src.rag, src.query_transform). Pas de LangChain.
-
-    analyser -> rechercher -> generer -> evaluer -> finaliser
-                                           |  \\-> clarifier -> finaliser
-                                           \\-> reformuler -> rechercher_plus -> generer -> evaluer ...
-
-Bornes, verifiees par le code : MAX_ATTEMPTS passages de generation, MAX_LLM_CALLS appels LLM en tout (un echec
-de la reformulation ne declenche pas d'autre appel), MAX_QUERIES recherches supplementaires sans reranking,
-MAX_RERANKS reranking en tout.
-
-    python -m src.graph "Quel est le résultat avant impôt de Global Banking en 2025 ?"
-"""
+"""Adaptive v5 workflow with conditional second-pass retrieval and generation."""
 
 from __future__ import annotations
 

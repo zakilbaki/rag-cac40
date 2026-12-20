@@ -1,13 +1,4 @@
-"""Caching applicatif (docs/caching.md) : caches exacts, jamais semantiques.
-
-- Reponses (src/api.py) : cle = mode + question autonome normalisee (NFC, espaces) + empreinte du pipeline.
-- Recherche : `CachedRetrieve` est injecte dans les pipelines par leurs points d'entree existants
-  (graph.Deps.retrieve, rag.answer(retrieve_fn=...)) ; leur code n'est pas modifie.
-
-Un succes rend exactement la valeur stockee (copie). Toute modification du code, d'un modele, d'un reglage ou des
-index change l'empreinte : les entrees anterieures ne sont plus jamais lues. Les cles sont des empreintes SHA-256 :
-le texte des questions n'est stocke nulle part. Les evaluations (eval/) n'utilisent pas ce module.
-"""
+"""Exact response and retrieval caches keyed by the pipeline fingerprint."""
 from __future__ import annotations
 
 import copy

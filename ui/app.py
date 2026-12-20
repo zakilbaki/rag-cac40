@@ -1,14 +1,4 @@
-"""Interface Streamlit de l'assistant d'analyse documentaire (DEU 2025 de cinq sociétés du CAC 40).
-
-Parle uniquement à l'API FastAPI (src/api.py) en HTTP : aucun import du RAG. Avec le contexte conversationnel
-(activé par défaut), chaque onglet a sa session côté API : les questions de suite (« Et pour LVMH ? ») y sont
-réécrites en questions autonomes avant la recherche. Désactivé : chaque question est envoyée seule.
-
-    .venv/bin/python -m src.api            # API sur http://127.0.0.1:8000
-    .venv/bin/streamlit run ui/app.py      # interface sur http://localhost:8501
-
-Variables : RAG_API_URL (adresse de l'API), UI_ASK_TIMEOUT_S (120 s, plus que le délai de l'API).
-"""
+"""French Streamlit interface for the FastAPI service, conversations, and inline PDF citations."""
 from __future__ import annotations
 
 import html

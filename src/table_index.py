@@ -1,16 +1,4 @@
-"""Index specialise cac40_tables : un document par chunk avec tableau, texte de recherche = representation C.
-
-- texte de recherche (champ `text`, BM25 et vecteur BGE-M3) : C (src/table_repr.py) si au moins un bloc est
-  transforme, B sinon (repli) ;
-- `chunk` : texte original du chunk, seul texte a lire pour la reponse et les citations ;
-- tracabilite : meme _id que le chunk de cac40_bgem3, `version` de la transformation, etat de C.
-L'index cac40_bgem3 et ses embeddings ne sont pas touches : seuls les chunks avec tableau sont encodes ici
-(BGE-M3, meme configuration que cac40_bgem3 : meme revision, pas de prefixe, normalisation L2).
-Vecteurs en cache (.cache/tables/), cle = empreinte des textes.
-
-    python -m src.table_index            # encode (si absent du cache) et cree l'index
-    python -m src.table_index --recreate # refait l'index (vecteurs repris du cache)
-"""
+"""Build the specialized v5 table index from the extracted table chunks."""
 
 from __future__ import annotations
 

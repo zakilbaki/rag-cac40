@@ -6,7 +6,7 @@ The demo starts with a balance-sheet question. You can open the report at the ci
 
 Under the hood, the project combines BM25 and BGE-M3 retrieval, cross-encoder reranking, a LangGraph workflow, Gemini generation and a Streamlit interface. The repository includes native Mac and Docker setup instructions, a reproducible way to build the two index families, and the evaluation reports.
 
-I evaluated v4 and v5 on 100 held-out questions. v5 improved measured completeness from 65% to 70%, with median retrieval and generation latency rising from 4.4 to 7.5 seconds. The LLM judge has yet to be validated through human review, so those answer-quality figures are indicative.
+I evaluated v4 and v5 on 100 held-out questions. measured completeness rose from 65% with v4 to 70% with v5, with median retrieval and generation latency rising from 4.4 to 7.5 seconds. The LLM judge has yet to be validated through human review, so those answer-quality figures are indicative.
 
 The most useful debugging step was opening the page behind a failed answer. It helped identify whether evidence was missing from retrieval, where a table lost its structure, or where the generated answer omitted a fact.
 

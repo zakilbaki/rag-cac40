@@ -879,10 +879,10 @@ def main() -> None:
     g.add_argument("--all", action="store_true")
     g.add_argument("--ids", nargs="+")
     ap.add_argument("--phases", nargs="+", default=["generate", "judge", "oracle", "metrics"],
-                    help="generate judge oracle metrics ; agreement = accord humain lu dans judge_review.md")
+                    help="Select phases. Agreement uses the human decisions in judge_review.md.")
     ap.add_argument("--oracle-successes", type=int, default=15)
     ap.add_argument("--annotations", default=str(ANNOTATIONS),
-                    help="fichier d'annotations (jeu de test : question/test_annotations.jsonl)")
+                    help="Annotation file. Use question/test_annotations.jsonl for the held-out set.")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(name)s : %(message)s")
     for noisy in ("httpx", "httpcore", "google_genai", "elastic_transport", "sentence_transformers"):

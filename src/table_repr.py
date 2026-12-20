@@ -1,19 +1,4 @@
-"""Representations des chunks tabulaires pour le reranking (essai, hors de la pipeline principale).
-
-A : chunk original (data/chunks.jsonl).
-B : chaque bloc de lignes de tableau du chunk est rattache a son tableau d'origine (data/extracted, memes pages) ;
-    les lignes d'en-tete absentes du chunk sont remises en tete du bloc ; intitules artificiels ColN effaces,
-    lignes et colonnes vides retirees. Le texte hors tableau reste tel quel.
-C : comme B, mais chaque ligne du tableau devient « intitule : colonne = valeur ; ... ». En-tetes multiniveaux
-    aplatis colonne par colonne ; une cellule vide d'en-tete herite de sa voisine de gauche seulement si une ligne
-    d'en-tete plus basse repete la meme cellule sur les deux colonnes (cellule fusionnee). Structure douteuse :
-    le bloc reste tel qu'il est dans le chunk (repli).
-D : contexte enrichi existant, ligne vide, B (format de l'index ctx).
-
-Deterministe, sans appel. Aucune valeur n'est changee : chaque cellule du chunk est recopiee telle quelle (seuls
-**, _ et <br> de la mise en forme Markdown sont retires dans C) et un controle des nombres refuse tout bloc qui
-perd ou ajoute un nombre.
-"""
+"""Reconstruct table headers and render row-to-column associations for retrieval."""
 
 from __future__ import annotations
 

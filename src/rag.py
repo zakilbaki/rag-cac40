@@ -1,30 +1,4 @@
-"""RAG standard : recherche finale -> LLM (sortie structuree) -> controle des citations.
-
-    from src.rag import answer
-    r = answer("Quel est le chiffre d'affaires de Safran en 2025 ?")
-    r["status"]   # "answer" | "partial" | "abstain" | "clarify"
-
-Etapes :
-1. retrieve() (BM25 + BGE-M3 -> RRF -> reranker, filtre par societe) : top RAG_TOP_K chunks,
-   etiquetes [S1]..[Sk] avec societe, document, pages et identifiant ;
-2. le LLM renvoie un objet structure : statut, reponse, affirmations avec leurs sources ;
-   une affirmation est soit extraite (chiffres recopies), soit calculee (calcul explicite) ;
-3. controles dans le code, independants du score du reranker :
-   - une source doit etre une etiquette transmise, sinon elle est ignoree (erreur signalee) ;
-   - affirmation extraite : chacun de ses nombres doit figurer dans un de ses extraits cites ;
-   - affirmation calculee : les operandes doivent figurer dans les extraits cites et le
-     resultat annonce doit correspondre au calcul refait par le code ;
-   - une affirmation qui echoue n'est pas presentee : elle passe dans `rejected_claims` ;
-   - le champ answer ne doit contenir aucun nombre absent des affirmations retenues
-     (ou de la question), sinon il est reconstruit a partir de ces affirmations ;
-   - des affirmations rejetees, ou un modele qui signale un manque : statut "partial" ;
-   - aucune affirmation retenue : abstention ;
-   - aucune societe dans la question, mais une reponse sur une seule societe alors que les
-     extraits en melangent plusieurs : la reponse devient une demande de clarification ;
-   - score du reranker faible : simple avertissement.
-
-    python -m src.rag "Quel est le résultat net de LVMH en 2025 ?"
-"""
+"""Single-pass financial RAG, structured claims, and citation and numeric verification."""
 
 from __future__ import annotations
 

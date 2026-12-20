@@ -1,22 +1,11 @@
-"""API HTTP du RAG adaptatif (FastAPI) : POST /ask, GET /health, GET /documents/{document}/pages/{page} et
-/sessions (contexte conversationnel). Choix : docs/api_architecture.md, docs/context_engineering.md.
+"""HTTP API for adaptive RAG, conversation sessions, and cited PDF pages.
 
-Lancement (un seul processus : modeles et compteur de quota vivent dans le processus) :
-    .venv/bin/python -m src.api --host 127.0.0.1 --port 8000
-
-Expose baseline-dev-v5 sans la modifier : mode "v5" = src.graph.answer, mode "v4" = src.rag.answer (memes appels
-que eval/rag_eval.py). Les calculs passent un par un dans un thread dedie (MPS, limiteur LLM non protege pour
-plusieurs threads) ; au plus API_MAX_WAITING requetes attendent, 503 au-dela.
-
-Delai (API_TIMEOUT_S, 90 s) : compte depuis l'arrivee de la requete, attente dans la file comprise. Expire dans la
-file : la question sort de la file sans etre calculee. Expire pendant le calcul, ou client deconnecte : le calcul
-va a son terme et garde le creneau jusque-la ; son resultat n'est pas renvoye.
-
-Journal : une ligne JSON par requete, sans le texte des questions ; cles API et question masquees partout.
-
-Sessions (session_id dans /ask, facultatif) : le message est d'abord transforme en question autonome par
-src.conversation (regles, client Gemini secondaire si CONTEXT_API_KEY) ; le RAG ne recoit que cette question.
-Sans session_id, le comportement est celui de la baseline.
+Run one process with `python -m src.api --host 127.0.0.1 --port 8000`. The process
+owns its model instances and local quota counters. Mode v5 dispatches to the graph
+and v4 dispatches to the single-pass pipeline. One worker serializes inference.
+The request timeout includes the queue, while an in-flight calculation retains
+the worker slot until completion. Logs redact API keys and question text.
+Session requests pass a standalone question from the resolver to the RAG.
 """
 from __future__ import annotations
 
