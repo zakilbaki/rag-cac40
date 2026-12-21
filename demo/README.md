@@ -1,4 +1,10 @@
-# Record a 60–90 second walkthrough
+# RAG CAC 40 demo
+
+## Demo clip
+
+![RAG CAC 40 session showing cited answers and follow-up questions](assets/rag-cac40-demo.gif)
+
+## Record a 60–90 second walkthrough
 
 Use the native v5 app with the context toggle enabled and a fresh conversation. Keep the **Sources** buttons visible. Open only the app window during capture and keep configuration files and terminals out of frame.
 
@@ -20,5 +26,3 @@ Exact first question: `Quel est le total des capitaux propres de LVMH fin 2025 ?
 The three submissions and the LVMH PDF dialog were verified in Streamlit on macOS using the stable v5 profile. The screenshots are from that live smoke test. Provider latency varies. If an answer takes longer on recording day, trim the spinner in the edit or prewarm the three questions in one disposable conversation and reset the session before recording. Warmed answers may carry the cache indicator.
 
 [Screenshots](assets/home.png) · [Cited answer](assets/answer.png) · [PDF](assets/citation.png) · [Follow-up](assets/follow-up.png) · [Abstention](assets/abstention.png)
-
-The assets are captures of the verified local run. A recorded walkthrough can be linked here when available.

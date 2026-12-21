@@ -8,7 +8,7 @@ Ask financial questions in French across five FY2025 annual reports and verify a
 
 ![Streamlit answering an LVMH equity question with cited PDF pages](demo/assets/answer.png)
 
-[85-second walkthrough](demo/README.md) · [Run locally](#quickstart) · [Evaluation protocol](docs/evaluation.md) · [Engineering guide](docs/engineering.md)
+[Watch the 13-second demo](demo/README.md#demo-clip) · [Recording walkthrough](demo/README.md#record-a-6090-second-walkthrough) · [Run locally](#quickstart) · [Evaluation protocol](docs/evaluation.md) · [Engineering guide](docs/engineering.md)
 
 **Corpus** · 5 issuers · 3,274 PDF pages · 2,420 extracted tables · 14,036 chunks. [Corpus inventory](docs/synthese_projet.md#2-corpus) · [Official sources](data/sources.md)
 
