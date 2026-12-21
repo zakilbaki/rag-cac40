@@ -1,14 +1,14 @@
 # RAG CAC 40
 
-[![Tests](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml/badge.svg?branch=portfolio-finalization)](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml)
+[![Tests](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](docs/docker.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
 Ask financial questions in French across five FY2025 annual reports and verify answers against the original PDF pages. The project investigates where document-grounded QA breaks down on financial tables, ambiguous questions, and facts the corpus does not support.
 
-![Streamlit answering an LVMH equity question with cited PDF pages](demo/assets/answer.png)
+![Animated RAG CAC 40 walkthrough showing cited answers and follow-up questions](demo/assets/rag-cac40-demo.gif)
 
-[Watch the 13-second demo](demo/README.md#demo-clip) · [Recording walkthrough](demo/README.md#record-a-6090-second-walkthrough) · [Run locally](#quickstart) · [Evaluation protocol](docs/evaluation.md) · [Engineering guide](docs/engineering.md)
+[Open the GIF directly](https://raw.githubusercontent.com/zakilbaki/rag-cac40/main/demo/assets/rag-cac40-demo.gif) · [Recording walkthrough](demo/README.md#record-a-6090-second-walkthrough) · [Run locally](#quickstart) · [Evaluation protocol](docs/evaluation.md) · [Engineering guide](docs/engineering.md)
 
 **Corpus** · 5 issuers · 3,274 PDF pages · 2,420 extracted tables · 14,036 chunks. [Corpus inventory](docs/synthese_projet.md#2-corpus) · [Official sources](data/sources.md)
 
@@ -65,7 +65,7 @@ The paired completeness gain was **+5 percentage points** (reported 95% interval
 From a fresh checkout, use Python 3.12 and the checked-in dependency constraints.
 
 ```bash
-git clone --branch portfolio-finalization https://github.com/zakilbaki/rag-cac40.git
+git clone https://github.com/zakilbaki/rag-cac40.git
 cd rag-cac40
 python3.12 -m venv .venv
 source .venv/bin/activate
