@@ -1,4 +1,4 @@
-"""Client Elasticsearch et mapping des index."""
+"""Elasticsearch connection and index mappings."""
 
 from __future__ import annotations
 

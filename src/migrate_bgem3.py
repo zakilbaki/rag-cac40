@@ -1,19 +1,4 @@
-"""Migration du dense vers BGE-M3 : nouvel index cac40_bgem3, sans recalculer les embeddings.
-
-Les vecteurs documents existent deja (eval/robustness.py, texte brut, ordre de
-data/contexts.jsonl). Ce script :
-  1. verifie que chunks.jsonl et contexts.jsonl contiennent les memes chunks ;
-  2. verifie que les vecteurs correspondent exactement a ces textes (empreinte
-     sha256 des textes et des parametres d'encodage, forme, normes) ;
-  3. reencode quelques documents et requetes avec src/embed.py pour prouver que
-     l'encodage des requetes utilise la meme configuration que les documents ;
-  4. cree cac40_bgem3 (1024 dims, cosinus, HNSW sans quantification) et l'alimente ;
-  5. compare la recherche kNN d'Elasticsearch au cosinus exact.
-Les index cac40_raw et cac40_ctx ne sont pas touches.
-
-    python -m src.migrate_bgem3 check     # etapes 1 a 3, rien n'est ecrit dans ES
-    python -m src.migrate_bgem3 index     # etapes 1 a 5
-"""
+"""Validate archived BGE-M3 embeddings and build their Elasticsearch index."""
 
 from __future__ import annotations
 

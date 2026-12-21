@@ -1,21 +1,4 @@
-"""Table Retriever experimental (Q2) et expansion Parent-Child, hors pipeline principale.
-
-Table Retriever, par societe citee :
-    1. BM25 et kNN BGE-M3 (top 100) sur cac40_table_fragments (une entree par piece) ;
-    2. RRF interne (k = 60) sur les pieces, puis deduplication par chunk_id (meilleure piece gardee) ;
-    3. injection de QUOTA (2) fragments parmi les 20 candidats : les 18 premiers du retriever general + 2 fragments,
-       en sautant un fragment dont toutes les lignes sont deja dans un chunk general des 18 (correspondance par
-       provenance : tableau d'origine et lignes, src/table_repr.represent, seulement si le chunk est rattache a
-       son tableau) et en gardant au plus un fragment par tableau (ou groupe multipage) : diversite.
-Le reranker lit la piece retenue pour un fragment, C pour un chunk general avec tableau, le chunk sinon.
-
-Expansion Parent-Child, pour chaque fragment du top 10 :
-    - groupe du tableau (tableau parent + suites multipages fiables, src/table_store.Store.group) ;
-    - petit groupe (au plus SMALL tokens) : tableau(x) complet(s) ;
-    - grand groupe : en-tete + fragments voisins du fragment retenu, par distance croissante, dans EXPAND_BUDGET ;
-    - lignes deja presentes dans le contexte (fragment lui-meme, autres fragments, chunks generaux rattaches)
-      retirees ; pages sources gardees pour les citations.
-"""
+"""Experimental table-fragment retrieval and parent expansion."""
 
 from __future__ import annotations
 

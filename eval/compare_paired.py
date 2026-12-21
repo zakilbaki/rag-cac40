@@ -114,8 +114,8 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run_a")
     ap.add_argument("run_b")
-    ap.add_argument("--annotations", default=str(ev.ANNOTATIONS), help="jeu de test : question/test_annotations.jsonl")
-    ap.add_argument("--complete", action="store_true", help="toutes les questions annotees dans les deux runs")
+    ap.add_argument("--annotations", default=str(ev.ANNOTATIONS), help="Annotation file for the paired comparison")
+    ap.add_argument("--complete", action="store_true", help="Require both runs to cover every annotated question")
     args = ap.parse_args()
     out = ev.OUT / args.run_b / f"paired_{args.run_a}_{args.run_b}.md"
     out.write_text(report(args.run_a, args.run_b, args.annotations, args.complete), encoding="utf-8")

@@ -166,14 +166,14 @@ def test_example_button_sends_question():
     fake = Fake()
     at = run_app(api_client(fake))
     at.button(key="ex_0").click().run()
-    assert fake.calls[0][:2] == (ui.EXAMPLES[0][1], "v5") and "Réponse vérifiée" in texts(at)
+    assert fake.calls[0][:2] == (ui.EXAMPLES[0][1], "v5") and "Réponse citée" in texts(at)
 
 
 def test_answer_with_citations_excerpts_and_collapsed_details():
     at = ask(run_app(api_client()))
     t = texts(at)
     assert not at.exception
-    assert "Réponse vérifiée" in t and "Les ventes de LVMH s'élèvent à 80,8 milliards d'euros." in t
+    assert "Réponse citée" in t and "Les ventes de LVMH s'élèvent à 80,8 milliards d'euros." in t
     assert '<span class="src">S1</span><span class="co">LVMH</span>' in t and "lvmh_2025.pdf · p. 35-36" in t
     assert "texte de LVMH-2025-00108" in t
     labels = [e.label for e in at.expander]
@@ -184,7 +184,7 @@ def test_answer_with_citations_excerpts_and_collapsed_details():
 
 
 @pytest.mark.parametrize("status, expected", [
-    ("partial", "Ce qui manque"), ("abstain", "Absent des documents"), ("clarify", "Précision nécessaire")])
+    ("partial", "Ce qui manque"), ("abstain", "Preuves insuffisantes"), ("clarify", "Précision nécessaire")])
 def test_each_status_has_its_own_display(status, expected):
     at = ask(run_app(api_client(Fake(rag_out(status)))))
     t = texts(at)

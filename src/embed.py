@@ -1,8 +1,4 @@
-"""Vecteurs e5 : un seul chargement du modele, prefixes e5 respectes.
-
-multilingual-e5 attend "passage: " devant un document et "query: " devant
-une question. Sans ces prefixes la qualite baisse nettement.
-"""
+"""Local e5 and BGE-M3 embedding helpers with the original encoding profiles."""
 
 from __future__ import annotations
 

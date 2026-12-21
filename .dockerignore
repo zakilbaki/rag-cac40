@@ -1,5 +1,4 @@
-# Liste blanche : seul ce qui est necessaire aux images entre dans le contexte de construction.
-# Jamais : .env (cles), data/ (PDF, chunks : montes au demarrage), question/ (jeu de test), .cache, .es, .venv.
+# Allow only build inputs. Credentials, source PDFs and caches stay outside the image.
 *
 !requirements.txt
 !docker/constraints.txt

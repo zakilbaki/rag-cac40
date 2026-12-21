@@ -1,24 +1,4 @@
-"""Representation de recherche des fragments du Parent Store (src/table_store.py) et pieces a indexer.
-
-Representation (VERSION) : C (« intitule : colonne = valeur ; ... », src/table_repr.c_block) ; repli sur B
-(intitules ColN effaces, lignes et colonnes vides retirees, src/table_repr.b_block) si la structure est douteuse.
-Les replis ne sont pas forces : la raison est gardee.
-
-Pieces de recherche (un embedding par piece), au plus BUDGET tokens comptes avec les tokenizers reels de
-BGE-M3 et du reranker (le plus grand des deux) :
-    - prefixe repete dans chaque piece : titre du fragment, puis titre C ou en-tete Markdown (B) ;
-    - lignes entieres tant que possible ;
-    - ligne trop longue, coupee entre cellules en gardant l'association : chaque morceau reprend l'intitule de
-      la ligne (« intitule : colonne = valeur ; ... ») ; pour B, les cellules deviennent « colonne = valeur »
-      avec les intitules de l'en-tete quand le nombre de colonnes correspond ;
-    - valeur seule trop longue : coupee entre « atomes » (mots, nombres avec espaces, signe, parentheses et
-      unite proteges), avec l'intitule et la colonne repetes ;
-    - cas sans association possible (pas d'en-tete utilisable, en-tete trop long) : signale dans `flags`.
-Controle : chaque nombre du corps de la representation se retrouve intact dans au moins une piece.
-Preuve : le texte original du fragment (data/tables/fragments.jsonl) n'est jamais modifie.
-
-    python -m src.table_fragment_repr   # data/tables/fragment_pieces.jsonl, bilan results/table_fragment_repr.md
-"""
+"""Create experimental table-fragment representations while preserving evidence."""
 
 from __future__ import annotations
 

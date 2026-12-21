@@ -1,11 +1,7 @@
-"""Extraction page par page des rapports annuels : texte, tableaux, OCR en option.
+"""Extract text and Markdown tables by physical PDF page.
 
-Usage :
-    python -m src.extract                      # les 5 rapports
-    python -m src.extract --only safran        # un seul
-    python -m src.extract --only safran --ocr  # avec OCR (binaire tesseract requis)
-
-Sortie : data/extracted/<societe>.jsonl, une ligne par page.
+Run `python -m src.extract` to populate data/extracted/. Optional OCR requires
+Tesseract and French language data.
 """
 
 import argparse
@@ -20,7 +16,7 @@ from src.config import EXTRACT_DIR, OCR_MIN_PAGE_RATIO, PDF_DIR, REPORTS
 
 
 def table_markdown(table) -> str:
-    """Rend un tableau en Markdown, avec repli si to_markdown echoue."""
+    """Render a table as Markdown, with a fallback for failed conversion."""
     try:
         md = table.to_markdown()
     except Exception:
@@ -35,7 +31,7 @@ def table_markdown(table) -> str:
 
 
 def covered(block_bbox, table_rects) -> bool:
-    """Vrai si le bloc de texte est majoritairement dans un tableau deja extrait."""
+    """Return whether a table overlaps most of a text block."""
     rect = pymupdf.Rect(block_bbox)
     area = abs(rect)
     if area <= 0:
@@ -117,8 +113,8 @@ def extract_pdf(path, company: str, year: int, use_ocr: bool) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--only", help="sous-chaine du nom de fichier, pour n'en traiter qu'un")
-    ap.add_argument("--ocr", action="store_true", help="active l'OCR Tesseract (fra)")
+    ap.add_argument("--only", help="Process reports whose filename contains this value")
+    ap.add_argument("--ocr", action="store_true", help="Enable Tesseract OCR with French language data")
     args = ap.parse_args()
 
     EXTRACT_DIR.mkdir(parents=True, exist_ok=True)

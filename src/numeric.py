@@ -1,16 +1,4 @@
-"""Normalisation numerique v2 pour les controles de src/rag.py (option NUMERIC_CHECK=v2).
-
-Corrige trois limites de la v1 (src/rag.numbers) :
-1. separateurs de milliers : un ou plusieurs blancs entre groupes de chiffres, quelle que soit leur nature
-   (espace, insecable U+00A0, fine insecable U+202F, U+2009, U+2007) : « 2  080 » -> 2080 ;
-   un saut de ligne n'est jamais un separateur ;
-2. ecriture anglaise : « 1,234,567.8 » ou « 1,234.5 » -> 1234567.8 / 1234.5 ; une virgule seule reste une
-   decimale francaise (« 1,234 » -> 1.234) ;
-3. conversions d'unites : un nombre peut etre prouve par le meme montant ecrit a une autre echelle (milliers,
-   millions, milliards : 37 770 millions = 37 770 000 000 = 37,77 milliards) et un pourcentage par sa fraction
-   calculee (0,6528 -> 65,28).
-Le signe n'est pas lu (comme en v1) : « -45 », « (45) » et « 45 » donnent 45 ; le sens est verifie par le juge.
-"""
+"""Normalize and verify financial numbers, units, and computed claims."""
 
 from __future__ import annotations
 

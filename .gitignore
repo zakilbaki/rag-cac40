@@ -1,31 +1,35 @@
 # Secrets
 .env
+.env.*
+!.env.example
 
-# PDF sources (hors de Git, voir data/sources.md)
-data/pdfs/
+# Source reports
+data/pdfs
 
-# Donnees derivees
-data/extracted/
+# Derived corpus
+data/extracted
 data/chunks.jsonl
 data/contexts.jsonl
 data/*.jsonl
 data/tables/
 
-# Index et caches de modeles
+# Model caches and vector indexes
 .index/
 models/
 .cache/
 *.faiss
+*.safetensors
+*.gguf
 
 # Python
-.venv/
+.venv
 venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
 
-# OS / editeurs
+# OS and editors
 .DS_Store
 *.log
 .idea/
@@ -34,5 +38,5 @@ __pycache__/
 # Elasticsearch local (tarball)
 .es/
 
-# Prompts et reponses ChatGPT (texte des rapports)
+# Local contextual retrieval inputs and outputs
 data/chatgpt/

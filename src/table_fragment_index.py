@@ -1,16 +1,4 @@
-"""Index cac40_table_fragments : une entree par piece de recherche des fragments du Parent Store.
-
-Texte de recherche (`text`) : la piece (representation C, repli sur B, src/table_fragment_repr.py).
-Preuve (`chunk`) : le fragment original (src/table_store.py), jamais modifie.
-Metadonnees : piece_id, chunk_id, table_id, group_id, fragment_index, total_fragments, row_start, row_end,
-page_numbers (et page / pages pour les fonctions de recherche existantes), company, document_id,
-representation_type, version.
-Embeddings BGE-M3 des pieces seulement (meme configuration que cac40_bgem3), en cache par contenu :
-cle = empreinte (modele, revision, version de la representation, texte). cac40_bgem3 et cac40_tables ne sont pas touches.
-
-    python -m src.table_fragment_index            # encode les pieces absentes du cache, cree l'index
-    python -m src.table_fragment_index --recreate # refait l'index
-"""
+"""Build the experimental Elasticsearch index for table fragments."""
 
 from __future__ import annotations
 

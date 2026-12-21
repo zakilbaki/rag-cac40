@@ -68,13 +68,12 @@ Fichiers : `question/test_questions.jsonl` et `question/test_annotations.jsonl` 
 
 ### Construction effective (2026-12-14)
 
-Les questions et les annotations ont été **générées par un agent Codex dans une session séparée**, indépendante
-de celle qui a développé le système. C'est un écart à la décision 1 (section 7) : les questions ne sont pas
-écrites par un humain.
-- **Codex n'a pas consulté** : les chunks, les index, les sorties du RAG ni les résultats.
-- **Codex a lu** : les PDF, le tirage, ce protocole, le format des annotations et des utilitaires d'évaluation.
-- **Questions du dev** : Codex ne les a ouvertes qu'après avoir rédigé les 100 questions. 11 questions écartées
-  ont ensuite été remplacées en connaissant le dev, pour s'en éloigner.
+Les questions et les annotations ont été **générées par un modèle de langage dans une session séparée** de celle
+du développement. La génération n'a utilisé ni les chunks, ni les index, ni les sorties ou résultats du RAG.
+Elle s'est appuyée sur les PDF, le tirage des pages, ce protocole, le format des annotations et les utilitaires
+d'évaluation.
+- **Questions du dev** : elles n'ont été consultées qu'après la rédaction initiale des 100 questions.
+  Onze questions ont ensuite été remplacées pour réduire les recoupements avec le développement.
 - **Pages de départ** : 3 ont été remplacées par une page de réserve (t-lvmh-10, t-lvmh-16, t-tte-16). Celle de
   t-tte-16 sort de la règle écrite : la page tirée n'était pas vide, mais ne se prêtait pas à une question ambiguë.
 - **Vérification par la session de développement** (sans exécuter le RAG ni l'évaluation) :
@@ -163,8 +162,9 @@ permet de reprendre après une coupure.
 
 ## 7. Décisions (validées le 2026-12-14)
 
-1. **Auteur des questions** : décidé « vous », puis remplacé par un agent Codex dans une session séparée
-   (section 2, « Construction effective »). Validation humaine des 100 lignes toujours requise avant le run.
+1. **Auteur des questions** : le protocole prévoyait une rédaction humaine. La construction a finalement utilisé
+   un modèle de langage dans une session séparée (voir section 2). La validation humaine des 100 lignes restait
+   requise avant l'évaluation.
 2. **Taille** : 100 questions.
 3. **Relecture humaine du juge** : 30 questions tirées au hasard, pour mesurer l'accord avec le juge.
 

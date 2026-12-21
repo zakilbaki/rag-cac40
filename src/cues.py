@@ -1,18 +1,4 @@
-"""Indices de societe dans la question, sans LLM, independants des extraits recuperes.
-
-Un terme de la question (mot de 4 lettres ou plus, ou paire de mots consecutifs, hors mots vides) est un indice
-pour une societe s'il apparait dans au moins CUE_MIN_DF chunks de son document et dans aucun chunk des autres
-documents : « Global Banking » -> BNP Paribas, « moteurs LEAP » -> Safran, « Maisons » non (present ailleurs).
-Le vocabulaire vient de tout le corpus (data/chunks.jsonl), pas des extraits de la question : il ne depend pas
-du retrieval.
-
-Mesure sur les 53 questions de developpement sans societe citee (seuil 5) : bonne societe pour 22 des
-25 questions non ambigues, jamais la mauvaise ; mais un indice unique pour 8 des 28 questions ambigues.
-Un indice seul ne suffit donc pas a desambiguiser : le graphe le croise avec les affirmations verifiees
-(src/graph.py, noeud clarifier).
-
-    question_cues("Quel est le résultat avant impôt de Global Banking ?")  -> {"BNP Paribas": ["global banking", ...]}
-"""
+"""Company cues from financial terminology in the indexed reports."""
 
 from __future__ import annotations
 

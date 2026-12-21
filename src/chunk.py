@@ -1,15 +1,4 @@
-"""Decoupage des pages extraites en chunks d'environ 400 tokens e5.
-
-Usage :
-    python -m src.chunk
-
-Entree  : data/extracted/*.jsonl (sortie de src.extract)
-Sortie  : data/chunks.jsonl, une ligne par chunk.
-
-Chaque chunk garde : societe, annee, pages couvertes, presence d'un tableau.
-Le compte de tokens utilise le tokenizer de multilingual-e5-small, dont la
-fenetre est de 512 tokens : d'ou 400 plutot que les 600 d'usage courant.
-"""
+"""Build overlapping corpus chunks from the extracted PDF pages."""
 
 import json
 import sys

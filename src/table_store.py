@@ -1,24 +1,4 @@
-"""Parent Store des tableaux et chunker exclusivement tabulaire (preparation du Table Retriever, hors pipeline).
-
-Source : les tableaux de data/extracted (un par tableau PyMuPDF, 2 420 pour les cinq rapports), pas les chunks.
-
-Parent (data/tables/parents.jsonl), un par tableau extrait :
-    table_id (<document_id>-p<page>-t<indice>, stable tant que l'extraction ne change pas), company, document_id,
-    pages, title (ligne de texte juste au-dessus du tableau dans le PDF, si elle ressemble a un titre),
-    markdown (original, preuve), header (lignes d'en-tete), columns (intitules aplatis), units, periods,
-    structure (ok / ambigue + raison), group (tableaux multipages associes de facon fiable), geometry.
-Fragment (data/tables/fragments.jsonl), un ou plusieurs par tableau :
-    chunk_id, table_id, fragment_index, total_fragments, row_start, row_end (lignes du Markdown original,
-    a partir de 0), page_numbers, company, document_id, header_repeated, n_tokens, flag, text.
-    Texte = titre, en-tete du tableau (ou du premier tableau du groupe pour une suite sans en-tete),
-    puis un groupe de lignes entieres, sans chevauchement. Jamais de texte hors tableau, jamais deux tableaux.
-    Les lignes entierement vides sont retirees ; toutes les autres cellules sont recopiees telles quelles.
-
-Recuperation directe, sans recherche vectorielle : Store.parent(table_id), Store.fragments(table_id),
-Store.group(table_id), Store.parent_of(chunk_id).
-
-    python -m src.table_store   # geometrie (PDF, en cache), parents, fragments, bilan results/table_store.md
-"""
+"""Build and access the experimental store of original tables and fragments."""
 
 from __future__ import annotations
 

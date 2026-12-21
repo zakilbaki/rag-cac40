@@ -1,27 +1,9 @@
-"""Contexte conversationnel (docs/context_engineering.md) : transforme un message de suite en question autonome
-avant le RAG. Le generateur ne recoit que cette question et les extraits recuperes ; l'historique ne lui est
-jamais transmis. Les baselines v4 et v5 ne sont pas modifiees.
+"""Resolve follow-ups into standalone retrieval questions or clarifications.
 
-    conv = new_conversation()
-    res = resolve(conv, "Et pour LVMH ?", llm=None)      # route, question autonome, changements
-    out = rag_answer(res["question"])                    # sauf route "clarification"
-    record(conv, "Et pour LVMH ?", res, out)             # l'etat n'avance qu'apres une reponse
-
-Routes, dans l'ordre :
-- autonome : premier tour, ou message complet qui nomme sa societe : question = message ;
-- regles : changement de societe, de periode ou d'indicateur, reponse a une precision, societe reprise (D1) ;
-- llm : reference que les regles ne savent pas resoudre ; un appel au client secondaire, garde-fous du code ;
-- repli : appel impossible ou refuse par les garde-fous ; enrichissement signale avec une seule societe active ;
-- clarification : referent ambigu ; aucune societe n'est choisie a la place de l'utilisateur, pas d'appel au RAG.
-
-Historique : brut dans la session (limites de stockage). Ce que la reformulation en lit depend de la strategie
-choisie a la creation de la conversation (CONTEXT_HISTORY_STRATEGY), interchangeable pour les comparer :
-- sliding_window : les derniers tours qui tiennent dans le budget ; les plus anciens sortent de la vue ;
-- rolling_summary : resume progressif des tours anciens quand la vue depasse le budget (derniers tours intacts) ;
-- window_state : fenetre glissante + etat structure mis a jour par le LLM a chaque tour.
-Budget (CONTEXT_HISTORY_TOKENS) et taille du resume ou de l'etat (CONTEXT_SUMMARY_TOKENS) sont des parametres.
-Les questions resolues par les regles ne lisent pas l'historique : elles ne declenchent ni reformulation ni
-compression (l'etat structure de window_state, lui, est mis a jour a chaque tour).
+Rules handle common changes of company, period and metric. An optional secondary
+model handles unresolved references. Conversation history stays in the session.
+The supported modes are sliding_window, rolling_summary, and window_state.
+The response generator receives the resolved question and retrieved evidence.
 """
 
 from __future__ import annotations
