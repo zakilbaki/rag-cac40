@@ -1,6 +1,6 @@
 # RAG CAC 40
 
-[![Tests](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml/badge.svg?branch=codex%2Fportfolio-finalization)](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml)
+[![Tests](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml/badge.svg?branch=portfolio-finalization)](https://github.com/zakilbaki/rag-cac40/actions/workflows/tests.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](docs/docker.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
@@ -65,7 +65,7 @@ The paired completeness gain was **+5 percentage points** (reported 95% interval
 From a fresh checkout, use Python 3.12 and the checked-in dependency constraints.
 
 ```bash
-git clone --branch codex/portfolio-finalization https://github.com/zakilbaki/rag-cac40.git
+git clone --branch portfolio-finalization https://github.com/zakilbaki/rag-cac40.git
 cd rag-cac40
 python3.12 -m venv .venv
 source .venv/bin/activate

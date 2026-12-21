@@ -149,7 +149,7 @@ systèmes. La garde v2 empêche le passage à « answer », mais ne corrige pas 
   `results/rag_eval/test_v5/judge_review.md`. Sous 85 % d'accord pour une métrique, celle-ci reste indicative.
   Calcul de l'accord une fois la feuille remplie :
   `python -m eval.rag_eval --run test_v5 --all --annotations question/test_annotations.jsonl --phases agreement`.
-- **Jeu construit par Codex**, et validation des annotations déclarée par l'utilisateur en une fois.
+- **Jeu généré par un modèle de langage dans une session séparée**. La validation des annotations a été déclarée en une seule fois.
 - Un seul tirage par système ; 20 questions sans réponse seulement, d'où des intervalles larges.
 - Oracle non relancé : les causes « retrieval probable » ne sont pas vérifiées.
 - Aucune modification du système ni des annotations après le gel. Les résultats du test ne servent à aucun
